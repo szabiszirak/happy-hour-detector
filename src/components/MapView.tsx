@@ -3,7 +3,7 @@ import { THEME } from "../theme";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useApp } from "../context";
-import { centroid, groupNearby, MVP_CORNERS, MVP_POLYGON } from "../domain/geo";
+import { AREA_BOUNDS, AREA_CORNERS, AREAS, centroid, groupNearby } from "../domain/geo";
 import { cheapestBeer, formatFt } from "../domain/pricing";
 import { groupLook, markerVisual, type MarkerLook } from "../domain/mapVisual";
 import { addBaseLayer, type BaseKind } from "./baseLayer";
@@ -47,7 +47,7 @@ export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey 
     const m = L.map(el.current, { zoomControl: false, attributionControl: true });
     m.attributionControl.setPrefix(false);
     L.control.zoom({ position: "bottomright" }).addTo(m);
-    m.fitBounds(L.latLngBounds(MVP_POLYGON.map((p) => [p.lat, p.lng] as [number, number])), { padding: [10, 10] });
+    m.fitBounds(L.latLngBounds(AREA_BOUNDS.map((p) => [p.lat, p.lng] as [number, number])), { padding: [10, 10] });
 
     // alaptérkép: letöltött Budapest-térkép → MVP-kivágás → csempeszerver → vázlat
     let alive = true;
@@ -58,11 +58,13 @@ export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey 
     m.on("zoomend", syncZoomClass);
     syncZoomClass();
 
-    L.polygon(
-      MVP_POLYGON.map((p) => [p.lat, p.lng] as [number, number]),
-      { color: THEME.corner, weight: 1.5, dashArray: "6 6", fillColor: THEME.mint, fillOpacity: 0.03, interactive: false },
-    ).addTo(m);
-    for (const c of MVP_CORNERS) {
+    for (const a of AREAS) {
+      L.polygon(
+        a.polygon.map((p) => [p.lat, p.lng] as [number, number]),
+        { color: THEME.corner, weight: 1.5, dashArray: "6 6", fillColor: THEME.mint, fillOpacity: 0.03, interactive: false },
+      ).addTo(m);
+    }
+    for (const c of AREA_CORNERS) {
       L.circleMarker([c.at.lat, c.at.lng], { radius: 3, color: THEME.corner, fillOpacity: 1, interactive: false })
         .bindTooltip(c.name, { permanent: true, direction: "top", className: "corner-label", offset: [0, -4] })
         .addTo(m);

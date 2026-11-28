@@ -19,7 +19,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -42,7 +43,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -65,7 +67,8 @@
       "phone": "+36 20 927 3916;+36 20 383 8289",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -88,7 +91,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -111,7 +115,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -134,7 +139,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": true
+      "checkNeeded": true,
+      "area": "ferencvaros"
     }
   },
   {
@@ -159,7 +165,8 @@
       "phone": "+36 30 502 2464",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -182,7 +189,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -207,7 +215,8 @@
       "phone": "+36 1 218 0127",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -230,7 +239,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -253,7 +263,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -276,7 +287,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -299,7 +311,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -322,7 +335,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -345,7 +359,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -368,7 +383,32 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
+    }
+  },
+  {
+    "id": "osm-node-2705477650",
+    "osmId": "node/2705477650",
+    "name": "For Sale Pub",
+    "address": "1053 Budapest, Vámház körút 2",
+    "location": {
+      "lat": 47.48758,
+      "lng": 19.058175
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Mo-Su 12:00-01:00",
+      "website": "",
+      "phone": "+36 1 267 0276",
+      "brewery": "",
+      "inMvp": true,
+      "checkNeeded": true,
+      "area": "belvaros-del"
     }
   },
   {
@@ -390,7 +430,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": true
+      "checkNeeded": true,
+      "area": "ferencvaros"
     }
   },
   {
@@ -413,7 +454,8 @@
       "phone": "",
       "brewery": "various",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -436,7 +478,8 @@
       "phone": "+36 30 144 8404",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -459,7 +502,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -484,7 +528,8 @@
       "phone": "+36 30 670 2011",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -506,7 +551,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": true
+      "checkNeeded": true,
+      "area": "ferencvaros"
     }
   },
   {
@@ -528,7 +574,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": true
+      "checkNeeded": true,
+      "area": "ferencvaros"
     }
   },
   {
@@ -551,7 +598,8 @@
       "phone": "+36 1 700 0789",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -574,7 +622,8 @@
       "phone": "+36 70 4157835",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -597,7 +646,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -620,7 +670,8 @@
       "phone": "+36 1 216 7894",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": true
+      "checkNeeded": true,
+      "area": "ferencvaros"
     }
   },
   {
@@ -643,7 +694,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -666,7 +718,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -688,7 +741,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": true
+      "checkNeeded": true,
+      "area": "ferencvaros"
     }
   },
   {
@@ -711,7 +765,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -734,7 +789,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -757,7 +813,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "area": "ferencvaros"
     }
   },
   {
@@ -826,29 +883,6 @@
       "openingHours": "Mo-Sa 11:00-24:00; Su 11:00-22:00",
       "website": "https://boardgamecafe.hu/",
       "phone": "+36 70 469 9474",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": true
-    }
-  },
-  {
-    "id": "osm-node-2705477650",
-    "osmId": "node/2705477650",
-    "name": "For Sale Pub",
-    "address": "1053 Budapest, Vámház körút 2",
-    "location": {
-      "lat": 47.48758,
-      "lng": 19.058175
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "restaurant",
-      "source": "osm",
-      "openingHours": "Mo-Su 12:00-01:00",
-      "website": "",
-      "phone": "+36 1 267 0276",
       "brewery": "",
       "inMvp": false,
       "checkNeeded": true

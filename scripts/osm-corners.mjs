@@ -1,21 +1,16 @@
 #!/usr/bin/env node
-// A négyszög sarkainak pontos koordinátái OpenStreetMap-ből (a terek / a megálló középpontja).
-// Kimenet: data/corners.json – ezt használja az import-osm.mjs, ha létezik.
+// A területek sarkainak pontos koordinátái OpenStreetMap-ből (a terek / a megálló középpontja).
+// Kimenet: data/areas.json (minden terület) és data/corners.json (az összes sarok listája).
+// Ha egy sarok nem található, az alap-koordinátája marad (scripts/areas.mjs).
 import { mkdirSync, writeFileSync } from "node:fs";
+import { CORNERS, buildAreas } from "./areas.mjs";
 
 const OUT = process.argv[2] ?? "data";
 const BBOX = "(47.47,19.04,47.50,19.09)";
-const CORNERS = [
-  { name: "Fővám tér", match: (t) => t.name === "Fővám tér" && t.highway },
-  { name: "Kálvin tér", match: (t) => t.name === "Kálvin tér" && t.highway },
-  { name: "Corvin negyed", match: (t) => /^Corvin-negyed/.test(t.name ?? "") && t.railway },
-  { name: "Boráros tér", match: (t) => t.name === "Boráros tér" && t.highway },
-];
-// Egyetlen lekérdezés mind a négy sarokra (kíméli az Overpass szervert).
+// Egyetlen lekérdezés minden sarokra (kíméli az Overpass szervert).
 const query = `[out:json][timeout:60];
 (
-  nwr["name"~"^(Fővám tér|Kálvin tér|Boráros tér)$"]["highway"]${BBOX};
-  nwr["name"~"^Corvin-negyed"]["railway"~"station|stop|subway_entrance"]${BBOX};
+${Object.values(CORNERS).map((c) => `  ${c.query}${BBOX};`).join("\n")}
 );
 out center tags;`;
 
@@ -43,20 +38,24 @@ for (const url of ENDPOINTS) {
 }
 if (!els) process.exit(1);
 
-const out = [];
-for (const c of CORNERS) {
+const coords = {};
+const list = [];
+for (const [name, c] of Object.entries(CORNERS)) {
   const pts = els
     .filter((e) => c.match(e.tags ?? {}))
     .map((e) => [e.lat ?? e.center?.lat, e.lon ?? e.center?.lon])
     .filter(([a]) => a);
   if (!pts.length) {
-    console.error(`Nincs találat: ${c.name}`);
-    process.exit(1);
+    console.error(`Nincs találat: ${name} – az alap-koordináta marad.`);
+    list.push({ name, lat: c.lat, lng: c.lng, elements: 0 });
+    continue;
   }
-  const lat = pts.reduce((s, p) => s + p[0], 0) / pts.length;
-  const lng = pts.reduce((s, p) => s + p[1], 0) / pts.length;
-  out.push({ name: c.name, lat: +lat.toFixed(6), lng: +lng.toFixed(6), elements: pts.length });
-  console.log(c.name, lat.toFixed(6), lng.toFixed(6), `(${pts.length} elem)`);
+  const lat = +(pts.reduce((s, p) => s + p[0], 0) / pts.length).toFixed(6);
+  const lng = +(pts.reduce((s, p) => s + p[1], 0) / pts.length).toFixed(6);
+  coords[name] = { lat, lng };
+  list.push({ name, lat, lng, elements: pts.length });
+  console.log(name, lat, lng, `(${pts.length} elem)`);
 }
 mkdirSync(OUT, { recursive: true });
-writeFileSync(`${OUT}/corners.json`, JSON.stringify(out, null, 2) + "\n");
+writeFileSync(`${OUT}/corners.json`, JSON.stringify(list, null, 2) + "\n");
+writeFileSync(`${OUT}/areas.json`, JSON.stringify(buildAreas(coords), null, 2) + "\n");

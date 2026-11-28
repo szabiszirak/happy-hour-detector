@@ -1,10 +1,10 @@
 import type { LatLng } from "./types";
-import { distanceM, MVP_POLYGON } from "./geo";
+import { AREA_CORNERS, distanceM } from "./geo";
 
-/** Az MVP-terület középpontja. */
+/** A területek középpontja (a sarkok átlaga). */
 export const AREA_CENTER: LatLng = {
-  lat: MVP_POLYGON.reduce((s, p) => s + p.lat, 0) / MVP_POLYGON.length,
-  lng: MVP_POLYGON.reduce((s, p) => s + p.lng, 0) / MVP_POLYGON.length,
+  lat: AREA_CORNERS.reduce((s, c) => s + c.at.lat, 0) / AREA_CORNERS.length,
+  lng: AREA_CORNERS.reduce((s, c) => s + c.at.lng, 0) / AREA_CORNERS.length,
 };
 
 /**

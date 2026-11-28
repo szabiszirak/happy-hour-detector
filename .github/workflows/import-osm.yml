@@ -1,18 +1,25 @@
 name: Helyek importja (OpenStreetMap)
 
-# Az import-szkript módosításakor (vagy kézzel indítva) lekéri a négyszög kocsmáit,
-# és a data/ mappába commitolja az eredményt.
+# Az import-szkript vagy a területek módosításakor (vagy kézzel indítva) lekéri a területek
+# (scripts/areas.mjs) kocsmáit, a data/ mappába commitolja az eredményt, majd frissíti az ikonokat és a demót.
 on:
   push:
     branches: [main]
     paths:
       - scripts/import-osm.mjs
       - scripts/osm-corners.mjs
+      - scripts/areas.mjs
+      - scripts/classify-places.mjs
       - .github/workflows/import-osm.yml
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
+
+concurrency:
+  group: import-osm
+  cancel-in-progress: false
 
 jobs:
   import:
@@ -26,7 +33,9 @@ jobs:
         run: node scripts/osm-corners.mjs data
         continue-on-error: true
       - run: node scripts/import-osm.mjs data
-      - name: Eredmény commitolása
+      - name: Eredmény commitolása, ikonok és demó frissítése
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
@@ -35,5 +44,9 @@ jobs:
             echo "Nincs változás."
           else
             git commit -m "Helyek frissítése OpenStreetMap-ből"
+            git pull --rebase origin main
             git push
+            # a bot pusha nem indít új workflow-t: az ikonletöltést és a közzétételt kézzel indítjuk
+            gh workflow run fetch-favicons.yml --ref main
+            gh workflow run deploy-pages.yml --ref main
           fi

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Kocsmák, bárok importja az MVP-négyszögből OpenStreetMap-ből (Overpass API).
+// Kocsmák, bárok importja a területekről (scripts/areas.mjs) OpenStreetMap-ből (Overpass API).
 // Az OSM-adatok (ODbL licenc) szabadon tárolhatók – hivatkozással: „© OpenStreetMap közreműködők”.
 // A Google Places adataiból tartósan csak a place_id tárolható (googlePlaceId mező).
 //
@@ -7,55 +7,27 @@
 // Kimenet:
 //   data/places.osm.json  – Place[] (src/domain/types.ts), üres itallappal és HH-listával
 //   data/places.osm.csv   – ugyanez táblázatként, átnézéshez
-// A négyszöget ~80 méteres pufferrel kérdezzük le, hogy a határoló körutak/terek túloldali
+// A négyszögeket ~80 méteres pufferrel kérdezzük le, hogy a határoló körutak/terek túloldali
 // házsorában lévő helyek se vesszenek el; ezek „inMvp: false” jelölést kapnak.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { classify, toCsv } from "./classify-places.mjs";
+import { buffer, loadAreas, M_PER_LAT, mPerLng } from "./areas.mjs";
 
 const OUT = process.argv[2] ?? "data";
 
-// Sarkok: ha van data/corners.json (scripts/osm-corners.mjs), azt használjuk.
-const CORNERS = existsSync(`${OUT}/corners.json`)
-  ? JSON.parse(readFileSync(`${OUT}/corners.json`, "utf8")).map((c) => [c.name, c.lat, c.lng])
-  : [
-      ["Fővám tér", 47.4872, 19.0582],
-      ["Kálvin tér", 47.4895, 19.0617],
-      ["Corvin negyed", 47.4857, 19.0707],
-      ["Boráros tér", 47.4812, 19.0652],
-    ];
-const POLY = CORNERS.map(([, lat, lng]) => ({ lat, lng }));
-
-// sokszög kitolása a középpontból kb. 60 méterrel
-const c = POLY.reduce((a, p) => ({ lat: a.lat + p.lat / POLY.length, lng: a.lng + p.lng / POLY.length }), { lat: 0, lng: 0 });
-const M_PER_LAT = 111_320;
-const M_PER_LNG = 111_320 * Math.cos((c.lat * Math.PI) / 180);
+// Területek: data/areas.json (scripts/osm-corners.mjs), ha nincs, az alap-koordináták (scripts/areas.mjs).
+const AREAS = await loadAreas(OUT);
+const M_PER_LNG = mPerLng(47.488);
 const BUFFER_M = 80;
-const BUFFERED = POLY.map((p) => {
-  const dy = (p.lat - c.lat) * M_PER_LAT;
-  const dx = (p.lng - c.lng) * M_PER_LNG;
-  const len = Math.hypot(dx, dy);
-  const k = (len + BUFFER_M) / len;
-  return { lat: c.lat + (dy * k) / M_PER_LAT, lng: c.lng + (dx * k) / M_PER_LNG };
-});
-
-function inside(p, poly) {
-  let ins = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const a = poly[i], b = poly[j];
-    if (a.lat > p.lat !== b.lat > p.lat && p.lng < ((b.lng - a.lng) * (p.lat - a.lat)) / (b.lat - a.lat) + a.lng) ins = !ins;
-  }
-  return ins;
-}
-
-const polyStr = BUFFERED.map((p) => `${p.lat.toFixed(6)} ${p.lng.toFixed(6)}`).join(" ");
+const polyStrs = AREAS.map((a) => buffer(a.corners, BUFFER_M).map((p) => `${p.lat.toFixed(6)} ${p.lng.toFixed(6)}`).join(" "));
 const AMENITIES = "pub|bar|biergarten|nightclub";
 const query = `
 [out:json][timeout:90];
 (
-  nwr["amenity"~"^(${AMENITIES})$"](poly:"${polyStr}");
+${polyStrs.map((polyStr) => `  nwr["amenity"~"^(${AMENITIES})$"](poly:"${polyStr}");
   nwr["craft"="brewery"](poly:"${polyStr}");
-  nwr["amenity"~"^(cafe|restaurant)$"](poly:"${polyStr}");
+  nwr["amenity"~"^(cafe|restaurant)$"](poly:"${polyStr}");`).join("\n")}
 );
 out center tags;
 `;
@@ -131,7 +103,7 @@ let places = json.elements
         website: t.website ?? t["contact:website"] ?? "",
         phone: t.phone ?? t["contact:phone"] ?? "",
         brewery: t.brewery ?? "",
-        inMvp: inside({ lat, lng }, POLY),
+        inMvp: false, // a classify() dönti el (terület + irányítószám)
       },
     };
   })
@@ -143,7 +115,7 @@ let places = json.elements
     );
     return dup === i;
   })
-  .sort((a, b) => Number(b.osm.inMvp) - Number(a.osm.inMvp) || a.name.localeCompare(b.name, "hu"));
+  ;
 
 // Webes kiegészítés: ismert helyek, amelyek az OSM-ben hiányoznak vagy nem bárként szerepelnek.
 // Forrás: data/places.web.json ({name, address, source}); a koordinátát a Nominatim adja.
@@ -167,18 +139,18 @@ if (existsSync(`${OUT}/places.web.json`)) {
         vibes: [],
         drinks: [],
         happyHours: [],
-        osm: { amenity: x.kind ?? "bar", source: `web: ${x.source}`, openingHours: "", website: x.website ?? "", phone: "", brewery: "", inMvp: inside({ lat, lng }, POLY) },
+        osm: { amenity: x.kind ?? "bar", source: `web: ${x.source}`, openingHours: "", website: x.website ?? "", phone: "", brewery: "", inMvp: false },
       });
     } catch (e) {
       console.error(`Geokódolási hiba (${x.name}): ${e.message}`);
     }
   }
-  places.sort((a, b) => Number(b.osm.inMvp) - Number(a.osm.inMvp) || a.name.localeCompare(b.name, "hu"));
 }
 
-places = classify(places, POLY);
+places = classify(places, AREAS);
 mkdirSync(OUT, { recursive: true });
 writeFileSync(`${OUT}/places.osm.json`, JSON.stringify(places, null, 2) + "\n");
 writeFileSync(`${OUT}/places.osm.csv`, toCsv(places));
 
-console.log(`${places.length} hely (${places.filter((p) => p.osm.inMvp).length} a négyszögön belül) → ${OUT}/`);
+for (const a of AREAS) console.log(`${a.name}: ${places.filter((p) => p.osm.area === a.id).length} hely`);
+console.log(`${places.length} hely (${places.filter((p) => p.osm.inMvp).length} a területeken belül) → ${OUT}/`);

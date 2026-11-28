@@ -1,7 +1,9 @@
 # Happy Hour Detector – MVP
 
 Térképes webapp, amely megmutatja, hol van most happy hour, és hol a legolcsóbb egy adott ital.
-Első terület: **Budapest, Fővám tér – Kálvin tér – Corvin negyed – Boráros tér négyszöge**.
+Területek: **Budapest, Fővám tér – Kálvin tér – Corvin negyed – Boráros tér négyszöge** (Belső-Ferencváros) és
+2026-11-28 óta **Astoria – Kálvin tér – Fővám tér – Március 15. tér négyszöge** (Belváros-dél). A területek definíciója:
+`scripts/areas.mjs` → `data/areas.json` (a sarkok OSM-ből pontosítva).
 
 Ötlettár és döntések: Google Docs – *Happy Hour Detector – Ötlettár*; a repóban: [docs/otlettar.md](docs/otlettar.md) (marketing és merch).
 
@@ -12,7 +14,7 @@ Első terület: **Budapest, Fővám tér – Kálvin tér – Corvin negyed – 
 | Google-fiókos belépés + 2 kérdéses ízlésprofil | `src/auth/auth.ts`, `src/components/Onboarding.tsx` |
 | Térkép a kocsmákkal: happy hour most / nyitva / zárva szerint színezve | `src/components/MapView.tsx` |
 | Egész Budapest saját hosztolású vektoros térképe (Protomaps PMTiles, OSM), kocsmanevek nagy nagyításon | `src/components/baseLayer.ts`, `scripts/download-map.sh` |
-| **Kocsmák** fül: a 33 valódi hely távolság szerint, kereséssel, „most nyitva” szűrővel | `src/components/Lists.tsx` |
+| **Kocsmák** fül: a területek valódi helyei távolság szerint, kereséssel, „most nyitva” szűrővel | `src/components/Lists.tsx` |
 | Nyitvatartás az OSM `opening_hours` mezőből (éjfélen átnyúló sávokkal) | `src/domain/openingHours.ts` |
 | **Happy Hour** fül: most zajlik / hamarosan indul / heti menetrend, visszaszámlálóval | `src/components/Lists.tsx` |
 | **Piák & árak** fül: szűrő italstílusra, márkára, max. árra, távolságra, „csak HH”-ra; rendezés Ft/liter, ár, távolság, ízlés szerint | `src/domain/search.ts` |
@@ -49,7 +51,7 @@ Első terület: **Budapest, Fővám tér – Kálvin tér – Corvin negyed – 
 **https://szabiszirak.github.io/happy-hour-detector/** – minden `main`-re feltöltött változás után automatikusan frissül
 (`.github/workflows/deploy-pages.yml`: tesztek → build → közzététel).
 
-A térképen és a **Kocsmák** listában a négyszög **33 valódi helye** látszik (OpenStreetMap + webes kiegészítés,
+A térképen és a **Kocsmák** listában a területek **valódi helyei** látszanak (OpenStreetMap + webes kiegészítés,
 `data/places.osm.json`), nyitvatartással. Árak és happy hour időpontok még nincsenek – ezeket az appban lehet felvinni.
 Demó módban fut: amit felviszel, az csak a saját böngésződben tárolódik (közös adatbázishoz Firebase kell).
 

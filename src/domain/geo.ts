@@ -1,15 +1,50 @@
 import type { LatLng } from "./types";
+import areasJson from "../../data/areas.json";
+
+export interface Area {
+  id: string;
+  name: string;
+  corners: { name: string; at: LatLng }[];
+  polygon: LatLng[];
+}
 
 /**
- * Az MVP-terület sarkai: Fővám tér → Kálvin tér → Corvin negyed → Boráros tér.
- * A koordináták az OpenStreetMap-ből jönnek (data/corners.json, scripts/osm-corners.mjs).
+ * Az app területei (konvex négyszögek): a sarkok az OpenStreetMap-ből jönnek
+ * (data/areas.json ← scripts/osm-corners.mjs; definíció: scripts/areas.mjs).
+ *  - ferencvaros: Fővám tér → Kálvin tér → Corvin negyed → Boráros tér
+ *  - belvaros-del: Március 15. tér → Astoria → Kálvin tér → Fővám tér (2026-11-28)
  */
-export const MVP_CORNERS: { name: string; at: LatLng }[] = [
-  { name: "Fővám tér", at: { lat: 47.486455, lng: 19.057664 } },
-  { name: "Kálvin tér", at: { lat: 47.489432, lng: 19.061488 } },
-  { name: "Corvin negyed", at: { lat: 47.485546, lng: 19.070905 } },
-  { name: "Boráros tér", at: { lat: 47.480488, lng: 19.067308 } },
+export const AREAS: Area[] = (areasJson as { id: string; name: string; corners: { name: string; lat: number; lng: number }[] }[]).map((a) => ({
+  id: a.id,
+  name: a.name,
+  corners: a.corners.map((c) => ({ name: c.name, at: { lat: c.lat, lng: c.lng } })),
+  polygon: a.corners.map((c) => ({ lat: c.lat, lng: c.lng })),
+}));
+
+/** Minden sarok egyszer (a közös sarkok – Fővám tér, Kálvin tér – csak egyszer). */
+export const AREA_CORNERS: { name: string; at: LatLng }[] = AREAS.flatMap((a) => a.corners).filter(
+  (c, i, all) => all.findIndex((x) => x.name === c.name) === i,
+);
+
+/** Az összes terület befoglaló téglalapja: [[délnyugat], [északkelet]]. */
+export const AREA_BOUNDS: [LatLng, LatLng] = [
+  { lat: Math.min(...AREA_CORNERS.map((c) => c.at.lat)), lng: Math.min(...AREA_CORNERS.map((c) => c.at.lng)) },
+  { lat: Math.max(...AREA_CORNERS.map((c) => c.at.lat)), lng: Math.max(...AREA_CORNERS.map((c) => c.at.lng)) },
 ];
+
+/** Melyik területen van a pont? (null, ha egyiken sem) */
+export function areaAt(p: LatLng): Area | null {
+  return AREAS.find((a) => isInsidePolygon(p, a.polygon)) ?? null;
+}
+
+/** Benne van-e a pont valamelyik területben. */
+export const isInsideArea = (p: LatLng) => areaAt(p) !== null;
+
+/**
+ * Az eredeti (első) MVP-négyszög sarkai: Fővám tér → Kálvin tér → Corvin negyed → Boráros tér.
+ * A teszt-adatok (fixtures) ezen belül helyezkednek el.
+ */
+export const MVP_CORNERS: { name: string; at: LatLng }[] = AREAS[0].corners;
 
 export const MVP_POLYGON: LatLng[] = MVP_CORNERS.map((c) => c.at);
 

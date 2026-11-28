@@ -3,7 +3,7 @@ import { auth } from "./auth/auth";
 import { createRepo } from "./data";
 import type { Repo } from "./data/repo";
 import { Ctx, type AppCtx } from "./context";
-import { DEFAULT_POSITION, formatDistance, isInsidePolygon, MVP_POLYGON } from "./domain/geo";
+import { DEFAULT_POSITION, formatDistance, isInsideArea } from "./domain/geo";
 import { classifyError, classifyFix, type GeoStatus } from "./domain/location";
 import { DEFAULT_FILTER, searchDrinks, type DrinkFilter } from "./domain/search";
 import { happyHourStatus } from "./domain/happyHour";
@@ -298,8 +298,8 @@ function Main({
       setGeo({ kind: "manual" });
       toast("Helyed beállítva.");
     } else if (pick === "newPlace") {
-      if (!isInsidePolygon({ lat, lng }, MVP_POLYGON)) {
-        toast("Az MVP egyelőre csak a jelölt négyszögön belüli helyeket kezeli.");
+      if (!isInsideArea({ lat, lng })) {
+        toast("Az app egyelőre csak a jelölt területeken belüli helyeket kezeli.");
         return;
       }
       setDraft({
@@ -325,7 +325,7 @@ function Main({
             <span className="logo">🍺</span>
             <div>
               <strong>Happy Hour Detector</strong>
-              <span className="muted small">Fővám – Kálvin – Corvin – Boráros</span>
+              <span className="muted small">Astoria – Március 15. – Fővám – Boráros</span>
             </div>
           </div>
           {repo.mode === "demo" && <span className="demo-badge">DEMÓ</span>}

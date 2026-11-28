@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isInsidePolygon, MVP_POLYGON, distanceM } from "./geo";
+import { areaAt, AREA_CORNERS, AREAS, isInsideArea, isInsidePolygon, MVP_POLYGON, distanceM } from "./geo";
 import { happyHourStatus, slotMinutesLeft } from "./happyHour";
 import { cheapestBeer, currentPrice, pricePerLiter } from "./pricing";
 import { applyVote, extractPrice, reportStatus } from "./reports";
@@ -13,11 +13,30 @@ const fri = (h: number, m = 0) => new Date(2026, 10, 20, h, m);
 const sat = (h: number, m = 0) => new Date(2026, 10, 21, h, m);
 
 describe("geo", () => {
-  it("minden demó hely az MVP-négyszögön belül van", () => {
-    for (const p of seedPlaces()) expect(isInsidePolygon(p.location, MVP_POLYGON), p.name).toBe(true);
+  it("minden demó hely a területeken belül van", () => {
+    for (const p of seedPlaces()) expect(isInsideArea(p.location), p.name).toBe(true);
   });
   it("a Margit-sziget nincs benne", () => {
     expect(isInsidePolygon({ lat: 47.527, lng: 19.047 }, MVP_POLYGON)).toBe(false);
+    expect(isInsideArea({ lat: 47.527, lng: 19.047 })).toBe(false);
+  });
+  it("két terület: Belső-Ferencváros és Belváros-dél (Astoria – Kálvin – Fővám – Március 15.)", () => {
+    expect(AREAS.map((a) => a.id)).toEqual(["ferencvaros", "belvaros-del"]);
+    expect(AREAS[1].corners.map((c) => c.name)).toEqual(["Március 15. tér", "Astoria", "Kálvin tér", "Fővám tér"]);
+    // a közös sarkok egyszer szerepelnek
+    expect(AREA_CORNERS.map((c) => c.name).sort()).toEqual(
+      ["Astoria", "Boráros tér", "Corvin negyed", "Fővám tér", "Kálvin tér", "Március 15. tér"].sort(),
+    );
+  });
+  it("melyik terület: Ferenciek tere / Egyetem tér → Belváros-dél; Ráday utca → Ferencváros", () => {
+    expect(areaAt({ lat: 47.4915, lng: 19.0565 })?.id).toBe("belvaros-del"); // Egyetem tér környéke
+    expect(areaAt({ lat: 47.4905, lng: 19.0545 })?.id).toBe("belvaros-del"); // Váci utca déli része
+    expect(areaAt({ lat: 47.4865, lng: 19.0635 })?.id).toBe("ferencvaros"); // Ráday utca
+  });
+  it("a határoló utcák túloldala kívül esik", () => {
+    expect(isInsideArea({ lat: 47.4925, lng: 19.0640 })).toBe(false); // Múzeum körút keleti oldala (VIII. ker.)
+    expect(isInsideArea({ lat: 47.4955, lng: 19.0560 })).toBe(false); // Kossuth Lajos utcától északra
+    expect(isInsideArea({ lat: 47.4880, lng: 19.0500 })).toBe(false); // a Duna
   });
   it("Kálvin tér – Boráros tér kb. 1 km", () => {
     const d = distanceM(MVP_POLYGON[1], MVP_POLYGON[3]);
@@ -163,12 +182,12 @@ describe("nyitvatartás (OSM opening_hours)", () => {
 });
 
 describe("valódi helyek", () => {
-  it("33 hely, mind az MVP-négyszögben, érvényes itallap és HH adatokkal", () => {
+  it("legalább 33 hely, mind a területeken belül, érvényes itallap és HH adatokkal", () => {
     const ps = realPlaces();
-    expect(ps.length).toBe(33);
+    expect(ps.length).toBeGreaterThanOrEqual(33);
     let withDrinks = 0;
     for (const p of ps) {
-      expect(isInsidePolygon(p.location, MVP_POLYGON), p.name).toBe(true);
+      expect(isInsideArea(p.location), p.name).toBe(true);
       expect(p.sponsored).toBeUndefined();
       if (p.drinks.length > 0) withDrinks++;
       for (const d of p.drinks) {

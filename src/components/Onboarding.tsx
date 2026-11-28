@@ -45,7 +45,7 @@ export function LoginScreen({
       <div className="onb-card">
         <div className="logo-big">🍺</div>
         <h1>Happy Hour Detector</h1>
-        <p className="muted">Hol van most happy hour, és hol a legolcsóbb a sör – a Kálvin tér és a Boráros tér között.</p>
+        <p className="muted">Hol van most happy hour, és hol a legolcsóbb a sör – az Astoriától és a Március 15. tértől a Boráros térig.</p>
         {mode === "demo" && (
           <label className="field">
             <span>Becenév a demóhoz (nem kötelező)</span>
