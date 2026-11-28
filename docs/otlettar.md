@@ -81,3 +81,32 @@
 - **Nyitott kérdések és kockázatok:** adatvédelem: más rendelését csak önkéntes csatlakozás után lehet látni; felelős alkoholfogyasztás: ne versenyeztessen, és ne buzdítson újabb körre; ha valaha osztott fizetéssel járna, a Barion támogatását és a jogi feltételeket külön meg kell vizsgálni; kapcsolódik a J7 Kocsmatúra-útvonal ötlethez.
 - **Állapot:** ötlet (2026-11-28). A kódban nincs megvalósítva; a döntés később születik.
 
+
+## M5. Party Mode – meglepetés közeli kocsma (jövőbeli ötlet – nincs beépítve)
+
+**Röviden:** a felhasználó megnyomja a „Party Mode” (meglepetés) gombot, a rendszer kisorsol egy közeli kocsmát vagy bárt, és odavezeti a társaságot. A térképen kiemeli a helyet, és irányt meg távolságot mutat a jelenlegi helyzettől (vagy a beállított referenciaponttól). A lényeg a meglepetés: senki sem tudja előre, hova lyukadnak ki.
+
+- **Hogyan sorsol (a felhasználó által bekapcsolható szűrők):**
+  - csak a beállított keresési körön belüli helyek közül;
+  - „csak nyitva lévő” helyek – a nyitvatartás az OSM-adatból jön, ismeretlen nyitvatartású hely csak külön engedéllyel kerülhet bele;
+  - ízlésprofil szerint, csak ha a felhasználó engedélyezi.
+
+  Ha egy hely sem felel meg, ezt kiírja, nem sorsol helyette mást.
+- **Megjelenítés:**
+  - egyértelmű jelzés: „🎲 Meglepetés-választás – véletlenszerű, nem ajánlás”;
+  - kiemelt jelölő a térképen, irány-nyíl és légvonalbeli távolság;
+  - opcionálisan egy „Útvonal a térképalkalmazásban” gomb, ami csak a hely koordinátáját adja át, adatot nem vesz át onnan.
+  - Választható „rejtett” változat: a hely neve csak érkezéskor (pl. 50 m-en belül) vagy egy „Felfedem” gombra derül ki.
+- **„Újra sorsolás”:** ha elsőre nem jön be a hely; az este során már kisorsolt helyeket nem hozza újra (a lista a böngészőben marad).
+- **Tisztesség és adatok:**
+  - a sorsolás egyenletes véletlen, a szponzorált vagy kiemelt helyek nem kapnak nagyobb esélyt;
+  - nem írja felül a Kocsmák lista organikus sorrendjét, csak egy külön választás;
+  - valódi helyhez nem társít kitalált adatot (árat, happy hourt, véleményt, „titkos akciót”), csak azt mutatja, ami már az adatlapon van;
+  - becsült (nem valós) happy hour-idősáv nem lehet sorsolási szempont.
+- **Felelősség:** ne buzdítson több ivásra vagy „kocsmaláncra” (pl. ne számolja, hány helyet „teljesített” a társaság); éjszakai használatnál a gyalogos útvonal és a távolság legyen jól látható.
+- **Kapcsolódás:** J7 Kocsmatúra-útvonal (a Party Mode egy-egy állomást sorsolna), M4 Kör-összesítő.
+- **Nyitott kérdések:**
+  - Csak a demóban, vagy élesben is mérjük, hány sorsolás után indulnak el a felhasználók?
+  - Legyen-e „csapat-sorsolás” (több telefon ugyanazt a helyet kapja egy közös kóddal)?
+  - A „rejtett” változatnál mi történik, ha a hely közben bezár?
+- **Állapot:** ötlet (2026-11-29). A kódban nincs megvalósítva; a döntés később születik.
