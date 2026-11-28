@@ -12,7 +12,7 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { classify, toCsv } from "./classify-places.mjs";
-import { buffer, loadAreas, M_PER_LAT, mPerLng } from "./areas.mjs";
+import { buffer, loadAreas, M_PER_LAT, mergeWithPrevious, mPerLng } from "./areas.mjs";
 
 const OUT = process.argv[2] ?? "data";
 
@@ -145,6 +145,14 @@ if (existsSync(`${OUT}/places.web.json`)) {
       console.error(`Geokódolási hiba (${x.name}): ${e.message}`);
     }
   }
+}
+
+// Az előző importban szereplő, most hiányzó helyek egy ideig maradnak (tükörszerver-eltérések ellen).
+if (existsSync(`${OUT}/places.osm.json`)) {
+  const previous = JSON.parse(readFileSync(`${OUT}/places.osm.json`, "utf8"));
+  const before = places.length;
+  places = mergeWithPrevious(places, previous, new Date().toISOString().slice(0, 10));
+  if (places.length > before) console.log(`${places.length - before} hely most hiányzott az OSM-válaszból – megtartva (missingSince).`);
 }
 
 places = classify(places, AREAS);

@@ -82,3 +82,29 @@ export async function loadAreas(dir) {
   const coords = Object.fromEntries(saved.flatMap((a) => a.corners).map((c) => [c.name, c]));
   return buildAreas(coords);
 }
+
+/** Ennyi napig tartjuk meg az előző importban még szereplő, most hiányzó OSM-helyet. */
+export const MISSING_GRACE_DAYS = 30;
+
+/**
+ * Az Overpass tükörszerverek adatai néha eltérnek (késés, túlterhelés): egy hely nem tűnhet el
+ * egyetlen hiányos import miatt. Az előző listában szereplő, most hiányzó OSM-helyet megtartjuk
+ * „missingSince” jelöléssel, és csak MISSING_GRACE_DAYS nap folyamatos hiány után dobjuk el.
+ * Ami újra megjelenik, annak a jelölése törlődik.
+ */
+export function mergeWithPrevious(fresh, previous, today) {
+  const ids = new Set(fresh.map((p) => p.id));
+  const out = fresh.map((p) => {
+    if (!p.osm?.missingSince) return p;
+    const { missingSince, ...osm } = p.osm;
+    return { ...p, osm };
+  });
+  for (const p of previous) {
+    if (ids.has(p.id) || !String(p.id).startsWith("osm-")) continue;
+    const since = p.osm?.missingSince ?? today;
+    const days = (Date.parse(today) - Date.parse(since)) / 86_400_000;
+    if (days > MISSING_GRACE_DAYS) continue;
+    out.push({ ...p, osm: { ...p.osm, missingSince: since } });
+  }
+  return out;
+}

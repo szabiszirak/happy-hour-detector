@@ -538,6 +538,31 @@
     }
   },
   {
+    "id": "osm-node-2614135660",
+    "osmId": "node/2614135660",
+    "name": "Csapszék",
+    "address": "1092 Budapest, Ráday utca 17",
+    "location": {
+      "lat": 47.486685,
+      "lng": 19.063528
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Sa 16:00-24:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ferencvaros",
+      "checkNeeded": false,
+      "missingSince": "2026-11-28"
+    }
+  },
+  {
     "id": "osm-node-735748265",
     "osmId": "node/735748265",
     "name": "Csendes Létterem",
@@ -1142,6 +1167,31 @@
       "inMvp": true,
       "area": "ferencvaros",
       "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-14261507808",
+    "osmId": "node/14261507808",
+    "name": "Na, ez az!",
+    "address": "",
+    "location": {
+      "lat": 47.48949,
+      "lng": 19.054625
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "belvaros-del",
+      "checkNeeded": false,
+      "missingSince": "2026-11-28"
     }
   },
   {
@@ -1799,6 +1849,30 @@
       "brewery": "",
       "inMvp": false,
       "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-2980970663",
+    "osmId": "node/2980970663",
+    "name": "Bródy Italintézet",
+    "address": "1088 Budapest, Bródy Sándor utca 2",
+    "location": {
+      "lat": 47.492,
+      "lng": 19.061833
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "+36 30 439 8127",
+      "brewery": "",
+      "inMvp": false,
+      "checkNeeded": false,
+      "missingSince": "2026-11-28"
     }
   },
   {

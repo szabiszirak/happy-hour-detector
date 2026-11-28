@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest";
+import { areaOf, buildAreas, mergeWithPrevious, MISSING_GRACE_DAYS } from "./areas.mjs";
+
+const p = (id, extra = {}) => ({ id, name: id, address: "", location: { lat: 47.49, lng: 19.056 }, osm: { inMvp: true, ...extra } });
+
+describe("OSM-import: előző helyek megtartása", () => {
+  it("a most hiányzó OSM-hely marad, missingSince jelöléssel", () => {
+    const out = mergeWithPrevious([p("osm-node-1")], [p("osm-node-1"), p("osm-node-2")], "2026-11-29");
+    expect(out.map((x) => x.id)).toEqual(["osm-node-1", "osm-node-2"]);
+    expect(out[1].osm.missingSince).toBe("2026-11-29");
+    expect(out[0].osm.missingSince).toBeUndefined();
+  });
+  it(`${MISSING_GRACE_DAYS} nap folyamatos hiány után eltűnik`, () => {
+    const prev = [p("osm-node-2", { missingSince: "2026-10-01" })];
+    expect(mergeWithPrevious([], prev, "2026-11-29")).toEqual([]);
+    expect(mergeWithPrevious([], prev, "2026-10-20")).toHaveLength(1);
+  });
+  it("ha újra megjelenik, a jelölés törlődik; webes (nem OSM) helyet nem tart meg", () => {
+    const out = mergeWithPrevious([p("osm-node-2", { missingSince: "2026-11-01" })], [p("web-x")], "2026-11-29");
+    expect(out).toHaveLength(1);
+    expect(out[0].osm.missingSince).toBeUndefined();
+  });
+});
+
+describe("területek", () => {
+  const areas = buildAreas();
+  it("Belváros-dél: Egyetem tér környéke, 1053", () => {
+    expect(areaOf({ address: "1053 Budapest, Királyi Pál utca 4", location: { lat: 47.4905, lng: 19.0590 } }, areas)).toBe("belvaros-del");
+  });
+  it("a Múzeum körút túloldala (1088) nem számít bele, akkor sem, ha a pont a határon van", () => {
+    expect(areaOf({ address: "1088 Budapest, Múzeum körút 6", location: { lat: 47.4920, lng: 19.0605 } }, areas)).toBeNull();
+  });
+  it("Belső-Ferencváros: Ráday utca, 1092", () => {
+    expect(areaOf({ address: "1092 Budapest, Ráday utca 9", location: { lat: 47.4868, lng: 19.0628 } }, areas)).toBe("ferencvaros");
+  });
+});
