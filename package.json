@@ -8,7 +8,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "catalog:export": "vite-node scripts/export-catalog.ts",
-    "icons:fetch": "vite-node scripts/fetch-favicons.ts --"
+    "icons:fetch": "vite-node scripts/fetch-favicons.ts --",
+    "hh:generate": "vite-node scripts/generate-happy-hours.ts"
   },
   "dependencies": {
     "@protomaps/basemaps": "^5.7.2",

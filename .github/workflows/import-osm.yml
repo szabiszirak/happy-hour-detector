@@ -10,6 +10,7 @@ on:
       - scripts/osm-corners.mjs
       - scripts/areas.mjs
       - scripts/classify-places.mjs
+      - scripts/generate-happy-hours.ts
       - .github/workflows/import-osm.yml
   workflow_dispatch:
 
@@ -33,6 +34,9 @@ jobs:
         run: node scripts/osm-corners.mjs data
         continue-on-error: true
       - run: node scripts/import-osm.mjs data
+      - run: npm ci
+      - name: Becsült happy hour idősávok az új helyekhez (jelölve, a meglévőkhöz nem nyúl)
+        run: npm run hh:generate
       - name: Eredmény commitolása, ikonok és demó frissítése
         env:
           GH_TOKEN: ${{ github.token }}
