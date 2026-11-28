@@ -22,5 +22,17 @@
     "lat": 47.480488,
     "lng": 19.067308,
     "elements": 21
+  },
+  {
+    "name": "Astoria",
+    "lat": 47.494761,
+    "lng": 19.061819,
+    "elements": 3
+  },
+  {
+    "name": "Március 15. tér",
+    "lat": 47.491708,
+    "lng": 19.052051,
+    "elements": 22
   }
 ]
