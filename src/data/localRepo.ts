@@ -21,6 +21,7 @@ import { canReview, reviewId, validateReviewDraft, type Review } from "../domain
 import { AVATAR_LIMITS, parseAvatarSettings, validateAvatarFile, type AvatarPref, type AvatarSettings } from "../domain/avatar";
 import type { Repo, ReviewApi, Unsubscribe } from "./repo";
 import { seedPlaces, seedReports } from "./seed";
+import { mergeSeedPlaces } from "../domain/seedMerge";
 import { imagePreview, randomId, squareAvatar } from "./imagePreview";
 
 const KEY = "hhd.demo.v2"; // v2: valódi helyek (v1 a kitalált demó volt)
@@ -47,7 +48,8 @@ function load(): State | null {
     const s = JSON.parse(raw) as Partial<State>;
     const now = Date.now();
     return {
-      places: s.places ?? seedPlaces(),
+      // a beépített lista bővülhetett (új terület / új hely) – a mentett lista mellé betesszük az újakat
+      places: s.places ? mergeSeedPlaces(s.places, seedPlaces()).places : seedPlaces(),
       reports: s.reports ?? [],
       profiles: s.profiles ?? {},
       owners: s.owners ?? {},
