@@ -143,5 +143,74 @@ service cloud.firestore {
       allow delete: if isAdmin()
         || (signedIn() && resource.data.requestedBy == request.auth.uid && resource.data.status == 'requested');
     }
+
+    // ===================== QR-rendelés (Scan & Sip) =====================
+    // Rendelést, fizetést, visszatérítést, kínálatot és véleményt kliens nem ír – csak a szerver (Cloud Functions).
+    function staffOf(venueId) {
+      return signedIn()
+        && exists(/databases/$(db)/documents/staff/$(request.auth.uid))
+        && venueId in get(/databases/$(db)/documents/staff/$(request.auth.uid)).data.venueIds;
+    }
+
+    // Hely: nyilvánosan olvasható, ha aktív (név, státusz). A Barion-kedvezményezettet és a díjmodellt csak admin állítja;
+    // a pult csak a rendelés szüneteltetését kapcsolhatja.
+    match /venues/{venueId} {
+      allow read: if resource.data.status == 'active' || staffOf(venueId) || isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin(); // a rendelés szüneteltetése is a szerveren át (staffContentFn)
+
+      // Étlap, képek, akció-posztok: bárki olvashatja (a vendég étlapja élőben figyeli → azonnal frissül).
+      // Írni csak a szerver ír (staffContentFn / registerImageFn), a domain-ellenőrzésekkel.
+      match /menu/{itemId} {
+        allow read: if true;
+        allow write: if false;
+      }
+      match /images/{imageId} {
+        allow read: if true;
+        allow write: if false;
+      }
+      match /posts/{postId} {
+        allow read: if true;
+        allow write: if false;
+      }
+
+      // Asztalok: a token-lenyomatot a kliens nem olvashatja (a szerver keresi meg).
+      match /tables/{tableId} {
+        allow read: if staffOf(venueId) || isAdmin();
+        allow write: if isAdmin(); // új asztal / token-csere szerverfüggvényen át (QR-nyomtatás)
+      }
+    }
+
+    // Rendelés: a hely személyzete OLVASHATJA (pult-nézet), írni senki sem írhatja kliensről.
+    match /orders/{orderId} {
+      allow read: if staffOf(resource.data.venueId) || isAdmin();
+      allow write: if false;
+    }
+
+    // Promóciós kódok: titkosak – kliens nem olvashatja (különben ki lehetne listázni őket), csak a szerver.
+    match /promoCodes/{venueId}/codes/{codeId} {
+      allow read, write: if false;
+    }
+
+    // Vásárlói vélemények: a nyilvános rész bárki által olvasható; a javaslat csak a hely személyzetéé. Írni csak a szerver ír.
+    match /venues/{venueId}/feedback/{orderId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /feedbackPrivate/{venueId}/items/{orderId} {
+      allow read: if staffOf(venueId) || isAdmin();
+      allow write: if false;
+    }
+
+    match /paymentEvents/{id} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // Pultos-jogosultság: csak admin osztja ki.
+    match /staff/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid || isAdmin();
+      allow write: if false;
+    }
   }
 }

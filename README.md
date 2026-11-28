@@ -23,6 +23,22 @@ Első terület: **Budapest, Fővám tér – Kálvin tér – Corvin negyed – 
 | Szponzorált helyek külön blokkban, címkével – a rangsort nem befolyásolják | `activeSponsored()` + teszt |
 | Idő-szimuláció a demóhoz („mi van pénteken 17:30-kor?”) | `App.tsx` |
 
+## QR-rendelés (Scan & Sip) – ugyanebben az alkalmazásban
+
+2026-11-28 óta a korábban külön `scan-and-sip/` projekt **ennek az appnak a része** (egy build, egy deploy):
+
+| Cím | Képernyő |
+|---|---|
+| `#/` | térkép (alapértelmezett) |
+| `#/scan` | QR-rendelés kezdőlap (demó asztalok, pult, kínálat) – Vissza → térkép |
+| `#/t/<asztal-token>` | vendég-étlap, kosár, Barion (a demóban szimulátor) |
+| `#/rendeles?order=…` | rendelés állapota + „Milyen volt?” vélemény |
+| `#/pult`, `#/pult/kinalat`, `#/pult/visszajelzesek`, `#/qr` | pult, kínálat-szerkesztő, vendég-visszajelzések, QR-nyomtatás |
+
+- **Kód:** `src/domain/order/` (üzleti logika + tesztek), `src/data/order/` (demó-tároló), `src/components/order/` (felület), `functions/` (Cloud Functions: Barion, rendelés, kínálat, vélemények). A rendelés stílusai `.sas` alá vannak zárva (`postcss.config.js`), így nem ütköznek a térkép stílusaival.
+- **Vásárlói vélemények:** csak kifizetett és kihozott rendelés után, rendelésenként egy (7 napig írható, 24 óráig szerkeszthető); csillag, saját szavas hangulatcímkék (nyilvánosan csak ha ≥ 2 rendelés használja), nyilvános vélemény, és csak a személyzetnek szóló javaslat. A kocsmáros nem törölhet / rejthet el / írhat véleményt. A térképes adatlapon a `hhdPlaceId`-vel bekötött helyeknél jelenik meg; a kitalált „Demó Kocsma” csak a Kocsmák lista tetején, „DEMÓ · kitalált hely” jelöléssel.
+- **Firebase:** `firebase.json` + `firestore.rules` + `storage.rules` + `firestore.indexes.json` ebben a mappában (összevont szabályok; rendelést, fizetést, véleményt kliens nem ír). Részletek: [docs/qr-order-barion-idea.md](docs/qr-order-barion-idea.md).
+
 ## Két üzemmód
 
 - **Demó mód** (alapértelmezett, nincs szükség semmilyen fiókra): kitalált helyek és árak, az adatok a böngészőben tárolódnak, a belépés szimulált.
@@ -116,6 +132,8 @@ src/
   data/        adatréteg: Repo interfész, LocalRepo (demó), FirebaseRepo (éles), demó adatok
   auth/        belépés: demó vagy Firebase Google
   components/  felület: térkép, fülek, adatlap, szerkesztő, onboarding
+  domain/order/, data/order/, components/order/   QR-rendelés (Scan & Sip) és vásárlói vélemények
+functions/       Cloud Functions a QR-rendeléshez (Barion, pult, kínálat, vélemények)
 firestore.rules  jogosultságok: kocsmáros-hitelesítést (owners) és ital-kiemelést (promotions → active) csak admin állíthat
 storage.rules    igazolások (privát: feltöltő + admin), helyfotók (csak az ellenőrzött kocsmáros tölthet fel)
 scripts/         OSM-import

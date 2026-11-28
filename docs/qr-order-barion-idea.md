@@ -2,8 +2,6 @@
 
 *Állapot: ötlet + működő demó-váz (2026-11-27). Különálló projekt; a Happy Hour Detector (HHD) stílusát és alapelveit viszi tovább, de annak kódját és tesztjeit nem érinti.*
 
-> A projekt kódja és demója a közös repóban van: `tto658/kozos` → `scan-and-sip/` mappa. Ez a fájl az ötlet másolata a HHD ötlettárában.
-
 ## 1. Összefoglaló
 
 A vendég beolvassa az asztalon (pulton, teraszon) lévő QR-kódot, a telefonja böngészőjében megnyílik a hely étlapja – app és regisztráció nélkül. Összeállítja a rendelést, Barionnal kifizeti, a pénz **közvetlenül a kocsma Barion-fiókjába** érkezik, a pultnál pedig megjelenik a **kifizetett** rendelés egy rövid átvételi kóddal. Ha valami elfogyott, a pult elutasítja (egészben vagy tételenként), és a rendszer **automatikusan visszatéríti** az árát.
@@ -120,15 +118,51 @@ A kódban mindhárom paraméterként szerepel (`FeeModel`), és helyenként beá
 
 Nyitott kérdések: az árszintek; az első hónapok kedvezménye (pilot); a jutalék alapja (tételösszeg borravaló nélkül – javasolt); a Barion-díj ki viseli; számlázás a kocsma felé (havi összesítő).
 
+## 5/A. Akciók, képek és promóciós kódok (2026-11-27)
+
+**Döntés:** az „akció” a kocsmáros saját képe + rövid szöveg, ami a vendég étlapjának tetején azonnal megjelenik, amikor rendelni akar. Árat nem az akció módosít: **az árakat a kocsmáros maga állítja be** az étlapon (mentés után a vendégnél rögtön az új ár látszik). Ezen felül **promóciós kódok**: a kocsmáros dönti el, mire (kiválasztott italokra vagy mindenre) és mennyi (százalék vagy fix forint) kedvezmény jár.
+
+- **Képek:** JPG / PNG / WebP, max. 8 MB, min. 300×300 px; a böngésző kicsinyíti (élesben 1200 px + 400 px-es bélyegkép) és újrakódolja (a fotó rejtett adatai – pl. GPS-hely – elvesznek). Előnézet mentés előtt. Hiányzó vagy hibás képnél kategóriaszínű, kezdőbetűs csempe. Csak saját feltöltés – letöltött / kitalált kép nem.
+- **Akció-poszt:** kép (kötelező), cím, leírás, max. 6 hozzákötött ital (a vendég egy érintéssel kosárba teheti), látható / rejtett, opcionális lejárat.
+- **Promóciós kód:** 3–16 karakter (kis/nagybetű, ékezet, szóköz nem számít: „nyár 10” = „NYAR10”); százalék (1–90%) vagy fix összeg; minden italra vagy kiválasztottakra; opcionális lejárat, felhasználási korlát, minimum jogosult összeg. **Egy rendeléshez egy kód**, nem halmozódik. A kedvezményt a szerver számolja, soronként egész forintra osztva (pontos részleges visszatérítéshez). A felhasználás csak **kifizetéskor** számít. A kódok titkosak: a vendég nem listázhatja őket (csak beírni tudja).
+- **Ár-eltérés:** a kosár a szerver árajánlatát mutatja; ha fizetés előtt változott az ár vagy a kód érvényessége, a szerver nem indítja el a fizetést, hanem az új végösszeget adja vissza, és a vendég újra jóváhagyja.
+- **Jutalék:** a ténylegesen fizetett (kedvezményes) tételösszegből.
+
+## 5/A2. Kényelmi funkciók (2026-11-28)
+
+- **Képek kezelése:** a kiválasztott kép „Kép eltávolítása” gombbal levehető az italról / akcióról (a képtárban marad; meglévő tételnél azonnal mentődik), vagy „Törlés a képtárból” – végleges, előtte megmutatja, hány italnál / akciónál használod. Akcióról levett kép → az akció rejtett lesz; kép nélkül nem kapcsolható be.
+- **Gyorsválasztók a megjegyzéshez** (pl. „Jéggel”, „Citrommal”): a kocsmáros kategóriánként szerkeszti (max. 8, egyenként max. 24 karakter), a vendég egy érintéssel be/ki kapcsolja; a kézzel írt megjegyzés megmarad.
+- **Kosár:** − / + / Eltávolít soronként, 5 mp-es Visszavonás, Kosár ürítése megerősítéssel, összesítő („4 tétel · 3 féle”).
+- **Előző rendelés ismétlése** ugyanannál az asztalnál, ugyanabban a böngészőfülben: a mostani árakon, az elfogyott / megszűnt tételek kihagyásával (értesítéssel). Csak kifizetett rendelés ismételhető.
+- **Élő állapot:** lépések időponttal (Fizetve → Készül → Kész → Kihozva), „frissítve X mp-e”, elutasításnál a pult indoklása és a visszatérített összeg; az étlapon „Aktív rendelés” sáv vezet vissza.
+- **Pult:** Elfogyott / Elérhető kapcsoló tételenként, akciók Látható / Rejtve kapcsolója – azonnal a vendégnél.
+
+## 5/A3. Vásárlói vélemények (2026-11-28)
+
+- **Ki írhat:** csak az a vendég, akinek a rendelése ki van fizetve és **kihozva**, a saját vendégkulcsával; rendelésenként egy vélemény, a kihozatal után 7 napig, beküldés után 24 óráig szerkeszthető.
+- **Mezők:** 1–5 csillag; max. 5 hangulatcímke a vendég saját szavaival (2–24 karakter, nincs előre megadott lista – javaslatként csak a többi vendég ugyanitt írt címkéi jelennek meg); nyilvános vélemény (max. 300); **javaslat a helynek** (max. 300) – csak a személyzet látja. Link, e-mail-cím és telefonszám nem írható.
+- **Nyilvános címke:** csak ha legalább 2 különböző rendelés használja (a pult minden címkét lát, darabszámmal).
+- **Hol látszik:** az étlap tetején tömör összesítő, alul „Vendégek véleménye” blokk; az állapotoldalon „Milyen volt?” kártya; a pulton „Visszajelzések” oldal (olvasatlan javaslatok); a Kocsmatúra térképes adatlapján, ha a hely `hhdPlaceId`-vel be van kötve.
+- **Moderálás:** a kocsmáros nem törölhet, nem rejthet el és nem írhat véleményt; elrejteni csak admin tud. Semmit nem töltünk fel előre – a demó is üresen indul.
+
+## 5/B. Navigáció – Vissza gomb a bal felső sarokban
+
+Minden lépésben (étlap, kosár, fizetés, állapotoldal, pult, kínálat-szerkesztő, QR) ugyanott van a Vissza gomb, és a fejléc a megnyitott ablakok fölött is elérhető. A célt nem a böngésző előzményei döntik el (QR-ról érkezve nincs ilyen), hanem rögzített szülő-képernyők: nyitott ablak → bezárás; nem mentett módosítás → megerősítés; étlap teli kosárral → „Kilépsz? A kosarad megmarad”; fizetési oldal → a fizetés megszakítása (a szerver előbb ellenőrzi a Barionnál), vissza a kosárhoz; állapotoldal → ugyanannak az asztalnak az étlapja. Ha egy megszakított rendelésre utólag mégis befut a pénz, a rendelés „Figyelmet igényel” állapotba kerül, és a pult visszatérítheti – pénz nem vész el.
+
 ## 6. Adatmodell (Firestore)
 
 | Gyűjtemény | Fő mezők | Ki írja |
 |---|---|---|
 | `venues/{id}` | név, `demo`, `hhdPlaceId?`, `barionPayee`, `payeeVerified`, `fee` (díjmodell), `status`, `orderingPaused` | admin; a szüneteltetést a hely személyzete |
 | `venues/{id}/tables/{tid}` | címke, `tokenHash` (SHA-256), `active` | admin / szerver (token-csere) |
-| `venues/{id}/menu/{iid}` | név, kategória, `priceHuf` (egész), kiszerelés, `available` | a hely személyzete – **valódi helyhez kitalált ár soha** |
+| `venues/{id}/menu/{iid}` | név, kategória, `priceHuf` (egész), kiszerelés, `available`, `imageId?` | a hely személyzete a szerveren át – **valódi helyhez kitalált ár soha** |
+| `venues/{id}/images/{img}` | `src` (saját Storage), méret, formátum, bájt, alt | a hely személyzete (Storage-feltöltés + szerveres regisztráció) |
+| `venues/{id}/posts/{pid}` | kép, cím, leírás, italok, látható, lejárat | a hely személyzete a szerveren át |
+| `promoCodes/{venueId}/codes/{cid}` | kód, százalék / összeg, hatókör, aktív, lejárat, korlát, `usedCount` | a szerver (kliens nem olvashatja) |
 | `staff/{uid}` | `venueIds[]` | admin |
 | `orders/{oid}` | hely, asztal, tétel-pillanatkép, részösszeg, borravaló, végösszeg, díj-bontás, állapot, átvételi kód, `guestKeyHash`, `ageConfirmed`, `payment`, `refunds[]`, idővonal | **csak a szerver** |
+| `venues/{id}/feedback/{orderId}` | csillag, címkék, nyilvános vélemény, időpontok, `hidden?` | **csak a szerver** (bárki olvashatja) |
+| `feedbackPrivate/{venueId}/items/{orderId}` | javaslat a helynek, `readAt?` | **csak a szerver**; olvasni a hely személyzete |
 | `paymentEvents/{id}` | PaymentId, rendelés, időpont, eredmény (audit) | **csak a szerver** |
 
 **Állapotgép:** `pending_payment → paid → accepted → ready → served`; mellékágak: `payment_failed`, `expired`, `attention`, `rejected → refund_pending → refunded / refund_failed`. Fizetéshez kötött átmenetet csak a szerver, pultos átmenetet csak a hely személyzete hajthat végre; a vendég egyiket sem.
@@ -163,13 +197,15 @@ Nyitott kérdések: az árszintek; az első hónapok kedvezménye (pilot); a jut
 
 ## 10. Kapcsolat a Happy Hour Detectorral
 
-- Közös helyazonosító (`hhdPlaceId`): később a HHD adatlapján „Rendelj QR-ral” jelzés azoknál a helyeknél, ahol a Scan & Sip be van vezetve.
+- **2026-11-28 óta egy alkalmazás:** a térkép (`#/`) és a QR-rendelés (`#/scan`, `#/t/…`, `#/pult`) ugyanabban a webappban fut, közös adat-háttérrel; a Vissza gomb a rendelés kezdőoldaláról a térképre visz.
+- Közös helyazonosító (`hhdPlaceId`): a bekötött hely térképes adatlapján megjelennek a rendelés utáni vélemények; később „Rendelj QR-ral” gomb is.
+- A kitalált „Demó Kocsma” nem kerül a térképre – a Kocsmák lista tetején egy egyértelműen „DEMÓ · kitalált hely” jelölésű kártya vezet a kipróbáláshoz.
 - Az étlapot a kocsmáros viszi fel – a HHD szabálya itt is érvényes: **valódi helyhez soha nem rendelünk kitalált árat, készletet, rendelést vagy pénzügyi / szponzorációs adatot.**
 - A HHD „Szponzorált” ital-kiemelése később megjelenhet a Scan & Sip étlapján is, egyértelmű jelöléssel – az organikus sorrend itt sem megvehető.
 
 ## 11. Ütemterv
 
-1. **Demó (kész):** kattintható vendég- és pult-felület, Barion-szimulátor, 44 automata teszt.
+1. **Demó (kész):** kattintható vendég- és pult-felület, Barion-szimulátor, Vissza gomb mindenhol, kínálat-szerkesztő (árak, képek, akciók, promóciós kódok, gyorsválasztók), kényelmi funkciók, vásárlói vélemények, a térképes alkalmazással összevonva.
 2. **Barion tesztkörnyezet:** Firebase-projekt, Cloud Functions élesítése, `api.test.barion.com`, teszt-POSKey Secret Managerben; a mezőnevek ellenőrzése (Payment/State tranzakció-mezők, Refund `AmountToRefund`), e2e próbafizetések.
 3. **Pilot egy partnerkocsmával:** saját Barion-fiók, valódi étlap a kocsmárostól, 3–5 asztal, nyomtatott QR-ok; visszajelzések.
 4. **Bővítés:** nyitvatartás-ellenőrzés, hangjelzés / értesítés a pultnál, napi elszámolás-export, nyugta- / NTAK-integráció, HHD-összekötés.
@@ -181,3 +217,14 @@ Nyitott kérdések: az árszintek; az első hónapok kedvezménye (pilot); a jut
 - Nyugta / NTAK megoldása.
 - Melyik Firebase-projekt (külön, vagy a közös `happyhour-a52e9`)?
 - Szükséges-e pultos-bejelentkezés helyett eszközhöz kötött „pult-mód” (tablet a pulton)?
+
+## 13. Jövőbeli ötletek
+
+**M4. Kör-összesítő (jövőbeli ötlet – nincs beépítve)**
+
+**Röviden:** egy asztalnál ülő társaság rendeléseit „körökre” bontva összesíti az este során: ki mit rendelt, mennyit fizetett, ki következik a következő körrel, és mennyi jut egy főre.
+
+- **Lehetséges formák:** **(a) asztal-összesítő:** az asztal QR-kódjáról leadott rendelések listája az este folyamán, csak az önkéntesen csatlakozott társaságnak látható (közös asztal-kóddal); **(b) kör-kalkulátor:** „ez a kör 4 fő × 1 csapolt = X Ft”, és ki következik; **(c) elszámolás:** ki mennyit fizetett, és ki kinek mennyivel tartozik – csak kijelzés, pénzmozgás nélkül.
+- **Miért jó:** a célközönség, a baráti társaságok természetes működését követi; kevesebb vita a számla körül; a kocsmának átláthatóbb egy nagy asztal.
+- **Nyitott kérdések és kockázatok:** adatvédelem: más rendelését csak önkéntes csatlakozás után lehet látni; felelős alkoholfogyasztás: ne versenyeztessen, és ne buzdítson újabb körre; ha valaha osztott fizetéssel járna, a Barion támogatását és a jogi feltételeket külön meg kell vizsgálni; kapcsolódik a J7 Kocsmatúra-útvonal ötlethez.
+- **Állapot:** ötlet (2026-11-28). A kódban nincs megvalósítva; a döntés később születik.

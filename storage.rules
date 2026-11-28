@@ -38,5 +38,17 @@ service firebase.storage {
       allow create, update: if isPlaceOwner() && isImage() && under5MB();
       allow delete: if isPlaceOwner() || isAdmin();
     }
+
+    // QR-rendelés: ital- / akcióképek – csak a hely személyzete tölthet fel (kép, max. 1,5 MB); a szerver regisztrálja.
+    match /venues/{venueId}/images/{file} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && firestore.exists(/databases/(default)/documents/staff/$(request.auth.uid))
+        && venueId in firestore.get(/databases/(default)/documents/staff/$(request.auth.uid)).data.venueIds
+        && file.matches('[A-Za-z0-9_-]{8,40}\\.webp')
+        && request.resource.size < 1500 * 1024
+        && request.resource.contentType.matches('image/(webp|jpeg)');
+      allow update, delete: if false;
+    }
   }
 }

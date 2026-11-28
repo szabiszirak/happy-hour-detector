@@ -1,0 +1,17 @@
+/* Vásárlói vélemények összesítője – a térképes adatlapon és a rendelési felületen is (nem .sas-hoz kötött). */
+.fbk { display: grid; gap: 10px; }
+.fbk-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.fbk-avg { font-size: 26px; font-weight: 900; color: var(--primary-text, #6FF7CB); text-shadow: 0 0 10px rgba(46, 242, 179, 0.35); font-variant-numeric: tabular-nums; }
+.fbk-stars { color: #FFC53D; letter-spacing: 1px; }
+.fbk-verified { font-size: 12px; border: 1px solid rgba(46, 242, 179, 0.5); color: var(--primary-text, #6FF7CB); border-radius: 999px; padding: 1px 8px; }
+.fbk-dist { display: grid; gap: 3px; max-width: 320px; }
+.fbk-dist-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) 24px; gap: 6px; align-items: center; font-size: 12px; color: var(--muted, #93A39F); }
+.fbk-bar { height: 6px; border-radius: 6px; background: var(--line, #262D30); overflow: hidden; }
+.fbk-bar > span { display: block; height: 100%; background: var(--primary, #2EF2B3); box-shadow: 0 0 6px rgba(46, 242, 179, 0.5); }
+.fbk-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.fbk-tag { border: 1px solid rgba(255, 92, 138, 0.45); color: var(--text, #E9F2EF); border-radius: 999px; padding: 3px 10px; font-size: 13px; }
+.fbk-tag b { color: var(--hh, #FF5C8A); font-weight: 700; margin-left: 4px; }
+.fbk-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.fbk-item { border-left: 3px solid var(--primary, #2EF2B3); padding: 2px 0 2px 10px; }
+.fbk-item .fbk-meta { font-size: 12px; color: var(--muted, #93A39F); }
+.fbk-empty { color: var(--muted, #93A39F); font-size: 14px; }

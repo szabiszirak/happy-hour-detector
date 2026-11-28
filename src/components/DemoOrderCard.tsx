@@ -1,0 +1,47 @@
+// A Kocsmák lista tetején (csak a bemutatóban): a kitalált „Demó Kocsma”, ahol a QR-rendelés és a vásárlói
+// vélemények kipróbálhatók. Nem valódi hely, és nem kerül a térképre.
+import { useEffect, useState } from "react";
+import { useOrderBackend } from "./order/OrderApp";
+import { FeedbackSummaryView } from "./order/FeedbackSummary";
+import { DEMO_TABLES } from "../data/order/demoSeed";
+import { getVenueFeedback } from "../domain/order/service";
+import type { FeedbackSummary } from "../domain/order/feedback";
+
+export function DemoOrderCard() {
+  const order = useOrderBackend();
+  const [open, setOpen] = useState(false);
+  const [summary, setSummary] = useState<FeedbackSummary | null>(null);
+  const venue = order?.backend.store.data.venues.find((v) => v.demo && !v.hhdPlaceId);
+  useEffect(() => {
+    if (!order || !venue) return;
+    let alive = true;
+    getVenueFeedback(order.backend.deps, venue.id).then((s) => alive && setSummary(s));
+    return () => {
+      alive = false;
+    };
+  }, [order, venue?.id]);
+  if (!order || !venue) return null;
+  return (
+    <div className="demo-order-card">
+      <div className="demo-order-head">
+        <span className="demo-order-badge">DEMÓ · kitalált hely</span>
+        <b>{venue.name}</b>
+        <span className="muted small">QR-rendelés az asztaltól + vásárlói vélemények</span>
+      </div>
+      {summary && <FeedbackSummaryView summary={summary} emptyText="Még nincs vélemény – rendelj egyet a demóban, és írd meg te az elsőt." compact={!open} />}
+      <div className="demo-order-actions">
+        <a className="btn primary" href={`#/t/${DEMO_TABLES[0].token}`}>
+          Rendelés (1-es asztal)
+        </a>
+        <a className="btn" href="#/scan">
+          Pult és kínálat
+        </a>
+        {summary && summary.count > 0 && (
+          <button className="btn ghost" onClick={() => setOpen(!open)}>
+            {open ? "Kevesebb" : "Minden vélemény"}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -62,12 +62,22 @@
 
 **Első lépés (pilot):** egy minta-alátétterv (QR + szlogen), kis széria 2–3 partner helyre, a QR-szkennelések mérése.
 
-## M3. Scan & Sip – QR-kódos asztali rendelés és fizetés (külön projekt)
+## M3. Scan & Sip – QR-kódos asztali rendelés és fizetés (2026-11-28 óta a Kocsmatúra része)
 
 **Röviden:** a vendég beolvassa az asztali QR-kódot, app nélkül rendel, Barionnal fizet; a pénz közvetlenül a kocsma Barion-fiókjába megy, a pult csak a szerver által igazoltan kifizetett rendelést látja. Elfogyott tételnél automatikus visszatérítés. A londoni „scan-to-order” kocsmamodell mintájára, a HHD „Carbon Mint” stílusában.
 
 - Részletes koncepció (pénzáramlás, díjmodellek, adatmodell, kockázatok, jog): [`qr-order-barion-idea.md`](qr-order-barion-idea.md)
-- Kód és demó: közös repó, `scan-and-sip/` mappa (külön projekt, a HHD-t nem érinti).
+- Kód és demó: 2026-11-28 óta **egy alkalmazás** a térképpel (`happy-hour-detector/`): a QR-rendelés a `#/scan`, `#/t/<asztal>` és `#/pult` címeken nyílik, a kód a `src/domain/order/`, `src/components/order/` és `functions/` mappákban van.
+- **Vásárlói vélemények (2026-11-28):** csak kihozott, kifizetett rendelés után, rendelésenként egy; 1–5 csillag, a vendég saját szavaival írt hangulatcímkék (nyilvánosan csak ha legalább 2 különböző rendelés használja), nyilvános vélemény és csak a személyzetnek szóló javaslat. A kocsmáros nem törölhet, nem rejthet el és nem írhat véleményt. Megjelenik az étlapon, az állapotoldalon, a pult „Visszajelzések” oldalán és a térképes adatlapon (ha a hely be van kötve).
 - Döntések (2026-11-27): azonnali fizetés + visszatérítés (a vendégnek gördülékenyebb); díjmodell: havidíj / jutalék / vegyes – később döntünk.
-- Kapcsolat a HHD-vel: közös helyazonosító; később „Rendelj QR-ral” jelzés az adatlapon.
+- Kapcsolat a HHD-vel: közös helyazonosító (`hhdPlaceId`); a bekötött hely adatlapján a rendelés utáni vélemények; a Kocsmák lista tetején egyértelműen jelölt demókártya (a kitalált „Demó Kocsma” nem kerül a térképre).
+
+## M4. Kör-összesítő (jövőbeli ötlet – nincs beépítve)
+
+**Röviden:** egy asztalnál ülő társaság rendeléseit „körökre” bontva összesíti az este során: ki mit rendelt, mennyit fizetett, ki következik a következő körrel, és mennyi jut egy főre.
+
+- **Lehetséges formák:** **(a) asztal-összesítő:** az asztal QR-kódjáról leadott rendelések listája az este folyamán, csak az önkéntesen csatlakozott társaságnak látható (közös asztal-kóddal); **(b) kör-kalkulátor:** „ez a kör 4 fő × 1 csapolt = X Ft”, és ki következik; **(c) elszámolás:** ki mennyit fizetett, és ki kinek mennyivel tartozik – csak kijelzés, pénzmozgás nélkül.
+- **Miért jó:** a célközönség, a baráti társaságok természetes működését követi; kevesebb vita a számla körül; a kocsmának átláthatóbb egy nagy asztal.
+- **Nyitott kérdések és kockázatok:** adatvédelem: más rendelését csak önkéntes csatlakozás után lehet látni; felelős alkoholfogyasztás: ne versenyeztessen, és ne buzdítson újabb körre; ha valaha osztott fizetéssel járna, a Barion támogatását és a jogi feltételeket külön meg kell vizsgálni; kapcsolódik a J7 Kocsmatúra-útvonal ötlethez.
+- **Állapot:** ötlet (2026-11-28). A kódban nincs megvalósítva; a döntés később születik.
 

@@ -1,3 +1,4 @@
+import { DemoOrderCard } from "./DemoOrderCard";
 import { useMemo, useState } from "react";
 import { useApp } from "../context";
 import { PlaceIconTile } from "./PlaceIcon";
@@ -314,6 +315,7 @@ export function PlacesTab() {
           </label>
         </div>
       </div>
+      <DemoOrderCard />
       <p className="muted small result-count">
         {rows.length} hely a {formatRadius(radiusM)}-es körben{openOnly ? ", nyitva" : ""}
       </p>

@@ -13,6 +13,7 @@ import { PlaceEditor } from "./PlaceEditor";
 import { formatOpeningHours, openState } from "../domain/openingHours";
 import { OpenBadge } from "./Lists";
 import { ReviewsSection, RatingBadge } from "./Reviews";
+import { PlaceOrderFeedback } from "./PlaceOrderFeedback";
 import { googleMapsUrl } from "../domain/links";
 import { PlaceIconTile } from "./PlaceIcon";
 import { iconOf } from "../data/placeIcons";
@@ -219,6 +220,8 @@ export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => vo
         </section>
 
         <ReviewsSection place={place} />
+
+        <PlaceOrderFeedback placeId={place.id} />
 
         <section>
           <h3 className="sec">Közösségi bejelentések</h3>

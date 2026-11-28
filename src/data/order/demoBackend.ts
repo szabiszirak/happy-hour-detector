@@ -1,0 +1,175 @@
+// Böngészős DEMÓ-háttér: a szerveroldali logika (domain/service) itt a böngészőben fut, memóriabeli
+// adatbázissal és Barion-szimulátorral. Élesben ugyanezt a Cloud Functions futtatja Firestore-ral és a
+// valódi Barionnal – a kliens ott csak a függvényeket hívja, és semmit nem igazolhat magának.
+import type { Deps } from "../../domain/order/service";
+import type { VenueImage } from "../../domain/order/types";
+import { DEMO_MENU, DEMO_VENUE, demoTables } from "./demoSeed";
+import { emptyFakeBarion, fakeBarion, type FakeBarionData } from "./fakeBarion";
+import { emptyData, memoryStore, upgradeData, type MemoryData } from "./memoryStore";
+import { webCrypto } from "./webCrypto";
+
+const KEY = "sas.demo.v1";
+const IMG_PREFIX = "sas.img.";
+const GUEST_KEYS = "sas.guestKeys.v1";
+
+interface Saved {
+  data: MemoryData;
+  barion: FakeBarionData;
+}
+
+function safeGet(k: string): string | null {
+  try {
+    return localStorage.getItem(k);
+  } catch {
+    return null;
+  }
+}
+
+/** A képek (data: URL) külön kulcson vannak, hogy a gyakori mentések kicsik maradjanak. */
+function withImages(s: Saved): Saved {
+  s.data = upgradeData(s.data);
+  s.data.images = s.data.images.map((i) => ({ ...i, src: i.src || safeGet(IMG_PREFIX + i.id) || "" }));
+  return s;
+}
+
+function load(): Saved | null {
+  const raw = safeGet(KEY);
+  if (!raw) return null;
+  try {
+    return withImages(JSON.parse(raw) as Saved);
+  } catch {
+    return null;
+  }
+}
+
+async function seed(): Promise<Saved> {
+  const data = emptyData();
+  data.venues.push({ ...DEMO_VENUE });
+  data.menu.push(...DEMO_MENU.map((m) => ({ ...m })));
+  data.tables.push(...(await demoTables(webCrypto.sha256Hex)));
+  return { data, barion: emptyFakeBarion() };
+}
+
+type Listener = () => void;
+
+export interface DemoBackend {
+  deps: Deps;
+  store: ReturnType<typeof memoryStore>;
+  barion: ReturnType<typeof fakeBarion>;
+  /** Igaz, ha a böngésző tárhelye megtelt (sok kép) – a demó memóriában fut tovább, de nem menti. */
+  storageFull: boolean;
+  subscribe(l: Listener): () => void;
+  reset(): Promise<void>;
+  rememberGuestKey(orderId: string, guestKey: string): void;
+  guestKey(orderId: string): string | null;
+}
+
+export async function createDemoBackend(): Promise<DemoBackend> {
+  let saved = load() ?? (await seed());
+  const listeners = new Set<Listener>();
+  const notify = () => listeners.forEach((l) => l());
+  let storageFull = false;
+  const writtenImages = new Set(saved.data.images.map((i) => i.id));
+
+  const persist = () => {
+    try {
+      // új képek külön kulcsra, törölt képek kulcsa törlődik
+      const ids = new Set(saved.data.images.map((i) => i.id));
+      for (const i of saved.data.images)
+        if (!writtenImages.has(i.id) && i.src) {
+          localStorage.setItem(IMG_PREFIX + i.id, i.src);
+          writtenImages.add(i.id);
+        }
+      for (const id of [...writtenImages])
+        if (!ids.has(id)) {
+          localStorage.removeItem(IMG_PREFIX + id);
+          writtenImages.delete(id);
+        }
+      const slim: Saved = { ...saved, data: { ...saved.data, images: saved.data.images.map((i): VenueImage => ({ ...i, src: "" })) } };
+      localStorage.setItem(KEY, JSON.stringify(slim));
+      storageFull = false;
+    } catch {
+      storageFull = true; // betelt / tiltott tár: a demó memóriában fut tovább
+    }
+    notify();
+  };
+
+  const build = () => {
+    const store = memoryStore(saved.data, persist);
+    const barion = fakeBarion(saved.barion, "#/barion-szimulator/", persist);
+    const deps: Deps = {
+      store,
+      barion,
+      crypto: webCrypto,
+      now: () => Date.now(),
+      config: {
+        platformPayee: "platform@example.invalid",
+        redirectBaseUrl: `${location.origin}${location.pathname}#/rendeles`,
+        callbackUrl: "demo://callback",
+      },
+    };
+    return { store, barion, deps };
+  };
+  let parts = build();
+
+  const backend: DemoBackend = {
+    get deps() {
+      return parts.deps;
+    },
+    get store() {
+      return parts.store;
+    },
+    get barion() {
+      return parts.barion;
+    },
+    get storageFull() {
+      return storageFull;
+    },
+    subscribe(l) {
+      listeners.add(l);
+      return () => listeners.delete(l);
+    },
+    async reset() {
+      try {
+        for (const k of Object.keys(localStorage)) if (k.startsWith("sas.")) localStorage.removeItem(k);
+        sessionStorage.clear();
+      } catch {
+        /* nincs tár */
+      }
+      writtenImages.clear();
+      saved = await seed();
+      parts = build();
+      persist();
+    },
+    rememberGuestKey(orderId, guestKey) {
+      try {
+        const m = JSON.parse(localStorage.getItem(GUEST_KEYS) ?? "{}") as Record<string, string>;
+        m[orderId] = guestKey;
+        localStorage.setItem(GUEST_KEYS, JSON.stringify(m));
+      } catch {
+        /* nincs tár */
+      }
+    },
+    guestKey(orderId) {
+      try {
+        return (JSON.parse(localStorage.getItem(GUEST_KEYS) ?? "{}") as Record<string, string>)[orderId] ?? null;
+      } catch {
+        return null;
+      }
+    },
+  };
+
+  // több fül (vendég-telefon + pult) szinkronja: a pult mentése után a vendég étlapja azonnal frissül
+  window.addEventListener("storage", (e) => {
+    if (e.key !== KEY || !e.newValue) return;
+    try {
+      saved = withImages(JSON.parse(e.newValue) as Saved);
+      for (const i of saved.data.images) writtenImages.add(i.id);
+      parts = build();
+      notify();
+    } catch {
+      /* sérült adat: kihagyjuk */
+    }
+  });
+  return backend;
+}
