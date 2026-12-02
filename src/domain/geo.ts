@@ -33,9 +33,35 @@ export const AREA_BOUNDS: [LatLng, LatLng] = [
   { lat: Math.max(...AREA_CORNERS.map((c) => c.at.lat)), lng: Math.max(...AREA_CORNERS.map((c) => c.at.lng)) },
 ];
 
-/** Melyik területen van a pont? (null, ha egyiken sem) */
+/**
+ * Határ-tűrés (méter): a sarkok a terek közepén vannak, így a határutca belső oldalán álló ház
+ * pár méterrel a vonalon kívülre eshet. Az import ugyanezt a tűrést használja (scripts/areas.mjs),
+ * ott az irányítószámot is ellenőrzi.
+ */
+export const AREA_EDGE_TOLERANCE_M = 50;
+
+/** Egy pont távolsága (méter) a sokszög határától – kis területen síkbeli közelítéssel. */
+export function distanceToPolygonM(p: LatLng, poly: LatLng[]): number {
+  const mLat = 111_320;
+  const mLng = 111_320 * Math.cos((p.lat * Math.PI) / 180);
+  const xy = (q: LatLng) => ({ x: (q.lng - p.lng) * mLng, y: (q.lat - p.lat) * mLat });
+  let best = Infinity;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = xy(poly[j]);
+    const b = xy(poly[i]);
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const t = Math.max(0, Math.min(1, -(a.x * dx + a.y * dy) / (dx * dx + dy * dy || 1)));
+    best = Math.min(best, Math.hypot(a.x + t * dx, a.y + t * dy));
+  }
+  return best;
+}
+
+/** Melyik területen van a pont? Előbb a pontos határ, utána a tűréssel kitolt; null, ha egyiken sem. */
 export function areaAt(p: LatLng): Area | null {
-  return AREAS.find((a) => isInsidePolygon(p, a.polygon)) ?? null;
+  const exact = AREAS.find((a) => isInsidePolygon(p, a.polygon));
+  if (exact) return exact;
+  return AREAS.find((a) => distanceToPolygonM(p, a.polygon) <= AREA_EDGE_TOLERANCE_M) ?? null;
 }
 
 /** Benne van-e a pont valamelyik területben. */

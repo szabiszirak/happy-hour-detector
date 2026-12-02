@@ -33,6 +33,11 @@ describe("geo", () => {
     expect(areaAt({ lat: 47.4905, lng: 19.0545 })?.id).toBe("belvaros-del"); // Váci utca déli része
     expect(areaAt({ lat: 47.4865, lng: 19.0635 })?.id).toBe("ferencvaros"); // Ráday utca
   });
+  it("határ-tűrés: a határutca belső oldala (Váci utca 36, Kossuth Lajos utca 20) bent van", () => {
+    expect(areaAt({ lat: 47.49246, lng: 19.054166 })?.id).toBe("belvaros-del"); // The Duchess, ~10 m a vonalon túl
+    expect(areaAt({ lat: 47.494247, lng: 19.058881 })?.id).toBe("belvaros-del"); // Beer Brothers, ~40 m
+    expect(isInsideArea({ lat: 47.4952, lng: 19.0589 })).toBe(false); // a Kossuth Lajos utca túloldala (~150 m)
+  });
   it("Belváros-dél nyugati határa a Duna: a Belgrád rakpart házsora bent van, a budai part nincs", () => {
     expect(areaAt({ lat: 47.487811, lng: 19.055745 })?.id).toBe("belvaros-del"); // Belgrád rakpart 3-4
     expect(areaAt({ lat: 47.4900, lng: 19.0530 })?.id).toBe("belvaros-del"); // Belgrád rakpart, Molnár utca vonala

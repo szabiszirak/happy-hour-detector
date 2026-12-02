@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { areaOf, buildAreas, mergeWithPrevious, MISSING_GRACE_DAYS } from "./areas.mjs";
 
 const p = (id, extra = {}) => ({ id, name: id, address: "", location: { lat: 47.49, lng: 19.056 }, osm: { inMvp: true, ...extra } });
@@ -23,12 +24,20 @@ describe("OSM-import: előző helyek megtartása", () => {
 });
 
 describe("területek", () => {
-  const areas = buildAreas();
+  // a valódi (OSM-ből pontosított) sarkokkal
+  const saved = JSON.parse(readFileSync(new URL("../data/areas.json", import.meta.url), "utf8"));
+  const areas = buildAreas(Object.fromEntries(saved.flatMap((a) => a.corners).map((c) => [c.name, c])));
   it("Belváros-dél: Egyetem tér környéke, 1053", () => {
     expect(areaOf({ address: "1053 Budapest, Királyi Pál utca 4", location: { lat: 47.4905, lng: 19.0590 } }, areas)).toBe("belvaros-del");
   });
   it("a Múzeum körút túloldala (1088) nem számít bele, akkor sem, ha a pont a határon van", () => {
     expect(areaOf({ address: "1088 Budapest, Múzeum körút 6", location: { lat: 47.4920, lng: 19.0605 } }, areas)).toBeNull();
+  });
+  it("határ-tűrés csak a terület saját irányítószámával", () => {
+    const duchess = { location: { lat: 47.49246, lng: 19.054166 } };
+    expect(areaOf({ ...duchess, address: "1056 Budapest, Váci utca 36" }, areas)).toBe("belvaros-del");
+    expect(areaOf({ ...duchess, address: "1052 Budapest, Váci utca 33" }, areas)).toBeNull();
+    expect(areaOf({ ...duchess, address: "" }, areas)).toBeNull();
   });
   it("Belső-Ferencváros: Ráday utca, 1092", () => {
     expect(areaOf({ address: "1092 Budapest, Ráday utca 9", location: { lat: 47.4868, lng: 19.0628 } }, areas)).toBe("ferencvaros");

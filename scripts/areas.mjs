@@ -74,13 +74,35 @@ export function buffer(poly, m) {
   });
 }
 
+/**
+ * Határ-tűrés: a sarkok a terek közepén vannak, így a határutca belső oldalán álló ház néha
+ * pár méterrel a vonalon kívülre esik. Ha a hely irányítószáma a területé, ennyi méter belefér.
+ */
+export const EDGE_TOLERANCE_M = 50;
+
 /** Melyik területen van a hely? Sokszög + (ha van) irányítószám alapján; ha egyiken sem: null. */
 export function areaOf(place, areas) {
   const pc = (place.address?.match(/\b(1\d{3})\b/) ?? [])[1];
   const allPc = new Set(areas.flatMap((a) => a.postcodes));
   if (pc && !allPc.has(pc)) return null;
   const hit = areas.find((a) => inside(place.location, a.corners));
-  return hit ? hit.id : null;
+  if (hit) return hit.id;
+  const near = pc && areas.find((a) => a.postcodes.includes(pc) && distanceToPolygonM(place.location, a.corners) <= EDGE_TOLERANCE_M);
+  return near ? near.id : null;
+}
+
+/** Egy pont távolsága (méter) a sokszög határától – kis területen síkbeli közelítéssel. */
+export function distanceToPolygonM(p, poly) {
+  const mx = mPerLng(p.lat);
+  const xy = (q) => ({ x: (q.lng - p.lng) * mx, y: (q.lat - p.lat) * M_PER_LAT });
+  let best = Infinity;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = xy(poly[j]), b = xy(poly[i]);
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const t = Math.max(0, Math.min(1, -(a.x * dx + a.y * dy) / (dx * dx + dy * dy || 1)));
+    best = Math.min(best, Math.hypot(a.x + t * dx, a.y + t * dy));
+  }
+  return best;
 }
 
 /** data/areas.json beolvasása, ha van; különben az alap-koordináták. */

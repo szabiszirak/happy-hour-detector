@@ -218,6 +218,32 @@
     }
   },
   {
+    "id": "osm-node-7181052585",
+    "osmId": "node/7181052585",
+    "name": "Beer Brothers",
+    "address": "1053 Budapest, Kossuth Lajos utca 20",
+    "location": {
+      "lat": 47.494247,
+      "lng": 19.058881
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Sa 13:00-23:00, Su 15:00-23:00",
+      "website": "https://www.beerbrothers.hu/",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "checkNeeded": false,
+      "area": "belvaros-del"
+    }
+  },
+  {
     "id": "osm-node-2105368169",
     "osmId": "node/2105368169",
     "name": "Berliner Pub",
@@ -1605,6 +1631,30 @@
     }
   },
   {
+    "id": "osm-node-10062587039",
+    "osmId": "node/10062587039",
+    "name": "The Duchess",
+    "address": "1056 Budapest, Váci utca 36",
+    "location": {
+      "lat": 47.49246,
+      "lng": 19.054166
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Sa 17:00-01:00",
+      "website": "https://theduchessbudapest.com/",
+      "phone": "+36 70 402 4900",
+      "brewery": "",
+      "inMvp": true,
+      "checkNeeded": false,
+      "area": "belvaros-del"
+    }
+  },
+  {
     "id": "osm-node-3221437359",
     "osmId": "node/3221437359",
     "name": "Trattoria La Coppola",
@@ -1828,31 +1878,6 @@
       "inMvp": false,
       "checkNeeded": false,
       "missingSince": "2026-12-02"
-    }
-  },
-  {
-    "id": "osm-node-7181052585",
-    "osmId": "node/7181052585",
-    "name": "Beer Brothers",
-    "address": "1053 Budapest, Kossuth Lajos utca 20",
-    "location": {
-      "lat": 47.494247,
-      "lng": 19.058881
-    },
-    "vibes": [
-      "garden"
-    ],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "pub",
-      "source": "osm",
-      "openingHours": "Mo-Sa 13:00-23:00, Su 15:00-23:00",
-      "website": "https://www.beerbrothers.hu/",
-      "phone": "",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
     }
   },
   {
@@ -2182,29 +2207,6 @@
       "openingHours": "Mo-Th,Su 12:00-00:00; Fr,Sa 12:00-02:00",
       "website": "https://pointerpub.hu/",
       "phone": "+36 20 524 4862",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-10062587039",
-    "osmId": "node/10062587039",
-    "name": "The Duchess",
-    "address": "1056 Budapest, Váci utca 36",
-    "location": {
-      "lat": 47.49246,
-      "lng": 19.054166
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "bar",
-      "source": "osm",
-      "openingHours": "Mo-Sa 17:00-01:00",
-      "website": "https://theduchessbudapest.com/",
-      "phone": "+36 70 402 4900",
       "brewery": "",
       "inMvp": false,
       "checkNeeded": false

@@ -1178,5 +1178,36 @@
       "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
       "isSynthetic": true
     }
+  ],
+  "osm-node-10062587039": [
+    {
+      "id": "hh-osm-node-10062587039",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "18:00",
+      "end": "20:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-7181052585": [
+    {
+      "id": "hh-osm-node-7181052585",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "18:30",
+      "end": "22:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
   ]
 }
