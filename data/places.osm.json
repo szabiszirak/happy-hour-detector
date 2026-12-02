@@ -239,8 +239,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "belvaros-del"
+      "area": "belvaros-del",
+      "checkNeeded": false
     }
   },
   {
@@ -1650,8 +1650,8 @@
       "phone": "+36 70 402 4900",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "belvaros-del"
+      "area": "belvaros-del",
+      "checkNeeded": false
     }
   },
   {
