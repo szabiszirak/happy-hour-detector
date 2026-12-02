@@ -1484,6 +1484,30 @@
     }
   },
   {
+    "id": "osm-node-2305181689",
+    "osmId": "node/2305181689",
+    "name": "Sinatra Piano Bar & Terrace",
+    "address": "",
+    "location": {
+      "lat": 47.488539,
+      "lng": 19.054034
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Su 10:00-23:00",
+      "website": "",
+      "phone": "+36 70 602 7664",
+      "brewery": "",
+      "inMvp": true,
+      "area": "belvaros-del",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-10096234333",
     "osmId": "node/10096234333",
     "name": "Solid",
@@ -1683,6 +1707,32 @@
     }
   },
   {
+    "id": "osm-node-2303780279",
+    "osmId": "node/2303780279",
+    "name": "Why Not Café and Bar",
+    "address": "1056 Budapest, Belgrád rakpart 3-4",
+    "location": {
+      "lat": 47.487811,
+      "lng": 19.055745
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Th 10:00-02:00, Fr,Sa 10:00-03:00, Su 10:00-01:00",
+      "website": "https://www.whynotcafe.hu/",
+      "phone": "+36 1 780 4545",
+      "brewery": "Borsodi;Molson Coors;Staropramen;Hoegaarden;Guinness;Stella Artois;Desperados;Miller;Peroni;Hübris;Corona;Mort Subite",
+      "inMvp": true,
+      "area": "belvaros-del",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-10097968932",
     "osmId": "node/10097968932",
     "name": "Winestone",
@@ -1776,7 +1826,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": false,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "missingSince": "2026-12-02"
     }
   },
   {
@@ -1917,7 +1968,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": false,
-      "checkNeeded": false
+      "checkNeeded": false,
+      "missingSince": "2026-12-02"
     }
   },
   {
@@ -2179,31 +2231,6 @@
       "website": "http://konyvtarklub.hu/",
       "phone": "",
       "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-2303780279",
-    "osmId": "node/2303780279",
-    "name": "Why Not Café and Bar",
-    "address": "1056 Budapest, Belgrád rakpart 3-4",
-    "location": {
-      "lat": 47.487811,
-      "lng": 19.055745
-    },
-    "vibes": [
-      "garden"
-    ],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "bar",
-      "source": "osm",
-      "openingHours": "Mo-Th 10:00-02:00, Fr,Sa 10:00-03:00, Su 10:00-01:00",
-      "website": "https://www.whynotcafe.hu/",
-      "phone": "+36 1 780 4545",
-      "brewery": "Borsodi;Molson Coors;Staropramen;Hoegaarden;Guinness;Stella Artois;Desperados;Miller;Peroni;Hübris;Corona;Mort Subite",
       "inMvp": false,
       "checkNeeded": false
     }
