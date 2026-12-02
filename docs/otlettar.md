@@ -82,7 +82,7 @@
 - **Állapot:** ötlet (2026-11-28). A kódban nincs megvalósítva; a döntés később születik.
 
 
-## M5. Party Mode – meglepetés közeli kocsma (jövőbeli ötlet – nincs beépítve)
+## M5. Party Mode – meglepetés közeli kocsma (2026-12-02 óta beépítve)
 
 **Röviden:** a felhasználó megnyomja a „Party Mode” (meglepetés) gombot, a rendszer kisorsol egy közeli kocsmát vagy bárt, és odavezeti a társaságot. A térképen kiemeli a helyet, és irányt meg távolságot mutat a jelenlegi helyzettől (vagy a beállított referenciaponttól). A lényeg a meglepetés: senki sem tudja előre, hova lyukadnak ki.
 
@@ -109,4 +109,4 @@
   - Csak a demóban, vagy élesben is mérjük, hány sorsolás után indulnak el a felhasználók?
   - Legyen-e „csapat-sorsolás” (több telefon ugyanazt a helyet kapja egy közös kóddal)?
   - A „rejtett” változatnál mi történik, ha a hely közben bezár?
-- **Állapot:** ötlet (2026-11-29). A kódban nincs megvalósítva; a döntés később születik.
+- **Állapot:** ötlet (2026-11-29) → **megvalósítva 2026-12-02** (🎲 gomb a térképen): kör + „csak nyitva” (+ ismeretlen nyitvatartás külön) + ízlésprofil (bekapcsolható), rejtett mód (50 m-en belül vagy „Felfedem”), irány-nyíl + távolság, gyalogos útvonal az OpenStreetMapen, újrasorsolás az este már kisorsolt helyek nélkül, egyenletes véletlen. Kód: `src/domain/partyMode.ts` (+ tesztek), `src/components/PartyMode.tsx`. Nyitott: csapat-sorsolás közös kóddal, mérés (a mérési pontok be vannak jelölve, de semmit nem gyűjtünk, amíg az adatgyűjtésről nincs döntés).

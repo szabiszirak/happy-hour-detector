@@ -285,21 +285,23 @@ type PlaceSort = "distance" | "name";
 
 /** „Kocsmák” fül: az összes hely az MVP-területen, távolság szerint. */
 export function PlacesTab() {
-  const { places, now, pos, openPlace, radiusM, openOnly, owners } = useApp();
+  const { places, now, pos, openPlace, radiusM, openOnly, owners, favorites } = useApp();
   const [q, setQ] = useState("");
+  const [favOnly, setFavOnly] = useState(false);
   const [sort, setSort] = useState<PlaceSort>("distance");
   const norm = (s: string) => s.toLocaleLowerCase("hu-HU").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   const { rows, outsideCount } = useMemo(() => {
     const nq = norm(q.trim());
-    const searched = places.filter((p) => !nq || norm(`${p.name} ${p.address}`).includes(nq));
+    const fav = new Set(favorites);
+    const searched = places.filter((p) => (!nq || norm(`${p.name} ${p.address}`).includes(nq)) && (!favOnly || fav.has(p.id)));
     // a közös szűrők: keresési kör + „csak nyitva” a beállított időpontra
     const { shown, outsideCount } = filterForList(searched, { center: pos, radiusM, openOnly, now });
     const rows = shown
       .map((p) => ({ p, d: distanceM(pos, p.location), st: openState(p.info?.openingHours, now) }))
       .sort((a, b) => (sort === "name" ? a.p.name.localeCompare(b.p.name, "hu") : a.d - b.d));
     return { rows, outsideCount };
-  }, [places, pos, now, q, openOnly, sort, radiusM]);
+  }, [places, pos, now, q, openOnly, sort, radiusM, favOnly, favorites]);
 
   return (
     <div className="tab-body">
@@ -313,6 +315,9 @@ export function PlacesTab() {
               <option value="name">Név</option>
             </select>
           </label>
+          <button className={`chip fav-chip ${favOnly ? "on" : ""}`} aria-pressed={favOnly} onClick={() => setFavOnly(!favOnly)}>
+            {favOnly ? "♥" : "♡"} Kedvenceim{favorites.length ? ` (${favorites.length})` : ""}
+          </button>
         </div>
       </div>
       <DemoOrderCard />
@@ -320,7 +325,15 @@ export function PlacesTab() {
         {rows.length} hely a {formatRadius(radiusM)}-es körben{openOnly ? ", nyitva" : ""}
       </p>
       {rows.length === 0 && (
-        <p className="empty">{openOnly ? "A körön belül ilyenkor semmi sincs nyitva." : "A körön belül nincs hely."}</p>
+        <p className="empty">
+          {favOnly && !favorites.length
+            ? "Még nincs kedvenced – az adatlapon a ♡ gombbal jelölhetsz meg helyeket."
+            : favOnly
+              ? "A kedvenceid közül egy sincs a körön belül."
+              : openOnly
+                ? "A körön belül ilyenkor semmi sincs nyitva."
+                : "A körön belül nincs hely."}
+        </p>
       )}
       <ul className="place-list">
         {rows.map(({ p, d, st }) => {
@@ -337,6 +350,7 @@ export function PlacesTab() {
                   </span>
                   <span className="place-tags">
                     <OpenBadge state={st} />
+                    {favorites.includes(p.id) && <span className="tag-fav" aria-label="kedvenc">♥</span>}
                     {hh.kind === "active" && <span className="tag-hh">HH most</span>}
                     <RatingBadge placeId={p.id} />
                     {owners[p.id] && <span className="tag-verified">✓ kocsmáros</span>}

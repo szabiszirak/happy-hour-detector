@@ -25,6 +25,15 @@ Területek: **Budapest, Fővám tér – Kálvin tér – Corvin negyed – Bor�
 | Szponzorált helyek külön blokkban, címkével – a rangsort nem befolyásolják | `activeSponsored()` + teszt |
 | Idő-szimuláció a demóhoz („mi van pénteken 17:30-kor?”) | `App.tsx` |
 
+## Kedvencek, megosztás, Party Mode, értesítés, téma (2026-12-02)
+
+- **Kedvencek:** ♡ az adatlapon, „♡ Kedvenceim” szűrő a Kocsmák listában (a böngészőben tárolva, felhasználónként).
+- **Megosztás:** 🔗 az adatlapon – a link (`…/#/hely/<id>`) megnyitja a hely adatlapját; a megosztott szövegben csak a név és a cím van.
+- **Party Mode (🎲 a térképen):** véletlenszerű közeli kocsma, meglepetésként – „Meglepetés-választás – véletlenszerű, nem ajánlás”. Lásd az ötlettár M5 pontját.
+- **„Most happy hour van” értesítés** a kedvencekre (menü): csak az induláskor szól, becsült idősávnál ezt jelzi; amíg az app nyitva van (telefonos push csak éles módban lesz).
+- **Mobilnézet:** alul Térkép / Térkép + lista / Lista váltó. **Világos téma** a menüből (a QR-rendelés képernyői sötétek maradnak).
+- **Mérési pontok:** `src/data/telemetry.ts` – egyelőre semmit nem küld és nem tárol; az adatgyűjtésről később döntünk (hozzájárulás, GDPR).
+
 ## QR-rendelés (Scan & Sip) – ugyanebben az alkalmazásban
 
 2026-11-28 óta a korábban külön `scan-and-sip/` projekt **ennek az appnak a része** (egy build, egy deploy):

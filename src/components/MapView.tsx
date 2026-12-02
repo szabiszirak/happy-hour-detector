@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { LatLng } from "../domain/types";
 import { THEME } from "../theme";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -26,9 +27,13 @@ interface Props {
   radiusM: number;
   /** „Csak nyitva”: a nyitva lévők türkiz gyűrűt kapnak, a többi szürke. */
   openOnly: boolean;
+  /** Party Mode: a kisorsolt hely – kiemelő gyűrű és szaggatott vonal a helyedtől. */
+  partyTarget?: LatLng;
+  /** Ha nő, a térkép a helyedet és a Party Mode célt egyszerre mutatja. */
+  focusKey?: number;
 }
 
-export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey = 0, radiusM, openOnly }: Props) {
+export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey = 0, radiusM, openOnly, partyTarget, focusKey = 0 }: Props) {
   const { places, now, pos, openPlace } = useApp();
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
@@ -75,8 +80,12 @@ export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey 
       if (pickRef.current.pickMode) pickRef.current.onPick(e.latlng.lat, e.latlng.lng);
     });
     map.current = m;
+    // a térkép mérete változhat (nézetváltás mobilon, ablakméret) – a Leafletnek szólni kell
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => m.invalidateSize()) : null;
+    if (ro && el.current) ro.observe(el.current);
     return () => {
       alive = false;
+      ro?.disconnect();
       m.remove();
       map.current = null;
     };
@@ -221,6 +230,40 @@ export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey 
   useEffect(() => {
     el.current?.classList.toggle("picking", pickMode);
   }, [pickMode]);
+
+  // Party Mode: a kisorsolt hely kiemelése és a vonal hozzá
+  const partyLayer = useRef<L.LayerGroup | null>(null);
+  useEffect(() => {
+    const m = map.current;
+    if (!m) return;
+    partyLayer.current?.remove();
+    partyLayer.current = null;
+    if (!partyTarget) return;
+    const g = L.layerGroup([
+      L.polyline(
+        [
+          [pos.lat, pos.lng],
+          [partyTarget.lat, partyTarget.lng],
+        ],
+        { color: THEME.mint, weight: 2, dashArray: "4 8", opacity: 0.85, interactive: false },
+      ),
+      L.circleMarker([partyTarget.lat, partyTarget.lng], { radius: 16, color: THEME.mint, weight: 3, fillOpacity: 0, className: "party-ring", interactive: false }),
+    ]).addTo(m);
+    partyLayer.current = g;
+  }, [partyTarget, pos]);
+  useEffect(() => {
+    const m = map.current;
+    if (!m || focusKey === 0 || !partyTarget) return;
+    m.invalidateSize();
+    m.fitBounds(
+      L.latLngBounds([
+        [posRef.current.lat, posRef.current.lng],
+        [partyTarget.lat, partyTarget.lng],
+      ]),
+      { padding: [60, 60], maxZoom: 17 },
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusKey]);
 
   return (
     <div className="map-wrap">

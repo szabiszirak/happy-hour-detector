@@ -29,6 +29,12 @@ import { FilterBar } from "./components/FilterBar";
 import { DEFAULT_RADIUS_M } from "./domain/searchArea";
 import { PlaceSheet } from "./components/PlaceSheet";
 import { PlaceEditor } from "./components/PlaceEditor";
+import { PartyBanner, PartyModeSheet, type PartyPick } from "./components/PartyMode";
+import { useFavorites, useStoredPref } from "./data/favorites";
+import { track } from "./data/telemetry";
+import { parseTheme, parseViewMode, VIEW_LABEL, type ViewMode } from "./domain/uiPrefs";
+import { parsePlaceHash } from "./domain/share";
+import { activeFavoriteHH, hhNotificationText, newlyStarted } from "./domain/hhNotify";
 
 type Tab = "places" | "hh" | "drinks";
 type PickPurpose = "position" | "newPlace" | null;
@@ -178,6 +184,14 @@ function Main({
   const avatarSettings = useAvatarSettings(repo, user.uid);
   const [reviewOpen, setReviewOpen] = useState(false);
   const reviewer = useMemo(() => repo.reviewer(user), [repo, user]);
+  const [favorites, toggleFavorite] = useFavorites(user.uid);
+  const [theme, setTheme] = useStoredPref("hhd.theme", parseTheme);
+  const [viewMode, setViewMode] = useStoredPref("hhd.view", parseViewMode);
+  const [hhNotify, setHhNotify] = useStoredPref("hhd.hhNotify", (r) => (r === "on" ? "on" : "off"));
+  const [partyOpen, setPartyOpen] = useState(false);
+  const [party, setParty] = useState<PartyPick | null>(null);
+  const [focusKey, setFocusKey] = useState(0);
+  const hhPrev = useRef<Set<string> | null>(null);
   const followRef = useRef(true); // kézi megadás után nem írjuk felül a GPS-szel
   const watchRef = useRef<number | null>(null);
   const firstFixRef = useRef(true);
@@ -226,6 +240,70 @@ function Main({
   const ctx: AppCtx = {
     repo, user, profile, places, reports, now, pos, setPos, openPlace, toast, radiusM, setRadiusM, openOnly, setOpenOnly,
     owners, promotions, livePromos, myClaims, openClaim, accountMode, ownerAccount, caps, openOwnerDashboard, reviews,
+    favorites, toggleFavorite,
+  };
+
+  // téma: a <html data-theme> attribútum (a QR-rendelés képernyői sötétek maradnak)
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  // megosztott helylink (…/#/hely/<id>): betöltéskor és hash-váltáskor megnyitja az adatlapot
+  useEffect(() => {
+    const check = () => {
+      const id = parsePlaceHash(location.hash);
+      if (id && places.some((p) => p.id === id)) {
+        setOpenId(id);
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    };
+    check();
+    window.addEventListener("hashchange", check);
+    return () => window.removeEventListener("hashchange", check);
+  }, [places]);
+
+  // „Most happy hour van” – a kedvencekre, valós időben, csak az induláskor
+  useEffect(() => {
+    if (hhNotify !== "on") {
+      hhPrev.current = null;
+      return;
+    }
+    if (!places.length) return; // még töltődik – különben az első valódi mérés „indulásnak” látszana
+    const realNow = new Date();
+    // az összes helyet követjük, így egy most megjelölt kedvenc (ahol már tart a HH) nem „indul” újra
+    const current = activeFavoriteHH(places, places.map((p) => p.id), realNow);
+    const started = newlyStarted(hhPrev.current, current).filter((id) => favorites.includes(id));
+    hhPrev.current = current;
+    for (const id of started) {
+      const p = places.find((x) => x.id === id);
+      if (!p) continue;
+      const text = hhNotificationText(p, realNow);
+      toast(text);
+      track("hh_notify", { placeId: id });
+      try {
+        if ("Notification" in window && Notification.permission === "granted") new Notification("Happy Hour", { body: text, tag: `hh-${id}` });
+      } catch {
+        /* egyes böngészőkben csak service workerből lehet */
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [places, favorites, hhNotify, tick]);
+
+  const toggleHhNotify = async () => {
+    if (hhNotify === "on") {
+      setHhNotify("off");
+      toast("Happy hour értesítés kikapcsolva.");
+      return;
+    }
+    if (!favorites.length) toast("Előbb jelölj meg kedvenceket (♡ az adatlapon) – azokra szólunk.");
+    try {
+      if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission();
+    } catch {
+      /* ignore */
+    }
+    setHhNotify("on");
+    const sys = "Notification" in window && Notification.permission === "granted";
+    toast(sys ? "Szólunk, ha egy kedvenc helyeden indul a happy hour." : "Szólunk az appban, ha egy kedvenceden indul a happy hour (amíg nyitva van).");
   };
   const timeLabel = sim ? `${DAY_NAMES[sim.day - 1]} ${sim.time}` : null;
 
@@ -407,12 +485,22 @@ function Main({
               >
                 📷 Profilkép
               </button>
+              <button onClick={toggleHhNotify}>{hhNotify === "on" ? "🔔 HH-értesítés a kedvencekre: be" : "🔕 HH-értesítés a kedvencekre: ki"}</button>
+              <button
+                onClick={() => {
+                  const t = theme === "light" ? "dark" : "light";
+                  setTheme(t);
+                  track("theme_change", { theme: t });
+                }}
+              >
+                {theme === "light" ? "🌙 Sötét téma" : "☀️ Világos téma"}
+              </button>
               <button onClick={onSignOut}>Kijelentkezés</button>
             </div>
           )}
         </header>
 
-        <div className="layout">
+        <div className={`layout view-${viewMode}`}>
           <div className="map-col">
             <MapView
               highlightIds={highlight}
@@ -422,7 +510,10 @@ function Main({
               radiusM={radiusM}
               openOnly={openOnly}
               recenterKey={recenterKey}
+              partyTarget={party ? places.find((p) => p.id === party.placeId)?.location : undefined}
+              focusKey={focusKey}
             />
+            {party && !partyOpen && <PartyBanner pick={party} onOpen={() => setPartyOpen(true)} onClear={() => setParty(null)} />}
             <GeoChip geo={geo} onClick={locate} />
             {pick && (
               <div className="pick-banner">
@@ -438,6 +529,9 @@ function Main({
               </button>
               <button className="fab" onClick={() => setPick("newPlace")} title="Új hely beküldése">
                 ＋
+              </button>
+              <button className="fab party-fab" onClick={() => setPartyOpen(true)} title="Party Mode – meglepetés kocsma">
+                🎲
               </button>
             </div>
             <div className="legend">
@@ -509,6 +603,34 @@ function Main({
           </main>
         </div>
 
+        <div className="view-switch" role="group" aria-label="Nézet">
+          {(["map", "split", "list"] as ViewMode[]).map((v) => (
+            <button
+              key={v}
+              className={viewMode === v ? "on" : ""}
+              aria-pressed={viewMode === v}
+              onClick={() => {
+                setViewMode(v);
+                track("view_change", { view: v });
+              }}
+            >
+              {v === "map" ? "🗺️" : v === "list" ? "☰" : "◧"} {VIEW_LABEL[v]}
+            </button>
+          ))}
+        </div>
+
+        {partyOpen && (
+          <PartyModeSheet
+            pick={party}
+            setPick={setParty}
+            onClose={() => setPartyOpen(false)}
+            onShowOnMap={() => {
+              setPartyOpen(false);
+              if (viewMode === "list") setViewMode("split");
+              setFocusKey((k) => k + 1);
+            }}
+          />
+        )}
         {open && <PlaceSheet place={open} onClose={() => setOpenId(null)} />}
         {draft && <PlaceEditor place={draft} onClose={() => setDraft(null)} />}
         {claimPlaceId && caps.canClaim && places.find((p) => p.id === claimPlaceId) && (

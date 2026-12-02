@@ -40,6 +40,9 @@ export interface AppCtx {
   openOwnerDashboard: () => void;
   /** Saját (appbeli) értékelések – Google-értékeléseket nem tárolunk. */
   reviews: Review[];
+  /** Kedvenc helyek (a böngészőben tárolva, felhasználónként). */
+  favorites: string[];
+  toggleFavorite: (placeId: string) => void;
 }
 
 export const Ctx = createContext<AppCtx | null>(null);

@@ -17,9 +17,27 @@ import { PlaceOrderFeedback } from "./PlaceOrderFeedback";
 import { googleMapsUrl } from "../domain/links";
 import { PlaceIconTile } from "./PlaceIcon";
 import { iconOf } from "../data/placeIcons";
+import { placeShareText, placeShareUrl } from "../domain/share";
+import { track } from "../data/telemetry";
 
 export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => void }) {
-  const { repo, user, profile, reports, now, pos, toast, owners, livePromos, myClaims, openClaim, accountMode, ownerAccount, openOwnerDashboard } = useApp();
+  const { repo, user, profile, reports, now, pos, toast, owners, livePromos, myClaims, openClaim, accountMode, ownerAccount, openOwnerDashboard, favorites, toggleFavorite } = useApp();
+  const fav = favorites.includes(place.id);
+  const share = async () => {
+    const url = placeShareUrl(location.href, place.id);
+    const text = placeShareText(place);
+    track("place_share", { placeId: place.id });
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: place.name, text, url });
+        return;
+      }
+      await navigator.clipboard.writeText(`${text}\n${url}`);
+      toast("Link másolva – küldd el a társaságnak.");
+    } catch (e) {
+      if ((e as Error)?.name !== "AbortError") toast(`A hely linkje: ${url}`);
+    }
+  };
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState("");
   const [drinkId, setDrinkId] = useState("");
@@ -72,9 +90,23 @@ export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => vo
               {place.address} · {formatDistance(dist)} · {walkMinutes(dist)} perc séta
             </p>
           </div>
-          <button className="icon-btn" onClick={onClose} aria-label="Bezárás">
-            ✕
-          </button>
+          <div className="sheet-actions">
+            <button
+              className={`icon-btn fav-btn ${fav ? "on" : ""}`}
+              onClick={() => toggleFavorite(place.id)}
+              aria-pressed={fav}
+              aria-label={fav ? "Kedvencekből ki" : "Kedvencekhez"}
+              title={fav ? "Kedvenc – koppints a törléshez" : "Kedvencekhez"}
+            >
+              {fav ? "♥" : "♡"}
+            </button>
+            <button className="icon-btn" onClick={share} aria-label="Megosztás" title="Link megosztása">
+              🔗
+            </button>
+            <button className="icon-btn" onClick={onClose} aria-label="Bezárás">
+              ✕
+            </button>
+          </div>
         </div>
 
         <div className="sheet-badges">
