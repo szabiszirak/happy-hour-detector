@@ -1,3 +1,15 @@
 {
-  "_comment": "Kézzel gondozott hivatalos honlapok azokhoz a helyekhez, ahol az OpenStreetMapből hiányzik (hely-id → URL vagy { url, source }). A „Honlap-ikonok frissítése” munkafolyamat ebből is letölti az ikont. Csak ellenőrzött, hivatalos oldal kerülhet ide."
+  "_comment": "Kézzel gondozott hivatalos honlapok azokhoz a helyekhez, ahol az OpenStreetMapből hiányzik (hely-id → URL vagy { url, source }). A „Honlap-ikonok frissítése” munkafolyamat ebből is letölti az ikont. Csak ellenőrzött, hivatalos oldal kerülhet ide.",
+  "web-puderbarszinhaz": {
+    "url": "https://puderbar.hu/",
+    "source": "a hely foglalási / kapcsolati oldala; jóváhagyva 2026-12-02"
+  },
+  "osm-node-2784876374": {
+    "url": "https://hanrah.hu/",
+    "source": "a hely saját eseményoldala (Ferenc krt. 20); jóváhagyva 2026-12-02"
+  },
+  "osm-node-6403982785": {
+    "url": "https://monyobrewing.com/",
+    "source": "a MONYO sörfőzde oldala (a Tap House a főzde sörözője); jóváhagyva 2026-12-02"
+  }
 }
