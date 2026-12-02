@@ -10,7 +10,7 @@ const BBOX = "(47.47,19.04,47.50,19.09)";
 // Egyetlen lekérdezés minden sarokra (kíméli az Overpass szervert).
 const query = `[out:json][timeout:60];
 (
-${Object.values(CORNERS).map((c) => `  ${c.query}${BBOX};`).join("\n")}
+${Object.values(CORNERS).filter((c) => !c.fixed).map((c) => `  ${c.query}${BBOX};`).join("\n")}
 );
 out center tags;`;
 
@@ -40,7 +40,7 @@ if (!els) process.exit(1);
 
 const coords = {};
 const list = [];
-for (const [name, c] of Object.entries(CORNERS)) {
+for (const [name, c] of Object.entries(CORNERS).filter(([, c]) => !c.fixed)) {
   const pts = els
     .filter((e) => c.match(e.tags ?? {}))
     .map((e) => [e.lat ?? e.center?.lat, e.lon ?? e.center?.lon])

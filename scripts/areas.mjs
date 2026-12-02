@@ -12,9 +12,13 @@ export const CORNERS = {
   Astoria: { lat: 47.49355, lng: 19.06095, query: `nwr["name"="Astoria"]["railway"~"station|stop|subway_entrance"]`, match: (t) => t.name === "Astoria" && t.railway },
   // Március 15. tér: maga a tér (az Erzsébet híd pesti hídfője mellett)
   "Március 15. tér": { lat: 47.4923, lng: 19.0518, query: `nwr["name"="Március 15. tér"]["highway"]`, match: (t) => t.name === "Március 15. tér" && t.highway },
+  // Rögzített segédpontok a Dunában (nem OSM-ből, nincs felirat): a Belgrád rakpart házsora is a területbe esik.
+  // A folyón nincs hely, ezért a víz bevonása nem hoz be helyet; a budai part ~150–250 m-re nyugatabbra van.
+  "Duna (Szabadság híd)": { lat: 47.486, lng: 19.0552, fixed: true },
+  "Duna (Erzsébet híd)": { lat: 47.4915, lng: 19.0495, fixed: true },
 };
 
-/** Területek – a sarkok körbejárási sorrendben (konvex négyszögek). */
+/** Területek – a sarkok körbejárási sorrendben (konvex sokszögek). */
 export const AREAS = [
   {
     id: "ferencvaros",
@@ -25,7 +29,8 @@ export const AREAS = [
   {
     id: "belvaros-del",
     name: "Astoria – Kálvin – Fővám – Március 15.",
-    corners: ["Március 15. tér", "Astoria", "Kálvin tér", "Fővám tér"],
+    // a nyugati határ a Duna (2026-12-02): így a Belgrád rakpart házsora is bent van
+    corners: ["Március 15. tér", "Astoria", "Kálvin tér", "Fővám tér", "Duna (Szabadság híd)", "Duna (Erzsébet híd)"],
     postcodes: ["1053", "1056"], // Belváros, a Kossuth Lajos utca – Szabad sajtó út vonalától délre
   },
 ];
@@ -36,7 +41,12 @@ export function buildAreas(coords = {}) {
     id: a.id,
     name: a.name,
     postcodes: a.postcodes,
-    corners: a.corners.map((n) => ({ name: n, lat: coords[n]?.lat ?? CORNERS[n].lat, lng: coords[n]?.lng ?? CORNERS[n].lng })),
+    corners: a.corners.map((n) => ({
+      name: n,
+      lat: CORNERS[n].fixed ? CORNERS[n].lat : (coords[n]?.lat ?? CORNERS[n].lat),
+      lng: CORNERS[n].fixed ? CORNERS[n].lng : (coords[n]?.lng ?? CORNERS[n].lng),
+      ...(CORNERS[n].fixed ? { hidden: true } : {}),
+    })),
   }));
 }
 

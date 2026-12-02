@@ -33,6 +33,12 @@ describe("geo", () => {
     expect(areaAt({ lat: 47.4905, lng: 19.0545 })?.id).toBe("belvaros-del"); // Váci utca déli része
     expect(areaAt({ lat: 47.4865, lng: 19.0635 })?.id).toBe("ferencvaros"); // Ráday utca
   });
+  it("Belváros-dél nyugati határa a Duna: a Belgrád rakpart házsora bent van, a budai part nincs", () => {
+    expect(areaAt({ lat: 47.487811, lng: 19.055745 })?.id).toBe("belvaros-del"); // Belgrád rakpart 3-4
+    expect(areaAt({ lat: 47.4900, lng: 19.0530 })?.id).toBe("belvaros-del"); // Belgrád rakpart, Molnár utca vonala
+    expect(isInsideArea({ lat: 47.4842, lng: 19.0515 })).toBe(false); // Gellért tér (Buda)
+    expect(isInsideArea({ lat: 47.4895, lng: 19.0465 })).toBe(false); // budai rakpart
+  });
   it("a határoló utcák túloldala kívül esik", () => {
     expect(isInsideArea({ lat: 47.4925, lng: 19.0640 })).toBe(false); // Múzeum körút keleti oldala (VIII. ker.)
     expect(isInsideArea({ lat: 47.4955, lng: 19.0560 })).toBe(false); // Kossuth Lajos utcától északra

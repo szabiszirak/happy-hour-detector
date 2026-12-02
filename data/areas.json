@@ -57,6 +57,18 @@
         "name": "Fővám tér",
         "lat": 47.486455,
         "lng": 19.057664
+      },
+      {
+        "name": "Duna (Szabadság híd)",
+        "lat": 47.486,
+        "lng": 19.0552,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Erzsébet híd)",
+        "lat": 47.4915,
+        "lng": 19.0495,
+        "hidden": true
       }
     ]
   }

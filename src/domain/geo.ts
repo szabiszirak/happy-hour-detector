@@ -4,6 +4,7 @@ import areasJson from "../../data/areas.json";
 export interface Area {
   id: string;
   name: string;
+  /** a felirattal jelölt sarkok (a Dunában lévő segédpontok nélkül) */
   corners: { name: string; at: LatLng }[];
   polygon: LatLng[];
 }
@@ -12,12 +13,12 @@ export interface Area {
  * Az app területei (konvex négyszögek): a sarkok az OpenStreetMap-ből jönnek
  * (data/areas.json ← scripts/osm-corners.mjs; definíció: scripts/areas.mjs).
  *  - ferencvaros: Fővám tér → Kálvin tér → Corvin negyed → Boráros tér
- *  - belvaros-del: Március 15. tér → Astoria → Kálvin tér → Fővám tér (2026-11-28)
+ *  - belvaros-del: Március 15. tér → Astoria → Kálvin tér → Fővám tér → (Duna) (2026-11-28; Duna-part 2026-12-02)
  */
-export const AREAS: Area[] = (areasJson as { id: string; name: string; corners: { name: string; lat: number; lng: number }[] }[]).map((a) => ({
+export const AREAS: Area[] = (areasJson as { id: string; name: string; corners: { name: string; lat: number; lng: number; hidden?: boolean }[] }[]).map((a) => ({
   id: a.id,
   name: a.name,
-  corners: a.corners.map((c) => ({ name: c.name, at: { lat: c.lat, lng: c.lng } })),
+  corners: a.corners.filter((c) => !c.hidden).map((c) => ({ name: c.name, at: { lat: c.lat, lng: c.lng } })),
   polygon: a.corners.map((c) => ({ lat: c.lat, lng: c.lng })),
 }));
 
