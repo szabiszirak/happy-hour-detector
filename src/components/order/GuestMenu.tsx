@@ -2,6 +2,8 @@
 // küld; az árat, a kód kedvezményét és a végösszeget a szerver számolja (quoteCart / createOrder).
 import { useEffect, useMemo, useRef, useState } from "react";
 import { guestDeviceId } from "../../data/order/guestDevice";
+import { AmountWarning, useAmountThreshold } from "./AmountWarning";
+import { canPayWithAmount, type AmountAck } from "../../domain/order/amountWarning";
 import { useBackend } from "./OrderApp";
 import { ItemImage } from "./ItemImage";
 import { TopBar } from "./TopBar";
@@ -154,6 +156,9 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
   const subtotal = quote?.subtotalHuf ?? 0;
   const tip = tipOptions(subtotal).find((t) => t.percent === tipPct)?.huf ?? 0;
   const total = subtotal + tip;
+  const [threshold, setThreshold] = useAmountThreshold();
+  const [amountAck, setAmountAck] = useState<AmountAck | null>(null);
+  const amountOk = canPayWithAmount(total, threshold, amountAck);
 
   const onBack = () => performBack(backAction({ name: "table", token }, { overlayOpen: open, cartCount: count }), { closeOverlay: () => setOpen(false) });
 
@@ -209,7 +214,7 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
   const itemById = (id: string) => info.menu.find((m) => m.id === id);
 
   async function pay() {
-    if (!quote) return;
+    if (!quote || !amountOk) return;
     setBusy(true);
     setErr(null);
     const deviceId = guestDeviceId();
@@ -507,7 +512,21 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
                     {err}
                   </div>
                 )}
-                <button className="btn primary block" disabled={busy || !age || !quote || blocked} onClick={pay}>
+                <div className="notice edit-note">✎ Fizetés előtt bármit módosíthatsz – fizetés után a rendelés már nem változtatható.</div>
+                {quote && (
+                  <AmountWarning
+                    totalHuf={total}
+                    threshold={threshold}
+                    setThreshold={setThreshold}
+                    ack={amountAck}
+                    setAck={setAmountAck}
+                    topLines={cart
+                      .map((l) => ({ name: itemById(l.itemId)?.name ?? "", qty: l.qty, totalHuf: lineQuote(l.itemId)?.lineTotalHuf ?? (itemById(l.itemId)?.priceHuf ?? 0) * l.qty }))
+                      .sort((a, b) => b.totalHuf - a.totalHuf)
+                      .slice(0, 3)}
+                  />
+                )}
+                <button className="btn primary block" disabled={busy || !age || !quote || blocked || !amountOk} onClick={pay}>
                   {busy ? "Fizetés előkészítése…" : `Fizetés Barionnal · ${quote ? formatHuf(total) : "…"}`}
                 </button>
                 <p className="muted small">

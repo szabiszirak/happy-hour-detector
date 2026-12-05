@@ -62,8 +62,17 @@ describe("átfutási idő mérése", () => {
     let f = applyTiming(undefined, "paid", T0);
     f = applyTiming(f, "ready", T0 + 3 * MIN);
     f = applyTiming(f, "ready", T0 + 9 * MIN);
-    f = applyTiming(f, "paid", T0 + 10 * MIN);
     expect(f).toMatchObject({ startedAt: T0, readyAt: T0 + 3 * MIN, durationMs: 3 * MIN });
+  });
+  it("visszavonás (újra „paid”): a lezárás törlődik, a mérés az eredeti kezdéstől fut tovább", () => {
+    let f = applyTiming(applyTiming(undefined, "paid", T0), "ready", T0 + 3 * MIN);
+    f = applyTiming(f, "served", T0 + 4 * MIN);
+    f = applyTiming(f, "paid", T0 + 10 * MIN);
+    expect(f).toEqual({ startedAt: T0, reopened: 1 });
+    expect(isTimingRunning(f)).toBe(true);
+    expect(elapsedMs(f, T0 + 12 * MIN)).toBe(12 * MIN);
+    // még nem lezárt mérésnél az ismételt „paid” nem változtat
+    expect(applyTiming({ startedAt: T0 }, "paid", T0 + 5 * MIN)).toEqual({ startedAt: T0 });
   });
   it("elutasításkor „elutasítva” eredménnyel áll le", () => {
     const o = run(order("a"), [["paid", 0], ["rejected", 4], ["refund_pending", 4]]);

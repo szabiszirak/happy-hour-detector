@@ -18,13 +18,21 @@ export interface FulfillmentTiming {
   durationMs?: number;
   /** Ha a záró időpont a kezdő elé esett (óraeltérés), a durationMs 0 és ez jelzi. */
   clockSkew?: boolean;
+  /** Hányszor vonta vissza a pult a „Kész”-t (a mérés az eredeti kezdéstől fut tovább). */
+  reopened?: number;
 }
 
 type Timed = { fulfillment?: FulfillmentTiming };
 
 /** Az átmenethez tartozó időmérési frissítés. Csak még üres mezőt tölt ki – ismételt lépés nem írja felül. */
 export function applyTiming(prev: FulfillmentTiming | undefined, to: OrderStatus, at: number): FulfillmentTiming | undefined {
-  if (to === "paid") return prev?.startedAt !== undefined ? prev : { startedAt: at };
+  if (to === "paid") {
+    if (prev?.startedAt === undefined) return { startedAt: at };
+    if (prev.endedAt === undefined) return prev;
+    // visszavonás: a mérés újra fut az eredeti kezdéstől; a lezárás adatai törlődnek
+    const { startedAt, acceptedAt } = prev;
+    return { startedAt, ...(acceptedAt !== undefined ? { acceptedAt } : {}), reopened: (prev.reopened ?? 0) + 1 };
+  }
   if (!prev) return prev; // fizetés nélkül nincs mérés
   if (to === "accepted") return prev.acceptedAt !== undefined ? prev : { ...prev, acceptedAt: at };
   if (to === "ready") return prev.endedAt !== undefined ? prev : { ...prev, readyAt: at, ...close(prev.startedAt, at, "completed") };

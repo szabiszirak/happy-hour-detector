@@ -12,7 +12,8 @@ import { retryRefund, staffAct, staffSaveMenuItem, staffSetOrderingPaused, type 
 import type { Order } from "../../domain/order/types";
 import { OrderTiming } from "./OrderTiming";
 import { fulfillmentOf, formatDuration } from "../../domain/order/fulfillment";
-import { basicDailyStats } from "../../domain/order/stats";
+import { basicDailyStats, businessDay } from "../../domain/order/stats";
+import { reopenBlock } from "../../domain/order/service";
 
 const STAFF = DEMO_STAFF;
 const REASONS = ["Elfogyott", "Záróra", "Nem tudjuk teljesíteni"];
@@ -32,7 +33,6 @@ export function BarBoard() {
   const data = backend.store.data;
   const venue = data.venues.find((v) => v.id === DEMO_VENUE.id)!;
   const orders = data.orders.filter((o) => o.venueId === venue.id).sort((a, b) => a.createdAt - b.createdAt);
-  const col = (s: Order["status"]) => orders.filter((o) => o.status === s);
   const problems = orders.filter((o) => o.status === "attention" || o.status === "refund_failed" || o.status === "refund_pending");
 
   const today = orders.filter((o) => o.createdAt >= startOfDay() && o.payment?.barionStatus === "Succeeded");
@@ -48,74 +48,109 @@ export function BarBoard() {
     return () => clearInterval(t);
   }, []);
   const daily = basicDailyStats(orders, Date.now());
+  const nowDay = businessDay(Date.now());
   const closedToday = orders
-    .filter((o) => o.createdAt >= startOfDay() && fulfillmentOf(o)?.endedAt !== undefined)
+    .filter((o) => {
+      const f = fulfillmentOf(o);
+      return f?.endedAt !== undefined && businessDay(f.endedAt) === nowDay;
+    })
     .sort((a, b) => (fulfillmentOf(b)!.endedAt ?? 0) - (fulfillmentOf(a)!.endedAt ?? 0));
+  const todo = orders
+    .filter((o) => o.status === "paid" || o.status === "accepted" || o.status === "ready")
+    .sort((a, b) => (fulfillmentOf(a)?.startedAt ?? a.createdAt) - (fulfillmentOf(b)?.startedAt ?? b.createdAt));
+
+  const [lastDone, setLastDone] = useState<Order | null>(null);
+  async function complete(o: Order) {
+    const r = await staffAct(backend.deps, STAFF, o.id, { kind: "complete" });
+    if (r.ok) setLastDone(r.order);
+    else setMsg(`Nem sikerült: ${r.message ?? r.error}`);
+  }
+  async function reopen(o: Order) {
+    const r = await staffAct(backend.deps, STAFF, o.id, { kind: "reopen" });
+    setLastDone(null);
+    setMsg(r.ok ? null : r.error === "undo_window" ? "Csak az aznapi (hajnali 6-ig tartó pultos napon) lezárást lehet visszavonni." : `Nem sikerült: ${r.message ?? r.error}`);
+  }
+  useEffect(() => {
+    if (!lastDone) return;
+    const t = setTimeout(() => setLastDone(null), 8000);
+    return () => clearTimeout(t);
+  }, [lastDone]);
 
   async function act(o: Order, a: StaffAction) {
     const r = await staffAct(backend.deps, STAFF, o.id, a);
     setMsg(r.ok ? null : `Nem sikerült: ${r.message ?? r.error}`);
   }
 
-  const Card = ({ o }: { o: Order }) => (
-    <div className={`ocard led-left ${o.status === "paid" ? "new" : ""} ${o.status === "attention" || o.status === "refund_failed" ? "warn" : ""}`}>
-      <div className="row spread">
-        <span className="code">#{o.pickupCode}</span>
-        <span className="badge">{o.tableLabel}</span>
-      </div>
-      <OrderTiming order={o} />
-      <div className="muted small">
-        {time(o.createdAt)} · {formatHuf(o.totalHuf)} ·{o.promo && <span className="badge ok">kód: {o.promo.code} −{formatHuf(o.discountHuf)}</span>} <span className={o.status === "attention" ? "badge warn" : "badge ok"}>{STAFF_STATUS_TEXT[o.status] ?? o.status}</span>
-      </div>
-      <ul>
-        {o.lines.map((l) => {
-          const refundedLine = o.refunds.some((r) => r.lineItemIds.includes(l.itemId));
-          return (
-            <li key={l.itemId + (l.note ?? "")} style={refundedLine ? { textDecoration: "line-through", opacity: 0.6 } : undefined}>
-              <b>{l.qty} ×</b> {l.name} {l.volume && <span className="muted small">({l.volume})</span>}
-              {l.note && <div className="note">„{l.note}”</div>}
-            </li>
-          );
-        })}
-      </ul>
-      {o.refunds.length > 0 && (
-        <div className="small muted">
-          {o.refunds.map((r, i) => (
-            <div key={i}>
-              ↩ {formatHuf(r.amountHuf)} – {r.reason} {r.completedAt ? "✓" : r.error ? `(hiba: ${r.error})` : "…"}
+  const Card = ({ o }: { o: Order }) => {
+    const problem = o.status === "attention" || o.status === "refund_failed" || o.status === "refund_pending";
+    const canComplete = o.status === "paid" || o.status === "accepted" || o.status === "ready";
+    return (
+      <div className={`ocard led-left ${o.status === "paid" ? "new" : ""} ${problem ? "warn" : ""} ${canComplete ? "with-done" : ""}`}>
+        <div className="ocard-main">
+          <div className="row spread">
+            <span className="code">#{o.pickupCode}</span>
+            <span className="badge">{o.tableLabel}</span>
+          </div>
+          <OrderTiming order={o} />
+          <div className="muted small">
+            {time(o.createdAt)} · {formatHuf(o.totalHuf)}
+            {o.promo && (
+              <>
+                {" "}
+                · <span className="badge ok">kód: {o.promo.code} −{formatHuf(o.discountHuf)}</span>
+              </>
+            )}
+            {problem && (
+              <>
+                {" "}
+                · <span className="badge warn">{STAFF_STATUS_TEXT[o.status] ?? o.status}</span>
+              </>
+            )}
+          </div>
+          <ul>
+            {o.lines.map((l) => {
+              const refundedLine = o.refunds.some((r) => r.lineItemIds.includes(l.itemId));
+              return (
+                <li key={l.itemId + (l.note ?? "")} style={refundedLine ? { textDecoration: "line-through", opacity: 0.6 } : undefined}>
+                  <b>{l.qty} ×</b> {l.name} {l.volume && <span className="muted small">({l.volume})</span>}
+                  {l.note && <div className="note">„{l.note}”</div>}
+                </li>
+              );
+            })}
+          </ul>
+          {o.refunds.length > 0 && (
+            <div className="small muted">
+              {o.refunds.map((r, i) => (
+                <div key={i}>
+                  ↩ {formatHuf(r.amountHuf)} – {r.reason} {r.completedAt ? "✓" : r.error ? `(hiba: ${r.error})` : "…"}
+                </div>
+              ))}
             </div>
-          ))}
+          )}
+          <div className="acts">
+            {(canComplete || o.status === "attention") && (
+              <button className="btn ghost small soldout-btn" onClick={() => setRejecting(o)}>
+                Elfogyott…
+              </button>
+            )}
+            {o.status === "refund_failed" && (
+              <button className="btn" onClick={() => retryRefund(backend.deps, STAFF, o.id)}>
+                Visszatérítés újra
+              </button>
+            )}
+          </div>
         </div>
-      )}
-      <div className="acts">
-        {o.status === "paid" && (
-          <button className="btn primary" onClick={() => act(o, { kind: "accept" })}>
-            Elfogad
-          </button>
-        )}
-        {o.status === "accepted" && (
-          <button className="btn primary" onClick={() => act(o, { kind: "ready" })}>
+        {canComplete && (
+          <button className="done-btn" onClick={() => complete(o)} aria-label={`#${o.pickupCode} kész`}>
+            <span className="done-check" aria-hidden>
+              ✓
+            </span>
             Kész
           </button>
         )}
-        {o.status === "ready" && (
-          <button className="btn primary" onClick={() => act(o, { kind: "served" })}>
-            Kihozva
-          </button>
-        )}
-        {(o.status === "paid" || o.status === "accepted" || o.status === "ready" || o.status === "attention") && (
-          <button className="btn danger" onClick={() => setRejecting(o)}>
-            Elutasít…
-          </button>
-        )}
-        {o.status === "refund_failed" && (
-          <button className="btn" onClick={() => retryRefund(backend.deps, STAFF, o.id)}>
-            Visszatérítés újra
-          </button>
-        )}
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <>
@@ -145,7 +180,30 @@ export function BarBoard() {
             QR-kódok
           </a>
         </div>
-        <div className="stats">
+        {msg && <div className="error">{msg}</div>}
+        {problems.length > 0 && (
+          <div className="card led-left warn" style={{ marginBottom: 12 }}>
+            <b>Figyelmet igényel</b>
+            <p className="muted small" style={{ margin: "4px 0 8px" }}>
+              Eltérő fizetési adat vagy elakadt visszatérítés. Ezeket nem kell kihozni, amíg rendben nincsenek.
+            </p>
+            {problems.map((o) => (
+              <Card key={o.id} o={o} />
+            ))}
+          </div>
+        )}
+        <section className="todo" aria-label="Teendő rendelések">
+          <h3>
+            Teendő <span className="n">{todo.length}</span>
+            <span className="muted small"> · a legrégebben váró van felül</span>
+          </h3>
+          {todo.map((o) => (
+            <Card key={o.id} o={o} />
+          ))}
+          {todo.length === 0 && <div className="muted small empty-todo">Nincs teendő rendelés.</div>}
+        </section>
+
+        <div className="stats today-stats">
           <div className="stat">
             <span className="muted small">Mai fizetett rendelés</span>
             <b>{today.length}</b>
@@ -179,49 +237,26 @@ export function BarBoard() {
             <b className="num">{daily.oldestWaitingMs !== undefined ? formatDuration(daily.oldestWaitingMs) : "–"}</b>
           </div>
         </div>
-        {msg && <div className="error">{msg}</div>}
-        {problems.length > 0 && (
-          <div className="card led-left warn" style={{ marginBottom: 12 }}>
-            <b>Figyelmet igényel</b>
-            <p className="muted small" style={{ margin: "4px 0 8px" }}>
-              Eltérő fizetési adat vagy elakadt visszatérítés. Ezeket nem kell kihozni, amíg rendben nincsenek.
-            </p>
-            {problems.map((o) => (
-              <Card key={o.id} o={o} />
-            ))}
-          </div>
-        )}
-        <div className="board">
-          {(
-            [
-              ["paid", "Új"],
-              ["accepted", "Készül"],
-              ["ready", "Kész – vinni"],
-            ] as const
-          ).map(([s, label]) => (
-            <section className="col" key={s} aria-label={label}>
-              <h3>
-                {label} <span className="n">{col(s).length}</span>
-              </h3>
-              {col(s).map((o) => (
-                <Card key={o.id} o={o} />
-              ))}
-              {col(s).length === 0 && <div className="muted small">Nincs rendelés.</div>}
-            </section>
-          ))}
-        </div>
-
         <details className="card closed-list" style={{ marginTop: 16 }} open={closedToday.length > 0 && closedToday.length <= 5}>
           <summary>
             <b>Ma lezárt rendelések</b> <span className="n">{closedToday.length}</span>
           </summary>
           {closedToday.length === 0 && <p className="muted small">Ma még nincs „Kész”-re vett rendelés.</p>}
+          <p className="muted small">A „Kész” a pultos napon (hajnali 6-ig) bármikor visszavonható.</p>
           <ul className="closed">
             {closedToday.map((o) => (
               <li key={o.id}>
                 <span className="code">#{o.pickupCode}</span>
-                <span className="muted small">{o.tableLabel} · {time(fulfillmentOf(o)!.startedAt)}</span>
+                <span className="muted small">
+                  {o.tableLabel} · {time(fulfillmentOf(o)!.startedAt)}
+                  {fulfillmentOf(o)?.outcome === "rejected" && " · elutasítva"}
+                </span>
                 <OrderTiming order={o} />
+                {!reopenBlock(o, Date.now()) && (
+                  <button className="btn ghost small undo-btn" onClick={() => reopen(o)}>
+                    ↶ Visszavonás
+                  </button>
+                )}
               </li>
             ))}
           </ul>
@@ -255,6 +290,16 @@ export function BarBoard() {
           </button>
         </details>
       </main>
+      {lastDone && (
+        <div className="snackbar" role="status">
+          <span>
+            #{lastDone.pickupCode} kész · {lastDone.fulfillment?.durationMs !== undefined ? formatDuration(lastDone.fulfillment.durationMs) : ""}
+          </span>
+          <button className="btn ghost small" onClick={() => reopen(lastDone)}>
+            Visszavonás
+          </button>
+        </div>
+      )}
       {rejecting && <RejectDialog order={rejecting} onClose={() => setRejecting(null)} onDone={(a) => act(rejecting, a).then(() => setRejecting(null))} />}
     </>
   );

@@ -28,6 +28,10 @@ export const localHourWeekday = (ms: number, tz = STATS_TZ) => {
   return { hour: p.hour, weekday: p.weekday };
 };
 
+/** Pultos nap: hajnali 6-ig az előző naphoz tartozik (a „Ma lezárt” lista és a visszavonás határa). */
+export const BUSINESS_DAY_START_HOUR = 6;
+export const businessDay = (ms: number, tz = STATS_TZ) => localDay(ms - BUSINESS_DAY_START_HOUR * 3_600_000, tz);
+
 /** A helyi nap kezdete (ms) – a mai statisztika határa. */
 export function startOfLocalDay(now: number, tz = STATS_TZ): number {
   const day = localDay(now, tz);

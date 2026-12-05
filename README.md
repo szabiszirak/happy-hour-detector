@@ -44,7 +44,7 @@ Területek: **Budapest, Fővám tér – Kálvin tér – Corvin negyed – Bor�
 | `#/scan` | QR-rendelés kezdőlap (demó asztalok, pult, kínálat) – Vissza → térkép |
 | `#/t/<asztal-token>` | vendég-étlap, kosár, Barion (a demóban szimulátor) |
 | `#/rendeles?order=…` | rendelés állapota + „Milyen volt?” vélemény |
-| `#/pult`, `#/pult/kinalat`, `#/pult/visszajelzesek`, `#/pult/statisztika`, `#/qr` | pult (átfutási idő ⏱ + ⓘ), kínálat-szerkesztő, vendég-visszajelzések, statisztika (alap: ma; haladó: előfizetéssel), QR-nyomtatás |
+| `#/pult`, `#/pult/kinalat`, `#/pult/visszajelzesek`, `#/pult/statisztika`, `#/qr` | pult (egygombos „Kész”, aznapi visszavonás, átfutási idő ⏱ + ⓘ), kínálat-szerkesztő, vendég-visszajelzések, statisztika (alap: ma; haladó: előfizetéssel), QR-nyomtatás |
 
 - **Kód:** `src/domain/order/` (üzleti logika + tesztek), `src/data/order/` (demó-tároló), `src/components/order/` (felület), `functions/` (Cloud Functions: Barion, rendelés, kínálat, vélemények). A rendelés stílusai `.sas` alá vannak zárva (`postcss.config.js`), így nem ütköznek a térkép stílusaival.
 - **Vásárlói vélemények:** csak kifizetett és kihozott rendelés után, rendelésenként egy (7 napig írható, 24 óráig szerkeszthető); csillag, saját szavas hangulatcímkék (nyilvánosan csak ha ≥ 2 rendelés használja), nyilvános vélemény, és csak a személyzetnek szóló javaslat. A kocsmáros nem törölhet / rejthet el / írhat véleményt. A térképes adatlapon a `hhdPlaceId`-vel bekötött helyeknél jelenik meg; a kitalált „Demó Kocsma” csak a Kocsmák lista tetején, „DEMÓ · kitalált hely” jelöléssel.

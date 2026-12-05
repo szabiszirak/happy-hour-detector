@@ -1,7 +1,7 @@
 // A rendelés-folyamat szerveroldali logikája, portokon keresztül (adatbázis, Barion, kriptó, óra).
 // Élesben Cloud Functions hívja (functions/), a demóban a böngészőbeli szimulátor – ugyanaz a kód fut.
 // Alapelv: a kliens sosem igazolhat fizetést és sosem adhat árat; minden pénzügyi lépés itt történik.
-import { advancedStats, basicDailyStats, hasProStats, ordersCsv, startOfLocalDay, type AdvancedStats, type BasicDailyStats } from "./stats";
+import { advancedStats, basicDailyStats, businessDay, hasProStats, ordersCsv, startOfLocalDay, type AdvancedStats, type BasicDailyStats } from "./stats";
 import {
   buildPaymentStart,
   buildRefund,
@@ -342,9 +342,26 @@ export async function getGuestOrder(d: Deps, orderId: string, guestKey: string):
   };
 }
 
-export type StaffAction = { kind: "accept" } | { kind: "ready" } | { kind: "served" } | { kind: "reject"; reason: string; itemIds?: string[] };
+export type StaffAction =
+  | { kind: "accept" }
+  | { kind: "ready" }
+  | { kind: "served" }
+  /** Egykattintásos „Kész”: kész + kiszolgálva, az átfutási idő ekkor rögzül. */
+  | { kind: "complete" }
+  /** A „Kész” visszavonása – ugyanazon a pultos napon bármikor. */
+  | { kind: "reopen" }
+  | { kind: "reject"; reason: string; itemIds?: string[] };
 
-export type StaffResult = { ok: true; order: Order } | { ok: false; error: "not_found" | "forbidden" | "bad_transition" | "bad_reason"; message?: string };
+export type StaffResult =
+  | { ok: true; order: Order }
+  | { ok: false; error: "not_found" | "forbidden" | "bad_transition" | "bad_reason" | "undo_window"; message?: string };
+
+/** A „Kész” visszavonható-e: csak kiszolgált, „Kész”-szel lezárt rendelés, ugyanazon a pultos napon. */
+export function reopenBlock(order: Order, now: number): "not_completed" | "other_day" | null {
+  const f = order.fulfillment;
+  if (order.status !== "served" || f?.outcome !== "completed" || f.endedAt === undefined) return "not_completed";
+  return businessDay(f.endedAt) === businessDay(now) ? null : "other_day";
+}
 
 /** 4) Pult: elfogad / kész / kihozva / elutasít (teljes vagy részleges → automatikus visszatérítés). */
 export async function staffAct(d: Deps, user: StaffUser, orderId: string, action: StaffAction): Promise<StaffResult> {
@@ -352,6 +369,20 @@ export async function staffAct(d: Deps, user: StaffUser, orderId: string, action
   if (!order) return { ok: false, error: "not_found" };
   if (!user.venueIds.includes(order.venueId)) return { ok: false, error: "forbidden" };
   try {
+    if (action.kind === "complete") {
+      const o = await d.store.mutateOrder(orderId, (x) => {
+        const now = d.now();
+        const ready = x.status === "ready" ? x : transition(x, "ready", "staff", now);
+        return transition(ready, "served", "staff", now);
+      });
+      return { ok: true, order: o ?? order };
+    }
+    if (action.kind === "reopen") {
+      const block = reopenBlock(order, d.now());
+      if (block) return { ok: false, error: block === "other_day" ? "undo_window" : "bad_transition" };
+      const o = await d.store.mutateOrder(orderId, (x) => (reopenBlock(x, d.now()) ? null : transition(x, "paid", "staff", d.now(), "A pult visszavonta a „Kész”-t")));
+      return o ? { ok: true, order: o } : { ok: false, error: "bad_transition" };
+    }
     if (action.kind !== "reject") {
       const to = action.kind === "accept" ? "accepted" : action.kind === "ready" ? "ready" : "served";
       const o = await d.store.mutateOrder(orderId, (x) => transition(x, to, "staff", d.now()));

@@ -19,6 +19,8 @@ export const TRANSITIONS: Record<OrderStatus, Rule[]> = {
   ],
   paid: [
     { to: "accepted", by: ["staff"] },
+    // egykattintásos „Kész” (2026-12-05): elfogadás nélkül is
+    { to: "ready", by: ["staff"] },
     { to: "rejected", by: ["staff", "system"] },
   ],
   accepted: [
@@ -26,7 +28,8 @@ export const TRANSITIONS: Record<OrderStatus, Rule[]> = {
     { to: "rejected", by: ["staff"] },
   ],
   ready: [{ to: "served", by: ["staff"] }],
-  served: [],
+  // „Visszavonás” a pultnál – ugyanazon a pultos napon (a szabályt a service ellenőrzi: reopenBlock)
+  served: [{ to: "paid", by: ["staff"] }],
   // ha lemondott / lejárt rendelésre mégis sikeres fizetés érkezik: kézi ellenőrzés (és visszatérítés)
   payment_failed: [{ to: "attention", by: ["server"] }],
   expired: [{ to: "attention", by: ["server"] }],
@@ -45,6 +48,7 @@ export const TRANSITIONS: Record<OrderStatus, Rule[]> = {
   ],
 };
 
+/** A „served” a pultos napon belül még visszavonható (staffAct „reopen”), utána végleges. */
 export const FINAL_STATUSES: readonly OrderStatus[] = ["served", "payment_failed", "expired", "refunded"];
 /** A pult-nézetben „élő” (teendős) rendelések. Fizetetlen rendelés SOHA nem jelenik meg a pultnál. */
 export const BAR_ACTIVE_STATUSES: readonly OrderStatus[] = ["paid", "accepted", "ready"];
