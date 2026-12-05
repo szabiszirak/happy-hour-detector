@@ -6995,8 +6995,8 @@
       "phone": "06 70 908 8742",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "kozepso-ferencvaros"
+      "area": "kozepso-ferencvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -7942,8 +7942,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "kozepso-ferencvaros"
+      "area": "kozepso-ferencvaros",
+      "checkNeeded": false
     }
   },
   {
