@@ -70,21 +70,21 @@ describe("bővítés a Blaha Lujza térig (2026-12-05)", () => {
   it("a Károly körút belső oldala (1075) bent van", () => {
     expect(at("1075 Budapest, Károly körút 1", 47.494658, 19.060349)).toBe("belso-erzsebetvaros");
   });
-  it("a József körút íve: a belső oldal bent, a külső kint (irányítószám nélkül is)", () => {
+  it("a József körút íve: a belső oldal a Palotanegyed, a külső nem (irányítószám nélkül is)", () => {
     expect(at("", 47.488595, 19.070262)).toBe("palotanegyed"); // ~12 m a középvonaltól befelé
-    expect(at("", 47.488456, 19.070693)).toBeNull(); // ~8 m kifelé
+    expect(at("", 47.488456, 19.070693)).toBe("kozepso-jozsefvaros"); // ~8 m kifelé: 2026-12-05 óta a Középső-Józsefváros
   });
-  it("a József körút külső oldala 1085-ös címmel sem kerül be (kis tűrés)", () => {
-    expect(at("1085 Budapest, József körút 14", 47.495182, 19.071152)).toBeNull(); // ~12 m a középvonalon túl
+  it("a József körút külső oldala 1085-ös címmel sem kerül a Palotanegyedbe (kis tűrés)", () => {
+    expect(at("1085 Budapest, József körút 14", 47.495182, 19.071152)).toBe("kozepso-jozsefvaros"); // ~12 m a középvonalon túl: nem a Palotanegyed
     expect(at("1085 Budapest, József körút 47", 47.4936, 19.0706)).toBe("palotanegyed"); // belső oldal
   });
-  it("az Üllői út Corvin-negyed felőli része (1082) nem kerül be", () => {
-    expect(at("1082 Budapest, Üllői út 42", 47.4862, 19.0705)).toBeNull();
+  it("az Üllői út Corvin-negyed felőli része (1082) nem a Palotanegyed", () => {
+    expect(at("1082 Budapest, Üllői út 42", 47.4862, 19.0705)).toBe("kozepso-jozsefvaros");
   });
   it("a Király utca túloldala (VI., 1061) és a József körút külső oldala (1081) kimarad", () => {
     expect(at("1061 Budapest, Király utca 3", 47.4993, 19.0578)).toBeNull();
     expect(at("", 47.499167, 19.05807)).toBeNull(); // a Király utca túloldala, ~8 m
-    expect(at("1081 Budapest, II. János Pál pápa tér 2", 47.4940, 19.0740)).toBeNull();
+    expect(at("1081 Budapest, Bérkocsis utca 2", 47.4940, 19.0740)).not.toBe("palotanegyed");
   });
   it("irányítószám nélkül csak a pontos határon belül", () => {
     expect(at("", 47.4970, 19.0633)).toBe("belso-erzsebetvaros");
@@ -102,5 +102,34 @@ describe("bővítés a Blaha Lujza térig (2026-12-05)", () => {
     const m1 = areas.find((a) => a.id === "belvaros-del").corners.filter((c) => c.name.startsWith("Múzeum körút"));
     const m2 = areas.find((a) => a.id === "palotanegyed").corners.filter((c) => c.name.startsWith("Múzeum körút"));
     expect(m1.map((c) => c.name)).toEqual([...m2.map((c) => c.name)].reverse());
+  });
+});
+
+describe("bővítés a Nagyvárad térig (2026-12-05)", () => {
+  const saved = JSON.parse(readFileSync(new URL("../data/areas.json", import.meta.url), "utf8"));
+  const areas = buildAreas(Object.fromEntries(saved.flatMap((a) => a.corners).map((c) => [c.name, c])));
+  const at = (address, lat, lng) => areaOf({ address, location: { lat, lng } }, areas);
+  it("Középső-Ferencváros: Tompa utca, Tűzoltó utca (1094)", () => {
+    expect(at("1094 Budapest, Tompa utca 8", 47.48362, 19.07142)).toBe("kozepso-ferencvaros");
+  });
+  it("Középső-Józsefváros: Práter utca (1083), Rákóczi tér (1084)", () => {
+    expect(at("1083 Budapest, Práter utca 3", 47.48675, 19.07275)).toBe("kozepso-jozsefvaros");
+    expect(at("1084 Budapest, Rákóczi tér 11", 47.4912, 19.0752)).toBe("kozepso-jozsefvaros");
+  });
+  it("a régi Belső-Ferencváros a Ferenc körút túloldalán marad", () => {
+    expect(at("1092 Budapest, Ferenc körút 24", 47.483419, 19.068749)).toBe("ferencvaros");
+  });
+  it("az Üllői út két oldala: IX. (páratlan) és VIII. (páros) – a saját irányítószám szerint", () => {
+    expect(at("1082 Budapest, Üllői út 46", 47.4860, 19.0712)).toBe("kozepso-jozsefvaros");
+    expect(at("1094 Budapest, Üllői út 61", 47.4838, 19.0745)).toBe("kozepso-ferencvaros");
+    expect(at("1094 Budapest, Üllői út 61", 47.4845, 19.0745)).toBeNull(); // IX-es cím, de a pont az út VIII. oldalán
+  });
+  it("a Haller utcán, az Orczy úton és a Népszínház utcán túl kimarad", () => {
+    expect(at("1096 Budapest, Thaly Kálmán utca 40", 47.4745, 19.0830)).toBeNull(); // a Haller utcán túl
+    expect(at("1089 Budapest, Orczy út 30", 47.4850, 19.0960)).toBeNull(); // az Orczy úton túl (Orczy-kert)
+    expect(at("1081 Budapest, Népszínház utca 20", 47.4955, 19.0790)).toBeNull(); // a Népszínház utca északi oldala
+  });
+  it("a Nagykörút belső oldala továbbra is a Palotanegyed", () => {
+    expect(at("1085 Budapest, József körút 47", 47.4936, 19.0706)).toBe("palotanegyed");
   });
 });

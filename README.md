@@ -4,7 +4,8 @@ Térképes webapp, amely megmutatja, hol van most happy hour, és hol a legolcs�
 Területek: **Budapest, Fővám tér – Kálvin tér – Corvin negyed – Boráros tér négyszöge** (Belső-Ferencváros),
 2026-11-28 óta **Astoria – Kálvin tér – Fővám tér – Március 15. tér** (Belváros-dél), 2026-12-05 óta a Blaha Lujza térig:
 **Astoria – Blaha – Corvin – Kálvin** (Palotanegyed) és **Deák – Király utca / Erzsébet körút – Blaha – Astoria**
-(Belső-Erzsébetváros). A területek definíciója: `scripts/areas.mjs` → `data/areas.json`; a körutak mentén a határ az
+(Belső-Erzsébetváros), majd a Nagyvárad térig: **Corvin – Nagyvárad tér – Haller utca – Boráros** (Középső-Ferencváros)
+és **Népszínház utca – Orczy tér – Nagyvárad tér – Corvin** (Középső-Józsefváros). A területek definíciója: `scripts/areas.mjs` → `data/areas.json`; a körutak mentén a határ az
 utca középvonalát követi (töréspontok a térkép utcavonalaiból), a hely besorolásánál az irányítószámot is nézzük.
 
 Ötlettár és döntések: Google Docs – *Happy Hour Detector – Ötlettár*; a repóban: [docs/otlettar.md](docs/otlettar.md) (marketing és merch).

@@ -403,7 +403,7 @@ function Main({
             <span className="logo">🍺</span>
             <div>
               <strong>Happy Hour Detector</strong>
-              <span className="muted small">Deák – Blaha – Corvin – Boráros – Fővám</span>
+              <span className="muted small">Deák – Blaha – Nagyvárad tér – Boráros – Fővám</span>
             </div>
           </div>
           {repo.mode === "demo" && <span className="demo-badge">DEMÓ</span>}

@@ -20,19 +20,19 @@ describe("geo", () => {
     expect(isInsidePolygon({ lat: 47.527, lng: 19.047 }, MVP_POLYGON)).toBe(false);
     expect(isInsideArea({ lat: 47.527, lng: 19.047 })).toBe(false);
   });
-  it("négy terület: Belső-Ferencváros, Belváros-dél, és a Blaha Lujza térig: Palotanegyed, Belső-Erzsébetváros", () => {
-    expect(AREAS.map((a) => a.id)).toEqual(["ferencvaros", "belvaros-del", "palotanegyed", "belso-erzsebetvaros"]);
+  it("hat terület: Belső-Ferencváros, Belváros-dél, Palotanegyed, Belső-Erzsébetváros, és a Nagyvárad térig: Középső-Ferencváros, Középső-Józsefváros", () => {
+    expect(AREAS.map((a) => a.id)).toEqual(["ferencvaros", "belvaros-del", "palotanegyed", "belso-erzsebetvaros", "kozepso-ferencvaros", "kozepso-jozsefvaros"]);
     expect(AREAS[1].corners.map((c) => c.name)).toEqual(["Március 15. tér", "Astoria", "Kálvin tér", "Fővám tér"]);
     // a közös sarkok egyszer szerepelnek
     expect(AREA_CORNERS.map((c) => c.name).sort()).toEqual(
-      ["Astoria", "Boráros tér", "Corvin negyed", "Fővám tér", "Kálvin tér", "Március 15. tér", "Blaha Lujza tér", "Deák Ferenc tér", "Király utca / Erzsébet körút"].sort(),
+      ["Astoria", "Boráros tér", "Corvin negyed", "Fővám tér", "Kálvin tér", "Március 15. tér", "Blaha Lujza tér", "Deák Ferenc tér", "Király utca / Erzsébet körút", "Nagyvárad tér", "Haller utca / Soroksári út", "Orczy tér"].sort(),
     );
   });
   it("bővítés (2026-12-05): Palotanegyed és Belső-Erzsébetváros a Blaha Lujza térig", () => {
     expect(areaAt({ lat: 47.4925, lng: 19.0640 })?.id).toBe("palotanegyed"); // Múzeum körút keleti oldala (VIII. ker.)
     expect(areaAt({ lat: 47.4970, lng: 19.0633 })?.id).toBe("belso-erzsebetvaros"); // Kazinczy utca
     expect(isInsideArea({ lat: 47.5, lng: 19.07 })).toBe(false); // az Erzsébet körúton túl (~60 m)
-    expect(isInsideArea({ lat: 47.4940, lng: 19.0740 })).toBe(false); // a József körút külső oldala
+    expect(areaAt({ lat: 47.4940, lng: 19.0740 })?.id).toBe("kozepso-jozsefvaros"); // a József körút külső oldala (2026-12-05 óta a Középső-Józsefváros)
     expect(isInsideArea({ lat: 47.4995, lng: 19.0575 })).toBe(false); // a Király utcától északra (VI. ker., ~40 m)
   });
   it("melyik terület: Ferenciek tere / Egyetem tér → Belváros-dél; Ráday utca → Ferencváros", () => {

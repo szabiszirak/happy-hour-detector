@@ -8,7 +8,8 @@ export const CORNERS = {
   "Kálvin tér": { lat: 47.489432, lng: 19.061488, query: `nwr["name"="Kálvin tér"]["highway"]`, match: (t) => t.name === "Kálvin tér" && t.highway },
   // Corvin negyed: az Üllői út és a József / Ferenc körút kereszteződése (2026-12-05 óta rögzített, a térkép utcavonalaiból)
   "Corvin negyed": { lat: 47.485796, lng: 19.0698, pinned: true },
-  "Boráros tér": { lat: 47.480488, lng: 19.067308, query: `nwr["name"="Boráros tér"]["highway"]`, match: (t) => t.name === "Boráros tér" && t.highway },
+  // Boráros tér: 2026-12-05 óta rögzített (a Ferenc körút és a Soroksári út közös határpontja)
+  "Boráros tér": { lat: 47.480488, lng: 19.067308, pinned: true },
   // Astoria: a Rákóczi út / Kossuth Lajos utca és a Károly / Múzeum körút kereszteződése (2026-12-05 óta rögzített,
   // a térkép utcavonalaiból számolva – korábban az M2 megálló közepe, ami ~140 m-rel keletebbre esett)
   Astoria: { lat: 47.494381, lng: 19.059952, pinned: true },
@@ -19,6 +20,13 @@ export const CORNERS = {
   "Blaha Lujza tér": { lat: 47.497175, lng: 19.070623, pinned: true }, // Rákóczi út × Erzsébet / József körút
   "Deák Ferenc tér": { lat: 47.4976, lng: 19.0552, pinned: true }, // a Károly körút vége, a Király utca eleje
   "Király utca / Erzsébet körút": { lat: 47.503328, lng: 19.065624, pinned: true },
+  // 2026-12-05 (bővítés a Nagyvárad térig): utcakereszteződések a térkép utcavonalaiból, rögzítve
+  "Nagyvárad tér": { lat: 47.479111, lng: 19.089319, pinned: true }, // Üllői út × Haller utca / Orczy út
+  "Haller utca / Soroksári út": { lat: 47.474756, lng: 19.070306, pinned: true },
+  "Orczy tér": { lat: 47.48916, lng: 19.0913, pinned: true }, // a Fiumei út vége, az Orczy út eleje
+  // felirat nélküli határpontok
+  "Népszínház utca / Fiumei út": { lat: 47.493155, lng: 19.087104, fixed: true },
+  "Népszínház utca / József körút": { lat: 47.496232, lng: 19.070903, fixed: true },
   // Rögzített segédpontok a Dunában (nem OSM-ből, nincs felirat): a Belgrád rakpart házsora is a területbe esik.
   // A folyón nincs hely, ezért a víz bevonása nem hoz be helyet; a budai part ~150–250 m-re nyugatabbra van.
   "Duna (Szabadság híd)": { lat: 47.486, lng: 19.0552, fixed: true },
@@ -32,8 +40,16 @@ export const CORNERS = {
  * így a szomszédos területek közös határa pontosan egybeesik.
  */
 export const ROUTES = {
+  "József körút": { from: "Blaha Lujza tér", to: "Népszínház utca / József körút", via: [{"lat": 47.496541, "lng": 19.070677}] },
+  "József körút (déli)": { from: "Népszínház utca / József körút", to: "Corvin negyed", via: [{"lat": 47.495785, "lng": 19.070842}, {"lat": 47.492889, "lng": 19.071125}, {"lat": 47.490384, "lng": 19.070775}, {"lat": 47.490213, "lng": 19.070584}, {"lat": 47.489489, "lng": 19.070656}, {"lat": 47.486629, "lng": 19.070204}, {"lat": 47.486272, "lng": 19.070134}] },
+  "Ferenc körút": { from: "Corvin negyed", to: "Boráros tér", via: [{"lat": 47.485323, "lng": 19.069806}, {"lat": 47.482202, "lng": 19.068539}, {"lat": 47.481193, "lng": 19.067971}] },
+  "Üllői út (külső)": { from: "Corvin negyed", to: "Nagyvárad tér", via: [{"lat": 47.485662, "lng": 19.070445}, {"lat": 47.482193, "lng": 19.080364}, {"lat": 47.482119, "lng": 19.080904}, {"lat": 47.482186, "lng": 19.081252}, {"lat": 47.482141, "lng": 19.082709}, {"lat": 47.481435, "lng": 19.082478}, {"lat": 47.47985, "lng": 19.086953}] },
+  "Haller utca": { from: "Nagyvárad tér", to: "Haller utca / Soroksári út", via: [{"lat": 47.477233, "lng": 19.084786}, {"lat": 47.476193, "lng": 19.077446}, {"lat": 47.476246, "lng": 19.077139}, {"lat": 47.476088, "lng": 19.076657}, {"lat": 47.475236, "lng": 19.070907}, {"lat": 47.475151, "lng": 19.070669}] },
+  "Soroksári út": { from: "Haller utca / Soroksári út", to: "Boráros tér", via: [{"lat": 47.475971, "lng": 19.069408}, {"lat": 47.478769, "lng": 19.068358}, {"lat": 47.478965, "lng": 19.068381}, {"lat": 47.479121, "lng": 19.068235}, {"lat": 47.479317, "lng": 19.06826}, {"lat": 47.479656, "lng": 19.068085}, {"lat": 47.480205, "lng": 19.067988}] },
+  "Orczy út": { from: "Nagyvárad tér", to: "Orczy tér", via: [{"lat": 47.479644, "lng": 19.090445}, {"lat": 47.480385, "lng": 19.092276}, {"lat": 47.480841, "lng": 19.093253}, {"lat": 47.481185, "lng": 19.093463}, {"lat": 47.488161, "lng": 19.09248}, {"lat": 47.488537, "lng": 19.092334}, {"lat": 47.488831, "lng": 19.091073}] },
+  "Fiumei út": { from: "Orczy tér", to: "Népszínház utca / Fiumei út", via: [{"lat": 47.489611, "lng": 19.091091}] },
+  "Népszínház utca": { from: "Népszínház utca / Fiumei út", to: "Népszínház utca / József körút", via: [{"lat": 47.493334, "lng": 19.085936}, {"lat": 47.493608, "lng": 19.082183}, {"lat": 47.495553, "lng": 19.0736}] },
   "Rákóczi út": { from: "Astoria", to: "Blaha Lujza tér", via: [{"lat": 47.494471, "lng": 19.060613}, {"lat": 47.495406, "lng": 19.064354}] },
-  "József körút": { from: "Blaha Lujza tér", to: "Corvin negyed", via: [{"lat": 47.492931, "lng": 19.071128}, {"lat": 47.490603, "lng": 19.070818}, {"lat": 47.490424, "lng": 19.070782}, {"lat": 47.490251, "lng": 19.070597}, {"lat": 47.489529, "lng": 19.070662}, {"lat": 47.486666, "lng": 19.070212}, {"lat": 47.486131, "lng": 19.070061}] },
   "Üllői út": { from: "Corvin negyed", to: "Kálvin tér", via: [{"lat": 47.48949, "lng": 19.062094}] },
   "Múzeum körút": { from: "Kálvin tér", to: "Astoria", via: [{"lat": 47.490112, "lng": 19.06175}, {"lat": 47.491364, "lng": 19.061522}] },
   "Király utca": { from: "Deák Ferenc tér", to: "Király utca / Erzsébet körút", via: [{"lat": 47.497822, "lng": 19.055789}, {"lat": 47.500056, "lng": 19.059956}, {"lat": 47.501887, "lng": 19.06255}] },
@@ -60,7 +76,7 @@ export const AREAS = [
     // 2026-12-05: bővítés a Blaha Lujza térig (Józsefváros, Palotanegyed)
     id: "palotanegyed",
     name: "Astoria – Blaha – Corvin – Kálvin",
-    corners: ["Astoria", "Blaha Lujza tér", "Corvin negyed", "Kálvin tér"],
+    corners: ["Astoria", "Blaha Lujza tér", "Népszínház utca / József körút", "Corvin negyed", "Kálvin tér"],
     postcodes: ["1085", "1088"], // Belső-Józsefváros (a József körút belső oldala)
     // A határ itt az utcák középvonalán fut (ROUTES), a belső házsor így a sokszögön belül van; a József körút
     // túloldalán is előfordul 1085-ös cím, ezért a tűrés kicsi.
@@ -74,6 +90,23 @@ export const AREAS = [
     postcodes: ["1072", "1073", "1074", "1075", "1077"], // Belső-Erzsébetváros
     // Az Erzsébet körút két oldalán részben ugyanazok az irányítószámok (1073, 1074, 1077), ezért itt
     // a határ-tűrés kicsi (a határ az utcák középvonalán fut): a körút túloldali házsora ne kerüljön be.
+    edgeToleranceM: 10,
+  },
+  {
+    // 2026-12-05: bővítés a Nagyvárad térig (Középső-Ferencváros, a Nagykörúton kívül)
+    id: "kozepso-ferencvaros",
+    name: "Corvin – Nagyvárad tér – Haller utca – Boráros",
+    corners: ["Corvin negyed", "Nagyvárad tér", "Haller utca / Soroksári út", "Boráros tér"],
+    postcodes: ["1094", "1095", "1096"],
+    edgeToleranceM: 10,
+  },
+  {
+    // 2026-12-05: bővítés a Nagyvárad térig (Középső-Józsefváros, a Nagykörúton kívül)
+    id: "kozepso-jozsefvaros",
+    name: "Blaha – Népszínház utca – Orczy tér – Nagyvárad tér – Corvin",
+    corners: ["Népszínház utca / József körút", "Népszínház utca / Fiumei út", "Orczy tér", "Nagyvárad tér", "Corvin negyed"],
+    // a József körút külső oldalán 1085-ös címek is vannak (pl. József körút 14, 22–24)
+    postcodes: ["1081", "1082", "1083", "1084", "1085", "1086"],
     edgeToleranceM: 10,
   },
 ];

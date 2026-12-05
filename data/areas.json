@@ -30,6 +30,24 @@
         "lng": 19.0698
       },
       {
+        "name": "Ferenc körút 1",
+        "lat": 47.485323,
+        "lng": 19.069806,
+        "hidden": true
+      },
+      {
+        "name": "Ferenc körút 2",
+        "lat": 47.482202,
+        "lng": 19.068539,
+        "hidden": true
+      },
+      {
+        "name": "Ferenc körút 3",
+        "lat": 47.481193,
+        "lng": 19.067971,
+        "hidden": true
+      },
+      {
         "name": "Boráros tér",
         "lat": 47.480488,
         "lng": 19.067308
@@ -123,44 +141,56 @@
       },
       {
         "name": "József körút 1",
-        "lat": 47.492931,
-        "lng": 19.071128,
+        "lat": 47.496541,
+        "lng": 19.070677,
         "hidden": true
       },
       {
-        "name": "József körút 2",
-        "lat": 47.490603,
-        "lng": 19.070818,
+        "name": "Népszínház utca / József körút",
+        "lat": 47.496232,
+        "lng": 19.070903,
         "hidden": true
       },
       {
-        "name": "József körút 3",
-        "lat": 47.490424,
-        "lng": 19.070782,
+        "name": "József körút (déli) 1",
+        "lat": 47.495785,
+        "lng": 19.070842,
         "hidden": true
       },
       {
-        "name": "József körút 4",
-        "lat": 47.490251,
-        "lng": 19.070597,
+        "name": "József körút (déli) 2",
+        "lat": 47.492889,
+        "lng": 19.071125,
         "hidden": true
       },
       {
-        "name": "József körút 5",
-        "lat": 47.489529,
-        "lng": 19.070662,
+        "name": "József körút (déli) 3",
+        "lat": 47.490384,
+        "lng": 19.070775,
         "hidden": true
       },
       {
-        "name": "József körút 6",
-        "lat": 47.486666,
-        "lng": 19.070212,
+        "name": "József körút (déli) 4",
+        "lat": 47.490213,
+        "lng": 19.070584,
         "hidden": true
       },
       {
-        "name": "József körút 7",
-        "lat": 47.486131,
-        "lng": 19.070061,
+        "name": "József körút (déli) 5",
+        "lat": 47.489489,
+        "lng": 19.070656,
+        "hidden": true
+      },
+      {
+        "name": "József körút (déli) 6",
+        "lat": 47.486629,
+        "lng": 19.070204,
+        "hidden": true
+      },
+      {
+        "name": "József körút (déli) 7",
+        "lat": 47.486272,
+        "lng": 19.070134,
         "hidden": true
       },
       {
@@ -289,6 +319,368 @@
         "name": "Károly körút 3",
         "lat": 47.497331,
         "lng": 19.055481,
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "id": "kozepso-ferencvaros",
+    "name": "Corvin – Nagyvárad tér – Haller utca – Boráros",
+    "postcodes": [
+      "1094",
+      "1095",
+      "1096"
+    ],
+    "edgeToleranceM": 10,
+    "corners": [
+      {
+        "name": "Corvin negyed",
+        "lat": 47.485796,
+        "lng": 19.0698
+      },
+      {
+        "name": "Üllői út (külső) 1",
+        "lat": 47.485662,
+        "lng": 19.070445,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (külső) 2",
+        "lat": 47.482193,
+        "lng": 19.080364,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (külső) 3",
+        "lat": 47.482119,
+        "lng": 19.080904,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (külső) 4",
+        "lat": 47.482186,
+        "lng": 19.081252,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (külső) 5",
+        "lat": 47.482141,
+        "lng": 19.082709,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (külső) 6",
+        "lat": 47.481435,
+        "lng": 19.082478,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (külső) 7",
+        "lat": 47.47985,
+        "lng": 19.086953,
+        "hidden": true
+      },
+      {
+        "name": "Nagyvárad tér",
+        "lat": 47.479111,
+        "lng": 19.089319
+      },
+      {
+        "name": "Haller utca 1",
+        "lat": 47.477233,
+        "lng": 19.084786,
+        "hidden": true
+      },
+      {
+        "name": "Haller utca 2",
+        "lat": 47.476193,
+        "lng": 19.077446,
+        "hidden": true
+      },
+      {
+        "name": "Haller utca 3",
+        "lat": 47.476246,
+        "lng": 19.077139,
+        "hidden": true
+      },
+      {
+        "name": "Haller utca 4",
+        "lat": 47.476088,
+        "lng": 19.076657,
+        "hidden": true
+      },
+      {
+        "name": "Haller utca 5",
+        "lat": 47.475236,
+        "lng": 19.070907,
+        "hidden": true
+      },
+      {
+        "name": "Haller utca 6",
+        "lat": 47.475151,
+        "lng": 19.070669,
+        "hidden": true
+      },
+      {
+        "name": "Haller utca / Soroksári út",
+        "lat": 47.474756,
+        "lng": 19.070306
+      },
+      {
+        "name": "Soroksári út 1",
+        "lat": 47.475971,
+        "lng": 19.069408,
+        "hidden": true
+      },
+      {
+        "name": "Soroksári út 2",
+        "lat": 47.478769,
+        "lng": 19.068358,
+        "hidden": true
+      },
+      {
+        "name": "Soroksári út 3",
+        "lat": 47.478965,
+        "lng": 19.068381,
+        "hidden": true
+      },
+      {
+        "name": "Soroksári út 4",
+        "lat": 47.479121,
+        "lng": 19.068235,
+        "hidden": true
+      },
+      {
+        "name": "Soroksári út 5",
+        "lat": 47.479317,
+        "lng": 19.06826,
+        "hidden": true
+      },
+      {
+        "name": "Soroksári út 6",
+        "lat": 47.479656,
+        "lng": 19.068085,
+        "hidden": true
+      },
+      {
+        "name": "Soroksári út 7",
+        "lat": 47.480205,
+        "lng": 19.067988,
+        "hidden": true
+      },
+      {
+        "name": "Boráros tér",
+        "lat": 47.480488,
+        "lng": 19.067308
+      },
+      {
+        "name": "Ferenc körút 3",
+        "lat": 47.481193,
+        "lng": 19.067971,
+        "hidden": true
+      },
+      {
+        "name": "Ferenc körút 2",
+        "lat": 47.482202,
+        "lng": 19.068539,
+        "hidden": true
+      },
+      {
+        "name": "Ferenc körút 1",
+        "lat": 47.485323,
+        "lng": 19.069806,
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "id": "kozepso-jozsefvaros",
+    "name": "Blaha – Népszínház utca – Orczy tér – Nagyvárad tér – Corvin",
+    "postcodes": [
+      "1081",
+      "1082",
+      "1083",
+      "1084",
+      "1085",
+      "1086"
+    ],
+    "edgeToleranceM": 10,
+    "corners": [
+      {
+        "name": "Népszínház utca / József körút",
+        "lat": 47.496232,
+        "lng": 19.070903,
+        "hidden": true
+      },
+      {
+        "name": "Népszínház utca 3",
+        "lat": 47.495553,
+        "lng": 19.0736,
+        "hidden": true
+      },
+      {
+        "name": "Népszínház utca 2",
+        "lat": 47.493608,
+        "lng": 19.082183,
+        "hidden": true
+      },
+      {
+        "name": "Népszínház utca 1",
+        "lat": 47.493334,
+        "lng": 19.085936,
+        "hidden": true
+      },
+      {
+        "name": "Népszínház utca / Fiumei út",
+        "lat": 47.493155,
+        "lng": 19.087104,
+        "hidden": true
+      },
+      {
+        "name": "Fiumei út 1",
+        "lat": 47.489611,
+        "lng": 19.091091,
+        "hidden": true
+      },
+      {
+        "name": "Orczy tér",
+        "lat": 47.48916,
+        "lng": 19.0913
+      },
+      {
+        "name": "Orczy út 7",
+        "lat": 47.488831,
+        "lng": 19.091073,
+        "hidden": true
+      },
+      {
+        "name": "Orczy út 6",
+        "lat": 47.488537,
+        "lng": 19.092334,
+        "hidden": true
+      },
+      {
+        "name": "Orczy út 5",
+        "lat": 47.488161,
+        "lng": 19.09248,
+        "hidden": true
+      },
+      {
+        "name": "Orczy út 4",
+        "lat": 47.481185,
+        "lng": 19.093463,
+        "hidden": true
+      },
+      {
+        "name": "Orczy út 3",
+        "lat": 47.480841,
+        "lng": 19.093253,
+        "hidden": true
+      },
+      {
+        "name": "Orczy út 2",
+        "lat": 47.480385,
+        "lng": 19.092276,
+        "hidden": true
+      },
+      {
+        "name": "Orczy út 1",
+        "lat": 47.479644,
+        "lng": 19.090445,
+        "hidden": true
+      },
+      {
+        "name": "Nagyvárad tér",
+        "lat": 47.479111,
+        "lng": 19.089319
+      },
+      {
+        "name": "Üllői út (külső) 7",
+        "lat": 47.47985,
+        "lng": 19.086953,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (külső) 6",
+        "lat": 47.481435,
+        "lng": 19.082478,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (külső) 5",
+        "lat": 47.482141,
+        "lng": 19.082709,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (külső) 4",
+        "lat": 47.482186,
+        "lng": 19.081252,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (külső) 3",
+        "lat": 47.482119,
+        "lng": 19.080904,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (külső) 2",
+        "lat": 47.482193,
+        "lng": 19.080364,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (külső) 1",
+        "lat": 47.485662,
+        "lng": 19.070445,
+        "hidden": true
+      },
+      {
+        "name": "Corvin negyed",
+        "lat": 47.485796,
+        "lng": 19.0698
+      },
+      {
+        "name": "József körút (déli) 7",
+        "lat": 47.486272,
+        "lng": 19.070134,
+        "hidden": true
+      },
+      {
+        "name": "József körút (déli) 6",
+        "lat": 47.486629,
+        "lng": 19.070204,
+        "hidden": true
+      },
+      {
+        "name": "József körút (déli) 5",
+        "lat": 47.489489,
+        "lng": 19.070656,
+        "hidden": true
+      },
+      {
+        "name": "József körút (déli) 4",
+        "lat": 47.490213,
+        "lng": 19.070584,
+        "hidden": true
+      },
+      {
+        "name": "József körút (déli) 3",
+        "lat": 47.490384,
+        "lng": 19.070775,
+        "hidden": true
+      },
+      {
+        "name": "József körút (déli) 2",
+        "lat": 47.492889,
+        "lng": 19.071125,
+        "hidden": true
+      },
+      {
+        "name": "József körút (déli) 1",
+        "lat": 47.495785,
+        "lng": 19.070842,
         "hidden": true
       }
     ]
