@@ -142,7 +142,7 @@ export function StatsPage() {
                 <li>gyorsaság részletesen: várakozás, készítés, kihozatal, P90, célidő-teljesülés, lassulás forgalomban</li>
                 <li>legjobban és legkevésbé fogyó tételek, akciók és kódok hatása, asztalonkénti forgalom</li>
                 <li>vendégvélemények alakulása és összefüggése a gyorsasággal</li>
-                <li>visszatérő vendégek aránya (álnevesítve)</li>
+                <li>visszatérő vendégek száma</li>
                 <li>CSV-export a könyveléshez</li>
               </ul>
               <p className="muted small">Az adatok előfizetés nélkül is megmaradnak – előfizetéskor visszamenőleg is látszanak.</p>
@@ -315,9 +315,7 @@ function Advanced({ adv, period, setPeriod, targetMin, setTargetMin, onCsv }: {
 
         <div className="card">
           <h3>Vendégek</h3>
-          <Row k="Visszatérő vendégek aránya (rendelések)" v={`${pct(adv.returning.rate)} · ${adv.returning.returningOrders}/${adv.returning.orders}`} />
-          <Row k="Különböző vendégek / ebből visszatérő" v={`${adv.returning.guests} / ${adv.returning.returningGuests}`} />
-          <p className="muted small">Álnevesítve: a vendég böngészőjének véletlen azonosítója a hellyel együtt lenyomatolva – név, e-mail nélkül.</p>
+          <Row k="Visszatérő vendégek" v={`${adv.returning.returningGuests} fő`} />
           <h4>Vélemények</h4>
           <Row k={`Célidőn belüli rendelések után`} v={adv.feedback.fast.count ? `★ ${adv.feedback.fast.avgStars} (${adv.feedback.fast.count})` : "–"} />
           <Row k={`Lassabb rendelések után`} v={adv.feedback.slow.count ? `★ ${adv.feedback.slow.avgStars} (${adv.feedback.slow.count})` : "–"} />
