@@ -6,7 +6,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { CORNERS, buildAreas } from "./areas.mjs";
 
 const OUT = process.argv[2] ?? "data";
-const BBOX = "(47.47,19.04,47.50,19.09)";
+const BBOX = "(47.47,19.04,47.51,19.09)";
+// Ha az OSM-találat ennél messzebb van az alap-koordinátától, valószínűleg rossz elem: az alap marad.
+const MAX_SHIFT_M = 200;
 // Egyetlen lekérdezés minden sarokra (kíméli az Overpass szervert).
 const query = `[out:json][timeout:60];
 (
@@ -52,6 +54,12 @@ for (const [name, c] of Object.entries(CORNERS).filter(([, c]) => !c.fixed)) {
   }
   const lat = +(pts.reduce((s, p) => s + p[0], 0) / pts.length).toFixed(6);
   const lng = +(pts.reduce((s, p) => s + p[1], 0) / pts.length).toFixed(6);
+  const shift = Math.hypot((lat - c.lat) * 111_320, (lng - c.lng) * 111_320 * Math.cos((lat * Math.PI) / 180));
+  if (shift > MAX_SHIFT_M) {
+    console.error(`${name}: az OSM-találat ${Math.round(shift)} m-re van az alap-koordinátától – az alap marad.`);
+    list.push({ name, lat: c.lat, lng: c.lng, elements: 0 });
+    continue;
+  }
   coords[name] = { lat, lng };
   list.push({ name, lat, lng, elements: pts.length });
   console.log(name, lat, lng, `(${pts.length} elem)`);

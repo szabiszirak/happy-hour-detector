@@ -71,5 +71,69 @@
         "hidden": true
       }
     ]
+  },
+  {
+    "id": "palotanegyed",
+    "name": "Astoria – Blaha – Corvin – Kálvin",
+    "postcodes": [
+      "1085",
+      "1088"
+    ],
+    "corners": [
+      {
+        "name": "Astoria",
+        "lat": 47.494761,
+        "lng": 19.061819
+      },
+      {
+        "name": "Blaha Lujza tér",
+        "lat": 47.49625,
+        "lng": 19.07025
+      },
+      {
+        "name": "Corvin negyed",
+        "lat": 47.485489,
+        "lng": 19.070983
+      },
+      {
+        "name": "Kálvin tér",
+        "lat": 47.489432,
+        "lng": 19.061488
+      }
+    ]
+  },
+  {
+    "id": "belso-erzsebetvaros",
+    "name": "Deák – Király utca – Blaha – Astoria",
+    "postcodes": [
+      "1072",
+      "1073",
+      "1074",
+      "1075",
+      "1077"
+    ],
+    "edgeToleranceM": 20,
+    "corners": [
+      {
+        "name": "Deák Ferenc tér",
+        "lat": 47.49765,
+        "lng": 19.05465
+      },
+      {
+        "name": "Király utca / Erzsébet körút",
+        "lat": 47.50295,
+        "lng": 19.0653
+      },
+      {
+        "name": "Blaha Lujza tér",
+        "lat": 47.49625,
+        "lng": 19.07025
+      },
+      {
+        "name": "Astoria",
+        "lat": 47.494761,
+        "lng": 19.061819
+      }
+    ]
   }
 ]

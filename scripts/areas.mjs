@@ -12,6 +12,12 @@ export const CORNERS = {
   Astoria: { lat: 47.49355, lng: 19.06095, query: `nwr["name"="Astoria"]["railway"~"station|stop|subway_entrance"]`, match: (t) => t.name === "Astoria" && t.railway },
   // Március 15. tér: maga a tér (az Erzsébet híd pesti hídfője mellett)
   "Március 15. tér": { lat: 47.4923, lng: 19.0518, query: `nwr["name"="Március 15. tér"]["highway"]`, match: (t) => t.name === "Március 15. tér" && t.highway },
+  // Blaha Lujza tér: a Rákóczi út – Nagykörút csomópont (M2-megálló és a 4-6-os villamos megállói)
+  "Blaha Lujza tér": { lat: 47.49625, lng: 19.07025, query: `nwr["name"="Blaha Lujza tér"]["railway"~"station|stop|tram_stop|subway_entrance"]`, match: (t) => t.name === "Blaha Lujza tér" && t.railway },
+  // Deák Ferenc tér: maga a tér (a Károly körút és a Király utca itt indul)
+  "Deák Ferenc tér": { lat: 47.49765, lng: 19.05465, query: `nwr["name"="Deák Ferenc tér"]["highway"]`, match: (t) => t.name === "Deák Ferenc tér" && t.highway },
+  // Király utca – Erzsébet körút: a 4-6-os villamos megállója a csomópontban
+  "Király utca / Erzsébet körút": { lat: 47.50295, lng: 19.06530, query: `nwr["name"~"^Király utca"]["railway"~"stop|tram_stop|platform"]`, match: (t) => /^Király utca/.test(t.name ?? "") && t.railway },
   // Rögzített segédpontok a Dunában (nem OSM-ből, nincs felirat): a Belgrád rakpart házsora is a területbe esik.
   // A folyón nincs hely, ezért a víz bevonása nem hoz be helyet; a budai part ~150–250 m-re nyugatabbra van.
   "Duna (Szabadság híd)": { lat: 47.486, lng: 19.0552, fixed: true },
@@ -33,6 +39,23 @@ export const AREAS = [
     corners: ["Március 15. tér", "Astoria", "Kálvin tér", "Fővám tér", "Duna (Szabadság híd)", "Duna (Erzsébet híd)"],
     postcodes: ["1053", "1056"], // Belváros, a Kossuth Lajos utca – Szabad sajtó út vonalától délre
   },
+  {
+    // 2026-12-05: bővítés a Blaha Lujza térig (Józsefváros, Palotanegyed)
+    id: "palotanegyed",
+    name: "Astoria – Blaha – Corvin – Kálvin",
+    corners: ["Astoria", "Blaha Lujza tér", "Corvin negyed", "Kálvin tér"],
+    postcodes: ["1085", "1088"], // Belső-Józsefváros (a József körút belső oldala)
+  },
+  {
+    // 2026-12-05: bővítés a Blaha Lujza térig (Erzsébetváros, a Nagykörúton belül)
+    id: "belso-erzsebetvaros",
+    name: "Deák – Király utca – Blaha – Astoria",
+    corners: ["Deák Ferenc tér", "Király utca / Erzsébet körút", "Blaha Lujza tér", "Astoria"],
+    postcodes: ["1072", "1073", "1074", "1075", "1077"], // Belső-Erzsébetváros
+    // Az Erzsébet körút két oldalán részben ugyanazok az irányítószámok (1073, 1074, 1077), ezért itt
+    // a határ-tűrés kisebb: a körút túloldali házsora ne kerüljön be.
+    edgeToleranceM: 20,
+  },
 ];
 
 /** Területek a megadott (vagy alap) sarok-koordinátákkal: [{id, name, postcodes, corners:[{name,lat,lng}]}]. */
@@ -41,6 +64,7 @@ export function buildAreas(coords = {}) {
     id: a.id,
     name: a.name,
     postcodes: a.postcodes,
+    ...(a.edgeToleranceM !== undefined ? { edgeToleranceM: a.edgeToleranceM } : {}),
     corners: a.corners.map((n) => ({
       name: n,
       lat: CORNERS[n].fixed ? CORNERS[n].lat : (coords[n]?.lat ?? CORNERS[n].lat),
@@ -80,14 +104,21 @@ export function buffer(poly, m) {
  */
 export const EDGE_TOLERANCE_M = 50;
 
-/** Melyik területen van a hely? Sokszög + (ha van) irányítószám alapján; ha egyiken sem: null. */
+/**
+ * Melyik területen van a hely? Sokszög + (ha van) irányítószám alapján; ha egyiken sem: null.
+ * Ha van irányítószám, csak az a terület jöhet szóba, amelyikhez az irányítószám tartozik
+ * (a szomszédos területek határán így nem kerül egy hely a rossz oldalra).
+ * Az irányítószám nélküli hely csak a pontos határon belül számít.
+ */
 export function areaOf(place, areas) {
   const pc = (place.address?.match(/\b(1\d{3})\b/) ?? [])[1];
-  const allPc = new Set(areas.flatMap((a) => a.postcodes));
-  if (pc && !allPc.has(pc)) return null;
-  const hit = areas.find((a) => inside(place.location, a.corners));
+  const inPoly = areas.filter((a) => inside(place.location, a.corners));
+  if (!pc) return inPoly[0]?.id ?? null;
+  const own = areas.filter((a) => a.postcodes.includes(pc));
+  if (own.length === 0) return null;
+  const hit = inPoly.find((a) => own.includes(a));
   if (hit) return hit.id;
-  const near = pc && areas.find((a) => a.postcodes.includes(pc) && distanceToPolygonM(place.location, a.corners) <= EDGE_TOLERANCE_M);
+  const near = own.find((a) => distanceToPolygonM(place.location, a.corners) <= (a.edgeToleranceM ?? EDGE_TOLERANCE_M));
   return near ? near.id : null;
 }
 

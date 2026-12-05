@@ -7,6 +7,8 @@ export interface Area {
   /** a felirattal jelölt sarkok (a Dunában lévő segédpontok nélkül) */
   corners: { name: string; at: LatLng }[];
   polygon: LatLng[];
+  /** határ-tűrés méterben (alapból AREA_EDGE_TOLERANCE_M) */
+  edgeToleranceM?: number;
 }
 
 /**
@@ -14,10 +16,13 @@ export interface Area {
  * (data/areas.json ← scripts/osm-corners.mjs; definíció: scripts/areas.mjs).
  *  - ferencvaros: Fővám tér → Kálvin tér → Corvin negyed → Boráros tér
  *  - belvaros-del: Március 15. tér → Astoria → Kálvin tér → Fővám tér → (Duna) (2026-11-28; Duna-part 2026-12-02)
+ *  - palotanegyed: Astoria → Blaha Lujza tér → Corvin negyed → Kálvin tér (2026-12-05)
+ *  - belso-erzsebetvaros: Deák Ferenc tér → Király utca / Erzsébet körút → Blaha Lujza tér → Astoria (2026-12-05)
  */
-export const AREAS: Area[] = (areasJson as { id: string; name: string; corners: { name: string; lat: number; lng: number; hidden?: boolean }[] }[]).map((a) => ({
+export const AREAS: Area[] = (areasJson as { id: string; name: string; edgeToleranceM?: number; corners: { name: string; lat: number; lng: number; hidden?: boolean }[] }[]).map((a) => ({
   id: a.id,
   name: a.name,
+  ...(a.edgeToleranceM !== undefined ? { edgeToleranceM: a.edgeToleranceM } : {}),
   corners: a.corners.filter((c) => !c.hidden).map((c) => ({ name: c.name, at: { lat: c.lat, lng: c.lng } })),
   polygon: a.corners.map((c) => ({ lat: c.lat, lng: c.lng })),
 }));
@@ -61,7 +66,7 @@ export function distanceToPolygonM(p: LatLng, poly: LatLng[]): number {
 export function areaAt(p: LatLng): Area | null {
   const exact = AREAS.find((a) => isInsidePolygon(p, a.polygon));
   if (exact) return exact;
-  return AREAS.find((a) => distanceToPolygonM(p, a.polygon) <= AREA_EDGE_TOLERANCE_M) ?? null;
+  return AREAS.find((a) => distanceToPolygonM(p, a.polygon) <= (a.edgeToleranceM ?? AREA_EDGE_TOLERANCE_M)) ?? null;
 }
 
 /** Benne van-e a pont valamelyik területben. */

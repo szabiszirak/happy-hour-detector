@@ -34,5 +34,23 @@
     "lat": 47.491702,
     "lng": 19.052058,
     "elements": 22
+  },
+  {
+    "name": "Blaha Lujza tér",
+    "lat": 47.49625,
+    "lng": 19.07025,
+    "elements": 0
+  },
+  {
+    "name": "Deák Ferenc tér",
+    "lat": 47.49765,
+    "lng": 19.05465,
+    "elements": 0
+  },
+  {
+    "name": "Király utca / Erzsébet körút",
+    "lat": 47.50295,
+    "lng": 19.0653,
+    "elements": 0
   }
 ]

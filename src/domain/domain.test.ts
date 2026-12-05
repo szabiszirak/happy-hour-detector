@@ -20,13 +20,20 @@ describe("geo", () => {
     expect(isInsidePolygon({ lat: 47.527, lng: 19.047 }, MVP_POLYGON)).toBe(false);
     expect(isInsideArea({ lat: 47.527, lng: 19.047 })).toBe(false);
   });
-  it("két terület: Belső-Ferencváros és Belváros-dél (Astoria – Kálvin – Fővám – Március 15.)", () => {
-    expect(AREAS.map((a) => a.id)).toEqual(["ferencvaros", "belvaros-del"]);
+  it("négy terület: Belső-Ferencváros, Belváros-dél, és a Blaha Lujza térig: Palotanegyed, Belső-Erzsébetváros", () => {
+    expect(AREAS.map((a) => a.id)).toEqual(["ferencvaros", "belvaros-del", "palotanegyed", "belso-erzsebetvaros"]);
     expect(AREAS[1].corners.map((c) => c.name)).toEqual(["Március 15. tér", "Astoria", "Kálvin tér", "Fővám tér"]);
     // a közös sarkok egyszer szerepelnek
     expect(AREA_CORNERS.map((c) => c.name).sort()).toEqual(
-      ["Astoria", "Boráros tér", "Corvin negyed", "Fővám tér", "Kálvin tér", "Március 15. tér"].sort(),
+      ["Astoria", "Boráros tér", "Corvin negyed", "Fővám tér", "Kálvin tér", "Március 15. tér", "Blaha Lujza tér", "Deák Ferenc tér", "Király utca / Erzsébet körút"].sort(),
     );
+  });
+  it("bővítés (2026-12-05): Palotanegyed és Belső-Erzsébetváros a Blaha Lujza térig", () => {
+    expect(areaAt({ lat: 47.4925, lng: 19.0640 })?.id).toBe("palotanegyed"); // Múzeum körút keleti oldala (VIII. ker.)
+    expect(areaAt({ lat: 47.4970, lng: 19.0633 })?.id).toBe("belso-erzsebetvaros"); // Kazinczy utca
+    expect(isInsideArea({ lat: 47.49972, lng: 19.06814 })).toBe(false); // az Erzsébet körút túloldala (~30 m, kisebb tűrés)
+    expect(isInsideArea({ lat: 47.4940, lng: 19.0740 })).toBe(false); // a József körút külső oldala
+    expect(isInsideArea({ lat: 47.4995, lng: 19.0575 })).toBe(false); // a Király utcától északra (VI. ker., ~40 m)
   });
   it("melyik terület: Ferenciek tere / Egyetem tér → Belváros-dél; Ráday utca → Ferencváros", () => {
     expect(areaAt({ lat: 47.4915, lng: 19.0565 })?.id).toBe("belvaros-del"); // Egyetem tér környéke
@@ -45,8 +52,8 @@ describe("geo", () => {
     expect(isInsideArea({ lat: 47.4895, lng: 19.0465 })).toBe(false); // budai rakpart
   });
   it("a határoló utcák túloldala kívül esik", () => {
-    expect(isInsideArea({ lat: 47.4925, lng: 19.0640 })).toBe(false); // Múzeum körút keleti oldala (VIII. ker.)
-    expect(isInsideArea({ lat: 47.4955, lng: 19.0560 })).toBe(false); // Kossuth Lajos utcától északra
+    expect(areaAt({ lat: 47.4925, lng: 19.0640 })?.id).not.toBe("belvaros-del"); // Múzeum körút keleti oldala (VIII. ker.) – 2026-12-05 óta a Palotanegyed
+    expect(isInsideArea({ lat: 47.4955, lng: 19.0560 })).toBe(false); // Kossuth Lajos utcától északra (V. ker.)
     expect(isInsideArea({ lat: 47.4880, lng: 19.0500 })).toBe(false); // a Duna
   });
   it("Kálvin tér – Boráros tér kb. 1 km", () => {

@@ -30,8 +30,8 @@ describe("területek", () => {
   it("Belváros-dél: Egyetem tér környéke, 1053", () => {
     expect(areaOf({ address: "1053 Budapest, Királyi Pál utca 4", location: { lat: 47.4905, lng: 19.0590 } }, areas)).toBe("belvaros-del");
   });
-  it("a Múzeum körút túloldala (1088) nem számít bele, akkor sem, ha a pont a határon van", () => {
-    expect(areaOf({ address: "1088 Budapest, Múzeum körút 6", location: { lat: 47.4920, lng: 19.0605 } }, areas)).toBeNull();
+  it("a Múzeum körút túloldala (1088) nem kerül a Belváros-délbe, akkor sem, ha a pont a határon túlra esik", () => {
+    expect(areaOf({ address: "1088 Budapest, Múzeum körút 6", location: { lat: 47.4920, lng: 19.0605 } }, areas)).not.toBe("belvaros-del");
   });
   it("határ-tűrés csak a terület saját irányítószámával", () => {
     const duchess = { location: { lat: 47.49246, lng: 19.054166 } };
@@ -41,5 +41,37 @@ describe("területek", () => {
   });
   it("Belső-Ferencváros: Ráday utca, 1092", () => {
     expect(areaOf({ address: "1092 Budapest, Ráday utca 9", location: { lat: 47.4868, lng: 19.0628 } }, areas)).toBe("ferencvaros");
+  });
+});
+
+describe("bővítés a Blaha Lujza térig (2026-12-05)", () => {
+  const saved = JSON.parse(readFileSync(new URL("../data/areas.json", import.meta.url), "utf8"));
+  const areas = buildAreas(Object.fromEntries(saved.flatMap((a) => a.corners).map((c) => [c.name, c])));
+  const at = (address, lat, lng) => areaOf({ address, location: { lat, lng } }, areas);
+  it("Palotanegyed: Múzeum körút belső oldala (1088) és a Pál utca (1085)", () => {
+    expect(at("1088 Budapest, Múzeum körút 7", 47.4920, 19.0630)).toBe("palotanegyed");
+    expect(at("1085 Budapest, Pál utca 6", 47.4868, 19.0690)).toBe("palotanegyed");
+  });
+  it("Belső-Erzsébetváros: Kazinczy utca (1075)", () => {
+    expect(at("1075 Budapest, Kazinczy utca 14", 47.4970, 19.0633)).toBe("belso-erzsebetvaros");
+  });
+  it("a Rákóczi út két oldala a saját irányítószáma szerinti területre kerül", () => {
+    // déli oldal (VIII.)
+    expect(at("1088 Budapest, Rákóczi út 27", 47.4952, 19.0660)).toBe("palotanegyed");
+    // északi oldal (VII.), pár méterrel a vonal fölött
+    expect(at("1074 Budapest, Rákóczi út 30", 47.4956, 19.0660)).toBe("belso-erzsebetvaros");
+    // VII-es irányítószám, de a pont 30 m-rel a túloldalon: nem soroljuk be
+    expect(at("1072 Budapest, Rákóczi út 2", 47.4952, 19.0660)).toBeNull();
+  });
+  it("az Erzsébet körút túloldali házsora (azonos irányítószámmal is) kimarad", () => {
+    expect(at("1073 Budapest, Erzsébet körút 30", 47.49972, 19.06814)).toBeNull();
+  });
+  it("a Király utca túloldala (VI., 1061) és a József körút külső oldala (1081) kimarad", () => {
+    expect(at("1061 Budapest, Király utca 3", 47.4991, 19.0575)).toBeNull();
+    expect(at("1081 Budapest, II. János Pál pápa tér 2", 47.4940, 19.0740)).toBeNull();
+  });
+  it("irányítószám nélkül csak a pontos határon belül", () => {
+    expect(at("", 47.4970, 19.0633)).toBe("belso-erzsebetvaros");
+    expect(at("", 47.49972, 19.06814)).toBeNull();
   });
 });

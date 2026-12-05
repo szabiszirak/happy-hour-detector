@@ -15,7 +15,7 @@ mkdir -p "$OUT"
 # Budapest közigazgatási határát lefedő téglalap (minLon,minLat,maxLon,maxLat)
 BUDAPEST_BBOX="18.925,47.349,19.335,47.613"
 # A területek (Astoria – Március 15. tér – Fővám tér – Kálvin tér – Corvin negyed – Boráros tér), kis ráhagyással
-MVP_BBOX="19.045,47.476,19.078,47.497"
+MVP_BBOX="19.045,47.476,19.078,47.505"
 
 # 1) pmtiles CLI
 if ! command -v pmtiles >/dev/null 2>&1; then
