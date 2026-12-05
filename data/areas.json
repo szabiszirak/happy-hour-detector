@@ -19,9 +19,15 @@
         "lng": 19.061488
       },
       {
+        "name": "Üllői út 1",
+        "lat": 47.48949,
+        "lng": 19.062094,
+        "hidden": true
+      },
+      {
         "name": "Corvin negyed",
-        "lat": 47.485489,
-        "lng": 19.070983
+        "lat": 47.485796,
+        "lng": 19.0698
       },
       {
         "name": "Boráros tér",
@@ -45,8 +51,20 @@
       },
       {
         "name": "Astoria",
-        "lat": 47.494761,
-        "lng": 19.061819
+        "lat": 47.494381,
+        "lng": 19.059952
+      },
+      {
+        "name": "Múzeum körút 2",
+        "lat": 47.491364,
+        "lng": 19.061522,
+        "hidden": true
+      },
+      {
+        "name": "Múzeum körút 1",
+        "lat": 47.490112,
+        "lng": 19.06175,
+        "hidden": true
       },
       {
         "name": "Kálvin tér",
@@ -82,23 +100,95 @@
     "corners": [
       {
         "name": "Astoria",
-        "lat": 47.494761,
-        "lng": 19.061819
+        "lat": 47.494381,
+        "lng": 19.059952
+      },
+      {
+        "name": "Rákóczi út 1",
+        "lat": 47.494471,
+        "lng": 19.060613,
+        "hidden": true
+      },
+      {
+        "name": "Rákóczi út 2",
+        "lat": 47.495406,
+        "lng": 19.064354,
+        "hidden": true
       },
       {
         "name": "Blaha Lujza tér",
-        "lat": 47.496827,
-        "lng": 19.069753
+        "lat": 47.497175,
+        "lng": 19.070623
+      },
+      {
+        "name": "József körút 1",
+        "lat": 47.492931,
+        "lng": 19.071128,
+        "hidden": true
+      },
+      {
+        "name": "József körút 2",
+        "lat": 47.490603,
+        "lng": 19.070818,
+        "hidden": true
+      },
+      {
+        "name": "József körút 3",
+        "lat": 47.490424,
+        "lng": 19.070782,
+        "hidden": true
+      },
+      {
+        "name": "József körút 4",
+        "lat": 47.490251,
+        "lng": 19.070597,
+        "hidden": true
+      },
+      {
+        "name": "József körút 5",
+        "lat": 47.489529,
+        "lng": 19.070662,
+        "hidden": true
+      },
+      {
+        "name": "József körút 6",
+        "lat": 47.486666,
+        "lng": 19.070212,
+        "hidden": true
+      },
+      {
+        "name": "József körút 7",
+        "lat": 47.486131,
+        "lng": 19.070061,
+        "hidden": true
       },
       {
         "name": "Corvin negyed",
-        "lat": 47.485489,
-        "lng": 19.070983
+        "lat": 47.485796,
+        "lng": 19.0698
+      },
+      {
+        "name": "Üllői út 1",
+        "lat": 47.48949,
+        "lng": 19.062094,
+        "hidden": true
       },
       {
         "name": "Kálvin tér",
         "lat": 47.489432,
         "lng": 19.061488
+      },
+      {
+        "name": "Múzeum körút 1",
+        "lat": 47.490112,
+        "lng": 19.06175,
+        "hidden": true
+      },
+      {
+        "name": "Múzeum körút 2",
+        "lat": 47.491364,
+        "lng": 19.061522,
+        "hidden": true
       }
     ]
   },
@@ -116,23 +206,89 @@
     "corners": [
       {
         "name": "Deák Ferenc tér",
-        "lat": 47.497698,
-        "lng": 19.05466
+        "lat": 47.4976,
+        "lng": 19.0552
+      },
+      {
+        "name": "Király utca 1",
+        "lat": 47.497822,
+        "lng": 19.055789,
+        "hidden": true
+      },
+      {
+        "name": "Király utca 2",
+        "lat": 47.500056,
+        "lng": 19.059956,
+        "hidden": true
+      },
+      {
+        "name": "Király utca 3",
+        "lat": 47.501887,
+        "lng": 19.06255,
+        "hidden": true
       },
       {
         "name": "Király utca / Erzsébet körút",
-        "lat": 47.503078,
-        "lng": 19.06599
+        "lat": 47.503328,
+        "lng": 19.065624
+      },
+      {
+        "name": "Erzsébet körút 1",
+        "lat": 47.502988,
+        "lng": 19.066089,
+        "hidden": true
+      },
+      {
+        "name": "Erzsébet körút 2",
+        "lat": 47.500494,
+        "lng": 19.068759,
+        "hidden": true
+      },
+      {
+        "name": "Erzsébet körút 3",
+        "lat": 47.498554,
+        "lng": 19.070159,
+        "hidden": true
       },
       {
         "name": "Blaha Lujza tér",
-        "lat": 47.496827,
-        "lng": 19.069753
+        "lat": 47.497175,
+        "lng": 19.070623
+      },
+      {
+        "name": "Rákóczi út 2",
+        "lat": 47.495406,
+        "lng": 19.064354,
+        "hidden": true
+      },
+      {
+        "name": "Rákóczi út 1",
+        "lat": 47.494471,
+        "lng": 19.060613,
+        "hidden": true
       },
       {
         "name": "Astoria",
-        "lat": 47.494761,
-        "lng": 19.061819
+        "lat": 47.494381,
+        "lng": 19.059952
+      },
+      {
+        "name": "Károly körút 1",
+        "lat": 47.495487,
+        "lng": 19.059145,
+        "hidden": true
+      },
+      {
+        "name": "Károly körút 2",
+        "lat": 47.495773,
+        "lng": 19.058818,
+        "hidden": true
+      },
+      {
+        "name": "Károly körút 3",
+        "lat": 47.497331,
+        "lng": 19.055481,
+        "hidden": true
       }
     ]
   }

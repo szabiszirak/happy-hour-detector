@@ -6,25 +6,42 @@
 export const CORNERS = {
   "Fővám tér": { lat: 47.486455, lng: 19.057664, query: `nwr["name"="Fővám tér"]["highway"]`, match: (t) => t.name === "Fővám tér" && t.highway },
   "Kálvin tér": { lat: 47.489432, lng: 19.061488, query: `nwr["name"="Kálvin tér"]["highway"]`, match: (t) => t.name === "Kálvin tér" && t.highway },
-  "Corvin negyed": { lat: 47.485546, lng: 19.070905, query: `nwr["name"~"^Corvin-negyed"]["railway"~"station|stop|subway_entrance"]`, match: (t) => /^Corvin-negyed/.test(t.name ?? "") && t.railway },
+  // Corvin negyed: az Üllői út és a József / Ferenc körút kereszteződése (2026-12-05 óta rögzített, a térkép utcavonalaiból)
+  "Corvin negyed": { lat: 47.485796, lng: 19.0698, pinned: true },
   "Boráros tér": { lat: 47.480488, lng: 19.067308, query: `nwr["name"="Boráros tér"]["highway"]`, match: (t) => t.name === "Boráros tér" && t.highway },
-  // Astoria: az M2 megálló (Kossuth Lajos utca – Múzeum körút sarka)
-  Astoria: { lat: 47.49355, lng: 19.06095, query: `nwr["name"="Astoria"]["railway"~"station|stop|subway_entrance"]`, match: (t) => t.name === "Astoria" && t.railway },
+  // Astoria: a Rákóczi út / Kossuth Lajos utca és a Károly / Múzeum körút kereszteződése (2026-12-05 óta rögzített,
+  // a térkép utcavonalaiból számolva – korábban az M2 megálló közepe, ami ~140 m-rel keletebbre esett)
+  Astoria: { lat: 47.494381, lng: 19.059952, pinned: true },
   // Március 15. tér: maga a tér (az Erzsébet híd pesti hídfője mellett)
   "Március 15. tér": { lat: 47.4923, lng: 19.0518, query: `nwr["name"="Március 15. tér"]["highway"]`, match: (t) => t.name === "Március 15. tér" && t.highway },
-  // Blaha Lujza tér: a Rákóczi út – Nagykörút csomópont (M2-megálló és a 4-6-os villamos megállói)
-  "Blaha Lujza tér": { lat: 47.49625, lng: 19.07025, query: `nwr["name"="Blaha Lujza tér"]["railway"~"station|stop|tram_stop|subway_entrance"]`, match: (t) => t.name === "Blaha Lujza tér" && t.railway },
-  // Deák Ferenc tér: maga a tér (a Károly körút és a Király utca itt indul)
-  "Deák Ferenc tér": { lat: 47.49765, lng: 19.05465, query: `nwr["name"="Deák Ferenc tér"]["highway"]`, match: (t) => t.name === "Deák Ferenc tér" && t.highway },
-  // Király utca – Erzsébet körút: a 4-6-os villamos megállója a csomópontban
-  "Király utca / Erzsébet körút": { lat: 47.50295, lng: 19.06530, query: `nwr["name"~"^Király utca"]["railway"~"stop|tram_stop|platform"]`, match: (t) => /^Király utca/.test(t.name ?? "") && t.railway },
+  // 2026-12-05: a bővítés sarkai a valódi utcakereszteződések (a térkép utcavonalaiból számolva, rögzítve).
+  // A megállók / terek közepe 40–140 m-rel is eltért a kereszteződéstől, ami a körút túloldalát hozta be.
+  "Blaha Lujza tér": { lat: 47.497175, lng: 19.070623, pinned: true }, // Rákóczi út × Erzsébet / József körút
+  "Deák Ferenc tér": { lat: 47.4976, lng: 19.0552, pinned: true }, // a Károly körút vége, a Király utca eleje
+  "Király utca / Erzsébet körút": { lat: 47.503328, lng: 19.065624, pinned: true },
   // Rögzített segédpontok a Dunában (nem OSM-ből, nincs felirat): a Belgrád rakpart házsora is a területbe esik.
   // A folyón nincs hely, ezért a víz bevonása nem hoz be helyet; a budai part ~150–250 m-re nyugatabbra van.
   "Duna (Szabadság híd)": { lat: 47.486, lng: 19.0552, fixed: true },
   "Duna (Erzsébet híd)": { lat: 47.4915, lng: 19.0495, fixed: true },
 };
 
-/** Területek – a sarkok körbejárási sorrendben (konvex sokszögek). */
+/**
+ * Ívelt határutcák töréspontjai (2026-12-05): két sarok között a határ az utca középvonalát követi
+ * (a Nagykörút íve 50–60 m-rel is eltér az egyenestől). A pontok a térkép (Protomaps / OpenStreetMap)
+ * utcavonalaiból készültek, legfeljebb ~5 m eltéréssel; felirat nélküliek. Mindkét irányban használjuk,
+ * így a szomszédos területek közös határa pontosan egybeesik.
+ */
+export const ROUTES = {
+  "Rákóczi út": { from: "Astoria", to: "Blaha Lujza tér", via: [{"lat": 47.494471, "lng": 19.060613}, {"lat": 47.495406, "lng": 19.064354}] },
+  "József körút": { from: "Blaha Lujza tér", to: "Corvin negyed", via: [{"lat": 47.492931, "lng": 19.071128}, {"lat": 47.490603, "lng": 19.070818}, {"lat": 47.490424, "lng": 19.070782}, {"lat": 47.490251, "lng": 19.070597}, {"lat": 47.489529, "lng": 19.070662}, {"lat": 47.486666, "lng": 19.070212}, {"lat": 47.486131, "lng": 19.070061}] },
+  "Üllői út": { from: "Corvin negyed", to: "Kálvin tér", via: [{"lat": 47.48949, "lng": 19.062094}] },
+  "Múzeum körút": { from: "Kálvin tér", to: "Astoria", via: [{"lat": 47.490112, "lng": 19.06175}, {"lat": 47.491364, "lng": 19.061522}] },
+  "Király utca": { from: "Deák Ferenc tér", to: "Király utca / Erzsébet körút", via: [{"lat": 47.497822, "lng": 19.055789}, {"lat": 47.500056, "lng": 19.059956}, {"lat": 47.501887, "lng": 19.06255}] },
+  "Erzsébet körút": { from: "Király utca / Erzsébet körút", to: "Blaha Lujza tér", via: [{"lat": 47.502988, "lng": 19.066089}, {"lat": 47.500494, "lng": 19.068759}, {"lat": 47.498554, "lng": 19.070159}] },
+  "Károly körút": { from: "Astoria", to: "Deák Ferenc tér", via: [{"lat": 47.495487, "lng": 19.059145}, {"lat": 47.495773, "lng": 19.058818}, {"lat": 47.497331, "lng": 19.055481}] },
+};
+
+/** Területek – a sarkok körbejárási sorrendben (a töréspontokat a buildAreas szúrja be). */
 export const AREAS = [
   {
     id: "ferencvaros",
@@ -60,17 +77,30 @@ export const AREAS = [
 
 /** Területek a megadott (vagy alap) sarok-koordinátákkal: [{id, name, postcodes, corners:[{name,lat,lng}]}]. */
 export function buildAreas(coords = {}) {
+  const pt = (n) => {
+    const c = CORNERS[n];
+    const own = c.fixed || c.pinned;
+    return {
+      name: n,
+      lat: own ? c.lat : (coords[n]?.lat ?? c.lat),
+      lng: own ? c.lng : (coords[n]?.lng ?? c.lng),
+      ...(c.fixed ? { hidden: true } : {}),
+    };
+  };
+  const via = (a, b) => {
+    for (const [street, r] of Object.entries(ROUTES)) {
+      const named = r.via.map((p, i) => ({ name: `${street} ${i + 1}`, lat: p.lat, lng: p.lng, hidden: true }));
+      if (r.from === a && r.to === b) return named;
+      if (r.from === b && r.to === a) return named.reverse();
+    }
+    return [];
+  };
   return AREAS.map((a) => ({
     id: a.id,
     name: a.name,
     postcodes: a.postcodes,
     ...(a.edgeToleranceM !== undefined ? { edgeToleranceM: a.edgeToleranceM } : {}),
-    corners: a.corners.map((n) => ({
-      name: n,
-      lat: CORNERS[n].fixed ? CORNERS[n].lat : (coords[n]?.lat ?? CORNERS[n].lat),
-      lng: CORNERS[n].fixed ? CORNERS[n].lng : (coords[n]?.lng ?? CORNERS[n].lng),
-      ...(CORNERS[n].fixed ? { hidden: true } : {}),
-    })),
+    corners: a.corners.flatMap((n, i) => [pt(n), ...via(n, a.corners[(i + 1) % a.corners.length])]),
   }));
 }
 

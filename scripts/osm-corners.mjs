@@ -12,7 +12,7 @@ const MAX_SHIFT_M = 200;
 // Egyetlen lekérdezés minden sarokra (kíméli az Overpass szervert).
 const query = `[out:json][timeout:60];
 (
-${Object.values(CORNERS).filter((c) => !c.fixed).map((c) => `  ${c.query}${BBOX};`).join("\n")}
+${Object.values(CORNERS).filter((c) => !c.fixed && !c.pinned).map((c) => `  ${c.query}${BBOX};`).join("\n")}
 );
 out center tags;`;
 
@@ -42,7 +42,7 @@ if (!els) process.exit(1);
 
 const coords = {};
 const list = [];
-for (const [name, c] of Object.entries(CORNERS).filter(([, c]) => !c.fixed)) {
+for (const [name, c] of Object.entries(CORNERS).filter(([, c]) => !c.fixed && !c.pinned)) {
   const pts = els
     .filter((e) => c.match(e.tags ?? {}))
     .map((e) => [e.lat ?? e.center?.lat, e.lon ?? e.center?.lon])

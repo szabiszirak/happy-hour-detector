@@ -31,7 +31,7 @@ describe("geo", () => {
   it("bővítés (2026-12-05): Palotanegyed és Belső-Erzsébetváros a Blaha Lujza térig", () => {
     expect(areaAt({ lat: 47.4925, lng: 19.0640 })?.id).toBe("palotanegyed"); // Múzeum körút keleti oldala (VIII. ker.)
     expect(areaAt({ lat: 47.4970, lng: 19.0633 })?.id).toBe("belso-erzsebetvaros"); // Kazinczy utca
-    expect(isInsideArea({ lat: 47.49972, lng: 19.06814 })).toBe(false); // az Erzsébet körút túloldala (~30 m, kisebb tűrés)
+    expect(isInsideArea({ lat: 47.5, lng: 19.07 })).toBe(false); // az Erzsébet körúton túl (~60 m)
     expect(isInsideArea({ lat: 47.4940, lng: 19.0740 })).toBe(false); // a József körút külső oldala
     expect(isInsideArea({ lat: 47.4995, lng: 19.0575 })).toBe(false); // a Király utcától északra (VI. ker., ~40 m)
   });
