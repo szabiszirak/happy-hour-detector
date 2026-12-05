@@ -33,6 +33,13 @@ export type TasteCategory = "lightbeer" | "craftbeer" | "wine" | "longdrink" | "
 
 export type PriceBand = "budget" | "mid" | "premium";
 
+/** Egy ár forrása: a hely saját, nyilvános honlapja (URL + a letöltés napja, ÉÉÉÉ-HH-NN). */
+export interface PriceSource {
+  kind: "website";
+  url: string;
+  fetchedAt: string;
+}
+
 export interface Drink {
   id: string;
   /** Pl. „Arany Ászok”, „Dreher Classic”, „Házi fröccs”. */
@@ -47,6 +54,12 @@ export interface Drink {
   price: number;
   /** Happy Hour ár, ha van rá kedvezmény. */
   hhPrice?: number;
+  /**
+   * Honnan származik az ár. Valódi helyhez csak forrással ellátott ár kerülhet be a beépített adatokból:
+   * jelenleg a hely saját honlapja (data/website-prices.json). A kocsmáros / felhasználó által rögzített
+   * italnak nincs ilyen mezője (updatedBy jelzi a szerzőt).
+   */
+  source?: PriceSource;
   /** Utolsó megerősítés („Még mindig ennyi?” → Igen). */
   lastConfirmedAt?: number;
   confirmCount?: number;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { mergeSeedPlaces } from "./seedMerge";
-import type { HappyHourSlot, Place } from "./types";
+import { isLegacyGoogleMenuDrink, mergeDrinks, mergeSeedPlaces } from "./seedMerge";
+import type { Drink, HappyHourSlot, Place } from "./types";
 
 const hh: HappyHourSlot = { id: "hh-x", days: [1], start: "17:00", end: "19:00", note: "Becsült", isSynthetic: true };
 const place = (id: string, extra: Partial<Place> = {}): Place => ({
@@ -28,5 +28,30 @@ describe("mentett demó-helylista + bővült beépített lista", () => {
     const { places, added } = mergeSeedPlaces([place("p123")], [place("a")]);
     expect(places.map((p) => p.id)).toEqual(["p123", "a"]);
     expect(added).toBe(1);
+  });
+});
+
+describe("itallap: régi Google-menüfotós italok ki, honlapos árak frissen, saját italok marad", () => {
+  const legacy: Drink = { id: "d-osm-node-6403982785-1", name: "MONYO - Flying Rabbit", style: "ipa", volumeL: 0.4, price: 1500 };
+  const legacyWeb: Drink = { id: "d-web-jedermanncafe-12", name: "Soproni", style: "lager", volumeL: 0.5, price: 990 };
+  const own: Drink = { id: "d_k3j2", name: "Házi fröccs", style: "wine", volumeL: 0.3, price: 700, updatedBy: "u1", updatedAt: 1 };
+  const web = (price: number, fetchedAt: string): Drink => ({
+    id: "w-osm-node-1-0", name: "Dreher", style: "lager", volumeL: 0.5, price, source: { kind: "website", url: "https://pelda.hu/itallap", fetchedAt },
+  });
+  it("felismeri a régi Google-menüfotós italokat, a szerkesztettet és a sajátot nem", () => {
+    expect(isLegacyGoogleMenuDrink(legacy)).toBe(true);
+    expect(isLegacyGoogleMenuDrink(legacyWeb)).toBe(true);
+    expect(isLegacyGoogleMenuDrink({ ...legacy, updatedAt: 5, updatedBy: "u1" })).toBe(false);
+    expect(isLegacyGoogleMenuDrink(own)).toBe(false);
+  });
+  it("a mentett listából kikerülnek a régi italok, a saját marad", () => {
+    expect(mergeDrinks([legacy, legacyWeb, own], [])).toEqual([own]);
+  });
+  it("a honlapos árat mindig a beépített (friss) lista adja", () => {
+    expect(mergeDrinks([own, web(900, "2026-12-01")], [web(950, "2026-12-05")])).toEqual([own, web(950, "2026-12-05")]);
+  });
+  it("mergeSeedPlaces a mentett helyekre is alkalmazza", () => {
+    const { places } = mergeSeedPlaces([place("a", { drinks: [legacy, own] })], [place("a", { drinks: [web(950, "2026-12-05")] })]);
+    expect(places[0].drinks).toEqual([own, web(950, "2026-12-05")]);
   });
 });

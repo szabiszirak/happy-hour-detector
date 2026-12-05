@@ -1,11 +1,12 @@
 // Kezdő adatok: a valódi helyek az MVP-négyszögből (OpenStreetMap + webes kiegészítés).
 // Forrás: data/places.osm.json – frissítése: .github/workflows/import-osm.yml
 // Happy hour idősávok: data/happy-hours.json (valós adatok + normál eloszlással becsült, megjelölt idősávok).
-// Itallapok: data/drinks.json (Google Maps menüfotókból kinyert italok és HUF árak).
+// Itallapok: 2026-12-05 óta csak forrással ellátott ár (a hely saját honlapja: data/website-prices.json).
+// A data/drinks.json (Google Térkép menüfotóiból kiolvasott árak) NEM töltődik be: a projekt szabálya szerint
+// Google-ből csak place_id-t használunk (lásd docs/menu-megerosites.md).
 import type { Drink, HappyHourSlot, Place, Report } from "../domain/types";
 import raw from "../../data/places.osm.json";
 import happyHoursByPlace from "../../data/happy-hours.json";
-import drinksByPlace from "../../data/drinks.json";
 
 interface RawPlace {
   id: string;
@@ -44,7 +45,7 @@ export function seedPlaces(): Place[] {
         source: p.osm.source,
         checkNeeded: p.osm.checkNeeded,
       },
-      drinks: (drinksByPlace as Record<string, Drink[]>)[p.id] ?? [],
+      drinks: [] as Drink[],
       happyHours: (happyHoursByPlace as Record<string, HappyHourSlot[]>)[p.id] ?? [],
     }));
 }

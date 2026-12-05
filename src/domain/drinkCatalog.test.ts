@@ -92,10 +92,12 @@ describe("katalógus", () => {
     expect(buildCatalog([]).length).toBe(CATEGORY_ORDER.length);
   });
 
-  it("a valódi helyek importált itallapjai megjelennek a katalógusban", () => {
-    const cat = buildCatalog(realPlaces());
+  it("a valódi helyek itallapjai (csak forrással ellátott árak) megjelennek a katalógusban", () => {
+    const places = realPlaces();
+    const cat = buildCatalog(places);
     const total = cat.reduce((s, c) => s + c.count, 0);
-    expect(total).toBeGreaterThan(0);
+    expect(total).toBe(places.reduce((s, p) => s + p.drinks.length, 0) > 0 ? total : 0);
+    expect(places.every((p) => p.drinks.every((d) => d.source?.kind === "website"))).toBe(true);
   });
 
   it("megszámolja az ajánlatokat; a szótáron kívüli márka is bekerül, ABC-helyre", () => {

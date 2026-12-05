@@ -1,0 +1,162 @@
+// Tiszta segédfüggvények a honlap-letöltőhöz (scripts/fetch-menus.mjs). Hálózatot nem használnak, tesztelhetők.
+
+export const USER_AGENT = "HappyHourDetector-bot/1.0 (+https://github.com/szabiszirak/happy-hour-detector)";
+
+/** Közösségi oldalak és jegy-/rendelőplatformok: ezekről nem töltünk le (feltételek, bejelentkezés). */
+const SKIP_HOSTS = /(^|\.)(facebook\.com|fb\.com|instagram\.com|tiktok\.com|twitter\.com|x\.com|linktr\.ee|google\.[a-z.]+|goo\.gl|tripadvisor\.[a-z.]+|wolt\.com|foodora\.hu|netpincer\.hu|youtube\.com)$/i;
+
+export function hostOf(url) {
+  try {
+    return new URL(url).hostname.toLowerCase().replace(/^www\./, "");
+  } catch {
+    return null;
+  }
+}
+
+/** Letölthető-e egyáltalán a honlap (http/https, nem közösségi oldal). Visszaad: null vagy az ok. */
+export function skipReason(url) {
+  let u;
+  try {
+    u = new URL(url);
+  } catch {
+    return "hibás cím";
+  }
+  if (!/^https?:$/.test(u.protocol)) return "nem webcím";
+  if (SKIP_HOSTS.test(u.hostname)) return "közösségi / harmadik fél oldala";
+  return null;
+}
+
+/**
+ * robots.txt értelmezése: a ránk (HappyHourDetector-bot) vagy mindenkire (*) vonatkozó Disallow / Allow sorok.
+ * A saját csoportunk felülírja a „*” csoportot. Visszaad: (path) => engedélyezett-e.
+ */
+export function parseRobots(text, agent = "happyhourdetector-bot") {
+  const groups = [];
+  let cur = null;
+  let lastWasAgent = false;
+  for (const raw of (text ?? "").split(/\r?\n/)) {
+    const line = raw.replace(/#.*$/, "").trim();
+    if (!line) continue;
+    const m = line.match(/^([a-z-]+)\s*:\s*(.*)$/i);
+    if (!m) continue;
+    const key = m[1].toLowerCase();
+    const val = m[2].trim();
+    if (key === "user-agent") {
+      if (!lastWasAgent) {
+        cur = { agents: [], rules: [] };
+        groups.push(cur);
+      }
+      cur.agents.push(val.toLowerCase());
+      lastWasAgent = true;
+      continue;
+    }
+    lastWasAgent = false;
+    if (!cur) continue;
+    if (key === "disallow" || key === "allow") cur.rules.push({ allow: key === "allow", path: val });
+  }
+  const mine = groups.filter((g) => g.agents.some((a) => a !== "*" && agent.toLowerCase().startsWith(a)));
+  const any = groups.filter((g) => g.agents.includes("*"));
+  const rules = (mine.length ? mine : any).flatMap((g) => g.rules).filter((r) => r.path !== "" || r.allow);
+  return (path) => {
+    let best = null;
+    for (const r of rules) {
+      if (r.path === "") continue;
+      const re = new RegExp("^" + r.path.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\\$$/, "$"));
+      if (re.test(path) && (!best || r.path.length > best.path.length || (r.path.length === best.path.length && r.allow))) best = r;
+    }
+    return !best || best.allow;
+  };
+}
+
+/** Itallapra utaló link (cím vagy linkszöveg alapján). */
+const MENU_HINT = /itallap|ital-lap|itallista|italok|italkinálat|italkínálat|\bmen[uü]\b|menu|menü|étlap|etlap|drinks?|cocktail|koktél|koktel|\bbeers?\b|sörlap|sorlap|söreink|soreink|\bsör\b|tap-?list|csapolt|árlista|arlista|árlap|arlap|\bárak\b|\barak\b|price/i;
+const SKIP_LINK = /\.(jpe?g|png|gif|webp|svg|mp4|zip|docx?|xlsx?)(\?|#|$)|^mailto:|^tel:|^javascript:|#$/i;
+
+/** A HTML-ből kigyűjti a linkeket (abszolút címmel, linkszöveggel). */
+export function extractLinks(html, baseUrl) {
+  const out = [];
+  const re = /<a\b[^>]*?href\s*=\s*(["'])(.*?)\1[^>]*>([\s\S]*?)<\/a>/gi;
+  let m;
+  while ((m = re.exec(html ?? ""))) {
+    const href = m[2].trim();
+    if (!href || SKIP_LINK.test(href)) continue;
+    let abs;
+    try {
+      abs = new URL(href, baseUrl);
+    } catch {
+      continue;
+    }
+    abs.hash = "";
+    const text = htmlToText(m[3]).replace(/\s+/g, " ").trim();
+    out.push({ url: abs.toString(), text });
+  }
+  return out;
+}
+
+/**
+ * Melyik linkeket kövessük: azonos honlapon belüli, itallapra utaló oldalak és bárhol lévő PDF-ek,
+ * amelyek címe vagy linkszövege itallapra utal. Legfeljebb `max` darab, sorrendben, ismétlés nélkül.
+ */
+export function pickMenuLinks(links, siteUrl, max = 8) {
+  const siteHost = hostOf(siteUrl);
+  const seen = new Set();
+  const picked = [];
+  for (const l of links) {
+    const host = hostOf(l.url);
+    if (!host || seen.has(l.url)) continue;
+    const isPdf = /\.pdf(\?|$)/i.test(l.url);
+    const sameSite = host === siteHost || host.endsWith("." + siteHost) || siteHost.endsWith("." + host);
+    const hint = MENU_HINT.test(decodeURIComponentSafe(l.url)) || MENU_HINT.test(l.text);
+    if (!hint) continue;
+    if (!sameSite && !isPdf) continue;
+    if (skipReason(l.url)) continue;
+    seen.add(l.url);
+    picked.push({ ...l, pdf: isPdf });
+    if (picked.length >= max) break;
+  }
+  return picked;
+}
+
+function decodeURIComponentSafe(s) {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+}
+
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", euro: "€", ndash: "–", mdash: "—", hellip: "…" };
+
+/** HTML → olvasható szöveg (script/style nélkül, blokkelemek helyén sortöréssel). */
+export function htmlToText(html) {
+  return (html ?? "")
+    .replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<(br|\/p|\/div|\/li|\/tr|\/h[1-6]|\/section|\/article|\/td|\/th|\/dt|\/dd)\b[^>]*>/gi, "\n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (all, e) => {
+      if (e[0] === "#") {
+        const code = e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+        return Number.isFinite(code) ? String.fromCodePoint(code) : all;
+      }
+      return ENTITIES[e.toLowerCase()] ?? all;
+    })
+    .replace(/[ \t ]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+/** Hány forintár-szerű szám van a szövegben (pl. „1 290 Ft”, „990,-”, „1.490 HUF”, „Ft 890”). */
+export function countPrices(text) {
+  const re = /(\b\d{1,2}[ . ]?\d{3}|\b\d{3,5})\s?(Ft|HUF|,-|\.-)(?![a-z])|(Ft|HUF)\s?\d{3,5}\b/gi;
+  return ((text ?? "").match(re) ?? []).length;
+}
+
+/** Van-e jele, hogy az itallap csak képként szerepel (kép, amelynek címe / alt szövege itallapra utal). */
+export function hasMenuImage(html) {
+  const re = /<img\b[^>]*>/gi;
+  let m;
+  while ((m = re.exec(html ?? ""))) if (MENU_HINT.test(m[0])) return true;
+  return false;
+}

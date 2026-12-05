@@ -211,9 +211,12 @@ describe("valódi helyek", () => {
       for (const d of p.drinks) {
         expect(d.price).toBeGreaterThan(0);
         expect(d.volumeL).toBeGreaterThan(0);
+        // valódi helyhez csak forrással ellátott ár kerülhet be (2026-12-05 óta: a hely saját honlapja)
+        expect(d.source?.kind, `${p.name}: ${d.name}`).toBe("website");
+        expect(d.source?.url).toMatch(/^https?:\/\//);
       }
     }
-    expect(withDrinks).toBeGreaterThanOrEqual(4);
+    expect(withDrinks).toBeGreaterThanOrEqual(0);
   });
 });
 
