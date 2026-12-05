@@ -1,9 +1,14 @@
 import type { Drink, Place } from "./types";
 import { happyHourStatus } from "./happyHour";
+import { isRankable } from "./priceSource";
 
-/** Az ital ára most: Happy Hour alatt a kedvezményes ár, ha van. */
+/**
+ * Az ital ára most: Happy Hour alatt a kedvezményes ár, ha van. A honlapról származó HH-ár csak valódi
+ * (nem becsült) happy hour sávban érvényes – becsült időponthoz nem kötünk valódi árat.
+ */
 export function currentPrice(drink: Drink, place: Place, now: Date): { price: number; isHH: boolean } {
-  const hh = happyHourStatus(place, now).kind === "active";
+  const st = happyHourStatus(place, now);
+  const hh = st.kind === "active" && !(drink.source && st.slot.isSynthetic);
   if (hh && drink.hhPrice !== undefined && drink.hhPrice < drink.price) return { price: drink.hhPrice, isHH: true };
   return { price: drink.price, isHH: false };
 }
@@ -27,7 +32,7 @@ export function cheapestBeer(place: Place, now: Date): { drink: Drink; price: nu
   const beerStyles = new Set(["pilsner", "lager", "ipa", "wheat", "dark", "craft"]);
   let best: { drink: Drink; price: number; perL: number; isHH: boolean } | null = null;
   for (const d of place.drinks) {
-    if (!beerStyles.has(d.style)) continue;
+    if (!beerStyles.has(d.style) || !isRankable(d, now)) continue;
     const { price, isHH } = currentPrice(d, place, now);
     const perL = pricePerLiter(price, d.volumeL);
     if (!best || perL < best.perL) best = { drink: d, price, perL, isHH };

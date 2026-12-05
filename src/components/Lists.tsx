@@ -8,6 +8,7 @@ import { formatDistance, walkMinutes } from "../domain/geo";
 import { describeDays, formatMinutes, happyHourStatus } from "../domain/happyHour";
 import { cheapestBeer, formatFt, formatVolume, rankDrinkOffers } from "../domain/pricing";
 import { withinBudget } from "../domain/priceBudget";
+import { priceSourceLabel } from "../domain/priceSource";
 import { reportStatus, timeAgo } from "../domain/reports";
 import { happyHourList, searchDrinks, type DrinkFilter, type SortKey } from "../domain/search";
 import { matchScore } from "../domain/match";
@@ -256,6 +257,7 @@ export function DrinksTab({ filter, setFilter }: { filter: DrinkFilter; setFilte
                 <strong>{o.drink.name}</strong>
                 <span className="muted small">
                   {o.place.name} · {formatDistance(o.distance)} · {formatVolume(o.drink.volumeL)}
+                  {o.drink.source && <> · <span title={priceSourceLabel(o.drink.source, now)}>honlapról</span></>}
                 </span>
                 {withinBudget(o.drink, o.price, profile) && <span className="budget-ok">keretben</span>}
               </span>

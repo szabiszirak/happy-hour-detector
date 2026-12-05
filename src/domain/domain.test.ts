@@ -216,7 +216,7 @@ describe("valódi helyek", () => {
         expect(d.source?.url).toMatch(/^https?:\/\//);
       }
     }
-    expect(withDrinks).toBeGreaterThanOrEqual(0);
+    expect(withDrinks).toBeGreaterThanOrEqual(20); // honlapos árak (data/website-prices.json)
   });
 });
 

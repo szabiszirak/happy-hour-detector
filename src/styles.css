@@ -246,6 +246,9 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary-tex
 table.drinks { width: 100%; border-collapse: collapse; }
 table.drinks td { padding: 8px 4px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 table.drinks td:first-child { display: flex; flex-direction: column; }
+table.drinks .price-source { color: var(--muted); text-decoration: none; margin-top: 2px; }
+table.drinks .price-source:hover { text-decoration: underline; }
+table.drinks .price-source.stale { color: #FFC53D; }
 table.drinks td.num { text-align: right; }
 table.drinks td.num > * { display: block; }
 .composer { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }

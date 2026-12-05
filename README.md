@@ -64,7 +64,7 @@ utca középvonalát követi (töréspontok a térkép utcavonalaiból), a hely 
 (`.github/workflows/deploy-pages.yml`: tesztek → build → közzététel).
 
 A térképen és a **Kocsmák** listában a területek **valódi helyei** látszanak (OpenStreetMap + webes kiegészítés,
-`data/places.osm.json`), nyitvatartással. Árak és happy hour időpontok még nincsenek – ezeket az appban lehet felvinni.
+`data/places.osm.json`), nyitvatartással. Árak: 2026-12-05 óta a helyek saját honlapjáról, forrással és dátummal (`data/website-prices.json`, `docs/arak-honlaprol.md`); a többi helynél az appban lehet felvinni. Happy hour: ahol nincs valós adat, becsült idősáv „Becsült (nem valós adat)” jelöléssel.
 Demó módban fut: amit felviszel, az csak a saját böngésződben tárolódik (közös adatbázishoz Firebase kell).
 
 ## Futtatás

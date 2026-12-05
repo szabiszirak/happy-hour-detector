@@ -1,0 +1,1358 @@
+{
+ "_info": "Italárak a helyek SAJÁT, nyilvános honlapjáról (scripts/fetch-menus.mjs + kézi kiolvasás, a forrásszövegen automatikusan ellenőrizve: név, ár, kiszerelés). Csak ital, csak kiírt kiszereléssel. Frissítés: lásd docs/arak-honlaprol.md.",
+ "fetchedAt": "2026-12-05",
+ "osm-node-10926027805": [
+  {
+   "id": "w-osm-node-10926027805-0",
+   "name": "Coca-Cola",
+   "style": "nonalcoholic",
+   "volumeL": 0.25,
+   "price": 950,
+   "source": {
+    "kind": "website",
+    "url": "https://hugobar.hu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-10926027805-1",
+   "name": "Dreher (üveges)",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 1590,
+   "source": {
+    "kind": "website",
+    "url": "https://hugobar.hu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-1217565779": [
+  {
+   "id": "w-osm-node-1217565779-0",
+   "name": "Centrál Sör",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 2590,
+   "source": {
+    "kind": "website",
+    "url": "https://centralgrandcafe.hu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-1217565779-1",
+   "name": "Centrál Sör",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 1890,
+   "source": {
+    "kind": "website",
+    "url": "https://centralgrandcafe.hu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-1217565779-2",
+   "name": "Coca-Cola",
+   "style": "nonalcoholic",
+   "volumeL": 0.25,
+   "price": 1490,
+   "source": {
+    "kind": "website",
+    "url": "https://centralgrandcafe.hu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-1217565779-3",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1980,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://centralgrandcafe.hu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-1217565779-4",
+   "name": "Jägermeister",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1980,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://centralgrandcafe.hu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-12450285005": [
+  {
+   "id": "w-osm-node-12450285005-0",
+   "name": "Staropramen Unfiltered",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1390,
+   "source": {
+    "kind": "website",
+    "url": "https://passionbar.hu/menu.php",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-12725349001": [
+  {
+   "id": "w-osm-node-12725349001-0",
+   "name": "Szenátus sör",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 690,
+   "source": {
+    "kind": "website",
+    "url": "https://szenatus.hu/itallap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-12725349001-1",
+   "name": "Szenátus sör",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 990,
+   "source": {
+    "kind": "website",
+    "url": "https://szenatus.hu/itallap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-12725349001-2",
+   "name": "Borsodi IPA",
+   "style": "ipa",
+   "volumeL": 0.5,
+   "price": 1290,
+   "source": {
+    "kind": "website",
+    "url": "https://szenatus.hu/itallap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-12725349001-3",
+   "name": "Staropramen",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1290,
+   "source": {
+    "kind": "website",
+    "url": "https://szenatus.hu/itallap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-12725349001-4",
+   "name": "Hoegaarden búza",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 1790,
+   "source": {
+    "kind": "website",
+    "url": "https://szenatus.hu/itallap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-12725349001-5",
+   "name": "Guinness",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 2390,
+   "source": {
+    "kind": "website",
+    "url": "https://szenatus.hu/itallap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-12725349001-6",
+   "name": "Jägermeister",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1290,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://szenatus.hu/itallap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-12725349001-7",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1490,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://szenatus.hu/itallap",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-1762984266": [
+  {
+   "id": "w-osm-node-1762984266-0",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1590,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://www.stexhaz.hu/hu/itallap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-1762984266-1",
+   "name": "Jägermeister",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1690,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://www.stexhaz.hu/hu/itallap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-1762984266-2",
+   "name": "Dreher Pils (üveges)",
+   "style": "pilsner",
+   "volumeL": 0.33,
+   "price": 950,
+   "source": {
+    "kind": "website",
+    "url": "https://www.stexhaz.hu/hu/itallap",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-1937976045": [
+  {
+   "id": "w-osm-node-1937976045-0",
+   "name": "Soproni (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1270,
+   "source": {
+    "kind": "website",
+    "url": "https://agrund.hu/etel-es-itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-1937976045-1",
+   "name": "Soproni IPA (csapolt)",
+   "style": "ipa",
+   "volumeL": 0.5,
+   "price": 1510,
+   "source": {
+    "kind": "website",
+    "url": "https://agrund.hu/etel-es-itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-1937976045-2",
+   "name": "Heineken (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1590,
+   "source": {
+    "kind": "website",
+    "url": "https://agrund.hu/etel-es-itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-1937976045-3",
+   "name": "First Voodoo IPA",
+   "style": "ipa",
+   "volumeL": 0.5,
+   "price": 1980,
+   "source": {
+    "kind": "website",
+    "url": "https://agrund.hu/etel-es-itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-1937976045-4",
+   "name": "Mayer Antal Irsai Olivér (fehérbor)",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 630,
+   "subtype": "dry_white",
+   "source": {
+    "kind": "website",
+    "url": "https://agrund.hu/etel-es-itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-1937976045-5",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1490,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://agrund.hu/etel-es-itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-1937976045-6",
+   "name": "Jägermeister",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1510,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://agrund.hu/etel-es-itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-2303780279": [
+  {
+   "id": "w-osm-node-2303780279-0",
+   "name": "Borsodi",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1450,
+   "source": {
+    "kind": "website",
+    "url": "https://whynotcafe.hu/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-2303780279-1",
+   "name": "Staropramen",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1550,
+   "source": {
+    "kind": "website",
+    "url": "https://whynotcafe.hu/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-2303780279-2",
+   "name": "Guinness",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 2890,
+   "source": {
+    "kind": "website",
+    "url": "https://whynotcafe.hu/",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-2419774698": [
+  {
+   "id": "w-osm-node-2419774698-0",
+   "name": "Hoptop Pilsner",
+   "style": "pilsner",
+   "volumeL": 0.4,
+   "price": 1790,
+   "source": {
+    "kind": "website",
+    "url": "https://sausageandbeerhouse.hu/menu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-2419774698-1",
+   "name": "Hoptop Pilsner",
+   "style": "pilsner",
+   "volumeL": 0.2,
+   "price": 990,
+   "source": {
+    "kind": "website",
+    "url": "https://sausageandbeerhouse.hu/menu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-2419774698-2",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1390,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://sausageandbeerhouse.hu/menu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-2660464815": [
+  {
+   "id": "w-osm-node-2660464815-0",
+   "name": "Dreher Gold (csapolt, pohár)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 800,
+   "source": {
+    "kind": "website",
+    "url": "https://opusjazzclub.hu/etlap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-2660464815-1",
+   "name": "Dreher Gold (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1100,
+   "source": {
+    "kind": "website",
+    "url": "https://opusjazzclub.hu/etlap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-2660464815-2",
+   "name": "Peroni (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1250,
+   "source": {
+    "kind": "website",
+    "url": "https://opusjazzclub.hu/etlap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-2660464815-3",
+   "name": "Napkincs búza – Szent András (üveges)",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 1400,
+   "source": {
+    "kind": "website",
+    "url": "https://opusjazzclub.hu/etlap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-2660464815-4",
+   "name": "Házi fehérbor",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 700,
+   "source": {
+    "kind": "website",
+    "url": "https://opusjazzclub.hu/en/menu",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-2660464815-5",
+   "name": "Jägermeister",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 2200,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://opusjazzclub.hu/en/menu",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-2660464815-6",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 2100,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://opusjazzclub.hu/en/menu",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-2847359840": [
+  {
+   "id": "w-osm-node-2847359840-0",
+   "name": "Dreher Gold (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 990,
+   "source": {
+    "kind": "website",
+    "url": "https://zuzmobar.hu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-2847359840-1",
+   "name": "Dreher Gold (csapolt, pohár)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 690,
+   "source": {
+    "kind": "website",
+    "url": "https://zuzmobar.hu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-2847359840-2",
+   "name": "Pilsner Urquell (csapolt)",
+   "style": "pilsner",
+   "volumeL": 0.5,
+   "price": 1490,
+   "source": {
+    "kind": "website",
+    "url": "https://zuzmobar.hu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-2847359840-3",
+   "name": "HB búza (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 1490,
+   "source": {
+    "kind": "website",
+    "url": "https://zuzmobar.hu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-2847359840-4",
+   "name": "Fehér Nyúl Pils (csapolt)",
+   "style": "pilsner",
+   "volumeL": 0.4,
+   "price": 1490,
+   "hhPrice": 990,
+   "source": {
+    "kind": "website",
+    "url": "https://zuzmobar.hu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-3097277429": [
+  {
+   "id": "w-osm-node-3097277429-0",
+   "name": "Gösser (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1300,
+   "source": {
+    "kind": "website",
+    "url": "https://grinzingi.hu/etlap-itallap.html",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-3097277429-1",
+   "name": "Soproni (csapolt, pohár)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 720,
+   "source": {
+    "kind": "website",
+    "url": "https://grinzingi.hu/etlap-itallap.html",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-3097277429-2",
+   "name": "Soproni (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1200,
+   "source": {
+    "kind": "website",
+    "url": "https://grinzingi.hu/etlap-itallap.html",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-3097277429-3",
+   "name": "Unicum Barista",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1600,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://grinzingi.hu/etlap-itallap.html",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-3212852285": [
+  {
+   "id": "w-osm-node-3212852285-0",
+   "name": "Dreher (pohár)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 1150,
+   "source": {
+    "kind": "website",
+    "url": "https://goodbar.hu/hu/etlap-itallap-goodfood",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-3212852285-1",
+   "name": "Dreher",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1450,
+   "source": {
+    "kind": "website",
+    "url": "https://goodbar.hu/hu/etlap-itallap-goodfood",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-3212852285-2",
+   "name": "Peroni",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1650,
+   "source": {
+    "kind": "website",
+    "url": "https://goodbar.hu/hu/etlap-itallap-goodfood",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-3212852285-3",
+   "name": "Hübris Hüpped IPA",
+   "style": "ipa",
+   "volumeL": 0.5,
+   "price": 2100,
+   "source": {
+    "kind": "website",
+    "url": "https://goodbar.hu/hu/etlap-itallap-goodfood",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-3212852285-4",
+   "name": "Somersby",
+   "style": "cider",
+   "volumeL": 0.4,
+   "price": 1300,
+   "source": {
+    "kind": "website",
+    "url": "https://goodbar.hu/hu/etlap-itallap-goodfood",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-3212852285-5",
+   "name": "Coca-Cola",
+   "style": "nonalcoholic",
+   "volumeL": 0.25,
+   "price": 1000,
+   "source": {
+    "kind": "website",
+    "url": "https://goodbar.hu/hu/etlap-itallap-goodfood",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-3221437359": [
+  {
+   "id": "w-osm-node-3221437359-0",
+   "name": "Dreher",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1790,
+   "source": {
+    "kind": "website",
+    "url": "https://www.lacoppola.hu/wp-content/uploads/La_Coppola_Menu_Invernale_EN-1.pdf",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-3221437359-1",
+   "name": "Peroni",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://www.lacoppola.hu/wp-content/uploads/La_Coppola_Menu_Invernale_EN-1.pdf",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-3221437359-2",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 2690,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://www.lacoppola.hu/wp-content/uploads/La_Coppola_Menu_Invernale_EN-1.pdf",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-3221437359-3",
+   "name": "Jägermeister",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 2690,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://www.lacoppola.hu/wp-content/uploads/La_Coppola_Menu_Invernale_EN-1.pdf",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-3221437359-4",
+   "name": "Pepsi Cola",
+   "style": "nonalcoholic",
+   "volumeL": 0.25,
+   "price": 1290,
+   "source": {
+    "kind": "website",
+    "url": "https://www.lacoppola.hu/wp-content/uploads/La_Coppola_Menu_Invernale_EN-1.pdf",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-3588514312": [
+  {
+   "id": "w-osm-node-3588514312-0",
+   "name": "Helyi sör (Local Beer)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 2690,
+   "source": {
+    "kind": "website",
+    "url": "https://goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-3588514312-1",
+   "name": "Soproni Dark Beer",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 2890,
+   "source": {
+    "kind": "website",
+    "url": "https://goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-3588514312-2",
+   "name": "Pálinka",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 3890,
+   "subtype": "palinka",
+   "source": {
+    "kind": "website",
+    "url": "https://goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-3588514312-3",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 3890,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-3588514312-4",
+   "name": "Jägermeister",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 3890,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-3588514312-5",
+   "name": "Coca-Cola",
+   "style": "nonalcoholic",
+   "volumeL": 0.33,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-4785822223": [
+  {
+   "id": "w-osm-node-4785822223-0",
+   "name": "Budapest Lager (üveges)",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 1950,
+   "source": {
+    "kind": "website",
+    "url": "https://konyvbar.hu/wp-content/uploads/2026/11/itallap-20220810-1.pdf",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-4785822223-1",
+   "name": "First Voodoo IPA (üveges)",
+   "style": "ipa",
+   "volumeL": 0.33,
+   "price": 2450,
+   "source": {
+    "kind": "website",
+    "url": "https://konyvbar.hu/wp-content/uploads/2026/11/itallap-20220810-1.pdf",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-4785822223-2",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 2100,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://konyvbar.hu/wp-content/uploads/2026/11/itallap-20220810-1.pdf",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-5250756814": [
+  {
+   "id": "w-osm-node-5250756814-0",
+   "name": "MONYO Lager",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1380,
+   "source": {
+    "kind": "website",
+    "url": "https://aznapbar.hu/menu/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-5250756814-1",
+   "name": "MONYO Lager",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 980,
+   "source": {
+    "kind": "website",
+    "url": "https://aznapbar.hu/menu/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-5250756814-2",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1380,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://aznapbar.hu/menu/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-5250756814-3",
+   "name": "Jägermeister",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1380,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://aznapbar.hu/menu/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-5250756814-4",
+   "name": "Coca-Cola",
+   "style": "nonalcoholic",
+   "volumeL": 0.25,
+   "price": 880,
+   "source": {
+    "kind": "website",
+    "url": "https://aznapbar.hu/menu/",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-557671111": [
+  {
+   "id": "w-osm-node-557671111-0",
+   "name": "Crafty Lager 4.0 – UGAR (doboz)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1900,
+   "source": {
+    "kind": "website",
+    "url": "https://www.crafty.hu/hu/menu",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-557671111-1",
+   "name": "Hungarian Viking II – HORIZONT (doboz)",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 1550,
+   "source": {
+    "kind": "website",
+    "url": "https://www.crafty.hu/hu/menu",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-557671111-2",
+   "name": "Mr. Woody's Pils – Fehér Nyúl (doboz)",
+   "style": "pilsner",
+   "volumeL": 0.33,
+   "price": 2000,
+   "source": {
+    "kind": "website",
+    "url": "https://www.crafty.hu/hu/menu",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-557671111-3",
+   "name": "The Great Harvest – Fehér Nyúl American IPA (doboz)",
+   "style": "ipa",
+   "volumeL": 0.33,
+   "price": 2400,
+   "source": {
+    "kind": "website",
+    "url": "https://www.crafty.hu/hu/menu",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-5931210486": [
+  {
+   "id": "w-osm-node-5931210486-0",
+   "name": "Dreher Gold",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 850,
+   "source": {
+    "kind": "website",
+    "url": "https://side-quest.bar/hu/menu",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-5931210486-1",
+   "name": "Dreher Gold",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1250,
+   "source": {
+    "kind": "website",
+    "url": "https://side-quest.bar/hu/menu",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-5931210486-2",
+   "name": "Pilsner Urquell",
+   "style": "pilsner",
+   "volumeL": 0.5,
+   "price": 1650,
+   "source": {
+    "kind": "website",
+    "url": "https://side-quest.bar/hu/menu",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-6612047394": [
+  {
+   "id": "w-osm-node-6612047394-0",
+   "name": "Soproni (üveges)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 990,
+   "source": {
+    "kind": "website",
+    "url": "https://bakelitcafe.hu/itallap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-6612047394-1",
+   "name": "Krusovice (üveges)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1090,
+   "source": {
+    "kind": "website",
+    "url": "https://bakelitcafe.hu/itallap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-6612047394-2",
+   "name": "Heineken (üveges)",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 790,
+   "source": {
+    "kind": "website",
+    "url": "https://bakelitcafe.hu/itallap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-6612047394-3",
+   "name": "Teacher's Cider (üveges)",
+   "style": "cider",
+   "volumeL": 0.33,
+   "price": 1290,
+   "source": {
+    "kind": "website",
+    "url": "https://bakelitcafe.hu/itallap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-6612047394-4",
+   "name": "Irsai Olivér (fehérbor)",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 750,
+   "subtype": "dry_white",
+   "source": {
+    "kind": "website",
+    "url": "https://bakelitcafe.hu/itallap",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-6612047394-5",
+   "name": "Rosé",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 750,
+   "subtype": "rose",
+   "source": {
+    "kind": "website",
+    "url": "https://bakelitcafe.hu/itallap",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-6882449594": [
+  {
+   "id": "w-osm-node-6882449594-0",
+   "name": "Szentpéteri Néró Rosé",
+   "style": "wine",
+   "volumeL": 0.15,
+   "price": 1600,
+   "subtype": "rose",
+   "source": {
+    "kind": "website",
+    "url": "https://gozsdu.divino.hu/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-6882449594-1",
+   "name": "Dúzsi Kékfrankos Rosé",
+   "style": "wine",
+   "volumeL": 0.15,
+   "price": 1600,
+   "subtype": "rose",
+   "source": {
+    "kind": "website",
+    "url": "https://gozsdu.divino.hu/",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-738753846": [
+  {
+   "id": "w-osm-node-738753846-0",
+   "name": "Borsodi Mester",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1350,
+   "source": {
+    "kind": "website",
+    "url": "https://www.orfeusz98pub.hu/itallap/sorok",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-738753846-1",
+   "name": "Borsodi Mester",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 850,
+   "source": {
+    "kind": "website",
+    "url": "https://www.orfeusz98pub.hu/itallap/sorok",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-738753846-2",
+   "name": "Staropramen",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1450,
+   "source": {
+    "kind": "website",
+    "url": "https://www.orfeusz98pub.hu/itallap/sorok",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-738753846-3",
+   "name": "Hop House 13",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1650,
+   "source": {
+    "kind": "website",
+    "url": "https://www.orfeusz98pub.hu/itallap/sorok",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-738753846-4",
+   "name": "Borsodi Világos (üveges)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1200,
+   "source": {
+    "kind": "website",
+    "url": "https://www.orfeusz98pub.hu/itallap/uveges",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-919485140": [
+  {
+   "id": "w-osm-node-919485140-0",
+   "name": "Hop Top Pils",
+   "style": "pilsner",
+   "volumeL": 0.3,
+   "price": 1170,
+   "source": {
+    "kind": "website",
+    "url": "https://kolevesvendeglo.hu/drinks/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-919485140-1",
+   "name": "Hop Top Pils",
+   "style": "pilsner",
+   "volumeL": 0.5,
+   "price": 1950,
+   "source": {
+    "kind": "website",
+    "url": "https://kolevesvendeglo.hu/drinks/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-919485140-2",
+   "name": "Riegele Helles",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1950,
+   "source": {
+    "kind": "website",
+    "url": "https://kolevesvendeglo.hu/drinks/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-919485140-3",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.02,
+   "price": 800,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://kolevesvendeglo.hu/drinks/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-919485140-4",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1600,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://kolevesvendeglo.hu/drinks/",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-9823256722": [
+  {
+   "id": "w-osm-node-9823256722-0",
+   "name": "Házi fehérbor (House white)",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 750,
+   "source": {
+    "kind": "website",
+    "url": "https://www.ruinbrew.com/menu/?lang=en",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-9823256722-1",
+   "name": "Házi rosé (House rosé)",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 750,
+   "subtype": "rose",
+   "source": {
+    "kind": "website",
+    "url": "https://www.ruinbrew.com/menu/?lang=en",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-9823256722-2",
+   "name": "Házi vörösbor (House red)",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 850,
+   "subtype": "red",
+   "source": {
+    "kind": "website",
+    "url": "https://www.ruinbrew.com/menu/?lang=en",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ],
+ "osm-node-9976431408": [
+  {
+   "id": "w-osm-node-9976431408-0",
+   "name": "Márkházi Szilva pálinka",
+   "style": "shot",
+   "volumeL": 0.02,
+   "price": 1300,
+   "subtype": "palinka",
+   "source": {
+    "kind": "website",
+    "url": "https://mixatudvar.hu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-9976431408-1",
+   "name": "Márkházi Szilva pálinka",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 2600,
+   "subtype": "palinka",
+   "source": {
+    "kind": "website",
+    "url": "https://mixatudvar.hu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-9976431408-2",
+   "name": "Jägermeister",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1550,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://mixatudvar.hu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-9976431408-3",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1550,
+   "subtype": "liqueur",
+   "source": {
+    "kind": "website",
+    "url": "https://mixatudvar.hu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  },
+  {
+   "id": "w-osm-node-9976431408-4",
+   "name": "Coca-Cola",
+   "style": "nonalcoholic",
+   "volumeL": 0.25,
+   "price": 850,
+   "source": {
+    "kind": "website",
+    "url": "https://mixatudvar.hu/itallap/",
+    "fetchedAt": "2026-12-05"
+   }
+  }
+ ]
+}

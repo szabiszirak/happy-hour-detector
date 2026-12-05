@@ -1,0 +1,47 @@
+# Árak a helyek saját honlapjáról
+
+> Felvéve: 2026-12-05. Döntés: valódi helyhez a beépített adatokban **csak a hely saját, nyilvános honlapján közölt**
+> ital-ár kerülhet be, forrással és dátummal. A Google Térkép menüfotóiból kiolvasott árakat (`data/drinks.json`,
+> 2026-11-26) az app nem tölti be (lásd `docs/menu-megerosites.md`).
+
+## Folyamat
+
+1. **Letöltés** – GitHub Actions: „Itallapok letöltése a helyek honlapjáról” (`.github/workflows/fetch-menus.yml`,
+   `scripts/fetch-menus.mjs`). Kézzel indítható, és havonta magától is lefut.
+   - csak a területeken belüli helyek honlapja (OSM `website` vagy `data/place-websites.json`);
+   - robots.txt betartva, bemutatkozó User-Agent, honlaponként 1,5 mp szünet, legfeljebb 8 aloldal / PDF;
+   - Facebook, Instagram, Google, rendelőplatformok nem;
+   - a nyers szöveg csak ideiglenes letöltési csomag (14 nap), a repóba nem kerül.
+2. **Átadás** – „Itallap-szövegek átadása feldolgozásra” (`dump-menus.yml`): az árat tartalmazó oldalakat tömörítve a
+   futás naplójába írja. **A feldolgozás után a napló törlendő** (`DELETE /repos/{owner}/{repo}/actions/runs/{id}/logs`).
+3. **Kiolvasás** – italonként: név, fajta, kiszerelés, ár (és ha a honlap közli, happy hour ár). Ételt nem.
+   Csak olyan tétel kerül be, amelynél **a kiszerelés is szerepel a forrásban** (koktél / üdítő kiszerelés nélkül nem).
+4. **Ellenőrzés** – minden tételnél automatikusan: az ár szó szerint a forrás adott sorában van, a név egy jellemző
+   szava legfeljebb 16 sorral feljebb, a kiszerelés legfeljebb 40 sorral feljebb (szakaszcím). Ami nem felel meg, kimarad.
+5. **Eredmény** – `data/website-prices.json`: helyenként `{ id, name, style, subtype?, volumeL, price, hhPrice?, source }`,
+   `source = { kind: "website", url, fetchedAt }`.
+
+## Szabályok az appban (`src/domain/priceSource.ts`)
+
+- Felirat: „A hely honlapjáról · 2026. dec. ↗” (link a forrásoldalra).
+- 120 nap után „lehet, hogy elavult”; 365 nap után az ár kikerül a rangsorból és a keresésből.
+- Ésszerűségi szűrő: 200–20 000 Ft, 0,01–1,5 l, a HH-ár nem drágább a normál árnál.
+- A honlapos HH-ár csak **valódi** happy hour sávban él, becsült idősávban nem.
+- A böngészőben mentett demó-listában a honlapos árakat mindig a friss beépített lista adja; a felhasználó / kocsmáros
+  saját italai megmaradnak.
+
+## Első futás – 2026-12-05
+
+- 136 honlap (336 helyből 143-nak van honlapja; egy lánc több helye közös honlapon).
+- 48 honlapon volt szöveges ár, 42-n nem volt ár a szövegben, 20-on az itallap csak képként, 26 nem volt elérhető.
+- **Eredmény: 24 hely, 106 ital** (az ellenőrzésen mind átment).
+- Kimaradt: webshopok (MONYO, First, Beerselection, Csakajósör – bolti, nem pultos árak), csak koktél / étel, kiszerelés
+  nélküli árak, több teremre bontott itallap (Turbina), olvashatatlan PDF-betűkészlet (Stifler).
+- Adathiba: a Fat Mo's OSM-ben megadott honlapja (fatmo.hu) egy webügynökségé – a hely valószínűleg megszűnt.
+
+## Frissítés
+
+1. Actions → „Itallapok letöltése a helyek honlapjáról” → Run (vagy megvárni a havi futást).
+2. Actions → „Itallap-szövegek átadása feldolgozásra” → `run_id` = az előző futás azonosítója.
+3. Kiolvasás + ellenőrzés (jelenleg Claude végzi; Anthropic API-kulccsal az Actionsben automatizálható).
+4. A 2. lépés futásának naplóját törölni.

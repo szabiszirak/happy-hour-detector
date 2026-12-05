@@ -1,3 +1,4 @@
+import { isRankable } from "./priceSource";
 import type { Drink, DrinkStyle, LatLng, Place, TasteProfile } from "./types";
 import { distanceM } from "./geo";
 import { currentPrice, pricePerLiter } from "./pricing";
@@ -61,6 +62,7 @@ export function searchDrinks(
     if (filter.hhOnly && !hhActive) continue;
     const match = profile ? matchScore(place, profile, now) : undefined;
     for (const drink of place.drinks) {
+      if (!isRankable(drink, now)) continue; // a több mint egy éves honlapos ár nem számít
       if (!matchesSelection(drink, filter)) continue;
       if (q && !norm(`${drink.name} ${drink.brand ?? ""}`).includes(q)) continue;
       const { price, isHH } = currentPrice(drink, place, now);

@@ -3,6 +3,7 @@ import { useApp } from "../context";
 import { distanceM, formatDistance, walkMinutes } from "../domain/geo";
 import { describeDays, formatMinutes, happyHourStatus, slotMinutesLeft } from "../domain/happyHour";
 import { currentPrice, formatFt, formatVolume, orderPlaceMenu, pricePerLiter } from "../domain/pricing";
+import { priceFreshness, priceSourceLabel } from "../domain/priceSource";
 import { drinkConfirmation } from "../domain/ownership";
 import { canEditPlaceAs, canManagePlace, claimButtonState, type ClaimButtonState } from "../domain/account";
 import { withinBudget } from "../domain/priceBudget";
@@ -217,6 +218,11 @@ export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => vo
                         {STYLE_LABELS[d.style]} · {formatVolume(d.volumeL)}
                         {conf.lastAt ? ` · ✔ ${timeAgo(conf.lastAt, t)} megerősítve` : ""}
                       </span>
+                      {d.source && (
+                        <a className={`price-source muted small${priceFreshness(d.source, now) !== "fresh" ? " stale" : ""}`} href={d.source.url} target="_blank" rel="noopener noreferrer">
+                          {priceSourceLabel(d.source, now)} ↗
+                        </a>
+                      )}
                       {fits === true && <span className="budget-ok">keretben</span>}
                     </td>
                     <td className="num">

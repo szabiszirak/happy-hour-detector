@@ -4,9 +4,11 @@
 // Itallapok: 2026-12-05 óta csak forrással ellátott ár (a hely saját honlapja: data/website-prices.json).
 // A data/drinks.json (Google Térkép menüfotóiból kiolvasott árak) NEM töltődik be: a projekt szabálya szerint
 // Google-ből csak place_id-t használunk (lásd docs/menu-megerosites.md).
-import type { Drink, HappyHourSlot, Place, Report } from "../domain/types";
+import type { HappyHourSlot, Place, Report } from "../domain/types";
 import raw from "../../data/places.osm.json";
 import happyHoursByPlace from "../../data/happy-hours.json";
+import websitePrices from "../../data/website-prices.json";
+import { websiteDrinks } from "../domain/priceSource";
 
 interface RawPlace {
   id: string;
@@ -45,7 +47,7 @@ export function seedPlaces(): Place[] {
         source: p.osm.source,
         checkNeeded: p.osm.checkNeeded,
       },
-      drinks: [] as Drink[],
+      drinks: websiteDrinks((websitePrices as Record<string, unknown>)[p.id]),
       happyHours: (happyHoursByPlace as Record<string, HappyHourSlot[]>)[p.id] ?? [],
     }));
 }
