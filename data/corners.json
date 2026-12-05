@@ -1,8 +1,8 @@
 [
   {
     "name": "Fővám tér",
-    "lat": 47.486456,
-    "lng": 19.057659,
+    "lat": 47.486455,
+    "lng": 19.057664,
     "elements": 26
   },
   {
@@ -12,50 +12,15 @@
     "elements": 21
   },
   {
-    "name": "Corvin negyed",
-    "lat": 47.485796,
-    "lng": 19.0698,
-    "elements": 0,
-    "pinned": true
-  },
-  {
     "name": "Boráros tér",
-    "lat": 47.480521,
-    "lng": 19.067314,
-    "elements": 22
-  },
-  {
-    "name": "Astoria",
-    "lat": 47.494381,
-    "lng": 19.059952,
-    "elements": 0,
-    "pinned": true
+    "lat": 47.480488,
+    "lng": 19.067308,
+    "elements": 21
   },
   {
     "name": "Március 15. tér",
-    "lat": 47.491702,
-    "lng": 19.052058,
+    "lat": 47.491708,
+    "lng": 19.052051,
     "elements": 22
-  },
-  {
-    "name": "Blaha Lujza tér",
-    "lat": 47.497175,
-    "lng": 19.070623,
-    "elements": 0,
-    "pinned": true
-  },
-  {
-    "name": "Deák Ferenc tér",
-    "lat": 47.4976,
-    "lng": 19.0552,
-    "elements": 0,
-    "pinned": true
-  },
-  {
-    "name": "Király utca / Erzsébet körút",
-    "lat": 47.503328,
-    "lng": 19.065624,
-    "elements": 0,
-    "pinned": true
   }
 ]
