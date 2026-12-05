@@ -97,7 +97,7 @@ export const AREAS = [
     id: "kozepso-ferencvaros",
     name: "Corvin – Nagyvárad tér – Haller utca – Boráros",
     corners: ["Corvin negyed", "Nagyvárad tér", "Haller utca / Soroksári út", "Boráros tér"],
-    postcodes: ["1094", "1095", "1096"],
+    postcodes: ["1091", "1094", "1095", "1096"], // az Üllői út IX. oldalán 1091-es címek is vannak
     edgeToleranceM: 10,
   },
   {

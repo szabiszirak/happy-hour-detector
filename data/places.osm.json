@@ -6976,6 +6976,30 @@
     }
   },
   {
+    "id": "osm-node-12725349001",
+    "osmId": "node/12725349001",
+    "name": "Szenátus",
+    "address": "1091 Budapest, Üllői út 55",
+    "location": {
+      "lat": 47.484434,
+      "lng": 19.073473
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Su-Th 16:00-23:00; Fr-Sa 16:00-00:00",
+      "website": "https://szenatus.hu",
+      "phone": "06 70 908 8742",
+      "brewery": "",
+      "inMvp": true,
+      "checkNeeded": false,
+      "area": "kozepso-ferencvaros"
+    }
+  },
+  {
     "id": "osm-node-4200470090",
     "osmId": "node/4200470090",
     "name": "Szérum",
@@ -7899,6 +7923,30 @@
     }
   },
   {
+    "id": "osm-node-5232335706",
+    "osmId": "node/5232335706",
+    "name": "Vödör bár",
+    "address": "1091 Budapest, Üllői út 109/C",
+    "location": {
+      "lat": 47.480602,
+      "lng": 19.084295
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "checkNeeded": false,
+      "area": "kozepso-ferencvaros"
+    }
+  },
+  {
     "id": "osm-node-13452124883",
     "osmId": "node/13452124883",
     "name": "Vörös Neon",
@@ -8813,29 +8861,6 @@
     }
   },
   {
-    "id": "osm-node-12725349001",
-    "osmId": "node/12725349001",
-    "name": "Szenátus",
-    "address": "1091 Budapest, Üllői út 55",
-    "location": {
-      "lat": 47.484434,
-      "lng": 19.073473
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "bar",
-      "source": "osm",
-      "openingHours": "Su-Th 16:00-23:00; Fr-Sa 16:00-00:00",
-      "website": "https://szenatus.hu",
-      "phone": "06 70 908 8742",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
     "id": "osm-node-14303710101",
     "osmId": "node/14303710101",
     "name": "Szenátus Bár",
@@ -8968,29 +8993,6 @@
       "amenity": "pub",
       "source": "osm",
       "openingHours": "Mo-Su 14:00-24:00",
-      "website": "",
-      "phone": "",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-5232335706",
-    "osmId": "node/5232335706",
-    "name": "Vödör bár",
-    "address": "1091 Budapest, Üllői út 109/C",
-    "location": {
-      "lat": 47.480602,
-      "lng": 19.084295
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "bar",
-      "source": "osm",
-      "openingHours": "",
       "website": "",
       "phone": "",
       "brewery": "",
