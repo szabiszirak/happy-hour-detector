@@ -404,3 +404,8 @@ ul.closed li .undo-btn { grid-column: 3; grid-row: 1; font-size: 12.5px; }
 .threshold-edit .field { max-width: 140px; }
 @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .today-stats { margin-top: 16px; }
+/* összeghatár: felugró megerősítés (a kosár fölött) */
+.sheet-bg.amount-confirm-bg { z-index: 60; }
+.dialog.amount-confirm { border-color: rgba(255, 197, 61, 0.7); box-shadow: 0 0 0 1px rgba(255, 197, 61, 0.35), 0 0 22px rgba(255, 197, 61, 0.18), 0 10px 40px rgba(0, 0, 0, 0.6); }
+.dialog.amount-confirm p { color: #FFC53D; }
+.dialog.amount-confirm ul { margin: 10px 0 16px; padding-left: 18px; }

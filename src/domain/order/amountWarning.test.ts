@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AMOUNT_WARNING, canPayWithAmount, needsAmountReview, normalizeThreshold, parseStoredThreshold } from "./amountWarning";
+import { AMOUNT_WARNING, canPayWithAmount, payClickAction, needsAmountReview, normalizeThreshold, parseStoredThreshold } from "./amountWarning";
 
 describe("összeg-figyelmeztetés", () => {
   it("alapértelmezetten 10 000 Ft; elérve vagy felette figyelmeztet, alatta nem", () => {
@@ -29,7 +29,7 @@ describe("összeg-figyelmeztetés", () => {
     expect(parseStoredThreshold("abc")).toBe(10_000);
     expect(parseStoredThreshold("25000")).toBe(25_000);
   });
-  it("a fizetéshez a küszöb felett pipa kell, és csak arra az összegre és küszöbre érvényes", () => {
+  it("a fizetéshez a küszöb felett megerősítés kell, és csak arra az összegre és küszöbre érvényes", () => {
     expect(canPayWithAmount(8_000, 10_000, null)).toBe(true);
     expect(canPayWithAmount(12_000, 10_000, null)).toBe(false);
     expect(canPayWithAmount(12_000, 10_000, { totalHuf: 12_000, thresholdHuf: 10_000 })).toBe(true);
@@ -39,5 +39,13 @@ describe("összeg-figyelmeztetés", () => {
     expect(canPayWithAmount(12_000, 11_000, { totalHuf: 12_000, thresholdHuf: 10_000 })).toBe(false);
     // a küszöb fölé emelésével már nem kell
     expect(canPayWithAmount(12_000, 15_000, null)).toBe(true);
+  });
+  it("a Fizetés gomb a küszöb alatt fizet, felette előbb felugró ablakot kér; az „Átnéztem” után fizet", () => {
+    expect(payClickAction(9_999, 10_000, null)).toBe("pay");
+    expect(payClickAction(10_000, 10_000, null)).toBe("review");
+    expect(payClickAction(10_890, 10_000, null)).toBe("review");
+    expect(payClickAction(10_890, 10_000, { totalHuf: 10_890, thresholdHuf: 10_000 })).toBe("pay");
+    // egy korábbi (más összegre adott) megerősítés nem érvényes
+    expect(payClickAction(11_000, 10_000, { totalHuf: 10_890, thresholdHuf: 10_000 })).toBe("review");
   });
 });

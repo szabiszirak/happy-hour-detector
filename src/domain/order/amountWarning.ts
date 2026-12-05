@@ -40,7 +40,7 @@ export function parseStoredThreshold(raw: string | null | undefined): number {
 /** Kell-e figyelmeztetni: a végösszeg eléri vagy meghaladja a küszöböt. */
 export const needsAmountReview = (totalHuf: number, thresholdHuf: number) => totalHuf >= thresholdHuf;
 
-/** A vendég megerősítése (pipa) csak arra az összegre és küszöbre érvényes – ha bármelyik változik, újra kell. */
+/** A vendég megerősítése (a felugró ablak „Átnéztem” gombja) csak arra az összegre és küszöbre érvényes – ha bármelyik változik, újra kell. */
 export interface AmountAck {
   totalHuf: number;
   thresholdHuf: number;
@@ -49,4 +49,12 @@ export interface AmountAck {
 export function canPayWithAmount(totalHuf: number, thresholdHuf: number, ack: AmountAck | null): boolean {
   if (!needsAmountReview(totalHuf, thresholdHuf)) return true;
   return !!ack && ack.totalHuf === totalHuf && ack.thresholdHuf === thresholdHuf;
+}
+
+/**
+ * Mi történjen a „Fizetés” gomb megnyomásakor: a küszöb alatt (vagy érvényes megerősítéssel) mehet a fizetés,
+ * különben felugró ablak kér megerősítést („Mégsem” / „Átnéztem, fizetek”).
+ */
+export function payClickAction(totalHuf: number, thresholdHuf: number, ack: AmountAck | null): "pay" | "review" {
+  return canPayWithAmount(totalHuf, thresholdHuf, ack) ? "pay" : "review";
 }

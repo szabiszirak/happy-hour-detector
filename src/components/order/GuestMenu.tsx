@@ -2,8 +2,8 @@
 // küld; az árat, a kód kedvezményét és a végösszeget a szerver számolja (quoteCart / createOrder).
 import { useEffect, useMemo, useRef, useState } from "react";
 import { guestDeviceId } from "../../data/order/guestDevice";
-import { AmountWarning, useAmountThreshold } from "./AmountWarning";
-import { canPayWithAmount, type AmountAck } from "../../domain/order/amountWarning";
+import { AmountConfirmDialog, AmountWarning, useAmountThreshold } from "./AmountWarning";
+import { payClickAction, type AmountAck } from "../../domain/order/amountWarning";
 import { useBackend } from "./OrderApp";
 import { ItemImage } from "./ItemImage";
 import { TopBar } from "./TopBar";
@@ -157,8 +157,7 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
   const tip = tipOptions(subtotal).find((t) => t.percent === tipPct)?.huf ?? 0;
   const total = subtotal + tip;
   const [threshold, setThreshold] = useAmountThreshold();
-  const [amountAck, setAmountAck] = useState<AmountAck | null>(null);
-  const amountOk = canPayWithAmount(total, threshold, amountAck);
+  const [reviewOpen, setReviewOpen] = useState(false);
 
   const onBack = () => performBack(backAction({ name: "table", token }, { overlayOpen: open, cartCount: count }), { closeOverlay: () => setOpen(false) });
 
@@ -213,8 +212,11 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
   const blocked = info.blocks.length > 0;
   const itemById = (id: string) => info.menu.find((m) => m.id === id);
 
-  async function pay() {
-    if (!quote || !amountOk) return;
+  async function pay(ack: AmountAck | null = null) {
+    if (!quote) return;
+    // a beállított határ felett előbb felugró ablak: „Mégsem” / „Átnéztem, fizetek”
+    if (payClickAction(total, threshold, ack) === "review") return setReviewOpen(true);
+    setReviewOpen(false);
     setBusy(true);
     setErr(null);
     const deviceId = guestDeviceId();
@@ -234,6 +236,10 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
   }
 
   const lineQuote = (id: string) => quote?.lines.find((l) => l.itemId === id);
+  const topLines = cart
+    .map((l) => ({ name: itemById(l.itemId)?.name ?? "", qty: l.qty, totalHuf: lineQuote(l.itemId)?.lineTotalHuf ?? (itemById(l.itemId)?.priceHuf ?? 0) * l.qty }))
+    .sort((a, b) => b.totalHuf - a.totalHuf)
+    .slice(0, 3);
 
   return (
     <>
@@ -487,7 +493,7 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
                   <div className="chips">
                     {tipOptions(subtotal).map((t) => (
                       <button key={t.percent} className={`chip ${tipPct === t.percent ? "on" : ""}`} onClick={() => setTipPct(t.percent)}>
-                        {t.percent === 0 ? "Nem kérek" : `${t.percent}% · ${formatHuf(t.huf)}`}
+                        {t.percent === 0 ? "Nem kérek" : `${t.percent}%`}
                       </button>
                     ))}
                   </div>
@@ -513,24 +519,12 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
                   </div>
                 )}
                 <div className="notice edit-note">✎ Fizetés előtt bármit módosíthatsz – fizetés után a rendelés már nem változtatható.</div>
-                {quote && (
-                  <AmountWarning
-                    totalHuf={total}
-                    threshold={threshold}
-                    setThreshold={setThreshold}
-                    ack={amountAck}
-                    setAck={setAmountAck}
-                    topLines={cart
-                      .map((l) => ({ name: itemById(l.itemId)?.name ?? "", qty: l.qty, totalHuf: lineQuote(l.itemId)?.lineTotalHuf ?? (itemById(l.itemId)?.priceHuf ?? 0) * l.qty }))
-                      .sort((a, b) => b.totalHuf - a.totalHuf)
-                      .slice(0, 3)}
-                  />
-                )}
-                <button className="btn primary block" disabled={busy || !age || !quote || blocked || !amountOk} onClick={pay}>
+                {quote && <AmountWarning totalHuf={total} threshold={threshold} setThreshold={setThreshold} topLines={topLines} />}
+                <button className="btn primary block" disabled={busy || !age || !quote || blocked} onClick={() => pay()}>
                   {busy ? "Fizetés előkészítése…" : `Fizetés Barionnal · ${quote ? formatHuf(total) : "…"}`}
                 </button>
                 <p className="muted small">
-                  A hely összesítő statisztikájához (pl. visszatérő vendégek aránya) a böngésződ egy véletlen azonosítóját a hellyel
+                  A hely összesítő statisztikájához (pl. visszatérő vendégek száma) a böngésződ egy véletlen azonosítóját a hellyel
                   együtt lenyomatolva tároljuk – név, e-mail-cím vagy pontos hely nélkül.
                 </p>
               </>
@@ -551,6 +545,15 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
             Visszavonás
           </button>
         </div>
+      )}
+      {reviewOpen && (
+        <AmountConfirmDialog
+          totalHuf={total}
+          threshold={threshold}
+          topLines={topLines}
+          onCancel={() => setReviewOpen(false)}
+          onConfirm={() => void pay({ totalHuf: total, thresholdHuf: threshold })}
+        />
       )}
     </>
   );
