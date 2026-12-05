@@ -97,6 +97,7 @@
       "1085",
       "1088"
     ],
+    "edgeToleranceM": 10,
     "corners": [
       {
         "name": "Astoria",
@@ -202,7 +203,7 @@
       "1075",
       "1077"
     ],
-    "edgeToleranceM": 20,
+    "edgeToleranceM": 10,
     "corners": [
       {
         "name": "Deák Ferenc tér",

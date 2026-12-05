@@ -62,6 +62,9 @@ export const AREAS = [
     name: "Astoria – Blaha – Corvin – Kálvin",
     corners: ["Astoria", "Blaha Lujza tér", "Corvin negyed", "Kálvin tér"],
     postcodes: ["1085", "1088"], // Belső-Józsefváros (a József körút belső oldala)
+    // A határ itt az utcák középvonalán fut (ROUTES), a belső házsor így a sokszögön belül van; a József körút
+    // túloldalán is előfordul 1085-ös cím, ezért a tűrés kicsi.
+    edgeToleranceM: 10,
   },
   {
     // 2026-12-05: bővítés a Blaha Lujza térig (Erzsébetváros, a Nagykörúton belül)
@@ -70,8 +73,8 @@ export const AREAS = [
     corners: ["Deák Ferenc tér", "Király utca / Erzsébet körút", "Blaha Lujza tér", "Astoria"],
     postcodes: ["1072", "1073", "1074", "1075", "1077"], // Belső-Erzsébetváros
     // Az Erzsébet körút két oldalán részben ugyanazok az irányítószámok (1073, 1074, 1077), ezért itt
-    // a határ-tűrés kisebb: a körút túloldali házsora ne kerüljön be.
-    edgeToleranceM: 20,
+    // a határ-tűrés kicsi (a határ az utcák középvonalán fut): a körút túloldali házsora ne kerüljön be.
+    edgeToleranceM: 10,
   },
 ];
 

@@ -735,32 +735,6 @@
     }
   },
   {
-    "id": "osm-node-7181021586",
-    "osmId": "node/7181021586",
-    "name": "Beerselection",
-    "address": "1085 Budapest, József körút 22-24",
-    "location": {
-      "lat": 47.494384,
-      "lng": 19.071269
-    },
-    "vibes": [
-      "garden"
-    ],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "bar",
-      "source": "osm",
-      "openingHours": "Mo-Th 12:00-20:00; Fr 12:00-22:00; Sa 11:00-22:00",
-      "website": "https://www.beerselection.hu/csaplista-72",
-      "phone": "",
-      "brewery": "various",
-      "inMvp": true,
-      "area": "palotanegyed",
-      "checkNeeded": false
-    }
-  },
-  {
     "id": "osm-node-2105368169",
     "osmId": "node/2105368169",
     "name": "Berliner Pub",
@@ -3458,30 +3432,6 @@
     }
   },
   {
-    "id": "osm-node-13103997439",
-    "osmId": "node/13103997439",
-    "name": "Kék Ló",
-    "address": "1085 Budapest, Salétrom utca 1",
-    "location": {
-      "lat": 47.492176,
-      "lng": 19.071664
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "pub",
-      "source": "osm",
-      "openingHours": "",
-      "website": "",
-      "phone": "",
-      "brewery": "",
-      "inMvp": true,
-      "area": "palotanegyed",
-      "checkNeeded": false
-    }
-  },
-  {
     "id": "osm-node-3223701294",
     "osmId": "node/3223701294",
     "name": "Kelta Söröző",
@@ -4814,32 +4764,6 @@
     }
   },
   {
-    "id": "osm-node-8996618217",
-    "osmId": "node/8996618217",
-    "name": "Phoenix bár",
-    "address": "1085 Budapest, József körút 14",
-    "location": {
-      "lat": 47.495249,
-      "lng": 19.07114
-    },
-    "vibes": [
-      "garden"
-    ],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "bar",
-      "source": "osm",
-      "openingHours": "",
-      "website": "",
-      "phone": "",
-      "brewery": "",
-      "inMvp": true,
-      "area": "palotanegyed",
-      "checkNeeded": false
-    }
-  },
-  {
     "id": "osm-node-10077982129",
     "osmId": "node/10077982129",
     "name": "Piazza Italia Restaurant & Bar",
@@ -5255,32 +5179,6 @@
       "brewery": "",
       "inMvp": true,
       "area": "ferencvaros",
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-416823019",
-    "osmId": "node/416823019",
-    "name": "Rizmajer Sörház",
-    "address": "1085 Budapest, József körút 14",
-    "location": {
-      "lat": 47.495182,
-      "lng": 19.071152
-    },
-    "vibes": [
-      "garden"
-    ],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "pub",
-      "source": "osm",
-      "openingHours": "",
-      "website": "",
-      "phone": "",
-      "brewery": "various",
-      "inMvp": true,
-      "area": "palotanegyed",
       "checkNeeded": false
     }
   },
@@ -7022,6 +6920,31 @@
     }
   },
   {
+    "id": "osm-node-7181021586",
+    "osmId": "node/7181021586",
+    "name": "Beerselection",
+    "address": "1085 Budapest, József körút 22-24",
+    "location": {
+      "lat": 47.494384,
+      "lng": 19.071269
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Th 12:00-20:00; Fr 12:00-22:00; Sa 11:00-22:00",
+      "website": "https://www.beerselection.hu/csaplista-72",
+      "phone": "",
+      "brewery": "various",
+      "inMvp": false,
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-3735545380",
     "osmId": "node/3735545380",
     "name": "Billy's Pub",
@@ -7429,6 +7352,29 @@
     }
   },
   {
+    "id": "osm-node-13103997439",
+    "osmId": "node/13103997439",
+    "name": "Kék Ló",
+    "address": "1085 Budapest, Salétrom utca 1",
+    "location": {
+      "lat": 47.492176,
+      "lng": 19.071664
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": false,
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-10573229409",
     "osmId": "node/10573229409",
     "name": "Madhouse",
@@ -7567,6 +7513,31 @@
     }
   },
   {
+    "id": "osm-node-8996618217",
+    "osmId": "node/8996618217",
+    "name": "Phoenix bár",
+    "address": "1085 Budapest, József körút 14",
+    "location": {
+      "lat": 47.495249,
+      "lng": 19.07114
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": false,
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-12198762382",
     "osmId": "node/12198762382",
     "name": "pici",
@@ -7633,6 +7604,31 @@
       "website": "https://praterpub.hu",
       "phone": "+36 20 520 7716",
       "brewery": "",
+      "inMvp": false,
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-416823019",
+    "osmId": "node/416823019",
+    "name": "Rizmajer Sörház",
+    "address": "1085 Budapest, József körút 14",
+    "location": {
+      "lat": 47.495182,
+      "lng": 19.071152
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "various",
       "inMvp": false,
       "checkNeeded": false
     }

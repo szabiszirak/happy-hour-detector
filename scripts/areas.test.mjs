@@ -74,6 +74,10 @@ describe("bővítés a Blaha Lujza térig (2026-12-05)", () => {
     expect(at("", 47.488595, 19.070262)).toBe("palotanegyed"); // ~12 m a középvonaltól befelé
     expect(at("", 47.488456, 19.070693)).toBeNull(); // ~8 m kifelé
   });
+  it("a József körút külső oldala 1085-ös címmel sem kerül be (kis tűrés)", () => {
+    expect(at("1085 Budapest, József körút 14", 47.495182, 19.071152)).toBeNull(); // ~12 m a középvonalon túl
+    expect(at("1085 Budapest, József körút 47", 47.4936, 19.0706)).toBe("palotanegyed"); // belső oldal
+  });
   it("az Üllői út Corvin-negyed felőli része (1082) nem kerül be", () => {
     expect(at("1082 Budapest, Üllői út 42", 47.4862, 19.0705)).toBeNull();
   });
