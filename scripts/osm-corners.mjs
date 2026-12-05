@@ -6,7 +6,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { CORNERS, buildAreas } from "./areas.mjs";
 
 const OUT = process.argv[2] ?? "data";
-const BBOX = "(47.47,19.04,47.51,19.09)";
+const BBOX = "(47.46,19.04,47.51,19.10)";
 // Ha az OSM-találat ennél messzebb van az alap-koordinátától, valószínűleg rossz elem: az alap marad.
 const MAX_SHIFT_M = 200;
 // Egyetlen lekérdezés minden sarokra (kíméli az Overpass szervert).
