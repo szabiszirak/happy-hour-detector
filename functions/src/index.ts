@@ -33,6 +33,9 @@ import {
   getPlaceFeedback,
   feedbackTagSuggestions,
   staffFeedbackInbox,
+  staffDailyStats,
+  staffAdvancedStats,
+  staffOrdersCsv,
   staffMarkSuggestionRead,
   type Deps,
   type StaffAction,
@@ -88,7 +91,7 @@ export const resolveTableFn = onCall(opts, async (req) => {
 
 /** Vendég: rendelés + fizetés indítása. Bejelentkezés nem kell (QR-token + 18+ jelölés). */
 export const createOrderFn = onCall({ ...opts, enforceAppCheck: false }, async (req) => {
-  const { token, cart, tipHuf, ageConfirmed, promoCode, expectedTotalHuf } = (req.data ?? {}) as Record<string, unknown>;
+  const { token, cart, tipHuf, ageConfirmed, promoCode, expectedTotalHuf, deviceId } = (req.data ?? {}) as Record<string, unknown>;
   if (typeof token !== "string" || !Array.isArray(cart) || typeof tipHuf !== "number") throw new HttpsError("invalid-argument", "Hibás kérés.");
   return createOrder(deps(), {
     token,
@@ -97,6 +100,7 @@ export const createOrderFn = onCall({ ...opts, enforceAppCheck: false }, async (
     ageConfirmed: ageConfirmed === true,
     ...(typeof promoCode === "string" && promoCode ? { promoCode: promoCode.slice(0, 20) } : {}),
     ...(typeof expectedTotalHuf === "number" ? { expectedTotalHuf } : {}),
+    ...(typeof deviceId === "string" ? { deviceId: deviceId.slice(0, 40) } : {}),
   });
 });
 
@@ -275,5 +279,18 @@ export const staffFeedbackFn = onCall(opts, async (req) => {
   if (typeof venueId !== "string") throw new HttpsError("invalid-argument", "Hibás kérés.");
   if (op === "inbox") return staffFeedbackInbox(deps(), user, venueId);
   if (op === "markRead" && typeof id === "string") return staffMarkSuggestionRead(deps(), user, venueId, id, read === true);
+  throw new HttpsError("invalid-argument", "Ismeretlen művelet.");
+});
+
+// ---------- Statisztika: alap (ma) mindenkinek, haladó és CSV csak előfizetéssel (a szerver ellenőrzi) ----------
+
+export const staffStatsFn = onCall(opts, async (req) => {
+  const user = await staffUser(req.auth?.uid);
+  const { op, venueId, fromMs, toMs, targetMs } = (req.data ?? {}) as Record<string, unknown>;
+  if (typeof venueId !== "string") throw new HttpsError("invalid-argument", "Hibás kérés.");
+  if (op === "daily") return staffDailyStats(deps(), user, venueId);
+  if (typeof fromMs !== "number" || typeof toMs !== "number") throw new HttpsError("invalid-argument", "Hibás időszak.");
+  if (op === "advanced") return staffAdvancedStats(deps(), user, venueId, { fromMs, toMs, ...(typeof targetMs === "number" ? { targetMs } : {}) });
+  if (op === "csv") return staffOrdersCsv(deps(), user, venueId, { fromMs, toMs });
   throw new HttpsError("invalid-argument", "Ismeretlen művelet.");
 });

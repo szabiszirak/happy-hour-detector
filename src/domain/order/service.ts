@@ -1,6 +1,7 @@
 // A rendelés-folyamat szerveroldali logikája, portokon keresztül (adatbázis, Barion, kriptó, óra).
 // Élesben Cloud Functions hívja (functions/), a demóban a böngészőbeli szimulátor – ugyanaz a kód fut.
 // Alapelv: a kliens sosem igazolhat fizetést és sosem adhat árat; minden pénzügyi lépés itt történik.
+import { advancedStats, basicDailyStats, hasProStats, ordersCsv, startOfLocalDay, type AdvancedStats, type BasicDailyStats } from "./stats";
 import {
   buildPaymentStart,
   buildRefund,
@@ -23,7 +24,7 @@ import { chipsFor, normalizeChipList, validateNoteChips } from "./cartOps";
 import { feedbackBlock, suggestTags, summarizeFeedback, tagCounts, validateFeedbackDraft, FEEDBACK_BLOCK_TEXT, type FeedbackDraft, type FeedbackSuggestion, type FeedbackSummary, type GuestFeedback, type TagCount } from "./feedback";
 import { CATEGORY_ORDER } from "./menu";
 import { validateImageMeta } from "./images";
-import type { CartLine, MenuCategory, MenuItem, NoteChips, Order, OrderLine, OrderStatus, PromoCode, PromoPost, RefundInfo, Table, TimelineEntry, Venue, VenueImage } from "./types";
+import type { CartLine, MenuCategory, MenuItem, NoteChips, Order, OrderLine, OrderStatus, PromoCode, PromoPost, RefundInfo, Table, TimelineEntry, Venue, VenueImage, VenuePlan } from "./types";
 
 export interface Store {
   findTableByTokenHash(hash: string): Promise<Table | null>;
@@ -59,6 +60,10 @@ export interface Store {
   deleteSuggestion(venueId: string, id: string): Promise<void>;
   /** A térképes alkalmazás helyazonosítójához kötött rendelési hely(ek). */
   findVenuesByPlaceId(placeId: string): Promise<Venue[]>;
+  /** A hely rendelései a megadott időponttól (statisztikához; minden adatot megőrzünk). */
+  listOrders(venueId: string, sinceMs: number): Promise<Order[]>;
+  /** Előfizetés – élesben csak admin / fizetési webhook; a demóban a pulton váltható. */
+  setPlan(venueId: string, plan: VenuePlan): Promise<void>;
 }
 
 export interface BarionPort {
@@ -134,6 +139,8 @@ export type CreateOrderInput = {
   promoCode?: string;
   /** Az a végösszeg, amit a vendég a képernyőn látott. Ha a szerver szerint más, nem indítunk fizetést. */
   expectedTotalHuf?: number;
+  /** A vendég böngészőjének véletlen azonosítója (nem személyes adat); a szerver a hellyel együtt lenyomatolja. */
+  deviceId?: string;
 };
 export type CreateOrderResult =
   | { ok: true; orderId: string; guestKey: string; redirectUrl: string; totalHuf: number }
@@ -226,6 +233,7 @@ export async function createOrder(d: Deps, input: CreateOrderInput): Promise<Cre
     status: "pending_payment",
     pickupCode: generatePickupCode(new Set(active.map((o) => o.pickupCode)), d.rand),
     guestKeyHash: await d.crypto.sha256Hex(guestKey),
+    ...(isValidToken(input.deviceId) ? { guestRef: (await d.crypto.sha256Hex(`${venue.id}:${input.deviceId}`)).slice(0, 32) } : {}),
     ageConfirmed: true,
     refunds: [],
     timeline: [{ status: "pending_payment", at: now, by: "server" }],
@@ -723,4 +731,58 @@ export async function staffMarkSuggestionRead(d: Deps, user: StaffUser, venueId:
   const saved: FeedbackSuggestion = read ? { ...rest, readAt: d.now() } : rest;
   await d.store.putSuggestion(saved);
   return { ok: true, value: saved };
+}
+
+// ---------- statisztika (alap: ma, ingyenes · haladó: előfizetéssel) ----------
+
+export type StatsResult<T> = { ok: true; value: T } | { ok: false; error: "forbidden" | "subscription_required" | "invalid" | "not_found" };
+
+/** Alap: a mai nap – minden helynek, előfizetés nélkül is. */
+export async function staffDailyStats(d: Deps, user: StaffUser, venueId: string): Promise<StatsResult<{ stats: BasicDailyStats; plan: VenuePlan }>> {
+  if (!user.venueIds.includes(venueId)) return { ok: false, error: "forbidden" };
+  const venue = await d.store.getVenue(venueId);
+  if (!venue) return { ok: false, error: "not_found" };
+  const now = d.now();
+  // a folyamatban lévők miatt 2 napra visszamenőleg töltjük be (a mai összesítő ebből szűr)
+  const orders = await d.store.listOrders(venueId, startOfLocalDay(now) - 24 * 3600_000);
+  return { ok: true, value: { stats: basicDailyStats(orders, now), plan: venue.plan ?? "basic" } };
+}
+
+/** Haladó statisztika tetszőleges időszakra – csak előfizetéssel (a szerver dönti el, nem a böngésző). */
+export async function staffAdvancedStats(
+  d: Deps,
+  user: StaffUser,
+  venueId: string,
+  q: { fromMs: number; toMs: number; targetMs?: number },
+): Promise<StatsResult<AdvancedStats>> {
+  if (!user.venueIds.includes(venueId)) return { ok: false, error: "forbidden" };
+  const venue = await d.store.getVenue(venueId);
+  if (!venue) return { ok: false, error: "not_found" };
+  if (!hasProStats(venue)) return { ok: false, error: "subscription_required" };
+  if (!(q.fromMs < q.toMs) || q.toMs - q.fromMs > 400 * 24 * 3600_000) return { ok: false, error: "invalid" };
+  if (q.targetMs !== undefined && !(q.targetMs >= 60_000 && q.targetMs <= 3 * 3600_000)) return { ok: false, error: "invalid" };
+  // az előző időszak és a visszatérő vendégek miatt minden korábbi rendelést is betöltünk
+  const [orders, feedback, menu] = await Promise.all([d.store.listOrders(venueId, 0), d.store.getFeedback(venueId), d.store.getMenu(venueId)]);
+  return { ok: true, value: advancedStats(orders, feedback, { fromMs: q.fromMs, toMs: q.toMs, targetMs: q.targetMs, menu }) };
+}
+
+/** CSV-export a könyveléshez – előfizetéssel. */
+export async function staffOrdersCsv(d: Deps, user: StaffUser, venueId: string, q: { fromMs: number; toMs: number }): Promise<StatsResult<string>> {
+  if (!user.venueIds.includes(venueId)) return { ok: false, error: "forbidden" };
+  const venue = await d.store.getVenue(venueId);
+  if (!venue) return { ok: false, error: "not_found" };
+  if (!hasProStats(venue)) return { ok: false, error: "subscription_required" };
+  if (!(q.fromMs < q.toMs)) return { ok: false, error: "invalid" };
+  const orders = (await d.store.listOrders(venueId, q.fromMs)).filter((o) => o.createdAt < q.toMs);
+  return { ok: true, value: ordersCsv(orders) };
+}
+
+/** Csak a kitalált demó helyen: az alap / előfizetett változat váltása (élesben ezt csak a szerver teheti). */
+export async function staffSetDemoPlan(d: Deps, user: StaffUser, venueId: string, plan: VenuePlan): Promise<StatsResult<VenuePlan>> {
+  if (!user.venueIds.includes(venueId)) return { ok: false, error: "forbidden" };
+  const venue = await d.store.getVenue(venueId);
+  if (!venue) return { ok: false, error: "not_found" };
+  if (!venue.demo || (plan !== "basic" && plan !== "pro")) return { ok: false, error: "forbidden" };
+  await d.store.setPlan(venueId, plan);
+  return { ok: true, value: plan };
 }

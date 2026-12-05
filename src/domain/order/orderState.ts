@@ -1,5 +1,6 @@
 // A rendelés állapotgépe. Ki melyik átmenetet hajthatja végre – a kliens (vendég) egyiket sem.
 import type { Order, OrderStatus, TimelineEntry } from "./types";
+import { applyTiming, type FulfillmentTiming } from "./fulfillment";
 
 export type Actor = TimelineEntry["by"];
 
@@ -65,11 +66,15 @@ export class TransitionError extends Error {
 /** Új állapot + idővonal-bejegyzés. Nem engedélyezett átmenetnél kivételt dob. */
 export function transition<T extends Pick<Order, "status" | "timeline" | "updatedAt">>(order: T, to: OrderStatus, by: Actor, now: number, note?: string): T {
   if (!canTransition(order.status, to, by)) throw new TransitionError(order.status, to, by);
+  // átfutási idő: a fizetés igazolásától a „Kész”-ig (az állapotváltással együtt, a szerver órája szerint)
+  const prevTiming = (order as { fulfillment?: FulfillmentTiming }).fulfillment;
+  const timing = applyTiming(prevTiming, to, now);
   return {
     ...order,
     status: to,
     updatedAt: now,
     timeline: [...order.timeline, { status: to, at: now, by, ...(note ? { note } : {}) }],
+    ...(timing ? { fulfillment: timing } : {}),
   };
 }
 

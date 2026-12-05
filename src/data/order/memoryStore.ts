@@ -115,6 +115,14 @@ export function memoryStore(data: MemoryData, onChange?: (d: MemoryData) => void
       remove(data.codes, venueId, id);
       changed();
     },
+    async listOrders(venueId, sinceMs) {
+      return clone(data.orders.filter((o) => o.venueId === venueId && o.createdAt >= sinceMs));
+    },
+    async setPlan(venueId, plan) {
+      const v = data.venues.find((x) => x.id === venueId);
+      if (v) v.plan = plan;
+      changed();
+    },
     async setOrderingPaused(venueId, paused) {
       const v = data.venues.find((x) => x.id === venueId);
       if (v) v.orderingPaused = paused;

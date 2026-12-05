@@ -182,8 +182,15 @@ service cloud.firestore {
     }
 
     // Rendelés: a hely személyzete OLVASHATJA (pult-nézet), írni senki sem írhatja kliensről.
+    // A pult a mai (36 órán belüli) rendeléseket olvashatja; a korábbiakat csak előfizetéssel.
+    // Az adat mindig megmarad – a statisztika ebből készül (staffStatsFn, a szerver ellenőrzi az előfizetést).
+    function venuePro(venueId) {
+      return get(/databases/$(db)/documents/venues/$(venueId)).data.get("plan", "basic") == "pro";
+    }
     match /orders/{orderId} {
-      allow read: if staffOf(resource.data.venueId) || isAdmin();
+      allow read: if isAdmin()
+        || (staffOf(resource.data.venueId)
+            && (resource.data.createdAt > request.time.toMillis() - 129600000 || venuePro(resource.data.venueId)));
       allow write: if false;
     }
 

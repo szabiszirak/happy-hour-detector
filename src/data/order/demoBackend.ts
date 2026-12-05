@@ -7,6 +7,7 @@ import { DEMO_MENU, DEMO_VENUE, demoTables } from "./demoSeed";
 import { emptyFakeBarion, fakeBarion, type FakeBarionData } from "./fakeBarion";
 import { emptyData, memoryStore, upgradeData, type MemoryData } from "./memoryStore";
 import { webCrypto } from "./webCrypto";
+import { generateDemoSamples, isSampleOrder } from "./demoSamples";
 
 const KEY = "sas.demo.v1";
 const IMG_PREFIX = "sas.img.";
@@ -62,6 +63,10 @@ export interface DemoBackend {
   reset(): Promise<void>;
   rememberGuestKey(orderId: string, guestKey: string): void;
   guestKey(orderId: string): string | null;
+  /** Csak a kitalált demó helyhez: minta-rendelések az elmúlt 30 napra (statisztika kipróbálásához). */
+  addSampleOrders(): number;
+  clearSampleOrders(): number;
+  sampleCount(): number;
 }
 
 export async function createDemoBackend(): Promise<DemoBackend> {
@@ -140,6 +145,24 @@ export async function createDemoBackend(): Promise<DemoBackend> {
       saved = await seed();
       parts = build();
       persist();
+    },
+    addSampleOrders() {
+      const venue = saved.data.venues.find((v) => v.id === DEMO_VENUE.id && v.demo);
+      if (!venue) return 0;
+      saved.data.orders = saved.data.orders.filter((o) => !isSampleOrder(o));
+      const samples = generateDemoSamples(venue, saved.data.menu, saved.data.tables, Date.now());
+      saved.data.orders.push(...samples);
+      persist();
+      return samples.length;
+    },
+    clearSampleOrders() {
+      const before = saved.data.orders.length;
+      saved.data.orders = saved.data.orders.filter((o) => !isSampleOrder(o));
+      persist();
+      return before - saved.data.orders.length;
+    },
+    sampleCount() {
+      return saved.data.orders.filter(isSampleOrder).length;
     },
     rememberGuestKey(orderId, guestKey) {
       try {

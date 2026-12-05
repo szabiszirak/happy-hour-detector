@@ -19,5 +19,6 @@ describe("útválasztó", () => {
     expect(parseRoute("#/pult/kinalat/valasztok")).toEqual({ name: "editor", tab: "chips" });
     expect(parseRoute("#/pult/kinalat/hack")).toEqual({ name: "notfound" });
     expect(parseRoute("#/pult/visszajelzesek")).toEqual({ name: "feedback" });
+    expect(parseRoute("#/pult/statisztika")).toEqual({ name: "stats" });
   });
 });

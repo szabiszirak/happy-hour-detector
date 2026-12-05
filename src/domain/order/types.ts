@@ -1,4 +1,5 @@
 // Scan & Sip – közös típusok. Minden pénzösszeg egész forint (HUF), lebegőpontos számot nem tárolunk.
+import type { FulfillmentTiming } from "./fulfillment";
 
 export type Huf = number;
 
@@ -27,7 +28,12 @@ export interface Venue {
   orderingPaused: boolean;
   /** A kocsmáros által szerkesztett gyorsválasztók a megjegyzéshez, kategóriánként (hiányzó kategória → alapértelmezés). */
   noteChips?: NoteChips;
+  /** Előfizetés: alap (csak a mai nap statisztikája) vagy előfizetett (korábbi időszakok + haladó statisztika).
+   *  Élesben csak a szerver / admin állíthatja; a demóban a pulton váltható. */
+  plan?: VenuePlan;
 }
+
+export type VenuePlan = "basic" | "pro";
 
 export type NoteChips = Partial<Record<MenuCategory, string[]>>;
 
@@ -203,6 +209,11 @@ export interface Order {
   payment?: PaymentInfo;
   refunds: RefundInfo[];
   timeline: TimelineEntry[];
+  /** Átfutási idő (fizetés igazolása → „Kész”). Csak a szerver írja; a vendég nézetébe nem kerül. */
+  fulfillment?: FulfillmentTiming;
+  /** Álnevesített vendég-azonosító helyenként (a vendég böngészőjének véletlen azonosítója + hely, lenyomatolva) –
+   *  csak a „visszatérő vendégek” statisztikához; névhez, e-mailhez nem köthető, és helyek között nem követhető. */
+  guestRef?: string;
   createdAt: number;
   updatedAt: number;
 }

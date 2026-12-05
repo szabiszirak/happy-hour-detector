@@ -21,6 +21,7 @@ export function parseRoute(hash: string): Route {
   }
   if (h === "#/pult") return { name: "bar" };
   if (h === "#/pult/visszajelzesek") return { name: "feedback" };
+  if (h === "#/pult/statisztika") return { name: "stats" };
   const ed = h.match(/^#\/pult\/kinalat(?:\/([a-z]*))?$/);
   if (ed && (ed[1] ?? "") in EDITOR_TABS) return { name: "editor", tab: EDITOR_TABS[ed[1] ?? ""] };
   if (h === "#/qr") return { name: "qr" };

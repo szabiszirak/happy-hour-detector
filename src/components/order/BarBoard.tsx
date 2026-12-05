@@ -1,5 +1,5 @@
 // Pult-nézet: csak a szerver által kifizetettnek igazolt rendelések jelennek meg. Elutasításkor automatikus visszatérítés.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useBackend } from "./OrderApp";
 import { TopBar } from "./TopBar";
 import { DEMO_STAFF, DEMO_VENUE } from "../../data/order/demoSeed";
@@ -10,6 +10,9 @@ import { formatHuf } from "../../domain/order/money";
 import { STAFF_STATUS_TEXT } from "../../domain/order/orderState";
 import { retryRefund, staffAct, staffSaveMenuItem, staffSetOrderingPaused, type StaffAction } from "../../domain/order/service";
 import type { Order } from "../../domain/order/types";
+import { OrderTiming } from "./OrderTiming";
+import { fulfillmentOf, formatDuration } from "../../domain/order/fulfillment";
+import { basicDailyStats } from "../../domain/order/stats";
 
 const STAFF = DEMO_STAFF;
 const REASONS = ["Elfogyott", "Záróra", "Nem tudjuk teljesíteni"];
@@ -38,6 +41,17 @@ export function BarBoard() {
   // jutalék a visszatérített részek jóváírása után
   const commission = today.reduce((s, o) => s + o.fee.platformCommissionHuf - o.refunds.filter((r) => r.completedAt).reduce((a, r) => a + (r.commissionReversalHuf ?? 0), 0), 0);
 
+  // a „folyamatban / legrégebben vár” értékekhez 15 másodpercenként újraszámolunk
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setTick((x) => x + 1), 15_000);
+    return () => clearInterval(t);
+  }, []);
+  const daily = basicDailyStats(orders, Date.now());
+  const closedToday = orders
+    .filter((o) => o.createdAt >= startOfDay() && fulfillmentOf(o)?.endedAt !== undefined)
+    .sort((a, b) => (fulfillmentOf(b)!.endedAt ?? 0) - (fulfillmentOf(a)!.endedAt ?? 0));
+
   async function act(o: Order, a: StaffAction) {
     const r = await staffAct(backend.deps, STAFF, o.id, a);
     setMsg(r.ok ? null : `Nem sikerült: ${r.message ?? r.error}`);
@@ -49,6 +63,7 @@ export function BarBoard() {
         <span className="code">#{o.pickupCode}</span>
         <span className="badge">{o.tableLabel}</span>
       </div>
+      <OrderTiming order={o} />
       <div className="muted small">
         {time(o.createdAt)} · {formatHuf(o.totalHuf)} ·{o.promo && <span className="badge ok">kód: {o.promo.code} −{formatHuf(o.discountHuf)}</span>} <span className={o.status === "attention" ? "badge warn" : "badge ok"}>{STAFF_STATUS_TEXT[o.status] ?? o.status}</span>
       </div>
@@ -123,6 +138,9 @@ export function BarBoard() {
           <a className="btn" href="#/pult/visszajelzesek">
             Visszajelzések{unread > 0 ? ` (${unread} új javaslat)` : ""}
           </a>
+          <a className="btn" href="#/pult/statisztika">
+            Statisztika
+          </a>
           <a className="btn" href="#/qr">
             QR-kódok
           </a>
@@ -143,6 +161,22 @@ export function BarBoard() {
           <div className="stat">
             <span className="muted small">Visszatérítve</span>
             <b className="num">{formatHuf(refunded)}</b>
+          </div>
+          <div className="stat">
+            <span className="muted small">Átlagos átfutás ma</span>
+            <b className="num">{daily.avgMs !== undefined ? formatDuration(daily.avgMs) : "–"}</b>
+          </div>
+          <div className="stat">
+            <span className="muted small">Medián ma</span>
+            <b className="num">{daily.medianMs !== undefined ? formatDuration(daily.medianMs) : "–"}</b>
+          </div>
+          <div className="stat">
+            <span className="muted small">Folyamatban</span>
+            <b className="num">{daily.inProgress}</b>
+          </div>
+          <div className="stat">
+            <span className="muted small">Legrégebben vár</span>
+            <b className="num">{daily.oldestWaitingMs !== undefined ? formatDuration(daily.oldestWaitingMs) : "–"}</b>
           </div>
         </div>
         {msg && <div className="error">{msg}</div>}
@@ -177,7 +211,23 @@ export function BarBoard() {
           ))}
         </div>
 
-        <details className="card" style={{ marginTop: 16 }}>
+        <details className="card closed-list" style={{ marginTop: 16 }} open={closedToday.length > 0 && closedToday.length <= 5}>
+          <summary>
+            <b>Ma lezárt rendelések</b> <span className="n">{closedToday.length}</span>
+          </summary>
+          {closedToday.length === 0 && <p className="muted small">Ma még nincs „Kész”-re vett rendelés.</p>}
+          <ul className="closed">
+            {closedToday.map((o) => (
+              <li key={o.id}>
+                <span className="code">#{o.pickupCode}</span>
+                <span className="muted small">{o.tableLabel} · {time(fulfillmentOf(o)!.startedAt)}</span>
+                <OrderTiming order={o} />
+              </li>
+            ))}
+          </ul>
+        </details>
+
+        <details className="card">
           <summary>
             <b>Étlap – elfogyott tételek</b>
           </summary>

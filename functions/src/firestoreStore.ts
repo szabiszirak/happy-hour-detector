@@ -125,6 +125,13 @@ export function firestoreStore(db: Firestore): Store {
     async setNoteChips(venueId, chips) {
       await db.doc(`venues/${venueId}`).update({ noteChips: chips });
     },
+    async listOrders(venueId, sinceMs) {
+      const q = await orders.where("venueId", "==", venueId).where("createdAt", ">=", sinceMs).get();
+      return q.docs.map((d) => d.data() as Order);
+    },
+    async setPlan(venueId, plan) {
+      await db.doc(`venues/${venueId}`).update({ plan });
+    },
     async setOrderingPaused(venueId, paused) {
       await db.doc(`venues/${venueId}`).update({ orderingPaused: paused });
     },

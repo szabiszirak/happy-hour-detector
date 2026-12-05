@@ -30,6 +30,7 @@ describe("Vissza gomb", () => {
     expect(backAction({ name: "editor" }, { dirty: true })).toMatchObject({ kind: "confirm", reason: "discard_changes" });
     expect(backAction({ name: "qr" })).toEqual({ kind: "go", hash: "#/pult" });
     expect(backAction({ name: "feedback" })).toEqual({ kind: "go", hash: "#/pult" });
+    expect(backAction({ name: "stats" })).toEqual({ kind: "go", hash: "#/pult" });
     expect(backAction({ name: "bar" })).toEqual({ kind: "go", hash: "#/scan" });
   });
   it("az összevont alkalmazásban: QR-rendelés útvonalai vs. térkép", () => {
@@ -39,6 +40,6 @@ describe("Vissza gomb", () => {
   it("kezdőnézet és ismeretlen oldal: biztonságosan a térkép (az alkalmazás kezdőnézete)", () => {
     expect(backAction({ name: "home" })).toEqual({ kind: "go", hash: "#/" });
     expect(backAction({ name: "notfound" })).toEqual({ kind: "go", hash: "#/" });
-    expect(Object.keys(ROUTE_TITLE)).toHaveLength(9);
+    expect(Object.keys(ROUTE_TITLE)).toHaveLength(10);
   });
 });

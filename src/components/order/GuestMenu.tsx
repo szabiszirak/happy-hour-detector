@@ -1,6 +1,7 @@
 // Vendég: étlap (akciókkal, képekkel) → kosár (kóddal) → fizetés. A kliens csak tételazonosítót és darabszámot
 // küld; az árat, a kód kedvezményét és a végösszeget a szerver számolja (quoteCart / createOrder).
 import { useEffect, useMemo, useRef, useState } from "react";
+import { guestDeviceId } from "../../data/order/guestDevice";
 import { useBackend } from "./OrderApp";
 import { ItemImage } from "./ItemImage";
 import { TopBar } from "./TopBar";
@@ -211,7 +212,8 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
     if (!quote) return;
     setBusy(true);
     setErr(null);
-    const r = await createOrder(backend.deps, { token, cart, tipHuf: tip, ageConfirmed: age, ...(code ? { promoCode: code } : {}), expectedTotalHuf: total });
+    const deviceId = guestDeviceId();
+    const r = await createOrder(backend.deps, { token, cart, tipHuf: tip, ageConfirmed: age, ...(code ? { promoCode: code } : {}), expectedTotalHuf: total, ...(deviceId ? { deviceId } : {}) });
     setBusy(false);
     if (!r.ok) {
       if (r.error === "price_changed") setQuote(r.quote); // a kosár a szerver új árát mutatja, a vendég újra jóváhagy
@@ -508,6 +510,10 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
                 <button className="btn primary block" disabled={busy || !age || !quote || blocked} onClick={pay}>
                   {busy ? "Fizetés előkészítése…" : `Fizetés Barionnal · ${quote ? formatHuf(total) : "…"}`}
                 </button>
+                <p className="muted small">
+                  A hely összesítő statisztikájához (pl. visszatérő vendégek aránya) a böngésződ egy véletlen azonosítóját a hellyel
+                  együtt lenyomatolva tároljuk – név, e-mail-cím vagy pontos hely nélkül.
+                </p>
               </>
             )}
           </div>

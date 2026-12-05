@@ -10,6 +10,7 @@ export type Route =
   | { name: "editor"; tab?: EditorTab }
   | { name: "qr" }
   | { name: "feedback" }
+  | { name: "stats" }
   | { name: "notfound" };
 
 export type EditorTab = "menu" | "posts" | "codes" | "chips";
@@ -73,6 +74,7 @@ export function backAction(route: Route, ctx: BackContext = {}): BackAction {
     }
     case "qr":
     case "feedback":
+    case "stats":
       return { kind: "go", hash: "#/pult" };
   }
 }
@@ -86,5 +88,6 @@ export const ROUTE_TITLE: Record<Route["name"], string> = {
   editor: "Kínálat",
   qr: "QR-kódok",
   feedback: "Visszajelzések",
+  stats: "Statisztika",
   notfound: "Nem található",
 };

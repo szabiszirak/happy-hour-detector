@@ -11,6 +11,7 @@ import { QrCodes } from "./QrCodes";
 import { TopBar } from "./TopBar";
 import { Editor } from "./Editor";
 import { FeedbackInbox } from "./FeedbackInbox";
+import { StatsPage } from "./StatsPage";
 import { NavProvider } from "./nav";
 import { go } from "./route";
 
@@ -64,6 +65,7 @@ export function OrderApp() {
       {route.name === "bar" && <BarBoard />}
       {route.name === "qr" && <QrCodes />}
       {route.name === "feedback" && <FeedbackInbox />}
+      {route.name === "stats" && <StatsPage />}
       {route.name === "notfound" && (
         <>
           <TopBar title="Happy Hour Detector" onBack={() => go("#/")} />
