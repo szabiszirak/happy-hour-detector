@@ -1354,5 +1354,719 @@
     "fetchedAt": "2026-12-05"
    }
   }
+ ],
+ "osm-node-276311620": [
+  {
+   "id": "w-osm-node-276311620-0",
+   "name": "Dreher Classic (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 820,
+   "source": {
+    "kind": "website",
+    "url": "https://www.gyurupub.hu/itallap",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-276311620-1",
+   "name": "Dreher Classic (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1250,
+   "source": {
+    "kind": "website",
+    "url": "https://www.gyurupub.hu/itallap",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-276311620-2",
+   "name": "Dreher Bak (csapolt)",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 1250,
+   "source": {
+    "kind": "website",
+    "url": "https://www.gyurupub.hu/itallap",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-276311620-3",
+   "name": "Pilsner Urquell (csapolt)",
+   "style": "pilsner",
+   "volumeL": 0.5,
+   "price": 1350,
+   "source": {
+    "kind": "website",
+    "url": "https://www.gyurupub.hu/itallap",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-276311620-4",
+   "name": "HB búza (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 1200,
+   "source": {
+    "kind": "website",
+    "url": "https://www.gyurupub.hu/itallap",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-276311620-5",
+   "name": "Peroni (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1350,
+   "source": {
+    "kind": "website",
+    "url": "https://www.gyurupub.hu/itallap",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-276311620-6",
+   "name": "Heineken (üveges)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1400,
+   "source": {
+    "kind": "website",
+    "url": "https://www.gyurupub.hu/itallap",
+    "fetchedAt": "2026-12-07"
+   }
+  }
+ ],
+ "osm-node-5226204383": [
+  {
+   "id": "w-osm-node-5226204383-0",
+   "name": "Rizmajer Világos (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1790,
+   "source": {
+    "kind": "website",
+    "url": "https://www.rizmajerdowntown.hu/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-5226204383-1",
+   "name": "Rizmajer Világos (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 1390,
+   "source": {
+    "kind": "website",
+    "url": "https://www.rizmajerdowntown.hu/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-5226204383-2",
+   "name": "Pils of Simcoe (csapolt)",
+   "style": "pilsner",
+   "volumeL": 0.5,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://www.rizmajerdowntown.hu/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-5226204383-3",
+   "name": "Popcorn IPA (csapolt)",
+   "style": "ipa",
+   "volumeL": 0.5,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://www.rizmajerdowntown.hu/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-5226204383-4",
+   "name": "Rizmajer Búza (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://www.rizmajerdowntown.hu/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-5226204383-5",
+   "name": "Cingulus Fekete (csapolt)",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://www.rizmajerdowntown.hu/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-5226204383-6",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://www.rizmajerdowntown.hu/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-5226204383-7",
+   "name": "Jägermeister",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://www.rizmajerdowntown.hu/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  }
+ ],
+ "osm-node-6610022034": [
+  {
+   "id": "w-osm-node-6610022034-0",
+   "name": "Asahi Super Dry",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 1090,
+   "source": {
+    "kind": "website",
+    "url": "https://pokebowl.hu/etlap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-6610022034-1",
+   "name": "Soproni IPA",
+   "style": "ipa",
+   "volumeL": 0.33,
+   "price": 830,
+   "source": {
+    "kind": "website",
+    "url": "https://pokebowl.hu/etlap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-6610022034-2",
+   "name": "Coca-Cola / Zero",
+   "style": "nonalcoholic",
+   "volumeL": 0.2,
+   "price": 890,
+   "source": {
+    "kind": "website",
+    "url": "https://pokebowl.hu/etlap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-6610022034-3",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1530,
+   "source": {
+    "kind": "website",
+    "url": "https://pokebowl.hu/etlap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-6610022034-4",
+   "name": "Bombay Sapphire Gin",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1870,
+   "source": {
+    "kind": "website",
+    "url": "https://pokebowl.hu/etlap/",
+    "fetchedAt": "2026-12-07"
+   }
+  }
+ ],
+ "osm-node-2306194980": [
+  {
+   "id": "w-osm-node-2306194980-0",
+   "name": "Horizont Lager",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 2100,
+   "source": {
+    "kind": "website",
+    "url": "https://www.primesteakhouse.hu/letoltes/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-2306194980-1",
+   "name": "Carlsberg",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 1650,
+   "source": {
+    "kind": "website",
+    "url": "https://www.primesteakhouse.hu/letoltes/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-2306194980-2",
+   "name": "Corona Extra",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 1850,
+   "source": {
+    "kind": "website",
+    "url": "https://www.primesteakhouse.hu/letoltes/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-2306194980-3",
+   "name": "Paulaner Hefe Weissbier",
+   "style": "wheat",
+   "volumeL": 0.33,
+   "price": 2100,
+   "source": {
+    "kind": "website",
+    "url": "https://www.primesteakhouse.hu/letoltes/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-2306194980-4",
+   "name": "Horizont Hazy Queen IPA",
+   "style": "ipa",
+   "volumeL": 0.33,
+   "price": 2150,
+   "source": {
+    "kind": "website",
+    "url": "https://www.primesteakhouse.hu/letoltes/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  }
+ ],
+ "osm-node-5198011522": [
+  {
+   "id": "w-osm-node-5198011522-0",
+   "name": "Felisa Lager",
+   "style": "lager",
+   "volumeL": 0.2,
+   "price": 2190,
+   "source": {
+    "kind": "website",
+    "url": "https://tapasbarbyfelisa.hu/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-5198011522-1",
+   "name": "Felisa Lager",
+   "style": "lager",
+   "volumeL": 0.4,
+   "price": 3290,
+   "source": {
+    "kind": "website",
+    "url": "https://tapasbarbyfelisa.hu/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-5198011522-2",
+   "name": "Estrella Damm",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 2390,
+   "source": {
+    "kind": "website",
+    "url": "https://tapasbarbyfelisa.hu/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-5198011522-3",
+   "name": "Estrella Damm",
+   "style": "lager",
+   "volumeL": 0.56,
+   "price": 3190,
+   "source": {
+    "kind": "website",
+    "url": "https://tapasbarbyfelisa.hu/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-5198011522-4",
+   "name": "Búza sör",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 3190,
+   "source": {
+    "kind": "website",
+    "url": "https://tapasbarbyfelisa.hu/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-5198011522-5",
+   "name": "Finlandia vodka",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 2990,
+   "source": {
+    "kind": "website",
+    "url": "https://tapasbarbyfelisa.hu/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-5198011522-6",
+   "name": "Jameson",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 3390,
+   "source": {
+    "kind": "website",
+    "url": "https://tapasbarbyfelisa.hu/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-5198011522-7",
+   "name": "Jägermeister",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 2990,
+   "source": {
+    "kind": "website",
+    "url": "https://tapasbarbyfelisa.hu/itallap/",
+    "fetchedAt": "2026-12-07"
+   }
+  }
+ ],
+ "osm-node-7204272241": [
+  {
+   "id": "w-osm-node-7204272241-0",
+   "name": "Tikkadt Szöcske Cola",
+   "style": "nonalcoholic",
+   "volumeL": 0.33,
+   "price": 1390,
+   "source": {
+    "kind": "website",
+    "url": "https://herbarbudapest.com/wp-content/uploads/2026/10/herbar_menu_fall.pdf",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-7204272241-1",
+   "name": "Citrusos limonádé",
+   "style": "nonalcoholic",
+   "volumeL": 0.4,
+   "price": 1790,
+   "source": {
+    "kind": "website",
+    "url": "https://herbarbudapest.com/wp-content/uploads/2026/10/herbar_menu_fall.pdf",
+    "fetchedAt": "2026-12-07"
+   }
+  }
+ ],
+ "osm-node-10043711714": [
+  {
+   "id": "w-osm-node-10043711714-0",
+   "name": "Local Beer (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 2990,
+   "source": {
+    "kind": "website",
+    "url": "https://oldmamagoulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-10043711714-1",
+   "name": "Erdinger Wheat Beer",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 2990,
+   "source": {
+    "kind": "website",
+    "url": "https://oldmamagoulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-10043711714-2",
+   "name": "Soproni Dark Beer",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 2990,
+   "source": {
+    "kind": "website",
+    "url": "https://oldmamagoulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-10043711714-3",
+   "name": "Birra Moretti",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 2590,
+   "source": {
+    "kind": "website",
+    "url": "https://oldmamagoulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-10043711714-4",
+   "name": "Apple Cider",
+   "style": "cider",
+   "volumeL": 0.33,
+   "price": 2890,
+   "source": {
+    "kind": "website",
+    "url": "https://oldmamagoulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-10043711714-5",
+   "name": "Coca-Cola, Zero, Sprite, Fanta",
+   "style": "nonalcoholic",
+   "volumeL": 0.25,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://oldmamagoulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-10043711714-6",
+   "name": "Jim Beam",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 3690,
+   "source": {
+    "kind": "website",
+    "url": "https://oldmamagoulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-10043711714-7",
+   "name": "Absolut Vodka",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 3690,
+   "source": {
+    "kind": "website",
+    "url": "https://oldmamagoulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  }
+ ],
+ "osm-node-14453759321": [
+  {
+   "id": "w-osm-node-14453759321-0",
+   "name": "Local Beer (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 2990,
+   "source": {
+    "kind": "website",
+    "url": "https://papasmamas-goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-14453759321-1",
+   "name": "Erdinger Wheat Beer",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 2990,
+   "source": {
+    "kind": "website",
+    "url": "https://papasmamas-goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-14453759321-2",
+   "name": "Soproni Dark Beer",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 2990,
+   "source": {
+    "kind": "website",
+    "url": "https://papasmamas-goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-14453759321-3",
+   "name": "Birra Moretti",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 2590,
+   "source": {
+    "kind": "website",
+    "url": "https://papasmamas-goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-14453759321-4",
+   "name": "Apple Cider",
+   "style": "cider",
+   "volumeL": 0.33,
+   "price": 2890,
+   "source": {
+    "kind": "website",
+    "url": "https://papasmamas-goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-14453759321-5",
+   "name": "Coca-Cola, Zero, Sprite, Fanta",
+   "style": "nonalcoholic",
+   "volumeL": 0.25,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://papasmamas-goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-14453759321-6",
+   "name": "Jim Beam",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 3690,
+   "source": {
+    "kind": "website",
+    "url": "https://papasmamas-goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-14453759321-7",
+   "name": "Absolut Vodka",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 3690,
+   "source": {
+    "kind": "website",
+    "url": "https://papasmamas-goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  }
+ ],
+ "osm-node-264052543": [
+  {
+   "id": "w-osm-node-264052543-0",
+   "name": "Local Beer (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 2690,
+   "source": {
+    "kind": "website",
+    "url": "https://terv-goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-264052543-1",
+   "name": "Soproni Dark Beer",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 2890,
+   "source": {
+    "kind": "website",
+    "url": "https://terv-goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-264052543-2",
+   "name": "Alkoholmentes sör",
+   "style": "nonalcoholic",
+   "volumeL": 0.5,
+   "price": 2290,
+   "source": {
+    "kind": "website",
+    "url": "https://terv-goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-264052543-3",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 3890,
+   "source": {
+    "kind": "website",
+    "url": "https://terv-goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-264052543-4",
+   "name": "Pálinka",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 3890,
+   "source": {
+    "kind": "website",
+    "url": "https://terv-goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-264052543-5",
+   "name": "Jägermeister",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 3890,
+   "source": {
+    "kind": "website",
+    "url": "https://terv-goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-264052543-6",
+   "name": "Coca-Cola, Zero, Sprite, Fanta, Tonic",
+   "style": "nonalcoholic",
+   "volumeL": 0.33,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://terv-goulashandlangoshbar.hu/menu/",
+    "fetchedAt": "2026-12-07"
+   }
+  }
  ]
 }

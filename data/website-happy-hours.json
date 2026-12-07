@@ -66,5 +66,65 @@
     "fetchedAt": "2026-12-07"
    }
   }
+ ],
+ "osm-node-4340423048": [
+  {
+   "id": "w-hh-pointer-vaci-0",
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": "14:00",
+   "end": "17:00",
+   "note": "Délutáni ajánlat: Hunter's csapolt sör akciós áron (0,3 l 590 Ft, 0,5 l 690 Ft, 1 l 1190 Ft)",
+   "source": {
+    "kind": "website",
+    "url": "https://pointerpub.hu/",
+    "fetchedAt": "2026-12-07"
+   }
+  }
+ ],
+ "osm-node-8090137006": [
+  {
+   "id": "w-hh-pointer-szentistvan-0",
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": "14:00",
+   "end": "17:00",
+   "note": "Délutáni ajánlat: a megjelölt főételek mellé ajándék Hunter's csapolt sör",
+   "source": {
+    "kind": "website",
+    "url": "https://pointerpub.hu/",
+    "fetchedAt": "2026-12-07"
+   }
+  }
+ ],
+ "osm-node-1769066487": [
+  {
+   "id": "w-hh-morrisons2-0",
+   "days": [
+    1
+   ],
+   "start": "21:00",
+   "end": "23:00",
+   "note": "Hétfőnként egy korsó sör 299 Ft",
+   "source": {
+    "kind": "website",
+    "url": "https://morrisons2.hu/",
+    "fetchedAt": "2026-12-07"
+   }
+  }
  ]
 }

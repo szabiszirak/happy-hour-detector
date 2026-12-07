@@ -95,3 +95,11 @@ A `fetch-menus` munkafolyamat (minden hónap 1-jén) a letöltés után lefuttat
 **Gazdátlan hely:** az új ár azonnal érvényes. **Kocsmárosú hely:** az app a korábbi árat mutatja, a kocsmáros értesítést kap („A honlapod szerint N ár változott”), és az adatlapon dönt: *Átveszem az új árakat* vagy *Megtartom a mostanit* (ekkor a régi ár a saját áraként marad, elsőbbséggel). A döntés napja a hely `websiteReviewedAt` mezőjébe kerül (csak a kocsmáros / admin írhatja).
 
 Érvénytelen kulcsnál (401/403) a futás megáll, és semmi nem változik. A modell a `PRICE_MODEL` környezeti változóval cserélhető.
+
+## Bővítés a Belváros és Lipótváros felé (2026-12-08)
+
+Új területek: `belvaros-eszak` (32 hely) és `lipotvaros` (46 hely). A 2026-12-07-i letöltésből (184 honlap, 70 helynél szöveges ár) az új területeken 9 helynél 58 ital került be, mind a forrásszövegen ellenőrizve: Gyűrű Pub & Pódium, Rizmajer Downtown, Ono Poké Bowl & Bar, Prime Steak & Wine, Felisa Tapas Bar, HerBar, Old Mama, Mama's & Papa's, Terv Presszó.
+
+Kimaradt: Eiffel Bistro (az itallap oldal láthatóan régi – 2016-os tartalom, irreálisan alacsony árak), Blue Fox, Boatanic, St. Andrea, High Note (csak koktél kiszerelés nélkül), Dojo Club (csak üveges ár), Bazilika (csak étel), Drop Shop (borkereskedés), I55 (ebédmenü).
+
+Valódi happy hour (összesen 6 hely, még mindig 10 alatt – a becsült sávok maradnak): Pointer Pub Váci utca (naponta 14–17, Hunter's csapolt sör akciós áron), The Pointer Pub Szent István körút (naponta 14–17, ajándék sör a megjelölt főételekhez), Morrison's 2 (hétfőnként 21–23, korsó sör 299 Ft).
