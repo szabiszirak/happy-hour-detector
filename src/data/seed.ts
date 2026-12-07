@@ -19,6 +19,7 @@ interface RawPlace {
   location: { lat: number; lng: number };
   vibes: Place["vibes"];
   osm: {
+    missingSince?: string;
     amenity?: string;
     openingHours?: string;
     website?: string;
@@ -47,6 +48,7 @@ export function seedPlaces(): Place[] {
         phone: p.osm.phone || undefined,
         source: p.osm.source,
         checkNeeded: p.osm.checkNeeded,
+        ...(p.osm.missingSince ? { missingSince: p.osm.missingSince } : {}),
       },
       drinks: websiteDrinks((websitePrices as Record<string, unknown>)[p.id]),
       // valódi (honlapos) idősáv, ha van; különben a jelölt becsült sáv

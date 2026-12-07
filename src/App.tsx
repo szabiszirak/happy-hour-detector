@@ -1,3 +1,4 @@
+import { withoutClosed, type ClosureDecision } from "./domain/closure";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { auth } from "./auth/auth";
 import { createRepo } from "./data";
@@ -156,7 +157,7 @@ function Main({
   openOwnerOnStart: boolean;
   onSignOut: () => Promise<void>;
 }) {
-  const [places, setPlaces] = useState<Place[]>([]);
+  const [allPlaces, setPlaces] = useState<Place[]>([]);
   const [reports, setReports] = useState<Report[]>([]);
   const [tab, setTab] = useState<Tab>("places");
   const [filter, setFilter] = useState<DrinkFilter>(DEFAULT_FILTER);
@@ -175,6 +176,9 @@ function Main({
   const [recenterKey, setRecenterKey] = useState(0);
   const [owners, setOwners] = useState<OwnerIndex>({});
   const [promotions, setPromotions] = useState<DrinkPromotion[]>([]);
+  const [closures, setClosures] = useState<Record<string, ClosureDecision>>({});
+  // a „bezárt”-nak jelölt helyek kikerülnek (térkép, listák, keresés)
+  const places = useMemo(() => withoutClosed(allPlaces, closures), [allPlaces, closures]);
   const [myClaims, setMyClaims] = useState<OwnerClaim[]>([]);
   const [claimPlaceId, setClaimPlaceId] = useState<string | null>(null);
   const [ownerOpen, setOwnerOpen] = useState(openOwnerOnStart);
@@ -201,6 +205,7 @@ function Main({
   useEffect(() => repo.subscribeReports(setReports), [repo]);
   useEffect(() => repo.subscribeOwners(setOwners), [repo]);
   useEffect(() => repo.subscribePromotions(user, setPromotions), [repo, user]);
+  useEffect(() => repo.subscribeClosureDecisions(setClosures), [repo]);
   useEffect(() => repo.subscribeMyClaims(user.uid, setMyClaims), [repo, user.uid]);
   useEffect(() => repo.subscribeOwnerAccount(user.uid, setOwnerAccount), [repo, user.uid]);
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -239,7 +244,7 @@ function Main({
   const livePromos = useMemo(() => livePromotionIndex(promotions, places, owners, Date.now()), [promotions, places, owners, tick]);
 
   const ctx: AppCtx = {
-    repo, user, profile, places, reports, now, pos, setPos, openPlace, toast, radiusM, setRadiusM, openOnly, setOpenOnly, pricedOnly, setPricedOnly,
+    repo, user, profile, places, reports, now, pos, setPos, openPlace, toast, radiusM, setRadiusM, openOnly, setOpenOnly, pricedOnly, setPricedOnly, closures,
     owners, promotions, livePromos, myClaims, openClaim, accountMode, ownerAccount, caps, openOwnerDashboard, reviews,
     favorites, toggleFavorite,
   };

@@ -1,3 +1,4 @@
+import type { ClosureDecision } from "../domain/closure";
 import type { AppUser, Place, PlacePhoto, Report, TasteProfile } from "../domain/types";
 import type { ClaimDocKind, ClaimDocument, OwnerClaim, OwnerIndex, ReviewDecision } from "../domain/ownership";
 import type { DrinkPromotion } from "../domain/pricing";
@@ -19,6 +20,8 @@ export interface ReviewApi {
   documentUrl(doc: ClaimDocument): Promise<string | undefined>;
   reviewClaim(claimId: string, decision: ReviewDecision): Promise<void>;
   decidePromotion(promoId: string, decision: "activate" | "reject", note?: string): Promise<void>;
+  /** „Lehet, hogy bezárt” jelzés elbírálása: bezárt (kikerül az appból) vagy nyitva van. */
+  decideClosure(placeId: string, status: "closed" | "open", note?: string): Promise<void>;
 }
 
 /**
@@ -74,6 +77,8 @@ export interface Repo {
   // ---- fizetős ital-kiemelés ----
   /** Az élő kiemelések mindenkinek, plusz a felhasználó saját kérései (adminnak minden). */
   subscribePromotions(user: AppUser, cb: (promos: DrinkPromotion[]) => void): Unsubscribe;
+  /** Az ellenőrző „bezárt / nyitva” döntései helyenként (mindenki olvassa; a bezártnak jelölt helyek kikerülnek). */
+  subscribeClosureDecisions(cb: (d: Record<string, ClosureDecision>) => void): Unsubscribe;
   /** Csak `requested` állapotú kérés küldhető; aktiválni csak elbíráló tud. */
   requestPromotion(promo: DrinkPromotion): Promise<void>;
   cancelPromotionRequest(promoId: string, uid: string): Promise<void>;

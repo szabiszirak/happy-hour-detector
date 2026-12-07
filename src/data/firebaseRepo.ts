@@ -19,6 +19,7 @@ import {
 } from "firebase/firestore";
 import type { AppUser, Place, PlacePhoto, Report, TasteProfile } from "../domain/types";
 import type { Repo, ReviewApi, Unsubscribe } from "./repo";
+import type { ClosureDecision } from "../domain/closure";
 import { getFirebaseApp } from "./firebase";
 import { migrateProfile } from "../domain/tasteProfile";
 import {
@@ -263,6 +264,14 @@ export class FirebaseRepo implements Repo {
     return { id, url: await st.getDownloadURL(r), storagePath: path, addedAt: Date.now() };
   }
 
+  // ---- „lehet, hogy bezárt” döntések (closures/{placeId}; mindenki olvassa, csak admin írja) ----
+
+  subscribeClosureDecisions(cb: (d: Record<string, ClosureDecision>) => void): Unsubscribe {
+    return onSnapshot(collection(this.db, "closures"), (snap) =>
+      cb(Object.fromEntries(snap.docs.map((d) => [d.id, { ...(d.data() as ClosureDecision), placeId: d.id }]))),
+    );
+  }
+
   // ---- kiemelések ----
 
   subscribePromotions(user: AppUser, cb: (p: DrinkPromotion[]) => void): Unsubscribe {
@@ -313,6 +322,9 @@ export class FirebaseRepo implements Repo {
         batch.update(ref, clean({ status: r.claim.status, reviewedAt: r.claim.reviewedAt, reviewedBy: r.claim.reviewedBy, reviewNote: r.claim.reviewNote }));
         if (r.owner) batch.set(doc(this.db, "owners", r.owner.placeId), r.owner);
         await batch.commit();
+      },
+      decideClosure: async (placeId, status, note) => {
+        await setDoc(doc(this.db, "closures", placeId), clean({ placeId, status, note, decidedAt: Date.now(), decidedBy: me.uid }));
       },
       decidePromotion: async (promoId, decision, note) => {
         const ref = doc(this.db, "promotions", promoId);

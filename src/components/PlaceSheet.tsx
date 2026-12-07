@@ -4,6 +4,8 @@ import { distanceM, formatDistance, walkMinutes } from "../domain/geo";
 import { describeDays, formatMinutes, happyHourStatus, slotMinutesLeft } from "../domain/happyHour";
 import { currentPrice, formatFt, formatVolume, orderPlaceMenu, pricePerLiter } from "../domain/pricing";
 import { priceFreshness, priceSourceLabel } from "../domain/priceSource";
+import { closureReasons, closureWarning, isClosureSuspect } from "../domain/closure";
+import { SITE_HEALTH } from "../data/siteHealth";
 import { drinkConfirmation } from "../domain/ownership";
 import { canEditPlaceAs, canManagePlace, claimButtonState, type ClaimButtonState } from "../domain/account";
 import { withinBudget } from "../domain/priceBudget";
@@ -22,7 +24,7 @@ import { placeShareText, placeShareUrl } from "../domain/share";
 import { track } from "../data/telemetry";
 
 export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => void }) {
-  const { repo, user, profile, reports, now, pos, toast, owners, livePromos, myClaims, openClaim, accountMode, ownerAccount, openOwnerDashboard, favorites, toggleFavorite } = useApp();
+  const { repo, user, profile, reports, now, pos, toast, owners, livePromos, myClaims, openClaim, accountMode, ownerAccount, openOwnerDashboard, favorites, toggleFavorite, closures } = useApp();
   const fav = favorites.includes(place.id);
   const share = async () => {
     const url = placeShareUrl(location.href, place.id);
@@ -169,6 +171,9 @@ export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => vo
             )}
           </dd>
         </dl>
+        {isClosureSuspect(place, SITE_HEALTH[place.id], closures[place.id]) && (
+          <p className="check-note closure-note">⚠️ {closureWarning(closureReasons(place, SITE_HEALTH[place.id]))} Ellenőrzés alatt – indulás előtt érdemes utánanézni.</p>
+        )}
         {place.info?.checkNeeded && !owner && (
           <p className="check-note">
             ⚠️ Ellenőrizendő: webes forrásból vagy étterem/kávézóként van nyilvántartva. Ha jártál itt, erősítsd meg, hogy kocsmaként működik!

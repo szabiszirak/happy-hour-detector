@@ -20,6 +20,7 @@ import { parseOwnerAccount, type OwnerAccount } from "../domain/account";
 import { canReview, reviewId, validateReviewDraft, type Review } from "../domain/reviews";
 import { AVATAR_LIMITS, parseAvatarSettings, validateAvatarFile, type AvatarPref, type AvatarSettings } from "../domain/avatar";
 import type { Repo, ReviewApi, Unsubscribe } from "./repo";
+import type { ClosureDecision } from "../domain/closure";
 import { seedPlaces, seedReports } from "./seed";
 import { mergeSeedPlaces } from "../domain/seedMerge";
 import { imagePreview, randomId, squareAvatar } from "./imagePreview";
@@ -36,6 +37,7 @@ interface State {
   ownerAccounts: Record<string, OwnerAccount>;
   avatars: Record<string, AvatarSettings>;
   reviews: Review[];
+  closures: Record<string, ClosureDecision>;
 }
 
 /** A demó beépített elbírálója – éles módban nincs ilyen, ott a Firebase `admin` claim kell. */
@@ -57,6 +59,7 @@ function load(): State | null {
       ownerAccounts: s.ownerAccounts ?? {},
       avatars: s.avatars ?? {},
       reviews: s.reviews ?? [],
+      closures: s.closures ?? {},
       // adatvédelem: a döntés után 30 nappal az igazolások előnézete törlődik
       claims: (s.claims ?? []).map((c) => (documentsExpired(c, now) ? { ...c, documents: c.documents.map(({ previewUrl: _p, ...d }) => d) } : c)),
     };
@@ -73,7 +76,7 @@ function persist(s: State) {
   }
 }
 
-const fresh = (): State => ({ places: seedPlaces(), reports: seedReports(), profiles: {}, claims: [], owners: {}, promotions: [], ownerAccounts: {}, avatars: {}, reviews: [] });
+const fresh = (): State => ({ places: seedPlaces(), reports: seedReports(), profiles: {}, claims: [], owners: {}, promotions: [], ownerAccounts: {}, avatars: {}, reviews: [], closures: {} });
 
 /** Demó adatréteg: localStorage + memória, azonnali értesítéssel. A jogosultságokat a domain függvényei ellenőrzik. */
 export class LocalRepo implements Repo {
@@ -264,6 +267,10 @@ export class LocalRepo implements Repo {
 
   // ---- kiemelések ----
 
+  subscribeClosureDecisions(cb: (d: Record<string, ClosureDecision>) => void): Unsubscribe {
+    return this.watch(() => this.state.closures, cb);
+  }
+
   subscribePromotions(_user: AppUser, cb: (p: DrinkPromotion[]) => void): Unsubscribe {
     return this.watch(() => this.state.promotions, cb);
   }
@@ -293,6 +300,10 @@ export class LocalRepo implements Repo {
           claims: this.state.claims.map((c) => (c.id === claimId ? r.claim : c)),
           owners: r.owner ? { ...this.state.owners, [r.owner.placeId]: r.owner } : this.state.owners,
         });
+      },
+      decideClosure: async (placeId, status, note) => {
+        const d: ClosureDecision = { placeId, status, decidedAt: Date.now(), decidedBy: DEMO_REVIEWER.uid, ...(note ? { note } : {}) };
+        this.set({ closures: { ...this.state.closures, [placeId]: d } });
       },
       decidePromotion: async (promoId, decision, note) => {
         this.set({

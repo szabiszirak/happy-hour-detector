@@ -55,3 +55,11 @@
 - `data/website-happy-hours.json`: ahol van valódi sáv, felülírja a becsültet („A hely honlapjáról ↗” címke).
 - Döntés (2026-12-07): ha legalább 10 valódi HH lesz a területeken, minden becsült HH törlődik, és újat sem generálunk.
   Jelenleg 3 van, ezért a becsült sávok (jelölve) maradnak.
+
+## „Lehet, hogy bezárt” jelzés
+
+A havi `fetch-menus` futás végén a `scripts/site-health.mjs` frissíti a `data/site-health.json`-t (honlaponként: utolsó ellenőrzés, egymás utáni sikertelen elérések száma), és commitolja. Egy hely akkor gyanús, ha
+- eltűnt az OpenStreetMapből (`osm.missingSince`), vagy
+- a honlapja legalább 2 egymás utáni havi ellenőrzéskor nem volt elérhető.
+
+A gyanús hely **nem tűnik el automatikusan**: a hely adatlapján figyelmeztetés jelenik meg, az ellenőrző (admin) pedig az „Ellenőrző” panel „Lehet, hogy bezárt” listájában dönt. „Bezárt” → a hely kikerül az appból (`closures/{placeId}`, csak admin írhatja). „Nyitva van” → a jelzés eltűnik, amíg egy későbbi ellenőrzés újra hibát nem talál.

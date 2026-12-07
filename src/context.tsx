@@ -1,3 +1,4 @@
+import type { ClosureDecision } from "./domain/closure";
 import { createContext, useContext } from "react";
 import type { AppUser, LatLng, Place, Report, TasteProfile } from "./domain/types";
 import type { Repo } from "./data/repo";
@@ -25,6 +26,8 @@ export interface AppCtx {
   setOpenOnly: (v: boolean) => void;
   /** „Csak árral rendelkező helyek” szűrő (lista + térkép). */
   pricedOnly: boolean;
+  /** Az ellenőrző „bezárt / nyitva” döntései (a bezártak már nincsenek a `places`-ben). */
+  closures: Record<string, ClosureDecision>;
   setPricedOnly: (v: boolean) => void;
   /** Ellenőrzött kocsmárosok helyenként (owners/{placeId}). */
   owners: OwnerIndex;

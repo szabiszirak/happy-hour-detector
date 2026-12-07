@@ -4,18 +4,23 @@ import type { ReviewApi } from "../data/repo";
 import { CLAIM_ROLE_LABELS, DOC_KIND_LABELS, type ClaimDocument, type OwnerClaim } from "../domain/ownership";
 import { promotionEnded } from "../domain/pricing";
 import { timeAgo } from "../domain/reports";
+import { CLOSURE_REASON_LABELS, closureReasons, isClosureSuspect } from "../domain/closure";
+import { SITE_HEALTH } from "../data/siteHealth";
 
 /**
  * Elbírálói felület: kocsmáros-igénylések és kiemelési kérések.
  * Éles módban csak `admin` jogú felhasználó látja (és a firestore.rules is csak neki enged írni).
  */
 export function ReviewPanel({ api, onClose }: { api: ReviewApi; onClose: () => void }) {
-  const { repo, promotions, places, toast } = useApp();
+  const { repo, promotions, places, toast, closures } = useApp();
   const [claims, setClaims] = useState<OwnerClaim[]>([]);
   useEffect(() => api.subscribePendingClaims(setClaims), [api]);
   const now = Date.now();
   const requests = promotions.filter((p) => p.status === "requested" && !promotionEnded(p, now));
   const placeName = (id: string) => places.find((p) => p.id === id)?.name ?? id;
+  const suspects = places
+    .filter((p) => isClosureSuspect(p, SITE_HEALTH[p.id], closures[p.id]))
+    .map((p) => ({ place: p, reasons: closureReasons(p, SITE_HEALTH[p.id]) }));
 
   const run = async (f: () => Promise<void>, ok: string) => {
     try {
@@ -67,6 +72,39 @@ export function ReviewPanel({ api, onClose }: { api: ReviewApi; onClose: () => v
                 </button>
                 <button className="mini" onClick={() => run(() => api.decidePromotion(p.id, "reject", "Nem felel meg a feltételeknek"), "Kérés elutasítva.")}>
                   Elutasítás
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h3 className="sec">Lehet, hogy bezárt ({suspects.length})</h3>
+          {suspects.length === 0 && <p className="empty">Nincs ellenőrizendő hely.</p>}
+          <p className="muted small">
+            Automatikus jelzések: eltűnt az OpenStreetMapből, vagy a honlap két egymás utáni havi ellenőrzéskor sem volt
+            elérhető. A „Bezárt” döntés után a hely kikerül az appból; a „Nyitva van” elrejti a jelzést, amíg új hiba nem jön.
+          </p>
+          <ul className="promo-list">
+            {suspects.map(({ place, reasons }) => (
+              <li key={place.id}>
+                <div>
+                  <strong>{place.name}</strong>
+                  <span className="muted small block">
+                    {place.address || "cím nélkül"} · {reasons.map((r) => CLOSURE_REASON_LABELS[r]).join("; ")}
+                    {place.info?.website && (
+                      <>
+                        {" · "}
+                        <a href={place.info.website} target="_blank" rel="noopener noreferrer">honlap ↗</a>
+                      </>
+                    )}
+                  </span>
+                </div>
+                <button className="mini" onClick={() => run(() => api.decideClosure(place.id, "closed", reasons.join(",")), `${place.name}: bezártnak jelölve, kikerül az appból.`)}>
+                  Bezárt
+                </button>
+                <button className="mini ok" onClick={() => run(() => api.decideClosure(place.id, "open"), `${place.name}: nyitva van, jelzés elrejtve.`)}>
+                  Nyitva van
                 </button>
               </li>
             ))}

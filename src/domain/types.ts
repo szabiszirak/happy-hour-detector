@@ -122,6 +122,8 @@ export interface PlaceInfo {
   source?: string;
   /** Ellenőrizni kell, hogy létezik-e / tényleg bár-e. */
   checkNeeded?: boolean;
+  /** Mióta hiányzik az OpenStreetMap-adatokból (ÉÉÉÉ-HH-NN) – „lehet, hogy bezárt” jelzés. */
+  missingSince?: string;
 }
 
 /** Kocsmáros által feltöltött fotó (nem Google-adat). */

@@ -124,6 +124,17 @@ service cloud.firestore {
     }
 
     // Fizetős ital-kiemelés. Kérni a hely ellenőrzött kocsmárosa tud, aktiválni csak admin (a díj rendezése után).
+    // „Lehet, hogy bezárt” döntések: mindenki olvassa (a bezárt hely kikerül az appból), csak admin írja.
+    match /closures/{placeId} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.data.placeId == placeId
+        && request.resource.data.status in ['closed', 'open']
+        && request.resource.data.decidedBy == request.auth.uid
+        && request.resource.data.keys().hasOnly(['placeId', 'status', 'note', 'decidedAt', 'decidedBy'])
+        && (!('note' in request.resource.data) || (request.resource.data.note is string && request.resource.data.note.size() <= 300));
+    }
+
     match /promotions/{promoId} {
       allow read: if signedIn()
         && (resource.data.status == 'active' || resource.data.requestedBy == request.auth.uid || isAdmin());
