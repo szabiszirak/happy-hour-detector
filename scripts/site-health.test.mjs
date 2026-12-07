@@ -15,6 +15,12 @@ describe("honlapok elérhetősége (data/site-health.json)", () => {
     const r3 = updateSiteHealth(r2, run([{ url: "https://a.hu", status: "nincs ár a szövegben", placeIds: ["p1"] }]), "2027-02-01");
     expect(r3.p1).toEqual({ url: "https://a.hu", lastCheck: "2027-02-01", lastOk: "2027-02-01", consecutiveFails: 0 });
   });
+  it("ugyanazon a napon újrafuttatott letöltés nem számít újabb hibának", () => {
+    const fail = run([{ url: "https://a.hu", status: "nem elérhető", placeIds: ["p1"] }]);
+    const r1 = updateSiteHealth({}, fail, "2026-12-07");
+    expect(updateSiteHealth(r1, fail, "2026-12-07").p1.consecutiveFails).toBe(1);
+    expect(updateSiteHealth(r1, fail, "2027-01-01").p1.consecutiveFails).toBe(2);
+  });
   it("a kihagyott (közösségi) honlap nem hiba", () => {
     expect(updateSiteHealth({}, run([{ url: "https://facebook.com/x", status: "kihagyva", placeIds: ["p1"] }]), "2026-12-05")).toEqual({});
   });

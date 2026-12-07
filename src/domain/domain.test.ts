@@ -20,12 +20,12 @@ describe("geo", () => {
     expect(isInsidePolygon({ lat: 47.527, lng: 19.047 }, MVP_POLYGON)).toBe(false);
     expect(isInsideArea({ lat: 47.527, lng: 19.047 })).toBe(false);
   });
-  it("hat terület: Belső-Ferencváros, Belváros-dél, Palotanegyed, Belső-Erzsébetváros, és a Nagyvárad térig: Középső-Ferencváros, Középső-Józsefváros", () => {
-    expect(AREAS.map((a) => a.id)).toEqual(["ferencvaros", "belvaros-del", "palotanegyed", "belso-erzsebetvaros", "kozepso-ferencvaros", "kozepso-jozsefvaros"]);
+  it("nyolc terület: …, a Nagyvárad térig, és 2026-12-08 óta Belváros-észak és Lipótváros", () => {
+    expect(AREAS.map((a) => a.id)).toEqual(["ferencvaros", "belvaros-del", "palotanegyed", "belso-erzsebetvaros", "kozepso-ferencvaros", "kozepso-jozsefvaros", "belvaros-eszak", "lipotvaros"]);
     expect(AREAS[1].corners.map((c) => c.name)).toEqual(["Március 15. tér", "Astoria", "Kálvin tér", "Fővám tér"]);
     // a közös sarkok egyszer szerepelnek
     expect(AREA_CORNERS.map((c) => c.name).sort()).toEqual(
-      ["Astoria", "Boráros tér", "Corvin negyed", "Fővám tér", "Kálvin tér", "Március 15. tér", "Blaha Lujza tér", "Deák Ferenc tér", "Király utca / Erzsébet körút", "Nagyvárad tér", "Haller utca / Soroksári út", "Orczy tér"].sort(),
+      ["Astoria", "Boráros tér", "Corvin negyed", "Fővám tér", "Kálvin tér", "Március 15. tér", "Blaha Lujza tér", "Deák Ferenc tér", "Király utca / Erzsébet körút", "Nagyvárad tér", "Haller utca / Soroksári út", "Orczy tér", "József Attila utca / Bajcsy-Zsilinszky út", "Széchenyi István tér", "Nyugati tér", "Jászai Mari tér"].sort(),
     );
   });
   it("bővítés (2026-12-05): Palotanegyed és Belső-Erzsébetváros a Blaha Lujza térig", () => {
@@ -40,10 +40,10 @@ describe("geo", () => {
     expect(areaAt({ lat: 47.4905, lng: 19.0545 })?.id).toBe("belvaros-del"); // Váci utca déli része
     expect(areaAt({ lat: 47.4865, lng: 19.0635 })?.id).toBe("ferencvaros"); // Ráday utca
   });
-  it("határ-tűrés: a határutca belső oldala (Váci utca 36, Kossuth Lajos utca 20) bent van", () => {
-    expect(areaAt({ lat: 47.49246, lng: 19.054166 })?.id).toBe("belvaros-del"); // The Duchess, ~10 m a vonalon túl
-    expect(areaAt({ lat: 47.494247, lng: 19.058881 })?.id).toBe("belvaros-del"); // Beer Brothers, ~40 m
-    expect(isInsideArea({ lat: 47.4952, lng: 19.0589 })).toBe(false); // a Kossuth Lajos utca túloldala (~150 m)
+  it("a Kossuth Lajos utca – Szabad sajtó út középvonala választja el a két belvárosi területet (2026-12-08)", () => {
+    expect(areaAt({ lat: 47.49246, lng: 19.054166 })?.id).toBe("belvaros-del"); // The Duchess, az úttól délre
+    expect(areaAt({ lat: 47.494247, lng: 19.058881 })?.id).toBe("belvaros-eszak"); // Beer Brothers, az úttól északra
+    expect(areaAt({ lat: 47.4952, lng: 19.0589 })?.id).toBe("belvaros-eszak");
   });
   it("Belváros-dél nyugati határa a Duna: a Belgrád rakpart házsora bent van, a budai part nincs", () => {
     expect(areaAt({ lat: 47.487811, lng: 19.055745 })?.id).toBe("belvaros-del"); // Belgrád rakpart 3-4
@@ -53,7 +53,9 @@ describe("geo", () => {
   });
   it("a határoló utcák túloldala kívül esik", () => {
     expect(areaAt({ lat: 47.4925, lng: 19.0640 })?.id).not.toBe("belvaros-del"); // Múzeum körút keleti oldala (VIII. ker.) – 2026-12-05 óta a Palotanegyed
-    expect(isInsideArea({ lat: 47.4955, lng: 19.0560 })).toBe(false); // Kossuth Lajos utcától északra (V. ker.)
+    expect(areaAt({ lat: 47.4955, lng: 19.0560 })?.id).toBe("belvaros-eszak"); // Kossuth Lajos utcától északra (2026-12-08 óta bent)
+    expect(isInsideArea({ lat: 47.5031, lng: 19.0565 })).toBe(false); // a Bajcsy-Zsilinszky út túloldala (VI. ker.)
+    expect(isInsideArea({ lat: 47.5125, lng: 19.0525 })).toBe(false); // a Szent István körúton túl (XIII. ker.)
     expect(isInsideArea({ lat: 47.4880, lng: 19.0500 })).toBe(false); // a Duna
   });
   it("Kálvin tér – Boráros tér kb. 1 km", () => {

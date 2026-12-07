@@ -24,6 +24,17 @@ export type ClosureReason = "osm_missing" | "site_down";
 
 /** Ennyi egymás utáni elérhetetlen havi ellenőrzés után jelzünk. */
 export const SITE_DOWN_RUNS = 2;
+/**
+ * Az első és az utolsó sikertelen ellenőrzés között legalább ennyi nap teljen el: egy kézi újrafuttatás vagy egy
+ * rövid leállás (vagy a robotot átmenetileg tiltó honlap) ne jelezzen bezárást.
+ */
+export const SITE_DOWN_MIN_DAYS = 25;
+
+/** Tartósan elérhetetlen-e a honlap (legalább 2 egymás utáni, legalább 25 nap különbségű sikertelen ellenőrzés). */
+export function siteLongDown(h: SiteHealth | undefined): boolean {
+  if (!h || h.consecutiveFails < SITE_DOWN_RUNS || !h.firstFailAt) return false;
+  return (Date.parse(h.lastCheck) - Date.parse(h.firstFailAt)) / 86_400_000 >= SITE_DOWN_MIN_DAYS;
+}
 
 export const CLOSURE_REASON_LABELS: Record<ClosureReason, string> = {
   osm_missing: "eltűnt az OpenStreetMapből",
@@ -34,7 +45,7 @@ export const CLOSURE_REASON_LABELS: Record<ClosureReason, string> = {
 export function closureReasons(place: Pick<Place, "id" | "info">, health?: SiteHealth): ClosureReason[] {
   const out: ClosureReason[] = [];
   if (place.info?.missingSince) out.push("osm_missing");
-  if (health && health.consecutiveFails >= SITE_DOWN_RUNS) out.push("site_down");
+  if (siteLongDown(health)) out.push("site_down");
   return out;
 }
 
@@ -49,7 +60,7 @@ export function isClosureSuspect(place: Pick<Place, "id" | "info">, health: Site
   if (decision?.status !== "open") return true;
   const latestSignal = Math.max(
     place.info?.missingSince ? Date.parse(place.info.missingSince) : 0,
-    health?.lastCheck && health.consecutiveFails >= SITE_DOWN_RUNS ? Date.parse(health.lastCheck) : 0,
+    health?.lastCheck && siteLongDown(health) ? Date.parse(health.lastCheck) : 0,
   );
   return latestSignal > decision.decidedAt;
 }
