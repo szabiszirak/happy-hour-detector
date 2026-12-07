@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { currentPrice, cheapestBeer } from "./pricing";
+import { mergeHappyHours } from "./seedMerge";
+import websiteHH from "../../data/website-happy-hours.json";
 import { filterForList } from "./mapVisual";
-import { hasPrice, isPlausibleDrink, isRankable, priceCoverage, priceAgeDays, priceFreshness, priceSourceLabel, websiteDrinks } from "./priceSource";
+import { hasPrice, isPlausibleDrink, isRankable, priceCoverage, websiteHappyHours, priceAgeDays, priceFreshness, priceSourceLabel, websiteDrinks } from "./priceSource";
 import type { Drink, HappyHourSlot, Place } from "./types";
 import { seedPlaces as realPlaces } from "../data/seed";
 import websitePrices from "../../data/website-prices.json";
@@ -103,5 +105,38 @@ describe("„Csak árral rendelkező helyek” szűrő és lefedettség", () => 
     const r = filterForList(places, { ...o, pricedOnly: true });
     expect(r.shown.map((p) => p.id)).toEqual(["honlap", "kocsmaros"]);
     expect(r.outsideCount).toBe(1);
+  });
+});
+
+describe("valódi happy hour a honlapról", () => {
+  const ok = { id: "w-hh-1", days: [1, 2, 3, 4, 5, 6, 7], start: "17:00", end: "19:00", note: "Soproni fél áron", source: src("2026-12-07") };
+  it("érvényes sávot beolvas, a hibásat kihagyja", () => {
+    const got = websiteHappyHours([
+      ok,
+      { ...ok, id: "w-hh-2", start: "25:00" },
+      { ...ok, id: "w-hh-3", days: [] },
+      { ...ok, id: "w-hh-4", days: [0, 8] },
+      { ...ok, id: "w-hh-5", source: { kind: "google", url: "https://x", fetchedAt: "2026-12-07" } },
+      { ...ok, id: "w-hh-6", end: "17:00" },
+    ]);
+    expect(got.map((h) => h.id)).toEqual(["w-hh-1"]);
+    expect(got[0].isSynthetic).toBeUndefined();
+  });
+  it("a beépített honlapos HH-k érvényesek és felülírják a becsültet", () => {
+    const entries = Object.entries(websiteHH).filter(([k]) => !k.startsWith("_") && k !== "fetchedAt");
+    expect(entries.length).toBeGreaterThanOrEqual(3);
+    for (const [id, list] of entries) {
+      expect(websiteHappyHours(list)).toHaveLength((list as unknown[]).length);
+      const p = realPlaces().find((x) => x.id === id);
+      expect(p?.happyHours.every((h) => h.source?.kind === "website" && !h.isSynthetic)).toBe(true);
+    }
+  });
+  it("összefésülés: a saját (szerkesztett) sáv marad, különben a beépített (valódi vagy becsült) érvényes", () => {
+    const synth = { id: "s", days: [1], start: "18:00", end: "20:00", note: "", isSynthetic: true };
+    const own = { id: "o", days: [5], start: "20:00", end: "22:00", note: "Saját" };
+    const web = websiteHappyHours([ok]);
+    expect(mergeHappyHours([synth], web)).toEqual(web); // a becsült lecserélődik
+    expect(mergeHappyHours([own], web)).toEqual([own]); // a szerkesztett marad
+    expect(mergeHappyHours([synth], [])).toEqual([]); // ha a becsült kikerül, a mentettből is törlődik
   });
 });

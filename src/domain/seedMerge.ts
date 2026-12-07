@@ -1,6 +1,6 @@
 // Demó módban a böngésző elmenti a helylistát (a felhasználó szerkesztéseivel együtt). Ha közben a
 // beépített helylista bővül (új terület, új OSM-hely), a mentett lista mellé be kell kerülniük az új helyeknek.
-import type { Drink, Place } from "./types";
+import type { Drink, HappyHourSlot, Place } from "./types";
 
 /**
  * A 2026-11-26-án a Google Térkép menüfotóiból kiolvasott (data/drinks.json) italok azonosítója:
@@ -10,6 +10,16 @@ import type { Drink, Place } from "./types";
 const LEGACY_GOOGLE_MENU_DRINK = /^d-(osm-(node|way|relation)|web)-.+-\d+$/;
 export const isLegacyGoogleMenuDrink = (d: Drink): boolean =>
   LEGACY_GOOGLE_MENU_DRINK.test(d.id) && d.updatedAt === undefined && d.updatedBy === undefined && d.source === undefined;
+
+/**
+ * Happy hour: a felhasználó / kocsmáros által megadott sávok (se nem becsült, se nem honlapos) maradnak;
+ * ha ilyen nincs, a beépített (honlapos vagy becsült) sávok érvényesek – így a becsült sáv lecserélődik,
+ * amint valódi adat érkezik, és törlődik, ha a beépített adatból is kikerül.
+ */
+export function mergeHappyHours(stored: HappyHourSlot[], seed: HappyHourSlot[]): HappyHourSlot[] {
+  const own = stored.filter((h) => !h.isSynthetic && !h.source);
+  return own.length ? own : seed;
+}
 
 /**
  * Egy mentett hely itallapja + a beépített itallap: a honlapról származó italokat mindig a beépített (friss)
@@ -34,7 +44,7 @@ export function mergeSeedPlaces(stored: Place[], seed: Place[]): { places: Place
   const kept = stored.map((p) => {
     const s = seedById.get(p.id);
     const drinks = mergeDrinks(p.drinks, s?.drinks ?? []);
-    const withHh = s && p.happyHours.length === 0 && s.happyHours.length > 0 ? { ...p, happyHours: s.happyHours } : p;
+    const withHh = s ? { ...p, happyHours: mergeHappyHours(p.happyHours, s.happyHours) } : p;
     return { ...withHh, drinks };
   });
   const missing = seed.filter((p) => !storedIds.has(p.id));

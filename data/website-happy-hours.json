@@ -1,0 +1,70 @@
+{
+ "_info": "Valódi happy hour idősávok a helyek SAJÁT honlapjáról (scripts/fetch-menus.mjs + kézi kiolvasás, szó szerint ellenőrizve). Ahol van ilyen, felülírja a becsült sávot.",
+ "fetchedAt": "2026-12-07",
+ "osm-node-1937976045": [
+  {
+   "id": "w-hh-agrund-0",
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": "17:00",
+   "end": "19:00",
+   "note": "Soproni fél áron",
+   "source": {
+    "kind": "website",
+    "url": "https://www.agrund.hu/",
+    "fetchedAt": "2026-12-07"
+   }
+  }
+ ],
+ "osm-node-12450285005": [
+  {
+   "id": "w-hh-passion-0",
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": "16:00",
+   "end": "20:00",
+   "note": "Koktélok 1890 Ft-ért (csak a koktélok kategória italaira)",
+   "source": {
+    "kind": "website",
+    "url": "https://passionbar.hu/",
+    "fetchedAt": "2026-12-07"
+   }
+  }
+ ],
+ "osm-node-2306158741": [
+  {
+   "id": "w-hh-pointer-kecskemeti-0",
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": "14:00",
+   "end": "17:00",
+   "note": "Délutáni ajánlat: a megjelölt főételek mellé ajándék Hunter's csapolt sör",
+   "source": {
+    "kind": "website",
+    "url": "https://pointerpub.hu/",
+    "fetchedAt": "2026-12-07"
+   }
+  }
+ ]
+}

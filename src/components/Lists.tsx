@@ -97,6 +97,7 @@ export function HappyHourTab() {
                 <span className="where">
                   {p.name}
                   {h.isSynthetic && <span className="tag-synthetic">Becsült (nem valós adat)</span>}
+                  {h.source && <span className="tag-source">Honlap szerint</span>}
                 </span>
               </button>
             ))}

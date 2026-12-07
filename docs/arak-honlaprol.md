@@ -45,3 +45,13 @@
 2. Actions → „Itallap-szövegek átadása feldolgozásra” → `run_id` = az előző futás azonosítója.
 3. Kiolvasás + ellenőrzés (jelenleg Claude végzi; Anthropic API-kulccsal az Actionsben automatizálható).
 4. A 2. lépés futásának naplóját törölni.
+
+## Happy hour a honlapokról – 2026-12-07
+
+- A letöltő a „happy hour” oldalakat és említéseket is gyűjti. 136 honlapból 5 említi a happy hourt, időponttal 3:
+  A Grund (minden nap 17–19, Soproni fél áron), Passion (minden nap 16–20, koktélok 1890 Ft),
+  Pointer Pub Kecskeméti utca (minden nap 14–17, főételhez ajándék csapolt sör).
+- Kimaradt: Why Not (hetente változó 1 = 2 akció), Zuzmó (HH-ár időpont nélkül – a HH-ár csak valódi sávban él).
+- `data/website-happy-hours.json`: ahol van valódi sáv, felülírja a becsültet („A hely honlapjáról ↗” címke).
+- Döntés (2026-12-07): ha legalább 10 valódi HH lesz a területeken, minden becsült HH törlődik, és újat sem generálunk.
+  Jelenleg 3 van, ezért a becsült sávok (jelölve) maradnak.

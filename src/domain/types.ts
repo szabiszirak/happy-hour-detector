@@ -78,6 +78,8 @@ export interface HappyHourSlot {
   note: string;
   /** Normál eloszlással generált becsült idősáv (nem valós adat). */
   isSynthetic?: boolean;
+  /** Valódi idősáv forrása (a hely saját honlapja). */
+  source?: PriceSource;
 }
 
 export interface Sponsorship {

@@ -8,7 +8,8 @@ import type { HappyHourSlot, Place, Report } from "../domain/types";
 import raw from "../../data/places.osm.json";
 import happyHoursByPlace from "../../data/happy-hours.json";
 import websitePrices from "../../data/website-prices.json";
-import { websiteDrinks } from "../domain/priceSource";
+import websiteHH from "../../data/website-happy-hours.json";
+import { websiteDrinks, websiteHappyHours } from "../domain/priceSource";
 
 interface RawPlace {
   id: string;
@@ -48,7 +49,11 @@ export function seedPlaces(): Place[] {
         checkNeeded: p.osm.checkNeeded,
       },
       drinks: websiteDrinks((websitePrices as Record<string, unknown>)[p.id]),
-      happyHours: (happyHoursByPlace as Record<string, HappyHourSlot[]>)[p.id] ?? [],
+      // valódi (honlapos) idősáv, ha van; különben a jelölt becsült sáv
+      happyHours: (() => {
+        const real = websiteHappyHours((websiteHH as Record<string, unknown>)[p.id]);
+        return real.length ? real : ((happyHoursByPlace as Record<string, HappyHourSlot[]>)[p.id] ?? []);
+      })(),
     }));
 }
 

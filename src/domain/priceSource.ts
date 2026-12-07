@@ -1,7 +1,7 @@
 // Forrással ellátott árak (2026-12-05): valódi helyhez a beépített adatokban csak a hely SAJÁT, nyilvános
 // honlapjáról kiolvasott ital-ár kerülhet (data/website-prices.json). Itt van, hogyan jelenik meg, mikor
 // számít elavultnak, és mi kerülhet be egyáltalán.
-import type { Drink, DrinkStyle, DrinkSubtype, PriceSource } from "./types";
+import type { Drink, DrinkStyle, DrinkSubtype, HappyHourSlot, PriceSource } from "./types";
 
 /** Ennyi nap után „lehet, hogy elavult” jelzést kap az ár. */
 export const PRICE_STALE_DAYS = 120;
@@ -68,6 +68,23 @@ export function priceCoverage(places: { drinks: Drink[] }[], now: Date): { withP
 /** Számít-e az ital az ár szerinti rangsorban / keresésben: a több mint egy éves honlapos ár nem. */
 export function isRankable(d: Drink, now: Date): boolean {
   return !d.source || priceFreshness(d.source, now) !== "expired";
+}
+
+const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+/** A data/website-happy-hours.json egy helyre vonatkozó listájából érvényes, forrással ellátott HH-sávok. */
+export function websiteHappyHours(raw: unknown): HappyHourSlot[] {
+  if (!Array.isArray(raw)) return [];
+  const out: HappyHourSlot[] = [];
+  for (const r of raw as Record<string, unknown>[]) {
+    const src = r?.source as Record<string, unknown> | undefined;
+    if (!src || src.kind !== "website" || typeof src.url !== "string" || !/^https?:\/\//.test(src.url)) continue;
+    if (typeof src.fetchedAt !== "string" || !dateOf(src.fetchedAt)) continue;
+    const days = Array.isArray(r.days) ? [...new Set((r.days as unknown[]).map(Number))].filter((n) => Number.isInteger(n) && n >= 1 && n <= 7).sort() : [];
+    if (typeof r.id !== "string" || days.length === 0 || !HHMM.test(String(r.start)) || !HHMM.test(String(r.end)) || r.start === r.end) continue;
+    out.push({ id: r.id, days, start: String(r.start), end: String(r.end), note: typeof r.note === "string" ? r.note : "", source: { kind: "website", url: src.url, fetchedAt: src.fetchedAt } });
+  }
+  return out;
 }
 
 const STYLES: ReadonlySet<string> = new Set<DrinkStyle>([

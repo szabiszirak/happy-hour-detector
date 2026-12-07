@@ -804,3 +804,4 @@ body {
 
 /* árlefedettség jelzése a listák alatt */
 .result-count .coverage { opacity: 0.85; }
+.tag-source { margin-left: 8px; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--accent, #3ddc97); color: var(--accent, #3ddc97); text-decoration: none; }
