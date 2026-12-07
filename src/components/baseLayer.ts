@@ -18,7 +18,7 @@ const OSM_ATTR =
 
 /** Budapest közigazgatási határát lefedő téglalap – ennél messzebbre nem lehet elgörgetni. */
 export const BUDAPEST_BOUNDS = L.latLngBounds([47.349, 18.925], [47.613, 19.335]);
-const MVP_BOUNDS = L.latLngBounds([47.476, 19.045], [47.497, 19.078]);
+const MVP_BOUNDS = L.latLngBounds([47.476, 19.042], [47.512, 19.09]);
 
 /**
  * A „dark” stílus utcanevei alapból nagyon halványak (#525252 / #666 a sötét alapon) és kicsik.
