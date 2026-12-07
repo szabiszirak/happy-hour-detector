@@ -37,7 +37,8 @@ describe("területek", () => {
     const duchess = { location: { lat: 47.49246, lng: 19.054166 } };
     expect(areaOf({ ...duchess, address: "1056 Budapest, Váci utca 36" }, areas)).toBe("belvaros-del");
     expect(areaOf({ ...duchess, address: "1052 Budapest, Váci utca 33" }, areas)).toBeNull();
-    expect(areaOf({ ...duchess, address: "" }, areas)).toBeNull();
+    // 2026-12-08 óta a határ a Szabad sajtó út középvonala: a pont ~24 m-rel délre esik tőle
+    expect(areaOf({ ...duchess, address: "" }, areas)).toBe("belvaros-del");
   });
   it("Belső-Ferencváros: Ráday utca, 1092", () => {
     expect(areaOf({ address: "1092 Budapest, Ráday utca 9", location: { lat: 47.4868, lng: 19.0628 } }, areas)).toBe("ferencvaros");
@@ -131,5 +132,28 @@ describe("bővítés a Nagyvárad térig (2026-12-05)", () => {
   });
   it("a Nagykörút belső oldala továbbra is a Palotanegyed", () => {
     expect(at("1085 Budapest, József körút 47", 47.4936, 19.0706)).toBe("palotanegyed");
+  });
+});
+
+describe("bővítés a Belváros és Lipótváros felé (2026-12-08)", () => {
+  const areas = buildAreas();
+  const at = (address, lat, lng) => areaOf({ address, location: { lat, lng } }, areas);
+  it("Belváros-észak: a Kossuth Lajos utcától északra, a József Attila utcáig", () => {
+    expect(at("1051 Budapest, Erzsébet tér 12", 47.498675, 19.054163)).toBe("belvaros-eszak"); // Akvárium
+    expect(at("1052 Budapest, Városház utca 12", 47.496174, 19.053632)).toBe("belvaros-eszak"); // Longford
+    expect(at("1053 Budapest, Kossuth Lajos utca 20", 47.49452, 19.05574)).toBe("belvaros-eszak");
+  });
+  it("Lipótváros: a József Attila utcától a Szent István körútig, a Bajcsy-Zsilinszky útig", () => {
+    expect(at("1051 Budapest, Zrínyi utca 4", 47.50038, 19.048574)).toBe("lipotvaros"); // Ötkert
+    expect(at("1054 Budapest, Bajcsy-Zsilinszky út 22", 47.50308, 19.053914)).toBe("lipotvaros");
+    // a Bajcsy-Zsilinszky út túloldala már VI. kerület
+    expect(at("1065 Budapest, Bajcsy-Zsilinszky út 25", 47.5031, 19.0556)).toBeNull();
+    // a Szent István körúton túl XIII. kerület
+    expect(at("1137 Budapest, Szent István körút 13", 47.5122, 19.0515)).toBeNull();
+  });
+  it("a közös határ (József Attila utca) mindkét területben ugyanaz", () => {
+    const n = (id) => areas.find((a) => a.id === id).corners.map((c) => `${c.lat},${c.lng}`);
+    const shared = n("belvaros-eszak").filter((c) => n("lipotvaros").includes(c));
+    expect(shared.length).toBeGreaterThanOrEqual(4);
   });
 });

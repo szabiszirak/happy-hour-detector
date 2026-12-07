@@ -20,6 +20,8 @@ export interface Area {
  *  - belso-erzsebetvaros: Deák Ferenc tér → Király utca / Erzsébet körút → Blaha Lujza tér → Astoria (2026-12-05)
  *  - kozepso-ferencvaros: Corvin negyed → Nagyvárad tér → Haller utca / Soroksári út → Boráros tér (2026-12-05)
  *  - kozepso-jozsefvaros: Népszínház utca → Orczy tér → Nagyvárad tér → Corvin negyed (2026-12-05)
+ *  - belvaros-eszak: Március 15. tér → Astoria → Deák tér → József Attila utca → Széchenyi tér → Duna (2026-12-08)
+ *  - lipotvaros: Széchenyi tér → József Attila utca → Bajcsy-Zsilinszky út → Nyugati tér → Szent István körút → Duna (2026-12-08)
  */
 export const AREAS: Area[] = (areasJson as { id: string; name: string; edgeToleranceM?: number; corners: { name: string; lat: number; lng: number; hidden?: boolean }[] }[]).map((a) => ({
   id: a.id,

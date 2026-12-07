@@ -24,6 +24,11 @@ export const CORNERS = {
   "Nagyvárad tér": { lat: 47.479111, lng: 19.089319, pinned: true }, // Üllői út × Haller utca / Orczy út
   "Haller utca / Soroksári út": { lat: 47.474756, lng: 19.070306, pinned: true },
   "Orczy tér": { lat: 47.48916, lng: 19.0913, pinned: true }, // a Fiumei út vége, az Orczy út eleje
+  // 2026-12-08 (bővítés a Belváros és Lipótváros felé): utcakereszteződések a térkép utcavonalaiból, rögzítve
+  "József Attila utca / Bajcsy-Zsilinszky út": { lat: 47.49951, lng: 19.05484, pinned: true },
+  "Széchenyi István tér": { lat: 47.4987, lng: 19.04859, pinned: true }, // a József Attila utca vége
+  "Nyugati tér": { lat: 47.5103, lng: 19.0553, pinned: true }, // Bajcsy-Zsilinszky út × Szent István / Teréz körút
+  "Jászai Mari tér": { lat: 47.51317, lng: 19.04786, pinned: true }, // a Szent István körút vége, a Margit híd pesti hídfője
   // felirat nélküli határpontok
   "Népszínház utca / Fiumei út": { lat: 47.493155, lng: 19.087104, fixed: true },
   "Népszínház utca / József körút": { lat: 47.496232, lng: 19.070903, fixed: true },
@@ -31,6 +36,8 @@ export const CORNERS = {
   // A folyón nincs hely, ezért a víz bevonása nem hoz be helyet; a budai part ~150–250 m-re nyugatabbra van.
   "Duna (Szabadság híd)": { lat: 47.486, lng: 19.0552, fixed: true },
   "Duna (Erzsébet híd)": { lat: 47.4915, lng: 19.0495, fixed: true },
+  "Duna (Lánchíd)": { lat: 47.4985, lng: 19.044, fixed: true },
+  "Duna (Margit híd)": { lat: 47.5125, lng: 19.0445, fixed: true },
 };
 
 /**
@@ -54,6 +61,12 @@ export const ROUTES = {
   "Múzeum körút": { from: "Kálvin tér", to: "Astoria", via: [{"lat": 47.490112, "lng": 19.06175}, {"lat": 47.491364, "lng": 19.061522}] },
   "Király utca": { from: "Deák Ferenc tér", to: "Király utca / Erzsébet körút", via: [{"lat": 47.497822, "lng": 19.055789}, {"lat": 47.500056, "lng": 19.059956}, {"lat": 47.501887, "lng": 19.06255}] },
   "Erzsébet körút": { from: "Király utca / Erzsébet körút", to: "Blaha Lujza tér", via: [{"lat": 47.502988, "lng": 19.066089}, {"lat": 47.500494, "lng": 19.068759}, {"lat": 47.498554, "lng": 19.070159}] },
+  // 2026-12-08: Belváros-észak és Lipótváros határai
+  "Kossuth Lajos utca – Szabad sajtó út": { from: "Március 15. tér", to: "Astoria", via: [{"lat": 47.492377, "lng": 19.05332}, {"lat": 47.493223, "lng": 19.05569}, {"lat": 47.494184, "lng": 19.059416}] },
+  "Bajcsy-Zsilinszky út (Deák tér)": { from: "Deák Ferenc tér", to: "József Attila utca / Bajcsy-Zsilinszky út", via: [{"lat": 47.49842, "lng": 19.05479}] },
+  "József Attila utca": { from: "József Attila utca / Bajcsy-Zsilinszky út", to: "Széchenyi István tér", via: [{"lat": 47.499213, "lng": 19.054248}, {"lat": 47.499161, "lng": 19.053991}] },
+  "Bajcsy-Zsilinszky út": { from: "József Attila utca / Bajcsy-Zsilinszky út", to: "Nyugati tér", via: [{"lat": 47.509122, "lng": 19.055066}] },
+  "Szent István körút": { from: "Nyugati tér", to: "Jászai Mari tér", via: [{"lat": 47.510743, "lng": 19.054909}] },
   "Károly körút": { from: "Astoria", to: "Deák Ferenc tér", via: [{"lat": 47.495487, "lng": 19.059145}, {"lat": 47.495773, "lng": 19.058818}, {"lat": 47.497331, "lng": 19.055481}] },
 };
 
@@ -107,6 +120,23 @@ export const AREAS = [
     corners: ["Népszínház utca / József körút", "Népszínház utca / Fiumei út", "Orczy tér", "Nagyvárad tér", "Corvin negyed"],
     // a József körút külső oldalán 1085-ös címek is vannak (pl. József körút 14, 22–24)
     postcodes: ["1081", "1082", "1083", "1084", "1085", "1086"],
+    edgeToleranceM: 10,
+  },
+  {
+    // 2026-12-08: bővítés a Belváros felé (a Kossuth Lajos utca – Szabad sajtó út vonalától északra)
+    id: "belvaros-eszak",
+    name: "Március 15. – Astoria – Deák – Széchenyi tér",
+    corners: ["Március 15. tér", "Astoria", "Deák Ferenc tér", "József Attila utca / Bajcsy-Zsilinszky út", "Széchenyi István tér", "Duna (Lánchíd)", "Duna (Erzsébet híd)"],
+    // a Kossuth Lajos utca északi oldalán is van 1053-as cím; a határ az utca középvonala
+    postcodes: ["1051", "1052", "1053"],
+    edgeToleranceM: 10,
+  },
+  {
+    // 2026-12-08: bővítés Lipótváros felé (a Szent István körútig; a Bajcsy-Zsilinszky út túloldala már VI. kerület)
+    id: "lipotvaros",
+    name: "Széchenyi tér – Deák – Nyugati tér – Jászai Mari tér",
+    corners: ["Széchenyi István tér", "József Attila utca / Bajcsy-Zsilinszky út", "Nyugati tér", "Jászai Mari tér", "Duna (Margit híd)", "Duna (Lánchíd)"],
+    postcodes: ["1051", "1054", "1055"],
     edgeToleranceM: 10,
   },
 ];
