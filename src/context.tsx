@@ -1,4 +1,5 @@
 import type { ClosureDecision } from "./domain/closure";
+import type { PriceProposal } from "./domain/priceProposals";
 import { createContext, useContext } from "react";
 import type { AppUser, LatLng, Place, Report, TasteProfile } from "./domain/types";
 import type { Repo } from "./data/repo";
@@ -28,6 +29,8 @@ export interface AppCtx {
   pricedOnly: boolean;
   /** Az ellenőrző „bezárt / nyitva” döntései (a bezártak már nincsenek a `places`-ben). */
   closures: Record<string, ClosureDecision>;
+  /** Vendégek ár-változás jelzései (nyitott + friss lezártak). */
+  proposals: PriceProposal[];
   setPricedOnly: (v: boolean) => void;
   /** Ellenőrzött kocsmárosok helyenként (owners/{placeId}). */
   owners: OwnerIndex;

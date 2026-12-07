@@ -19,7 +19,9 @@ import { decidePromotion, type DrinkPromotion } from "../domain/pricing";
 import { parseOwnerAccount, type OwnerAccount } from "../domain/account";
 import { canReview, reviewId, validateReviewDraft, type Review } from "../domain/reviews";
 import { AVATAR_LIMITS, parseAvatarSettings, validateAvatarFile, type AvatarPref, type AvatarSettings } from "../domain/avatar";
-import type { Repo, ReviewApi, Unsubscribe } from "./repo";
+import type { ProposalResult, Repo, ReviewApi, Unsubscribe } from "./repo";
+import type { PriceHistoryEntry, PriceProposal, ProposalInput } from "../domain/priceProposals";
+import { decidePriceProposal, submitPriceProposal, sweepPriceProposals, votePriceProposal, type ProposalPort } from "../domain/priceProposalService";
 import type { ClosureDecision } from "../domain/closure";
 import { seedPlaces, seedReports } from "./seed";
 import { mergeSeedPlaces } from "../domain/seedMerge";
@@ -38,6 +40,8 @@ interface State {
   avatars: Record<string, AvatarSettings>;
   reviews: Review[];
   closures: Record<string, ClosureDecision>;
+  proposals: PriceProposal[];
+  priceHistory: PriceHistoryEntry[];
 }
 
 /** A demó beépített elbírálója – éles módban nincs ilyen, ott a Firebase `admin` claim kell. */
@@ -60,6 +64,8 @@ function load(): State | null {
       avatars: s.avatars ?? {},
       reviews: s.reviews ?? [],
       closures: s.closures ?? {},
+      proposals: s.proposals ?? [],
+      priceHistory: s.priceHistory ?? [],
       // adatvédelem: a döntés után 30 nappal az igazolások előnézete törlődik
       claims: (s.claims ?? []).map((c) => (documentsExpired(c, now) ? { ...c, documents: c.documents.map(({ previewUrl: _p, ...d }) => d) } : c)),
     };
@@ -76,7 +82,7 @@ function persist(s: State) {
   }
 }
 
-const fresh = (): State => ({ places: seedPlaces(), reports: seedReports(), profiles: {}, claims: [], owners: {}, promotions: [], ownerAccounts: {}, avatars: {}, reviews: [], closures: {} });
+const fresh = (): State => ({ places: seedPlaces(), reports: seedReports(), profiles: {}, claims: [], owners: {}, promotions: [], ownerAccounts: {}, avatars: {}, reviews: [], closures: {}, proposals: [], priceHistory: [] });
 
 /** Demó adatréteg: localStorage + memória, azonnali értesítéssel. A jogosultságokat a domain függvényei ellenőrzik. */
 export class LocalRepo implements Repo {
@@ -269,6 +275,46 @@ export class LocalRepo implements Repo {
 
   subscribeClosureDecisions(cb: (d: Record<string, ClosureDecision>) => void): Unsubscribe {
     return this.watch(() => this.state.closures, cb);
+  }
+
+  // ---- ár-jelzések: ugyanaz a szolgáltatás fut, mint a szerveren (domain/priceProposalService.ts) ----
+
+  private proposalPort(): ProposalPort {
+    return {
+      getPlace: async (id) => this.state.places.find((p) => p.id === id),
+      setPlaceDrinks: async (id, drinks) => this.set({ places: this.state.places.map((p) => (p.id === id ? { ...p, drinks } : p)) }),
+      getOwners: async () => this.state.owners,
+      getProposal: async (id) => this.state.proposals.find((p) => p.id === id),
+      listOpen: async (placeId) => this.state.proposals.filter((p) => p.status === "open" && (!placeId || p.placeId === placeId)),
+      putProposal: async (p) => this.set({ proposals: [...this.state.proposals.filter((x) => x.id !== p.id), p] }),
+      addHistory: async (h) => this.set({ priceHistory: [...this.state.priceHistory, h].slice(-500) }),
+      newId: (k) => randomId(k === "proposal" ? "pp" : k === "history" ? "ph" : "d"),
+      now: () => Date.now(),
+    };
+  }
+
+  subscribePriceProposals(cb: (p: PriceProposal[]) => void): Unsubscribe {
+    // a demóban nincs ütemező: feliratkozáskor és percenként lefut az ellenőrzés (lejárat, 7 napos határidő)
+    void sweepPriceProposals(this.proposalPort());
+    const t = setInterval(() => void sweepPriceProposals(this.proposalPort()), 60_000);
+    const off = this.watch(() => this.state.proposals, (all) => cb(all.filter((p) => p.status === "open" || Date.now() - (p.decidedAt ?? p.createdAt) < 30 * 86_400_000)));
+    return () => {
+      clearInterval(t);
+      off();
+    };
+  }
+
+  async submitPriceProposal(input: ProposalInput, by: AppUser): Promise<ProposalResult> {
+    return submitPriceProposal(this.proposalPort(), { uid: by.uid, name: by.displayName }, input);
+  }
+
+  async votePriceProposal(id: string, vote: "up" | "down", by: AppUser): Promise<ProposalResult> {
+    return votePriceProposal(this.proposalPort(), { uid: by.uid, name: by.displayName }, id, vote);
+  }
+
+  async decidePriceProposal(id: string, accept: boolean, by: AppUser): Promise<ProposalResult> {
+    // a demó beépített ellenőrzője adminként is dönthet
+    return decidePriceProposal(this.proposalPort(), { uid: by.uid, name: by.displayName, isAdmin: by.uid === DEMO_REVIEWER.uid }, id, accept);
   }
 
   subscribePromotions(_user: AppUser, cb: (p: DrinkPromotion[]) => void): Unsubscribe {

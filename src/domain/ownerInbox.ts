@@ -6,8 +6,9 @@ import { PRICE_STALE_DAYS } from "./priceSource";
 import { reportStatus } from "./reports";
 import type { Drink, Place, Report } from "./types";
 import type { OwnerIndex } from "./ownership";
+import { ownerDeadline, ownerSilent, type PriceProposal } from "./priceProposals";
 
-export type OwnerNoticeKind = "guest_report" | "stale_prices" | "no_prices";
+export type OwnerNoticeKind = "price_proposal" | "proposal_reminder" | "guest_report" | "stale_prices" | "no_prices";
 
 export interface OwnerNotice {
   id: string;
@@ -38,12 +39,36 @@ export const ownedPlaceIds = (uid: string, owners: OwnerIndex): string[] =>
     .filter((o) => o.uid === uid)
     .map((o) => o.placeId);
 
-export function ownerNotices(input: { uid: string; owners: OwnerIndex; places: Place[]; reports: Report[]; now: number }): OwnerNotice[] {
-  const { uid, owners, places, reports, now } = input;
+export function ownerNotices(input: { uid: string; owners: OwnerIndex; places: Place[]; reports: Report[]; proposals?: PriceProposal[]; now: number }): OwnerNotice[] {
+  const { uid, owners, places, reports, now, proposals = [] } = input;
   const mine = new Set(ownedPlaceIds(uid, owners));
   const out: OwnerNotice[] = [];
   for (const p of places) {
     if (!mine.has(p.id)) continue;
+    // vendégek ár-változás jelzései: 7 napig a kocsmáros dönt; utána emlékeztető, és a szavazatok döntenek
+    for (const pr of proposals) {
+      if (pr.placeId !== p.id || pr.status !== "open") continue;
+      const change = `${pr.oldPrice !== undefined ? `${pr.oldPrice} → ` : ""}${pr.newPrice} Ft`;
+      out.push({
+        id: `proposal-${pr.id}`,
+        placeId: p.id,
+        placeName: p.name,
+        kind: "price_proposal",
+        title: `Ár-jelzés: ${pr.drinkName} ${change}`,
+        body: `${pr.up.length} 👍 · ${pr.down.length} 👎 – az adatlapon elfogadhatod vagy elutasíthatod.`,
+        at: pr.createdAt,
+      });
+      if (ownerSilent(pr, true, now))
+        out.push({
+          id: `remind-${pr.id}`,
+          placeId: p.id,
+          placeName: p.name,
+          kind: "proposal_reminder",
+          title: `Emlékeztető: 7 napja vár egy ár-jelzés (${pr.drinkName})`,
+          body: "Mivel nem reagáltál, most a vendégek szavazata dönt. Az adatlapon még elfogadhatod vagy elutasíthatod.",
+          at: ownerDeadline(pr),
+        });
+    }
     // vendég-bejelentések (élő, nem lejárt) – ár-állításnál kiemelve
     for (const r of reports) {
       if (r.placeId !== p.id || r.userId === uid || reportStatus(r, now) === "expired") continue;

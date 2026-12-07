@@ -5,6 +5,7 @@ import { describeDays, formatMinutes, happyHourStatus, slotMinutesLeft } from ".
 import { currentPrice, formatFt, formatVolume, orderPlaceMenu, pricePerLiter } from "../domain/pricing";
 import { priceFreshness, priceSourceLabel } from "../domain/priceSource";
 import { drinkOrigin, ORIGIN_LABELS } from "../domain/ownerPricing";
+import { PriceProposals } from "./PriceProposals";
 import { closureReasons, closureWarning, isClosureSuspect } from "../domain/closure";
 import { SITE_HEALTH } from "../data/siteHealth";
 import { drinkConfirmation } from "../domain/ownership";
@@ -43,6 +44,7 @@ export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => vo
     }
   };
   const [editing, setEditing] = useState(false);
+  const [reportDrinkId, setReportDrinkId] = useState<string | null>(null);
   const [text, setText] = useState("");
   const [drinkId, setDrinkId] = useState("");
   const st = happyHourStatus(place, now);
@@ -257,6 +259,11 @@ export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => vo
                       >
                         ✔ Stimmel
                       </button>}
+                      {!d.menuOf && !iAmOwner && (
+                        <button className="mini link" title="Más az ár? Jelezd, a többiek megerősíthetik." onClick={() => setReportDrinkId(d.id)}>
+                          Más az ár?
+                        </button>
+                      )}
                     </td>
                   </tr>
                 );
@@ -267,10 +274,18 @@ export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => vo
             {owner
               ? iAmOwner
                 ? "A te helyed: az itallapot a Szerkesztés gombbal frissítheted."
-                : "Az itallapot a kocsmáros kezeli. Változott az ár? Jelezd bejelentéssel, vagy erősítsd meg, ha stimmel."
+                : "Az itallapot a kocsmáros kezeli. Változott az ár? Nyomd meg a „Más az ár?” gombot – a kocsmáros vagy a többi vendég szavazata dönt."
               : "Változott az ár vagy hiányzik egy ital? A Szerkesztés gombbal bárki javíthatja."}
           </p>
         </section>
+
+        <PriceProposals
+          place={place}
+          hasOwner={!!owner}
+          iAmOwner={iAmOwner}
+          drink={place.drinks.find((d) => d.id === reportDrinkId) ?? null}
+          onDoneReporting={() => setReportDrinkId(null)}
+        />
 
         <ReviewsSection place={place} />
 

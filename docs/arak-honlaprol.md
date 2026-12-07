@@ -70,3 +70,15 @@ A gyanús hely **nem tűnik el automatikusan**: a hely adatlapján figyelmeztet�
 - **Szerkesztés**: ellenőrzött helynél az itallapot csak a kocsmáros (vagy admin) írhatja (firestore.rules), a vendég bejelentéssel jelez. A módosított honlapos ital a mentőé lesz (a forrás lekerül); a törölt honlapos ital a `hiddenDrinkIds` listába kerül, hogy a beépített adat ne hozza vissza.
 - **QR-étlap → itallap**: a helyhez (admin által, `hhdPlaceId`) kötött, aktív, nem demó rendelési hely elérhető, kiszereléses italai automatikusan megjelennek a térképen (nem tárolódnak a helyen). A demó hely kitalált árai soha nem kerülnek valódi helyhez. Éles módban a kliensnek a `venues` (status = active) + `menu` olvasását kell bekötni – ez a go-live (6.) része.
 - **Értesítések** (domain/ownerInbox.ts, csak appon belül): vendég-bejelentés a helynél, 120 napnál régebbi árak, hiányzó itallap. Ide érkeznek majd a vendégek ár-változás jelzései (D) és a havi frissítés javaslatai (C).
+
+## Vendégek ár-változás jelzései
+
+Az adatlapon minden ital mellett „Más az ár?” – a vendég megadja az új árat (opcionális megjegyzéssel). Szabályok (domain/priceProposals.ts):
+
+- fiókonként egy szavazat (👍/👎, módosítható); a bejelentő automatikusan 👍; a hely kocsmárosa nem szavaz;
+- ellenőrzött kocsmárosú helyen **7 napig a kocsmáros dönt** (Elfogadom / Elutasítom – az adatlapon, az értesítésekből nyitható). Ha nem reagál, a vendégek látják, hogy „7 napja nem reagált – most a szavazatok döntenek”, a kocsmáros pedig emlékeztetőt kap;
+- szavazás: **legalább 10 👍 és legalább 80%** → az ár cserélődik; ugyanez 👎-ra → elutasítva; **14 nap** után a nyitott jelzés lejár;
+- ugyanarra az italra egyszerre csak egy nyitott jelzés lehet (a második bejelentő a meglévőre szavaz);
+- elfogadáskor az ár forrása a döntő lesz („Kocsmáros” / „Vendégek (N 👍)”), a régi megerősítések nullázódnak, a drágább HH-ár törlődik; minden csere bekerül az ártörténetbe (`priceHistory`).
+
+Szerveroldal: `priceProposalFn` (beküldés / szavazás / döntés, tranzakcióban) és `sweepPriceProposalsFn` (óránként: lejárat, 7 napos határidő, emlékeztető). A `priceProposals` és `priceHistory` gyűjteményt kliens nem írhatja (firestore.rules). A demó ugyanezt a logikát futtatja a böngészőben.

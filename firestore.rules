@@ -125,6 +125,16 @@ service cloud.firestore {
 
     // Fizetős ital-kiemelés. Kérni a hely ellenőrzött kocsmárosa tud, aktiválni csak admin (a díj rendezése után).
     // „Lehet, hogy bezárt” döntések: mindenki olvassa (a bezárt hely kikerül az appból), csak admin írja.
+    // Ár-jelzések és ártörténet: bárki (belépve) olvashat; írni csak a szerver (priceProposalFn) ír.
+    match /priceProposals/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+    match /priceHistory/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
     match /closures/{placeId} {
       allow read: if true;
       allow write: if isAdmin()

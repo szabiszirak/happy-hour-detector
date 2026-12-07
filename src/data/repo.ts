@@ -1,4 +1,8 @@
 import type { ClosureDecision } from "../domain/closure";
+import type { PriceProposal, ProposalInput } from "../domain/priceProposals";
+
+/** Ár-jelzés művelet eredménye (hiba esetén magyar üzenet; ismétlődő jelzésnél a meglévő azonosítója). */
+export type ProposalResult = { ok: true; value: PriceProposal } | { ok: false; error: string; duplicateOf?: string };
 import type { AppUser, Place, PlacePhoto, Report, TasteProfile } from "../domain/types";
 import type { ClaimDocKind, ClaimDocument, OwnerClaim, OwnerIndex, ReviewDecision } from "../domain/ownership";
 import type { DrinkPromotion } from "../domain/pricing";
@@ -79,6 +83,11 @@ export interface Repo {
   subscribePromotions(user: AppUser, cb: (promos: DrinkPromotion[]) => void): Unsubscribe;
   /** Az ellenőrző „bezárt / nyitva” döntései helyenként (mindenki olvassa; a bezártnak jelölt helyek kikerülnek). */
   subscribeClosureDecisions(cb: (d: Record<string, ClosureDecision>) => void): Unsubscribe;
+  /** Vendégek ár-változás jelzései (nyitott + az elmúlt 30 nap lezártjai). Írni csak a szerveren át lehet. */
+  subscribePriceProposals(cb: (p: PriceProposal[]) => void): Unsubscribe;
+  submitPriceProposal(input: ProposalInput, by: AppUser): Promise<ProposalResult>;
+  votePriceProposal(id: string, vote: "up" | "down", by: AppUser): Promise<ProposalResult>;
+  decidePriceProposal(id: string, accept: boolean, by: AppUser): Promise<ProposalResult>;
   /** Csak `requested` állapotú kérés küldhető; aktiválni csak elbíráló tud. */
   requestPromotion(promo: DrinkPromotion): Promise<void>;
   cancelPromotionRequest(promoId: string, uid: string): Promise<void>;

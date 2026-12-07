@@ -18,7 +18,8 @@ import {
   type Firestore,
 } from "firebase/firestore";
 import type { AppUser, Place, PlacePhoto, Report, TasteProfile } from "../domain/types";
-import type { Repo, ReviewApi, Unsubscribe } from "./repo";
+import type { ProposalResult, Repo, ReviewApi, Unsubscribe } from "./repo";
+import type { PriceProposal, ProposalInput } from "../domain/priceProposals";
 import type { ClosureDecision } from "../domain/closure";
 import { getFirebaseApp } from "./firebase";
 import { migrateProfile } from "../domain/tasteProfile";
@@ -270,6 +271,34 @@ export class FirebaseRepo implements Repo {
     return onSnapshot(collection(this.db, "closures"), (snap) =>
       cb(Object.fromEntries(snap.docs.map((d) => [d.id, { ...(d.data() as ClosureDecision), placeId: d.id }]))),
     );
+  }
+
+  // ---- ár-jelzések: olvasás közvetlenül, minden írás a priceProposalFn szerverfüggvényen át ----
+
+  subscribePriceProposals(cb: (p: PriceProposal[]) => void): Unsubscribe {
+    const since = Date.now() - 30 * 86_400_000;
+    return onSnapshot(query(collection(this.db, "priceProposals"), where("createdAt", ">=", since)), (snap) =>
+      cb(snap.docs.map((d) => ({ ...(d.data() as PriceProposal), id: d.id }))),
+    );
+  }
+
+  private async proposalCall(data: Record<string, unknown>): Promise<ProposalResult> {
+    const app = await getFirebaseApp();
+    const { getFunctions, httpsCallable } = await import("firebase/functions");
+    const fn = httpsCallable<Record<string, unknown>, ProposalResult>(getFunctions(app, "europe-west3"), "priceProposalFn");
+    return (await fn(data)).data;
+  }
+
+  submitPriceProposal(input: ProposalInput, _by: AppUser): Promise<ProposalResult> {
+    return this.proposalCall({ op: "submit", input });
+  }
+
+  votePriceProposal(id: string, vote: "up" | "down", _by: AppUser): Promise<ProposalResult> {
+    return this.proposalCall({ op: "vote", id, vote });
+  }
+
+  decidePriceProposal(id: string, accept: boolean, _by: AppUser): Promise<ProposalResult> {
+    return this.proposalCall({ op: "decide", id, accept });
   }
 
   // ---- kiemelések ----

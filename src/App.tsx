@@ -1,5 +1,6 @@
 import { withoutClosed, type ClosureDecision } from "./domain/closure";
 import { withOwnerPriority } from "./domain/ownerPricing";
+import type { PriceProposal } from "./domain/priceProposals";
 import { useLinkedMenuDrinks } from "./components/useLinkedMenuDrinks";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { auth } from "./auth/auth";
@@ -180,6 +181,7 @@ function Main({
   const [owners, setOwners] = useState<OwnerIndex>({});
   const [promotions, setPromotions] = useState<DrinkPromotion[]>([]);
   const [closures, setClosures] = useState<Record<string, ClosureDecision>>({});
+  const [proposals, setProposals] = useState<PriceProposal[]>([]);
   const menuDrinks = useLinkedMenuDrinks();
   // a „bezárt”-nak jelölt helyek kikerülnek (térkép, listák, keresés); kocsmárosú helyen az ő árai (és a
   // QR-étlap) elsődlegesek – a rangsor, a keresés és az adatlap is ezt látja
@@ -212,6 +214,7 @@ function Main({
   useEffect(() => repo.subscribePlaces(setPlaces), [repo]);
   useEffect(() => repo.subscribeReports(setReports), [repo]);
   useEffect(() => repo.subscribeOwners(setOwners), [repo]);
+  useEffect(() => repo.subscribePriceProposals(setProposals), [repo]);
   useEffect(() => repo.subscribePromotions(user, setPromotions), [repo, user]);
   useEffect(() => repo.subscribeClosureDecisions(setClosures), [repo]);
   useEffect(() => repo.subscribeMyClaims(user.uid, setMyClaims), [repo, user.uid]);
@@ -252,7 +255,7 @@ function Main({
   const livePromos = useMemo(() => livePromotionIndex(promotions, places, owners, Date.now()), [promotions, places, owners, tick]);
 
   const ctx: AppCtx = {
-    repo, user, profile, places, reports, now, pos, setPos, openPlace, toast, radiusM, setRadiusM, openOnly, setOpenOnly, pricedOnly, setPricedOnly, closures,
+    repo, user, profile, places, reports, now, pos, setPos, openPlace, toast, radiusM, setRadiusM, openOnly, setOpenOnly, pricedOnly, setPricedOnly, closures, proposals,
     owners, promotions, livePromos, myClaims, openClaim, accountMode, ownerAccount, caps, openOwnerDashboard, reviews,
     favorites, toggleFavorite,
   };
@@ -427,7 +430,7 @@ function Main({
             </button>
           )}
           {accountMode === "owner" && caps.managedPlaceIds.length > 0 && (
-            <OwnerInbox uid={user.uid} owners={owners} places={places} reports={reports} now={now.getTime()} onOpenPlace={setOpenId} />
+            <OwnerInbox uid={user.uid} owners={owners} places={places} reports={reports} proposals={proposals} now={now.getTime()} onOpenPlace={setOpenId} />
           )}
           <button className="avatar" onClick={() => setMenu((m) => !m)} aria-label="Menü">
             <Avatar user={user} settings={avatarSettings} size={34} />

@@ -44,6 +44,9 @@ import { getStorage } from "firebase-admin/storage";
 import { webCrypto } from "../../src/data/order/webCrypto";
 import { barionHttp } from "./barionHttp";
 import { firestoreStore } from "./firestoreStore";
+import { proposalPort } from "./priceProposalStore";
+import { decidePriceProposal, submitPriceProposal, sweepPriceProposals, votePriceProposal } from "../../src/domain/priceProposalService";
+import type { ProposalInput } from "../../src/domain/priceProposals";
 
 initializeApp();
 const db = getFirestore();
@@ -293,4 +296,36 @@ export const staffStatsFn = onCall(opts, async (req) => {
   if (op === "advanced") return staffAdvancedStats(deps(), user, venueId, { fromMs, toMs, ...(typeof targetMs === "number" ? { targetMs } : {}) });
   if (op === "csv") return staffOrdersCsv(deps(), user, venueId, { fromMs, toMs });
   throw new HttpsError("invalid-argument", "Ismeretlen művelet.");
+});
+
+// ---------- Vendégek ár-változás jelzései (D) ----------
+// A kliens nem írhatja a priceProposals / priceHistory gyűjteményt és a gazdás hely itallapját; minden döntés itt,
+// tranzakcióban születik (domain/priceProposalService.ts – ugyanaz a logika, mint a demóban).
+
+type ProposalOp =
+  | { op: "submit"; input: ProposalInput }
+  | { op: "vote"; id: string; vote: "up" | "down" }
+  | { op: "decide"; id: string; accept: boolean };
+
+export const priceProposalFn = onCall({ region: REGION }, async (req) => {
+  const uid = req.auth?.uid;
+  if (!uid) throw new HttpsError("unauthenticated", "Bejelentkezés szükséges.");
+  const who = { uid, name: String(req.auth?.token.name ?? "Vendég").slice(0, 60), isAdmin: req.auth?.token.admin === true };
+  const d = (req.data ?? {}) as Partial<ProposalOp> & Record<string, unknown>;
+  return db.runTransaction(async (tx) => {
+    const port = proposalPort(db, tx);
+    if (d.op === "submit" && d.input && typeof d.input === "object") {
+      const i = d.input as ProposalInput;
+      if (typeof i.placeId !== "string" || typeof i.newPrice !== "number") throw new HttpsError("invalid-argument", "Hibás kérés.");
+      return submitPriceProposal(port, who, i);
+    }
+    if (d.op === "vote" && typeof d.id === "string" && (d.vote === "up" || d.vote === "down")) return votePriceProposal(port, who, d.id, d.vote);
+    if (d.op === "decide" && typeof d.id === "string" && typeof d.accept === "boolean") return decidePriceProposal(port, who, d.id, d.accept);
+    throw new HttpsError("invalid-argument", "Hibás kérés.");
+  });
+});
+
+/** Óránként: lejárat (14 nap), a kocsmáros 7 napos határideje utáni szavazásos döntés, emlékeztető. */
+export const sweepPriceProposalsFn = onSchedule({ region: REGION, schedule: "every 60 minutes" }, async () => {
+  await db.runTransaction((tx) => sweepPriceProposals(proposalPort(db, tx)));
 });

@@ -814,3 +814,14 @@ body {
 .inbox-list button { display: flex; gap: 10px; width: 100%; text-align: left; background: var(--panel-2, #1b2120); border: 1px solid var(--line, #2a3331); border-radius: 12px; padding: 10px 12px; color: inherit; cursor: pointer; }
 .inbox-list li.new button { border-color: var(--ok); box-shadow: inset 3px 0 0 var(--ok); }
 .inbox-icon { font-size: 20px; line-height: 1.2; }
+/* ár-változás jelzések */
+.mini.link { background: none; border: none; color: var(--accent, #3ddc97); text-decoration: underline; padding: 2px 0; display: block; margin-top: 4px; }
+.proposal-form { border: 1px solid var(--ok); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; display: grid; gap: 8px; box-shadow: 0 0 14px color-mix(in srgb, var(--ok) 25%, transparent); }
+.proposal-form .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.proposal-form input { flex: 1 1 140px; }
+.proposal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.proposal { display: flex; justify-content: space-between; gap: 10px; align-items: center; border: 1px solid var(--line, #2a3331); border-radius: 12px; padding: 9px 12px; }
+.proposal.applied { border-color: var(--ok); }
+.proposal.rejected, .proposal.expired { opacity: 0.65; }
+.proposal-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.proposal-actions .mini.on { border-color: var(--ok); color: var(--ok); box-shadow: 0 0 8px color-mix(in srgb, var(--ok) 40%, transparent); }
