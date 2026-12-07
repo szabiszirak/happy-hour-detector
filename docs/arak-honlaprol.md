@@ -63,3 +63,10 @@ A havi `fetch-menus` futás végén a `scripts/site-health.mjs` frissíti a `dat
 - a honlapja legalább 2 egymás utáni havi ellenőrzéskor nem volt elérhető.
 
 A gyanús hely **nem tűnik el automatikusan**: a hely adatlapján figyelmeztetés jelenik meg, az ellenőrző (admin) pedig az „Ellenőrző” panel „Lehet, hogy bezárt” listájában dönt. „Bezárt” → a hely kikerül az appból (`closures/{placeId}`, csak admin írhatja). „Nyitva van” → a jelzés eltűnik, amíg egy későbbi ellenőrzés újra hibát nem talál.
+
+## Kocsmáros-központú árak
+
+- **Elsőbbség** (domain/ownerPricing.ts): QR-rendelés étlapja > ellenőrzött kocsmáros ára > honlap > vendég. Ugyanarra az italra (név ékezet nélkül + kiszerelés) csak a legerősebb forrás ára látszik; a kocsmáros árai „✓ Kocsmáros” jelzést kapnak.
+- **Szerkesztés**: ellenőrzött helynél az itallapot csak a kocsmáros (vagy admin) írhatja (firestore.rules), a vendég bejelentéssel jelez. A módosított honlapos ital a mentőé lesz (a forrás lekerül); a törölt honlapos ital a `hiddenDrinkIds` listába kerül, hogy a beépített adat ne hozza vissza.
+- **QR-étlap → itallap**: a helyhez (admin által, `hhdPlaceId`) kötött, aktív, nem demó rendelési hely elérhető, kiszereléses italai automatikusan megjelennek a térképen (nem tárolódnak a helyen). A demó hely kitalált árai soha nem kerülnek valódi helyhez. Éles módban a kliensnek a `venues` (status = active) + `menu` olvasását kell bekötni – ez a go-live (6.) része.
+- **Értesítések** (domain/ownerInbox.ts, csak appon belül): vendég-bejelentés a helynél, 120 napnál régebbi árak, hiányzó itallap. Ide érkeznek majd a vendégek ár-változás jelzései (D) és a havi frissítés javaslatai (C).

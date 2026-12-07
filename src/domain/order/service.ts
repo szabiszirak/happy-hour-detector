@@ -2,6 +2,8 @@
 // Élesben Cloud Functions hívja (functions/), a demóban a böngészőbeli szimulátor – ugyanaz a kód fut.
 // Alapelv: a kliens sosem igazolhat fizetést és sosem adhat árat; minden pénzügyi lépés itt történik.
 import { advancedStats, basicDailyStats, businessDay, hasProStats, ordersCsv, startOfLocalDay, type AdvancedStats, type BasicDailyStats } from "./stats";
+import { menuItemsToDrinks } from "../ownerPricing";
+import type { Drink } from "../types";
 import {
   buildPaymentStart,
   buildRefund,
@@ -60,6 +62,8 @@ export interface Store {
   deleteSuggestion(venueId: string, id: string): Promise<void>;
   /** A térképes alkalmazás helyazonosítójához kötött rendelési hely(ek). */
   findVenuesByPlaceId(placeId: string): Promise<Venue[]>;
+  /** Minden térképes helyhez kötött rendelési hely (az itallap-szinkronhoz; a kötést csak admin állítja). */
+  listLinkedVenues(): Promise<Venue[]>;
   /** A hely rendelései a megadott időponttól (statisztikához; minden adatot megőrzünk). */
   listOrders(venueId: string, sinceMs: number): Promise<Order[]>;
   /** Előfizetés – élesben csak admin / fizetési webhook; a demóban a pulton váltható. */
@@ -727,6 +731,21 @@ export interface PlaceFeedback {
   venueName: string;
   demo: boolean;
   summary: FeedbackSummary;
+}
+
+/**
+ * QR-étlap → térképes itallap: a helyhez kötött, aktív, nem demó rendelési helyek étlapja italként,
+ * helyazonosító szerint. A kocsmáros így egy helyen (a pulton) frissíti az árat, és az a térképen is látszik.
+ */
+export async function getLinkedMenuDrinks(d: Deps): Promise<Record<string, Drink[]>> {
+  const venues = (await d.store.listLinkedVenues()).filter((v) => v.hhdPlaceId && !v.demo && v.status === "active");
+  const out: Record<string, Drink[]> = {};
+  const now = d.now();
+  for (const v of venues) {
+    const drinks = menuItemsToDrinks(v, await d.store.getMenu(v.id), now);
+    if (drinks.length) out[v.hhdPlaceId!] = [...(out[v.hhdPlaceId!] ?? []), ...drinks];
+  }
+  return out;
 }
 
 /** A térképes adatlaphoz: a helyhez kötött rendelési hely vásárlói véleményei (ha van ilyen hely). */

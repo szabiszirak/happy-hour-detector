@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { drinksForSave, editableDrinks } from "../domain/ownerPricing";
 import { PLACE_ICON_IDS, PLACE_ICON_LABELS } from "../domain/placeIcon";
 import { iconOf } from "../data/placeIcons";
 import { PlaceIconTile } from "./PlaceIcon";
@@ -37,7 +38,9 @@ function validate(p: Place): string | null {
  */
 export function PlaceEditor({ place, onClose, ownerMode = false }: { place: Place; onClose: () => void; ownerMode?: boolean }) {
   const { repo, user, toast } = useApp();
-  const [p, setP] = useState<Place>(() => structuredClone(place));
+  // a QR-étlap tételei nem itt szerkeszthetők (a rendelési felületen), ezért kimaradnak
+  const [p, setP] = useState<Place>(() => ({ ...structuredClone(place), drinks: editableDrinks(structuredClone(place.drinks)) }));
+  const menuCount = place.drinks.filter((d) => d.menuOf).length;
   const [err, setErr] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const photoRef = useRef<HTMLInputElement>(null);
@@ -84,16 +87,12 @@ export function PlaceEditor({ place, onClose, ownerMode = false }: { place: Plac
     const e = validate(p);
     setErr(e);
     if (e) return;
-    // az ármódosítás új adatnak számít: a régi megerősítések nem öröklődnek
-    const drinks = p.drinks.map((d) => {
-      const old = place.drinks.find((o) => o.id === d.id);
-      const changed = !old || old.price !== d.price || old.hhPrice !== d.hhPrice;
-      const brand = d.brand?.trim() ? canonicalBrand(d.brand) : undefined;
-      d = { ...d, brand };
-      return changed ? { ...d, updatedAt: Date.now(), updatedBy: user.displayName, lastConfirmedAt: undefined, confirmCount: 0 } : d;
-    });
+    // a módosított / új ital a mentőé lesz (kocsmárosnál „Kocsmáros” jelzéssel), a régi megerősítések nem öröklődnek
+    const withBrand = p.drinks.map((d) => ({ ...d, brand: d.brand?.trim() ? canonicalBrand(d.brand) : undefined }));
+    const { drinks, removedSeedIds } = drinksForSave(place.drinks, withBrand, { owner: ownerMode, userName: user.displayName, now: Date.now() });
+    const hiddenDrinkIds = [...new Set([...(p.hiddenDrinkIds ?? []), ...removedSeedIds])];
     try {
-      await repo.savePlace(JSON.parse(JSON.stringify({ ...p, name: p.name.trim(), drinks })), user);
+      await repo.savePlace(JSON.parse(JSON.stringify({ ...p, name: p.name.trim(), drinks, ...(hiddenDrinkIds.length ? { hiddenDrinkIds } : {}) })), user);
     } catch (x) {
       setErr(x instanceof Error ? x.message : "A mentés nem sikerült.");
       return;
@@ -245,6 +244,12 @@ export function PlaceEditor({ place, onClose, ownerMode = false }: { place: Plac
         </button>
 
         <h3 className="sec">Italok és árak</h3>
+        {menuCount > 0 && (
+          <p className="muted small">{menuCount} ital a QR-rendelés étlapjáról jön – azokat a rendelési felületen (Pult → Étlap) módosíthatod, itt nem jelennek meg.</p>
+        )}
+        {ownerMode && (
+          <p className="muted small">Az általad megadott ár „Kocsmáros” jelzést kap, és elsőbbséget élvez a honlapról vagy vendégtől származó árral szemben.</p>
+        )}
         {p.drinks.map((d) => (
           <div key={d.id} className="edit-box">
             <div className="row">

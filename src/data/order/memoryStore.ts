@@ -154,6 +154,9 @@ export function memoryStore(data: MemoryData, onChange?: (d: MemoryData) => void
     async findVenuesByPlaceId(placeId) {
       return clone(data.venues.filter((v) => v.hhdPlaceId === placeId));
     },
+    async listLinkedVenues() {
+      return clone(data.venues.filter((v) => !!v.hhdPlaceId));
+    },
     async logPaymentEvent(e) {
       data.paymentEvents.push(e);
       if (data.paymentEvents.length > 500) data.paymentEvents.splice(0, data.paymentEvents.length - 500);

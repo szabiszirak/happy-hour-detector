@@ -4,6 +4,7 @@ import { distanceM, formatDistance, walkMinutes } from "../domain/geo";
 import { describeDays, formatMinutes, happyHourStatus, slotMinutesLeft } from "../domain/happyHour";
 import { currentPrice, formatFt, formatVolume, orderPlaceMenu, pricePerLiter } from "../domain/pricing";
 import { priceFreshness, priceSourceLabel } from "../domain/priceSource";
+import { drinkOrigin, ORIGIN_LABELS } from "../domain/ownerPricing";
 import { closureReasons, closureWarning, isClosureSuspect } from "../domain/closure";
 import { SITE_HEALTH } from "../data/siteHealth";
 import { drinkConfirmation } from "../domain/ownership";
@@ -228,6 +229,10 @@ export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => vo
                         {STYLE_LABELS[d.style]} · {formatVolume(d.volumeL)}
                         {conf.lastAt ? ` · ✔ ${timeAgo(conf.lastAt, t)} megerősítve` : ""}
                       </span>
+                      {(() => {
+                        const o = drinkOrigin(d, !!owner);
+                        return o === "owner" || o === "menu" ? <span className="tag-owner" title="Az ellenőrzött kocsmáros adta meg">✓ {ORIGIN_LABELS[o]}</span> : null;
+                      })()}
                       {d.source && (
                         <a className={`price-source muted small${priceFreshness(d.source, now) !== "fresh" ? " stale" : ""}`} href={d.source.url} target="_blank" rel="noopener noreferrer">
                           {priceSourceLabel(d.source, now)} ↗
@@ -242,7 +247,7 @@ export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => vo
                       <span className="muted small">{formatFt(pricePerLiter(cp.price, d.volumeL))}/l</span>
                     </td>
                     <td>
-                      <button
+                      {!d.menuOf && <button
                         className="mini"
                         title="Még mindig ennyi?"
                         onClick={async () => {
@@ -251,7 +256,7 @@ export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => vo
                         }}
                       >
                         ✔ Stimmel
-                      </button>
+                      </button>}
                     </td>
                   </tr>
                 );

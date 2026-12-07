@@ -60,6 +60,10 @@ export interface Drink {
    * italnak nincs ilyen mezője (updatedBy jelzi a szerzőt).
    */
   source?: PriceSource;
+  /** Az ellenőrzött kocsmáros rögzítette (csak kocsmárosú helynél számít – lásd domain/ownerPricing.ts). */
+  byOwner?: boolean;
+  /** A helyhez kötött QR-rendelés étlapjáról jön (nem tároljuk a helyen, megjelenítéskor kerül mellé). */
+  menuOf?: { venueId: string; syncedAt: number };
   /** Utolsó megerősítés („Még mindig ennyi?” → Igen). */
   lastConfirmedAt?: number;
   confirmCount?: number;
@@ -150,6 +154,8 @@ export interface Place {
   vibes: Vibe[];
   info?: PlaceInfo;
   drinks: Drink[];
+  /** A kocsmáros / szerkesztő által törölt honlapos italok – a beépített adat ne hozza vissza őket. */
+  hiddenDrinkIds?: string[];
   happyHours: HappyHourSlot[];
   /** Régi, hely-szintű kiemelés – már nem jelenik meg (a fizetős kiemelés italoknál van, lásd pricing.ts). */
   sponsored?: Sponsorship;

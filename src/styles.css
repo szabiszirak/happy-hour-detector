@@ -805,3 +805,12 @@ body {
 /* árlefedettség jelzése a listák alatt */
 .result-count .coverage { opacity: 0.85; }
 .tag-source { margin-left: 8px; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--accent, #3ddc97); color: var(--accent, #3ddc97); text-decoration: none; }
+/* kocsmáros által megadott ár (elsőbbséget élvez) */
+.tag-owner { display: inline-block; width: fit-content; align-self: flex-start; margin: 3px 6px 0 0; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; color: var(--on-accent); background: var(--ok); box-shadow: 0 0 10px color-mix(in srgb, var(--ok) 45%, transparent); }
+/* kocsmáros értesítések */
+.inbox-btn { position: relative; background: var(--panel, #151a19); border: 1px solid var(--line, #2a3331); border-radius: 999px; width: 38px; height: 38px; font-size: 17px; cursor: pointer; margin-right: 6px; }
+.inbox-count { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: var(--hh, #ff4f8b); color: #fff; font-size: 11px; font-weight: 800; line-height: 18px; box-shadow: 0 0 10px var(--hh, #ff4f8b); }
+.inbox-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.inbox-list button { display: flex; gap: 10px; width: 100%; text-align: left; background: var(--panel-2, #1b2120); border: 1px solid var(--line, #2a3331); border-radius: 12px; padding: 10px 12px; color: inherit; cursor: pointer; }
+.inbox-list li.new button { border-color: var(--ok); box-shadow: inset 3px 0 0 var(--ok); }
+.inbox-icon { font-size: 20px; line-height: 1.2; }

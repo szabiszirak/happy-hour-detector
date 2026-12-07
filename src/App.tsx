@@ -1,4 +1,6 @@
 import { withoutClosed, type ClosureDecision } from "./domain/closure";
+import { withOwnerPriority } from "./domain/ownerPricing";
+import { useLinkedMenuDrinks } from "./components/useLinkedMenuDrinks";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { auth } from "./auth/auth";
 import { createRepo } from "./data";
@@ -30,6 +32,7 @@ import { FilterBar } from "./components/FilterBar";
 import { DEFAULT_RADIUS_M } from "./domain/searchArea";
 import { PlaceSheet } from "./components/PlaceSheet";
 import { PlaceEditor } from "./components/PlaceEditor";
+import { OwnerInbox } from "./components/OwnerInbox";
 import { PartyBanner, PartyModeSheet, type PartyPick } from "./components/PartyMode";
 import { useFavorites, useStoredPref } from "./data/favorites";
 import { track } from "./data/telemetry";
@@ -177,8 +180,13 @@ function Main({
   const [owners, setOwners] = useState<OwnerIndex>({});
   const [promotions, setPromotions] = useState<DrinkPromotion[]>([]);
   const [closures, setClosures] = useState<Record<string, ClosureDecision>>({});
-  // a „bezárt”-nak jelölt helyek kikerülnek (térkép, listák, keresés)
-  const places = useMemo(() => withoutClosed(allPlaces, closures), [allPlaces, closures]);
+  const menuDrinks = useLinkedMenuDrinks();
+  // a „bezárt”-nak jelölt helyek kikerülnek (térkép, listák, keresés); kocsmárosú helyen az ő árai (és a
+  // QR-étlap) elsődlegesek – a rangsor, a keresés és az adatlap is ezt látja
+  const places = useMemo(
+    () => withoutClosed(allPlaces, closures).map((p) => withOwnerPriority(p, !!owners[p.id], menuDrinks[p.id])),
+    [allPlaces, closures, owners, menuDrinks],
+  );
   const [myClaims, setMyClaims] = useState<OwnerClaim[]>([]);
   const [claimPlaceId, setClaimPlaceId] = useState<string | null>(null);
   const [ownerOpen, setOwnerOpen] = useState(openOwnerOnStart);
@@ -418,6 +426,9 @@ function Main({
               🏪 Kocsmáros<span className="mode-chip-long"> fiók</span>
             </button>
           )}
+          {accountMode === "owner" && caps.managedPlaceIds.length > 0 && (
+            <OwnerInbox uid={user.uid} owners={owners} places={places} reports={reports} now={now.getTime()} onOpenPlace={setOpenId} />
+          )}
           <button className="avatar" onClick={() => setMenu((m) => !m)} aria-label="Menü">
             <Avatar user={user} settings={avatarSettings} size={34} />
           </button>
@@ -603,7 +614,7 @@ function Main({
             {tab === "places" ? <PlacesTab /> : tab === "hh" ? <HappyHourTab /> : <DrinksTab filter={filter} setFilter={setFilter} />}
             {repo.mode === "demo" && (
               <p className="fine pad">
-                A helyek valódiak (© OpenStreetMap közreműködők + webes források), árak és happy hour időpontok még nincsenek.
+                A helyek valódiak (© OpenStreetMap közreműködők + webes források). Árak és happy hour csak a helyek saját honlapjáról vagy a kocsmárostól; a „Becsült” happy hour nem valós adat.
                 Demó mód: amit felviszel, csak ebben a böngészőben tárolódik.
               </p>
             )}

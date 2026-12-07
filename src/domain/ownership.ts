@@ -234,7 +234,7 @@ export function isVerifiedOwner(uid: string, placeId: string, owners: OwnerIndex
 }
 
 /** Ellenőrzött helynél ezeket csak a kocsmáros módosíthatja (a közösség bejelentéssel jelezhet). */
-export const OWNER_ONLY_FIELDS = ["name", "address", "info", "drinks", "happyHours", "photos", "description"] as const;
+export const OWNER_ONLY_FIELDS = ["name", "address", "info", "drinks", "hiddenDrinkIds", "happyHours", "photos", "description"] as const;
 export type OwnerOnlyField = (typeof OWNER_ONLY_FIELDS)[number];
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);

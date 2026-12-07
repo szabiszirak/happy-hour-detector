@@ -122,6 +122,11 @@ export function firestoreStore(db: Firestore): Store {
       const q = await db.collection("venues").where("hhdPlaceId", "==", placeId).get();
       return q.docs.map((d) => ({ ...(d.data() as Omit<Venue, "id">), id: d.id }) as Venue);
     },
+    async listLinkedVenues() {
+      // csak aktív helyek – a kötést (hhdPlaceId) csak admin állítja
+      const q = await db.collection("venues").where("status", "==", "active").get();
+      return q.docs.map((d) => ({ ...(d.data() as Omit<Venue, "id">), id: d.id }) as Venue).filter((v) => !!v.hhdPlaceId);
+    },
     async setNoteChips(venueId, chips) {
       await db.doc(`venues/${venueId}`).update({ noteChips: chips });
     },

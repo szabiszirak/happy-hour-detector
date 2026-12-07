@@ -25,9 +25,11 @@ export function mergeHappyHours(stored: HappyHourSlot[], seed: HappyHourSlot[]):
  * Egy mentett hely itallapja + a beépített itallap: a honlapról származó italokat mindig a beépített (friss)
  * lista adja, a felhasználó / kocsmáros saját italai maradnak, a régi Google-menüfotós italok kimaradnak.
  */
-export function mergeDrinks(stored: Drink[], seed: Drink[]): Drink[] {
-  const own = stored.filter((d) => d.source === undefined && !isLegacyGoogleMenuDrink(d));
-  const fromWebsite = seed.filter((d) => d.source?.kind === "website");
+export function mergeDrinks(stored: Drink[], seed: Drink[], hiddenIds: readonly string[] = []): Drink[] {
+  const own = stored.filter((d) => d.source === undefined && !d.menuOf && !isLegacyGoogleMenuDrink(d));
+  // a szerkesztett (felülírt) vagy törölt honlapos ital nem jön vissza
+  const skip = new Set([...own.map((d) => d.id), ...hiddenIds]);
+  const fromWebsite = seed.filter((d) => d.source?.kind === "website" && !skip.has(d.id));
   return [...own, ...fromWebsite];
 }
 
@@ -43,7 +45,7 @@ export function mergeSeedPlaces(stored: Place[], seed: Place[]): { places: Place
   const storedIds = new Set(stored.map((p) => p.id));
   const kept = stored.map((p) => {
     const s = seedById.get(p.id);
-    const drinks = mergeDrinks(p.drinks, s?.drinks ?? []);
+    const drinks = mergeDrinks(p.drinks, s?.drinks ?? [], p.hiddenDrinkIds);
     const withHh = s ? { ...p, happyHours: mergeHappyHours(p.happyHours, s.happyHours) } : p;
     return { ...withHh, drinks };
   });
