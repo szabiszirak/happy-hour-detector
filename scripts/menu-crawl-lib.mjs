@@ -69,7 +69,7 @@ export function parseRobots(text, agent = "happyhourdetector-bot") {
 }
 
 /** Itallapra utaló link (cím vagy linkszöveg alapján). */
-const MENU_HINT = /itallap|ital-lap|itallista|italok|italkinálat|italkínálat|\bmen[uü]\b|menu|menü|étlap|etlap|drinks?|cocktail|koktél|koktel|\bbeers?\b|sörlap|sorlap|söreink|soreink|\bsör\b|tap-?list|csapolt|árlista|arlista|árlap|arlap|\bárak\b|\barak\b|price/i;
+const MENU_HINT = /happy|itallap|ital-lap|itallista|italok|italkinálat|italkínálat|\bmen[uü]\b|menu|menü|étlap|etlap|drinks?|cocktail|koktél|koktel|\bbeers?\b|sörlap|sorlap|söreink|soreink|\bsör\b|tap-?list|csapolt|árlista|arlista|árlap|arlap|\bárak\b|\barak\b|price/i;
 const SKIP_LINK = /\.(jpe?g|png|gif|webp|svg|mp4|zip|docx?|xlsx?)(\?|#|$)|^mailto:|^tel:|^javascript:|#$/i;
 
 /** A HTML-ből kigyűjti a linkeket (abszolút címmel, linkszöveggel). */
@@ -159,4 +159,9 @@ export function hasMenuImage(html) {
   let m;
   while ((m = re.exec(html ?? ""))) if (MENU_HINT.test(m[0])) return true;
   return false;
+}
+
+/** Hányszor szerepel a „happy hour” (vagy írásváltozata) a szövegben. */
+export function countHappyHour(text) {
+  return ((text ?? "").match(/happy[\s\-_]*hour|happyhour|happy[\s-]*óra/gi) ?? []).length;
 }

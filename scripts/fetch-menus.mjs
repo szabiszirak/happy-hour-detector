@@ -8,7 +8,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { countPrices, extractLinks, hasMenuImage, hostOf, htmlToText, parseRobots, pickMenuLinks, skipReason, USER_AGENT } from "./menu-crawl-lib.mjs";
+import { countHappyHour, countPrices, extractLinks, hasMenuImage, hostOf, htmlToText, parseRobots, pickMenuLinks, skipReason, USER_AGENT } from "./menu-crawl-lib.mjs";
 
 const [dataDir = "data", outDir = "menus-raw"] = process.argv.slice(2);
 const DELAY_MS = 1500;
@@ -81,7 +81,7 @@ async function crawl(site, idx) {
     mkdirSync(dir, { recursive: true });
     const file = join(dir, String(rec.pages.length).padStart(2, "0") + (kind === "pdf" ? ".pdf.txt" : ".txt"));
     writeFileSync(file, `URL: ${url}\nLETÖLTVE: ${new Date().toISOString().slice(0, 10)}\n\n${text}\n`);
-    rec.pages.push({ url, kind, file: file.slice(outDir.length + 1), chars: text.length, prices: countPrices(text) });
+    rec.pages.push({ url, kind, file: file.slice(outDir.length + 1), chars: text.length, prices: countPrices(text), hh: countHappyHour(text) });
   };
   if (!(await allowed(site.url))) return { ...rec, status: "robots.txt tiltja" };
   const home = await get(site.url);
@@ -118,6 +118,7 @@ async function crawl(site, idx) {
   }
   const total = rec.pages.reduce((s, p) => s + p.prices, 0);
   rec.status = total >= 5 ? "van ár" : rec.menuImage ? "itallap csak képként" : "nincs ár a szövegben";
+  rec.happyHour = rec.pages.some((p) => p.hh > 0);
   return rec;
 }
 
@@ -144,6 +145,7 @@ const summary = [
   `- Honlapok: ${results.length} (${places.filter(websiteOf).length} hely a ${places.length}-ból)`,
   ...Object.entries(counts).map(([k, v]) => `- ${k}: ${v}`),
   `- Helyek, amelyeknél a honlapon szöveges ár van: **${placesWithPrices}**`,
+  `- Honlapok, amelyek említik a happy hourt: **${results.filter((r) => r.happyHour).length}**`,
 ].join("\n");
 console.log("\n" + summary);
 if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, summary + "\n", { flag: "a" });

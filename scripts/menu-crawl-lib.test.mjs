@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countPrices, extractLinks, hasMenuImage, htmlToText, parseRobots, pickMenuLinks, skipReason } from "./menu-crawl-lib.mjs";
+import { countHappyHour, countPrices, extractLinks, hasMenuImage, htmlToText, parseRobots, pickMenuLinks, skipReason } from "./menu-crawl-lib.mjs";
 
 describe("honlap-letöltő segédfüggvényei", () => {
   it("közösségi oldalakról és hibás címekről nem töltünk le", () => {
@@ -46,5 +46,12 @@ describe("honlap-letöltő segédfüggvényei", () => {
     expect(hasMenuImage('<img src="/uploads/itallap-2025.jpg">')).toBe(true);
     expect(hasMenuImage('<img alt="Drinks menu" src="/a.png">')).toBe(true);
     expect(hasMenuImage('<img src="/logo.png">')).toBe(false);
+  });
+
+  it("happy hour említések és -linkek", () => {
+    expect(countHappyHour("Happy Hour 17-19 óráig! happy-hour, HappyHour")).toBe(3);
+    expect(countHappyHour("Boldog órák")).toBe(0);
+    const picked = pickMenuLinks(extractLinks('<a href="/happy-hour">Akciók</a>', "https://pelda.hu/"), "https://pelda.hu/").map((l) => l.url);
+    expect(picked).toEqual(["https://pelda.hu/happy-hour"]);
   });
 });

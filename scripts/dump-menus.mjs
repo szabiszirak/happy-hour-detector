@@ -11,8 +11,7 @@ const dir = process.argv[2] ?? "menus-raw";
 const index = JSON.parse(readFileSync(join(dir, "index.json"), "utf8"));
 const files = {};
 for (const r of index.results) {
-  if (r.status !== "van ár") continue;
-  for (const p of r.pages) if (p.prices > 0) files[p.file] = readFileSync(join(dir, p.file), "utf8");
+  for (const p of r.pages) if ((r.status === "van ár" && p.prices > 0) || p.hh > 0) files[p.file] = readFileSync(join(dir, p.file), "utf8");
 }
 const payload = gzipSync(Buffer.from(JSON.stringify({ index, files }), "utf8"), { level: 9 }).toString("base64");
 const CHUNK = 3000;
