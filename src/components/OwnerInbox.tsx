@@ -5,8 +5,9 @@ import { timeAgo } from "../domain/reports";
 import type { OwnerIndex } from "../domain/ownership";
 import type { Place, Report } from "../domain/types";
 import type { PriceProposal } from "../domain/priceProposals";
+import type { PendingWebsiteUpdate } from "../domain/websiteUpdate";
 
-const ICON: Record<OwnerNoticeKind, string> = { price_proposal: "💸", proposal_reminder: "⏰", guest_report: "💬", stale_prices: "⏳", no_prices: "🍺" };
+const ICON: Record<OwnerNoticeKind, string> = { website_update: "🌐", price_proposal: "💸", proposal_reminder: "⏰", guest_report: "💬", stale_prices: "⏳", no_prices: "🍺" };
 
 const seenKey = (uid: string) => `hhd.ownerInboxSeen.${uid}`;
 function readSeen(uid: string): number {
@@ -24,11 +25,11 @@ function writeSeen(uid: string, t: number) {
   }
 }
 
-export function OwnerInbox(props: { uid: string; owners: OwnerIndex; places: Place[]; reports: Report[]; proposals: PriceProposal[]; now: number; onOpenPlace: (id: string) => void }) {
-  const { uid, owners, places, reports, proposals, now, onOpenPlace } = props;
+export function OwnerInbox(props: { uid: string; owners: OwnerIndex; places: Place[]; reports: Report[]; proposals: PriceProposal[]; websiteUpdates: Record<string, PendingWebsiteUpdate>; now: number; onOpenPlace: (id: string) => void }) {
+  const { uid, owners, places, reports, proposals, websiteUpdates, now, onOpenPlace } = props;
   const [open, setOpen] = useState(false);
   const [seenAt, setSeenAt] = useState(() => readSeen(uid));
-  const notices = useMemo(() => ownerNotices({ uid, owners, places, reports, proposals, now }), [uid, owners, places, reports, proposals, now]);
+  const notices = useMemo(() => ownerNotices({ uid, owners, places, reports, proposals, websiteUpdates, now }), [uid, owners, places, reports, proposals, websiteUpdates, now]);
   const unread = unreadNotices(notices, seenAt);
 
   const toggle = () => {

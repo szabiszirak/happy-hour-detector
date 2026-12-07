@@ -82,3 +82,16 @@ Az adatlapon minden ital mellett „Más az ár?” – a vendég megadja az új
 - elfogadáskor az ár forrása a döntő lesz („Kocsmáros” / „Vendégek (N 👍)”), a régi megerősítések nullázódnak, a drágább HH-ár törlődik; minden csere bekerül az ártörténetbe (`priceHistory`).
 
 Szerveroldal: `priceProposalFn` (beküldés / szavazás / döntés, tranzakcióban) és `sweepPriceProposalsFn` (óránként: lejárat, 7 napos határidő, emlékeztető). A `priceProposals` és `priceHistory` gyűjteményt kliens nem írhatja (firestore.rules). A demó ugyanezt a logikát futtatja a böngészőben.
+
+## Havi automatikus ár-frissítés
+
+A `fetch-menus` munkafolyamat (minden hónap 1-jén) a letöltés után lefuttatja a `scripts/extract-prices.mjs`-t:
+
+1. a letöltött, árat tartalmazó oldalak szövegét sorszámozva elküldi az Anthropic API-nak (`ANTHROPIC_API_KEY` titok; ha nincs, a lépés kimarad – tartalékként a `HH_sync` nevű titkot is megpróbálja), a modell JSON-ban visszaadja az italokat;
+2. **minden tételt a forrásszövegen ellenőriz** (`scripts/price-extract-lib.mjs`, ugyanaz a szabály, mint a kézi kiolvasásnál): az ár a megadott sorban áll, a név a közelben, a kiszerelés kiírva. Ami nem igazolható, kimarad – a modell így nem tud árat kitalálni;
+3. összefésüli a `data/website-prices.json`-nel: ahol új ellenőrzött itallap van, az lép érvénybe; ahol most nem sikerült (elérhetetlen honlap), a régi marad a régi dátummal (idővel „lehet, hogy elavult”). A változott helyek előző itallapja a `_previous` alá kerül;
+4. commitol, és a demó újra közzétételre kerül.
+
+**Gazdátlan hely:** az új ár azonnal érvényes. **Kocsmárosú hely:** az app a korábbi árat mutatja, a kocsmáros értesítést kap („A honlapod szerint N ár változott”), és az adatlapon dönt: *Átveszem az új árakat* vagy *Megtartom a mostanit* (ekkor a régi ár a saját áraként marad, elsőbbséggel). A döntés napja a hely `websiteReviewedAt` mezőjébe kerül (csak a kocsmáros / admin írhatja).
+
+Érvénytelen kulcsnál (401/403) a futás megáll, és semmi nem változik. A modell a `PRICE_MODEL` környezeti változóval cserélhető.

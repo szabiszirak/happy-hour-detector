@@ -5,6 +5,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # a GitHub-bot commitja (havi frissítés) nem indít push-eseményt, ezért a munkafolyamat végén közzéteszünk
+  workflow_run:
+    workflows: ["Itallapok letöltése a helyek honlapjáról"]
+    types: [completed]
 
 permissions:
   contents: read

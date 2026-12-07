@@ -1,5 +1,6 @@
 import type { ClosureDecision } from "./domain/closure";
 import type { PriceProposal } from "./domain/priceProposals";
+import type { PendingWebsiteUpdate } from "./domain/websiteUpdate";
 import { createContext, useContext } from "react";
 import type { AppUser, LatLng, Place, Report, TasteProfile } from "./domain/types";
 import type { Repo } from "./data/repo";
@@ -31,6 +32,10 @@ export interface AppCtx {
   closures: Record<string, ClosureDecision>;
   /** Vendégek ár-változás jelzései (nyitott + friss lezártak). */
   proposals: PriceProposal[];
+  /** Kocsmárosú helyek: a honlap szerinti, jóváhagyásra váró árváltozás (helyazonosító szerint). */
+  websiteUpdates: Record<string, PendingWebsiteUpdate>;
+  /** A hely tárolt változata (a megjelenítési rétegek – QR-étlap, elsőbbség, jóváhagyásra váró ár – nélkül). Mentéshez. */
+  storedPlace: (id: string) => Place | undefined;
   setPricedOnly: (v: boolean) => void;
   /** Ellenőrzött kocsmárosok helyenként (owners/{placeId}). */
   owners: OwnerIndex;

@@ -4,7 +4,7 @@
 // Itallapok: 2026-12-05 óta csak forrással ellátott ár (a hely saját honlapja: data/website-prices.json).
 // A korábbi data/drinks.json (Google Térkép menüfotóiból kiolvasott árak, 2026-12-07-én törölve) nem használható: a projekt szabálya szerint
 // Google-ből csak place_id-t használunk (lásd docs/menu-megerosites.md).
-import type { HappyHourSlot, Place, Report } from "../domain/types";
+import type { Drink, HappyHourSlot, Place, Report } from "../domain/types";
 import raw from "../../data/places.osm.json";
 import happyHoursByPlace from "../../data/happy-hours.json";
 import websitePrices from "../../data/website-prices.json";
@@ -31,6 +31,16 @@ interface RawPlace {
 }
 
 /** Csak a négyszögön belüli helyek kerülnek az MVP-be. */
+/**
+ * Havi ár-frissítés: a legutóbb változott helyek korábbi honlapos itallapja (data/website-prices.json `_previous`).
+ * Kocsmárosú helyen ebből látszik, mi változott – a kocsmáros jóváhagyásáig ez marad érvényben.
+ */
+export const WEBSITE_PREVIOUS: Record<string, Drink[]> = Object.fromEntries(
+  Object.entries(((websitePrices as Record<string, unknown>)._previous ?? {}) as Record<string, unknown>)
+    .map(([id, raw]) => [id, websiteDrinks(raw)] as const)
+    .filter(([, d]) => d.length),
+);
+
 export function seedPlaces(): Place[] {
   return (raw as RawPlace[])
     .filter((p) => p.osm.inMvp)

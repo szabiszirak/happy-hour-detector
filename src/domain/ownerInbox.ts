@@ -7,8 +7,9 @@ import { reportStatus } from "./reports";
 import type { Drink, Place, Report } from "./types";
 import type { OwnerIndex } from "./ownership";
 import { ownerDeadline, ownerSilent, type PriceProposal } from "./priceProposals";
+import type { PendingWebsiteUpdate } from "./websiteUpdate";
 
-export type OwnerNoticeKind = "price_proposal" | "proposal_reminder" | "guest_report" | "stale_prices" | "no_prices";
+export type OwnerNoticeKind = "website_update" | "price_proposal" | "proposal_reminder" | "guest_report" | "stale_prices" | "no_prices";
 
 export interface OwnerNotice {
   id: string;
@@ -39,12 +40,26 @@ export const ownedPlaceIds = (uid: string, owners: OwnerIndex): string[] =>
     .filter((o) => o.uid === uid)
     .map((o) => o.placeId);
 
-export function ownerNotices(input: { uid: string; owners: OwnerIndex; places: Place[]; reports: Report[]; proposals?: PriceProposal[]; now: number }): OwnerNotice[] {
-  const { uid, owners, places, reports, now, proposals = [] } = input;
+export function ownerNotices(input: { uid: string; owners: OwnerIndex; places: Place[]; reports: Report[]; proposals?: PriceProposal[]; websiteUpdates?: Record<string, PendingWebsiteUpdate>; now: number }): OwnerNotice[] {
+  const { uid, owners, places, reports, now, proposals = [], websiteUpdates = {} } = input;
   const mine = new Set(ownedPlaceIds(uid, owners));
   const out: OwnerNotice[] = [];
   for (const p of places) {
     if (!mine.has(p.id)) continue;
+    // havi ár-frissítés: a honlap szerint változott árak jóváhagyásra várnak
+    const wu = websiteUpdates[p.id];
+    if (wu) {
+      const t = Date.parse(`${wu.fetchedAt}T00:00:00`);
+      out.push({
+        id: `website-${p.id}-${wu.fetchedAt}`,
+        placeId: p.id,
+        placeName: p.name,
+        kind: "website_update",
+        title: `A honlapod szerint ${wu.changes.length} ár változott`,
+        body: "Az adatlapon átveheted az új árakat, vagy megtarthatod a mostaniakat. Addig a vendégek a korábbi árat látják.",
+        at: Number.isFinite(t) ? t : now,
+      });
+    }
     // vendégek ár-változás jelzései: 7 napig a kocsmáros dönt; utána emlékeztető, és a szavazatok döntenek
     for (const pr of proposals) {
       if (pr.placeId !== p.id || pr.status !== "open") continue;

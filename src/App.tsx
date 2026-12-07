@@ -1,5 +1,7 @@
 import { withoutClosed, type ClosureDecision } from "./domain/closure";
 import { withOwnerPriority } from "./domain/ownerPricing";
+import { pendingWebsiteUpdate, withWebsiteReview, type PendingWebsiteUpdate } from "./domain/websiteUpdate";
+import { WEBSITE_PREVIOUS } from "./data/seed";
 import type { PriceProposal } from "./domain/priceProposals";
 import { useLinkedMenuDrinks } from "./components/useLinkedMenuDrinks";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -185,9 +187,21 @@ function Main({
   const menuDrinks = useLinkedMenuDrinks();
   // a „bezárt”-nak jelölt helyek kikerülnek (térkép, listák, keresés); kocsmárosú helyen az ő árai (és a
   // QR-étlap) elsődlegesek – a rangsor, a keresés és az adatlap is ezt látja
+  // kocsmárosú helyen a honlap szerinti árváltozás jóváhagyásra vár (addig a korábbi ár látszik)
+  const websiteUpdates = useMemo(() => {
+    const out: Record<string, PendingWebsiteUpdate> = {};
+    for (const p of allPlaces) {
+      const u = pendingWebsiteUpdate(p, !!owners[p.id], WEBSITE_PREVIOUS[p.id]);
+      if (u) out[p.id] = u;
+    }
+    return out;
+  }, [allPlaces, owners]);
+  const storedById = useMemo(() => new Map(allPlaces.map((p) => [p.id, p])), [allPlaces]);
+  const storedPlace = useCallback((id: string) => storedById.get(id), [storedById]);
   const places = useMemo(
-    () => withoutClosed(allPlaces, closures).map((p) => withOwnerPriority(p, !!owners[p.id], menuDrinks[p.id])),
-    [allPlaces, closures, owners, menuDrinks],
+    () =>
+      withoutClosed(allPlaces, closures).map((p) => withOwnerPriority(withWebsiteReview(p, websiteUpdates[p.id]), !!owners[p.id], menuDrinks[p.id])),
+    [allPlaces, closures, owners, menuDrinks, websiteUpdates],
   );
   const [myClaims, setMyClaims] = useState<OwnerClaim[]>([]);
   const [claimPlaceId, setClaimPlaceId] = useState<string | null>(null);
@@ -255,7 +269,7 @@ function Main({
   const livePromos = useMemo(() => livePromotionIndex(promotions, places, owners, Date.now()), [promotions, places, owners, tick]);
 
   const ctx: AppCtx = {
-    repo, user, profile, places, reports, now, pos, setPos, openPlace, toast, radiusM, setRadiusM, openOnly, setOpenOnly, pricedOnly, setPricedOnly, closures, proposals,
+    repo, user, profile, places, reports, now, pos, setPos, openPlace, toast, radiusM, setRadiusM, openOnly, setOpenOnly, pricedOnly, setPricedOnly, closures, proposals, websiteUpdates, storedPlace,
     owners, promotions, livePromos, myClaims, openClaim, accountMode, ownerAccount, caps, openOwnerDashboard, reviews,
     favorites, toggleFavorite,
   };
@@ -430,7 +444,7 @@ function Main({
             </button>
           )}
           {accountMode === "owner" && caps.managedPlaceIds.length > 0 && (
-            <OwnerInbox uid={user.uid} owners={owners} places={places} reports={reports} proposals={proposals} now={now.getTime()} onOpenPlace={setOpenId} />
+            <OwnerInbox uid={user.uid} owners={owners} places={places} reports={reports} proposals={proposals} websiteUpdates={websiteUpdates} now={now.getTime()} onOpenPlace={setOpenId} />
           )}
           <button className="avatar" onClick={() => setMenu((m) => !m)} aria-label="Menü">
             <Avatar user={user} settings={avatarSettings} size={34} />

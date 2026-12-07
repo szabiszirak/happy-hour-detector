@@ -156,6 +156,8 @@ export interface Place {
   drinks: Drink[];
   /** A kocsmáros / szerkesztő által törölt honlapos italok – a beépített adat ne hozza vissza őket. */
   hiddenDrinkIds?: string[];
+  /** A kocsmáros eddig a napig (ÉÉÉÉ-HH-NN) nézte át a honlapjáról jött árváltozásokat. */
+  websiteReviewedAt?: string;
   happyHours: HappyHourSlot[];
   /** Régi, hely-szintű kiemelés – már nem jelenik meg (a fizetős kiemelés italoknál van, lásd pricing.ts). */
   sponsored?: Sponsorship;

@@ -24,7 +24,7 @@ service cloud.firestore {
       }
       // Ellenőrzött helynél ezeket csak a kocsmáros (vagy admin) módosíthatja – lásd domain/ownership.ts OWNER_ONLY_FIELDS.
       function ownerFieldsUntouched() {
-        return !changed().hasAny(['name', 'address', 'info', 'drinks', 'hiddenDrinkIds', 'happyHours', 'photos', 'description']);
+        return !changed().hasAny(['name', 'address', 'info', 'drinks', 'hiddenDrinkIds', 'websiteReviewedAt', 'happyHours', 'photos', 'description']);
       }
       allow create: if signedIn() && validPlace() && !hasOwner(placeId)
         && (isAdmin() || !('sponsored' in request.resource.data));

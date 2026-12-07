@@ -36,11 +36,13 @@ function validate(p: Place): string | null {
  * Gazdátlan helyet bármelyik belépett felhasználó szerkeszthet (Waze-elv).
  * Ellenőrzött helynél csak a kocsmáros (ownerMode) – ő a nyitvatartást, a bemutatkozást és a fotókat is kezeli.
  */
-export function PlaceEditor({ place, onClose, ownerMode = false }: { place: Place; onClose: () => void; ownerMode?: boolean }) {
-  const { repo, user, toast } = useApp();
+export function PlaceEditor({ place: shown, onClose, ownerMode = false }: { place: Place; onClose: () => void; ownerMode?: boolean }) {
+  const { repo, user, toast, storedPlace } = useApp();
+  // a tárolt változatot szerkesztjük (a QR-étlap és a jóváhagyásra váró honlapos ár csak megjelenítési réteg)
+  const place = storedPlace(shown.id) ?? shown;
   // a QR-étlap tételei nem itt szerkeszthetők (a rendelési felületen), ezért kimaradnak
   const [p, setP] = useState<Place>(() => ({ ...structuredClone(place), drinks: editableDrinks(structuredClone(place.drinks)) }));
-  const menuCount = place.drinks.filter((d) => d.menuOf).length;
+  const menuCount = shown.drinks.filter((d) => d.menuOf).length;
   const [err, setErr] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const photoRef = useRef<HTMLInputElement>(null);

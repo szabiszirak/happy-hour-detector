@@ -825,3 +825,7 @@ body {
 .proposal.rejected, .proposal.expired { opacity: 0.65; }
 .proposal-actions { display: flex; gap: 6px; flex-shrink: 0; }
 .proposal-actions .mini.on { border-color: var(--ok); color: var(--ok); box-shadow: 0 0 8px color-mix(in srgb, var(--ok) 40%, transparent); }
+/* honlap szerinti árváltozás jóváhagyása (kocsmáros) */
+.website-update { border: 1px solid var(--ok); border-radius: 14px; padding: 10px 14px; box-shadow: 0 0 16px color-mix(in srgb, var(--ok) 22%, transparent); }
+.website-update ul { margin: 6px 0 10px; padding-left: 18px; display: grid; gap: 4px; }
+.website-update .row { display: flex; gap: 8px; flex-wrap: wrap; }

@@ -2,8 +2,8 @@ name: Itallapok letöltése a helyek honlapjáról
 
 # A területeken belüli helyek SAJÁT honlapjáról letölti az itallapra utaló oldalakat és PDF-eket (robots.txt-et
 # betartva), és ideiglenes letöltési csomagként (artifact, 14 nap) teszi elérhetővé. A nyers szöveg a repóba nem
-# kerül; csak a honlapok elérhetősége (data/site-health.json – „lehet, hogy bezárt” jelzéshez) commitolódik.
-# Az árak kiolvasása és ellenőrzése külön lépés (data/website-prices.json).
+# kerül; a honlapok elérhetősége (data/site-health.json – „lehet, hogy bezárt” jelzéshez) és – ha van
+# ANTHROPIC_API_KEY titok – a forrásszöveggel ellenőrzött italárak (data/website-prices.json) commitolódnak.
 on:
   workflow_dispatch:
   schedule:
@@ -29,15 +29,22 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - run: node scripts/fetch-menus.mjs data menus-raw
       - name: Honlapok elérhetősége (data/site-health.json)
+        run: node scripts/site-health.mjs data menus-raw/index.json
+      # Havi ár-frissítés: a modell kiolvassa, a forrásszöveg-ellenőrzés szűr (csak alátámasztott ár kerül be).
+      # Kulcs nélkül a lépés nem csinál semmit. Kocsmárosú helyen az app jóváhagyást kér a változásra.
+      - name: Árak kiolvasása (data/website-prices.json)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.HH_sync }}
+        run: node scripts/extract-prices.mjs menus-raw data
+      - name: Változások mentése
         run: |
-          node scripts/site-health.mjs data menus-raw/index.json
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add data/site-health.json
+          git add data/site-health.json data/website-prices.json
           if git diff --cached --quiet; then
-            echo "Nincs változás az elérhetőségben."
+            echo "Nincs változás."
           else
-            git commit -m "Honlapok elérhetősége (havi ellenőrzés)"
+            git commit -m "Havi frissítés: honlapok elérhetősége és italárak"
             git pull --rebase origin main
             git push
           fi

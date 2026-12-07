@@ -6,6 +6,7 @@ import { currentPrice, formatFt, formatVolume, orderPlaceMenu, pricePerLiter } f
 import { priceFreshness, priceSourceLabel } from "../domain/priceSource";
 import { drinkOrigin, ORIGIN_LABELS } from "../domain/ownerPricing";
 import { PriceProposals } from "./PriceProposals";
+import { WebsiteUpdateReview } from "./WebsiteUpdateReview";
 import { closureReasons, closureWarning, isClosureSuspect } from "../domain/closure";
 import { SITE_HEALTH } from "../data/siteHealth";
 import { drinkConfirmation } from "../domain/ownership";
@@ -26,7 +27,7 @@ import { placeShareText, placeShareUrl } from "../domain/share";
 import { track } from "../data/telemetry";
 
 export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => void }) {
-  const { repo, user, profile, reports, now, pos, toast, owners, livePromos, myClaims, openClaim, accountMode, ownerAccount, openOwnerDashboard, favorites, toggleFavorite, closures } = useApp();
+  const { repo, user, profile, reports, now, pos, toast, owners, livePromos, myClaims, openClaim, accountMode, ownerAccount, openOwnerDashboard, favorites, toggleFavorite, closures, websiteUpdates } = useApp();
   const fav = favorites.includes(place.id);
   const share = async () => {
     const url = placeShareUrl(location.href, place.id);
@@ -278,6 +279,8 @@ export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => vo
               : "Változott az ár vagy hiányzik egy ital? A Szerkesztés gombbal bárki javíthatja."}
           </p>
         </section>
+
+        {iAmOwner && websiteUpdates[place.id] && <WebsiteUpdateReview place={place} update={websiteUpdates[place.id]} />}
 
         <PriceProposals
           place={place}
