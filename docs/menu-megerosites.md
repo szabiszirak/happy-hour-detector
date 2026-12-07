@@ -1,7 +1,7 @@
 # Étlap-megerősítés – belső lista (nem jelenik meg az appban)
 
 > **2026-12-05:** a `data/drinks.json` (Google-menüfotós árak, a közös repóba 2026-11-26-án került) az appban nem
-> töltődik be; a valódi helyek árai a saját honlapjukról jönnek: `docs/arak-honlaprol.md`.
+> töltődik be (2026-12-07 óta törölve); a valódi helyek árai a saját honlapjukról jönnek: `docs/arak-honlaprol.md`.
 >
 > Felvéve: 2026-11-26. Döntés: a közös repó `scrape_556/` és `menus/` mappájában lévő, a Google Térképről gyűjtött
 > adatokat (vélemények, értékelések, étlapfotók és az ezekből AI-val kiolvasott árak) **nem vesszük át az appba**.

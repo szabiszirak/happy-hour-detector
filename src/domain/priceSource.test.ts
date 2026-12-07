@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { currentPrice, cheapestBeer } from "./pricing";
-import { isPlausibleDrink, isRankable, priceAgeDays, priceFreshness, priceSourceLabel, websiteDrinks } from "./priceSource";
+import { filterForList } from "./mapVisual";
+import { hasPrice, isPlausibleDrink, isRankable, priceCoverage, priceAgeDays, priceFreshness, priceSourceLabel, websiteDrinks } from "./priceSource";
 import type { Drink, HappyHourSlot, Place } from "./types";
 import { seedPlaces as realPlaces } from "../data/seed";
 import websitePrices from "../../data/website-prices.json";
@@ -84,5 +85,23 @@ describe("beépített honlapos árak (data/website-prices.json)", () => {
     const withPrices = realPlaces().filter((p) => p.drinks.length > 0);
     expect(withPrices.length).toBeGreaterThanOrEqual(20);
     for (const p of withPrices) for (const d of p.drinks) expect(d.source?.kind).toBe("website");
+  });
+});
+
+describe("„Csak árral rendelkező helyek” szűrő és lefedettség", () => {
+  const now = day("2026-12-20");
+  const d = (fetchedAt?: string): Drink => ({ id: "x", name: "Sör", style: "lager", volumeL: 0.5, price: 990, ...(fetchedAt ? { source: src(fetchedAt) } : {}) });
+  const pl = (id: string, drinks: Drink[], lat = 47.49): Place => ({ id, name: id, address: "", location: { lat, lng: 19.06 }, vibes: [], drinks, happyHours: [] });
+  const places = [pl("honlap", [d("2026-12-05")]), pl("kocsmaros", [d()]), pl("lejart", [d("2025-01-01")]), pl("ures", []), pl("tavoli-arral", [d("2026-12-05")], 47.6)];
+  it("ár: érvényes honlapos vagy forrás nélküli (kocsmáros) ital; a lejárt nem számít", () => {
+    expect(places.map((p) => hasPrice(p, now))).toEqual([true, true, false, false, true]);
+    expect(priceCoverage(places, now)).toEqual({ withPrice: 3, total: 5 });
+  });
+  it("a lista szűrője csak az árral rendelkező helyeket hagyja meg, a körön kívüli számlálóba is csak azok kerülnek", () => {
+    const o = { center: { lat: 47.49, lng: 19.06 }, radiusM: 1000, openOnly: false, now };
+    expect(filterForList(places, o).shown.map((p) => p.id)).toEqual(["honlap", "kocsmaros", "lejart", "ures"]);
+    const r = filterForList(places, { ...o, pricedOnly: true });
+    expect(r.shown.map((p) => p.id)).toEqual(["honlap", "kocsmaros"]);
+    expect(r.outsideCount).toBe(1);
   });
 });

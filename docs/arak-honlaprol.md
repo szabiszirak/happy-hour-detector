@@ -2,7 +2,7 @@
 
 > Felvéve: 2026-12-05. Döntés: valódi helyhez a beépített adatokban **csak a hely saját, nyilvános honlapján közölt**
 > ital-ár kerülhet be, forrással és dátummal. A Google Térkép menüfotóiból kiolvasott árakat (`data/drinks.json`,
-> 2026-11-26) az app nem tölti be (lásd `docs/menu-megerosites.md`).
+> 2026-11-26) az app nem tölti be; a fájlt 2026-12-07-én töröltük (a git-előzményekben megvan).
 
 ## Folyamat
 

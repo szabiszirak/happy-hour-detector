@@ -8,7 +8,7 @@ import { formatDistance, walkMinutes } from "../domain/geo";
 import { describeDays, formatMinutes, happyHourStatus } from "../domain/happyHour";
 import { cheapestBeer, formatFt, formatVolume, rankDrinkOffers } from "../domain/pricing";
 import { withinBudget } from "../domain/priceBudget";
-import { priceSourceLabel } from "../domain/priceSource";
+import { priceCoverage, priceSourceLabel } from "../domain/priceSource";
 import { reportStatus, timeAgo } from "../domain/reports";
 import { happyHourList, searchDrinks, type DrinkFilter, type SortKey } from "../domain/search";
 import { matchScore } from "../domain/match";
@@ -156,9 +156,10 @@ const SORTS: { v: SortKey; l: string }[] = [
 ];
 
 export function DrinksTab({ filter, setFilter }: { filter: DrinkFilter; setFilter: (f: DrinkFilter) => void }) {
-  const { places, now, pos, profile, openPlace, radiusM, openOnly, livePromos } = useApp();
+  const { places, now, pos, profile, openPlace, radiusM, openOnly, pricedOnly, livePromos } = useApp();
+  const coverage = useMemo(() => priceCoverage(places, now), [places, now]);
   // a közös szűrők (kör + „csak nyitva”) szerinti helyek; a tab saját szűrői ezen belül
-  const eligible = useMemo(() => filterForList(places, { center: pos, radiusM, openOnly, now }).shown, [places, pos, radiusM, openOnly, now]);
+  const eligible = useMemo(() => filterForList(places, { center: pos, radiusM, openOnly, pricedOnly, now }).shown, [places, pos, radiusM, openOnly, pricedOnly, now]);
   const res = useMemo(
     () => searchDrinks(eligible, { ...filter, maxDistanceM: undefined }, pos, now, profile),
     [eligible, filter, pos, now, profile],
@@ -231,6 +232,7 @@ export function DrinksTab({ filter, setFilter }: { filter: DrinkFilter; setFilte
       )}
       <p className="muted small result-count">
         {res.length} találat · organikus sorrend, fizetéssel nem befolyásolható
+        <span className="coverage"> · ár {coverage.withPrice} helynél van a {coverage.total}-ból (a helyek honlapjáról és a kocsmárosoktól)</span>
       </p>
       {res.length === 0 && !anyPrice && (
         <div className="empty-card">
@@ -287,7 +289,8 @@ type PlaceSort = "distance" | "name";
 
 /** „Kocsmák” fül: az összes hely az MVP-területen, távolság szerint. */
 export function PlacesTab() {
-  const { places, now, pos, openPlace, radiusM, openOnly, owners, favorites } = useApp();
+  const { places, now, pos, openPlace, radiusM, openOnly, pricedOnly, owners, favorites } = useApp();
+  const coverage = useMemo(() => priceCoverage(places, now), [places, now]);
   const [q, setQ] = useState("");
   const [favOnly, setFavOnly] = useState(false);
   const [sort, setSort] = useState<PlaceSort>("distance");
@@ -298,12 +301,12 @@ export function PlacesTab() {
     const fav = new Set(favorites);
     const searched = places.filter((p) => (!nq || norm(`${p.name} ${p.address}`).includes(nq)) && (!favOnly || fav.has(p.id)));
     // a közös szűrők: keresési kör + „csak nyitva” a beállított időpontra
-    const { shown, outsideCount } = filterForList(searched, { center: pos, radiusM, openOnly, now });
+    const { shown, outsideCount } = filterForList(searched, { center: pos, radiusM, openOnly, pricedOnly, now });
     const rows = shown
       .map((p) => ({ p, d: distanceM(pos, p.location), st: openState(p.info?.openingHours, now) }))
       .sort((a, b) => (sort === "name" ? a.p.name.localeCompare(b.p.name, "hu") : a.d - b.d));
     return { rows, outsideCount };
-  }, [places, pos, now, q, openOnly, sort, radiusM, favOnly, favorites]);
+  }, [places, pos, now, q, openOnly, pricedOnly, sort, radiusM, favOnly, favorites]);
 
   return (
     <div className="tab-body">
@@ -324,7 +327,8 @@ export function PlacesTab() {
       </div>
       <DemoOrderCard />
       <p className="muted small result-count">
-        {rows.length} hely a {formatRadius(radiusM)}-es körben{openOnly ? ", nyitva" : ""}
+        {rows.length} hely a {formatRadius(radiusM)}-es körben{openOnly ? ", nyitva" : ""}{pricedOnly ? ", árral" : ""}
+        <span className="coverage"> · ár {coverage.withPrice} helynél van a {coverage.total}-ból</span>
       </p>
       {rows.length === 0 && (
         <p className="empty">
@@ -332,7 +336,9 @@ export function PlacesTab() {
             ? "Még nincs kedvenced – az adatlapon a ♡ gombbal jelölhetsz meg helyeket."
             : favOnly
               ? "A kedvenceid közül egy sincs a körön belül."
-              : openOnly
+              : pricedOnly
+                ? "A körön belül nincs olyan hely, amelynél ár van – kapcsold ki a „Csak árral” szűrőt, vagy növeld a kört."
+                : openOnly
                 ? "A körön belül ilyenkor semmi sincs nyitva."
                 : "A körön belül nincs hely."}
         </p>

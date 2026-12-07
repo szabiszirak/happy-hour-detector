@@ -23,6 +23,9 @@ export interface AppCtx {
   /** „Csak nyitva” – a `now` időpontra (most, vagy a fejlécben beállított nap/óra). */
   openOnly: boolean;
   setOpenOnly: (v: boolean) => void;
+  /** „Csak árral rendelkező helyek” szűrő (lista + térkép). */
+  pricedOnly: boolean;
+  setPricedOnly: (v: boolean) => void;
   /** Ellenőrzött kocsmárosok helyenként (owners/{placeId}). */
   owners: OwnerIndex;
   /** Látható kiemelések: az élők + a felhasználó saját kérései. */

@@ -2,7 +2,7 @@
 // Forrás: data/places.osm.json – frissítése: .github/workflows/import-osm.yml
 // Happy hour idősávok: data/happy-hours.json (valós adatok + normál eloszlással becsült, megjelölt idősávok).
 // Itallapok: 2026-12-05 óta csak forrással ellátott ár (a hely saját honlapja: data/website-prices.json).
-// A data/drinks.json (Google Térkép menüfotóiból kiolvasott árak) NEM töltődik be: a projekt szabálya szerint
+// A korábbi data/drinks.json (Google Térkép menüfotóiból kiolvasott árak, 2026-12-07-én törölve) nem használható: a projekt szabálya szerint
 // Google-ből csak place_id-t használunk (lásd docs/menu-megerosites.md).
 import type { HappyHourSlot, Place, Report } from "../domain/types";
 import raw from "../../data/places.osm.json";

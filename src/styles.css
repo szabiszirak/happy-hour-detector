@@ -801,3 +801,6 @@ body {
 :root[data-theme="light"] .geo-chip,
 :root[data-theme="light"] .legend { background: rgba(255, 255, 255, 0.94); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
 :root[data-theme="light"] .dot-name-item { color: #0E1A17; text-shadow: 0 0 3px #fff, 0 0 6px #fff; }
+
+/* árlefedettség jelzése a listák alatt */
+.result-count .coverage { opacity: 0.85; }

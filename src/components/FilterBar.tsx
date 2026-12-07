@@ -6,7 +6,7 @@ import { formatRadius, MAX_RADIUS_M, MIN_RADIUS_M, radiusIndex, RADIUS_STEPS, st
  * A „csak nyitva” a fejlécben beállított időpontra vonatkozik (most, vagy adott nap/óra).
  */
 export function FilterBar({ farAway, timeLabel }: { farAway: boolean; timeLabel: string | null }) {
-  const { radiusM, setRadiusM, openOnly, setOpenOnly } = useApp();
+  const { radiusM, setRadiusM, openOnly, setOpenOnly, pricedOnly, setPricedOnly } = useApp();
   const idx = radiusIndex(radiusM);
 
   return (
@@ -52,6 +52,11 @@ export function FilterBar({ farAway, timeLabel }: { farAway: boolean; timeLabel:
           Csak nyitva
           <span className="muted small"> · {timeLabel ?? "most"}</span>
         </span>
+      </label>
+      <label className={`open-toggle ${pricedOnly ? "on" : ""}`}>
+        <input type="checkbox" checked={pricedOnly} onChange={(e) => setPricedOnly(e.target.checked)} />
+        <span className="switch" aria-hidden="true" />
+        <span>Csak árral</span>
       </label>
     </div>
   );

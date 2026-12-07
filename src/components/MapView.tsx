@@ -27,13 +27,14 @@ interface Props {
   radiusM: number;
   /** „Csak nyitva”: a nyitva lévők türkiz gyűrűt kapnak, a többi szürke. */
   openOnly: boolean;
+  pricedOnly?: boolean;
   /** Party Mode: a kisorsolt hely – kiemelő gyűrű és szaggatott vonal a helyedtől. */
   partyTarget?: LatLng;
   /** Ha nő, a térkép a helyedet és a Party Mode célt egyszerre mutatja. */
   focusKey?: number;
 }
 
-export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey = 0, radiusM, openOnly, partyTarget, focusKey = 0 }: Props) {
+export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey = 0, radiusM, openOnly, pricedOnly = false, partyTarget, focusKey = 0 }: Props) {
   const { places, now, pos, openPlace } = useApp();
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
@@ -96,7 +97,7 @@ export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey 
     const g = markers.current;
     if (!g) return;
     g.clearLayers();
-    const opts = { center: pos, radiusM, openOnly, now, highlightIds };
+    const opts = { center: pos, radiusM, openOnly, pricedOnly, now, highlightIds };
     const RANK: Record<MarkerLook, number> = { "open-ring": 3, normal: 2, muted: 1, dimmed: 0 };
     const STATE_RANK = { active: 2, open: 1, closed: 0 } as const;
     const z = (look: MarkerLook, state: keyof typeof STATE_RANK) => RANK[look] * 1000 + STATE_RANK[state] * 250;
@@ -161,7 +162,7 @@ export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey 
         })
         .addTo(g);
     }
-  }, [places, now, highlightIds, openPlace, pos, radiusM, openOnly]);
+  }, [places, now, highlightIds, openPlace, pos, radiusM, openOnly, pricedOnly]);
 
   // keresési kör a referenciapont körül; sugárváltáskor a térkép rááll a körre
   useEffect(() => {

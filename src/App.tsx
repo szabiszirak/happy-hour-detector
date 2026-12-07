@@ -171,6 +171,7 @@ function Main({
   const [geo, setGeo] = useState<GeoStatus>({ kind: "idle" });
   const [radiusM, setRadiusM] = useState<number>(DEFAULT_RADIUS_M);
   const [openOnly, setOpenOnly] = useState(false);
+  const [pricedOnly, setPricedOnly] = useState(false);
   const [recenterKey, setRecenterKey] = useState(0);
   const [owners, setOwners] = useState<OwnerIndex>({});
   const [promotions, setPromotions] = useState<DrinkPromotion[]>([]);
@@ -238,7 +239,7 @@ function Main({
   const livePromos = useMemo(() => livePromotionIndex(promotions, places, owners, Date.now()), [promotions, places, owners, tick]);
 
   const ctx: AppCtx = {
-    repo, user, profile, places, reports, now, pos, setPos, openPlace, toast, radiusM, setRadiusM, openOnly, setOpenOnly,
+    repo, user, profile, places, reports, now, pos, setPos, openPlace, toast, radiusM, setRadiusM, openOnly, setOpenOnly, pricedOnly, setPricedOnly,
     owners, promotions, livePromos, myClaims, openClaim, accountMode, ownerAccount, caps, openOwnerDashboard, reviews,
     favorites, toggleFavorite,
   };
@@ -509,6 +510,7 @@ function Main({
               accuracy={geo.kind === "tracking" ? geo.accuracy : undefined}
               radiusM={radiusM}
               openOnly={openOnly}
+              pricedOnly={pricedOnly}
               recenterKey={recenterKey}
               partyTarget={party ? places.find((p) => p.id === party.placeId)?.location : undefined}
               focusKey={focusKey}

@@ -55,6 +55,16 @@ export function isPlausibleDrink(d: Pick<Drink, "price" | "volumeL" | "hhPrice">
   return true;
 }
 
+/** Van-e a helynek érvényes (nem lejárt) ára: honlapról, a kocsmárostól vagy felhasználótól. */
+export function hasPrice(place: { drinks: Drink[] }, now: Date): boolean {
+  return place.drinks.some((d) => isRankable(d, now));
+}
+
+/** Hány helynél van ár (a „X helynél van ár” jelzéshez). */
+export function priceCoverage(places: { drinks: Drink[] }[], now: Date): { withPrice: number; total: number } {
+  return { withPrice: places.filter((p) => hasPrice(p, now)).length, total: places.length };
+}
+
 /** Számít-e az ital az ár szerinti rangsorban / keresésben: a több mint egy éves honlapos ár nem. */
 export function isRankable(d: Drink, now: Date): boolean {
   return !d.source || priceFreshness(d.source, now) !== "expired";
