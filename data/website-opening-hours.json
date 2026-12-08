@@ -48,12 +48,6 @@
   "url": "https://075bistro.hu/",
   "fetchedAt": "2026-12-08"
  },
- "osm-node-14453759321": {
-  "openingHours": "Mo-Su 11:00-23:00",
-  "text": "Open daily, 11am to 11pm, to midnight Friday and Saturday",
-  "url": "https://papasmamas-goulashandlangoshbar.hu/",
-  "fetchedAt": "2026-12-08"
- },
  "osm-node-1762984266": {
   "openingHours": "Mo-Th 11:30-23:00; Fr-Sa 11:30-24:00; Su 11:30-23:00",
   "text": "Hétfő–Csütörtök 11:30–23:00 Péntek–Szombat 11:30–00:00 Vasárnap 11:30–23:00",
@@ -62,20 +56,14 @@
  },
  "osm-node-1768073769": {
   "openingHours": "Mo-Su 11:00-22:00",
-  "text": "május 1-től Hétfő - Vasárnap: 11:00 - 22:00",
-  "url": "https://www.nyeregitato.hu/",
+  "text": "Hétfőtől- vasárnapig 11:00h-22:00h",
+  "url": "https://www.nyeregitato.hu/kinalat",
   "fetchedAt": "2026-12-08"
  },
  "osm-node-1937976045": {
   "openingHours": "Mo-Tu 08:00-24:00; We 08:00-01:00; Th-Sa 08:00-04:00; Su 10:00-24:00",
   "text": "Hétfő-Kedd: 08:00–00:00 Szerda: 08:00–01:00 Csütörtök-Szombat: 08:00–04:00 Vasárnap: 10:00-00:00",
   "url": "https://agrund.hu/",
-  "fetchedAt": "2026-12-08"
- },
- "osm-node-1970729495": {
-  "openingHours": "Mo off; Tu-Sa 15:00-24:00; Su off",
-  "text": "unk június 20 - augusztus 20 között. Kedd 15-24h Szerda 15-24h Csütörtök 15-24h Péntek 15-24h Szombat 15-24h Vasárnap-hétfő zárva",
-  "url": "https://www.colorwines.hu/borbar",
   "fetchedAt": "2026-12-08"
  },
  "osm-node-1981759043": {
@@ -306,12 +294,6 @@
   "url": "https://side-quest.bar/hu",
   "fetchedAt": "2026-12-08"
  },
- "osm-node-6146139085": {
-  "openingHours": "Mo-Su 17:30-01:00",
-  "text": "Monday - Sunday 17:30 - 01:00 Music : FRI+SAT",
-  "url": "https://bluefoxthebar.com/",
-  "fetchedAt": "2026-12-08"
- },
  "osm-node-6612047394": {
   "openingHours": "Mo-Th 16:00-02:00; Fr-Sa 16:00-04:00; Su 16:00-02:00",
   "text": "Hétfő – Csütörtök 16:00 – 02:00 Péntek – Szombat 16:00 – 04:00 Vasárnap 16:00 – 02:00",
@@ -370,12 +352,6 @@
   "openingHours": "Mo-Su 11:00-24:00",
   "text": "Open every day, 11:00 to midnight",
   "url": "https://bestgoulashbudapest.com/bazilika/",
-  "fetchedAt": "2026-12-08"
- },
- "osm-node-919485140": {
-  "openingHours": "Mo-Su off",
-  "text": "Hétfő Zárva Kedd Zárva Szerda Zárva Csütörtök Zárva Péntek Zárva Szombat Zárva Vasárnap Zárva",
-  "url": "https://kolevesvendeglo.hu/bar_food/",
   "fetchedAt": "2026-12-08"
  },
  "osm-node-9312181518": {
