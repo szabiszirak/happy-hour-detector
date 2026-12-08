@@ -7,10 +7,9 @@
  },
  "osm-node-10043711714": {
   "url": "https://oldmamagoulashandlangoshbar.hu/",
-  "consecutiveFails": 1,
+  "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
-  "lastOk": "2026-12-08",
-  "firstFailAt": "2026-12-08"
+  "lastOk": "2026-12-08"
  },
  "osm-node-10044791627": {
   "url": "https://www.lizandchain.com/",
@@ -90,6 +89,12 @@
   "lastCheck": "2026-12-08",
   "firstFailAt": "2026-12-08"
  },
+ "osm-node-11763522696": {
+  "url": "https://megallopub.hu/",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
+ },
  "osm-node-11828354787": {
   "url": "https://www.rosebudapest.com.l0.proweb.hu",
   "consecutiveFails": 2,
@@ -107,6 +112,12 @@
   "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
+ },
+ "osm-node-12002588072": {
+  "url": "https://drunkmonkeys.hu/",
+  "consecutiveFails": 1,
+  "lastCheck": "2026-12-08",
+  "firstFailAt": "2026-12-08"
  },
  "osm-node-12093728319": {
   "url": "https://ingacafe.hu",
@@ -134,6 +145,12 @@
  },
  "osm-node-12450285005": {
   "url": "https://passionbar.hu",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
+ },
+ "osm-node-12640429736": {
+  "url": "https://kocsmablog.hu/borbarat-borozo/",
   "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
@@ -230,10 +247,9 @@
  },
  "osm-node-14453759321": {
   "url": "https://papasmamas-goulashandlangoshbar.hu",
-  "consecutiveFails": 1,
+  "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
-  "lastOk": "2026-12-08",
-  "firstFailAt": "2026-12-08"
+  "lastOk": "2026-12-08"
  },
  "osm-node-1487889855": {
   "url": "https://www.atlantisbiliard.hu/",
@@ -411,10 +427,9 @@
  },
  "osm-node-2306163976": {
   "url": "https://www.dropshop.hu/",
-  "consecutiveFails": 1,
+  "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
-  "lastOk": "2026-12-08",
-  "firstFailAt": "2026-12-08"
+  "lastOk": "2026-12-08"
  },
  "osm-node-2306177543": {
   "url": "https://davybyrnes.hu",
@@ -472,10 +487,9 @@
  },
  "osm-node-2387177386": {
   "url": "https://bestgoulashbudapest.com/bonnie/",
-  "consecutiveFails": 1,
+  "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
-  "lastOk": "2026-12-08",
-  "firstFailAt": "2026-12-08"
+  "lastOk": "2026-12-08"
  },
  "osm-node-2389877116": {
   "url": "https://csakajosor.hu",
@@ -557,10 +571,9 @@
  },
  "osm-node-264052543": {
   "url": "https://terv-goulashandlangoshbar.hu/",
-  "consecutiveFails": 1,
+  "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
-  "lastOk": "2026-12-08",
-  "firstFailAt": "2026-12-08"
+  "lastOk": "2026-12-08"
  },
  "osm-node-264115648": {
   "url": "https://www.muzsa.com/",
@@ -660,6 +673,12 @@
  },
  "osm-node-2847359840": {
   "url": "https://zuzmobar.hu",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
+ },
+ "osm-node-2955078769": {
+  "url": "https://www.anytime56.com/",
   "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
@@ -772,12 +791,23 @@
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
  },
+ "osm-node-3502500644": {
+  "url": "http://www.snapsgaleria.hu/",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
+ },
+ "osm-node-3504255519": {
+  "url": "https://www.legendasorfozde.hu/",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
+ },
  "osm-node-3588514312": {
   "url": "https://goulashandlangoshbar.hu/",
-  "consecutiveFails": 1,
+  "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
-  "lastOk": "2026-12-08",
-  "firstFailAt": "2026-12-08"
+  "lastOk": "2026-12-08"
  },
  "osm-node-3626917749": {
   "url": "https://www.beerosag.hu/",
@@ -790,6 +820,12 @@
   "consecutiveFails": 2,
   "lastCheck": "2026-12-08",
   "firstFailAt": "2026-12-07"
+ },
+ "osm-node-3789345541": {
+  "url": "https://unitybrewing.hu/",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
  },
  "osm-node-3815462415": {
   "url": "https://kamraetelbar.hu/",
