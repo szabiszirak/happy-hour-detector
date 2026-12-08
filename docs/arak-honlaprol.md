@@ -111,3 +111,11 @@ Valódi happy hour (összesen 6 hely, még mindig 10 alatt – a becsült sávok
 Kimaradt: Alaplé Bár (csak „alaplevek”), Andrássy Food and Wine (webshop), Ape Regina, California Poké, Kiskakukk (étel), Az Öszvér tömények (a kiszerelés túl messze áll a tételtől), Peaches and Cream; képként közölt itallap: 360 Bar, Cactus Juice, Vault 51, Atlantis; elérhetetlen honlap: Balmore, Game Up, Jenő Bár, Meltdown, Retox, Wunder Sörművek és mások.
 
 Valódi happy hour: + Pointer Pub Bajcsy-Zsilinszky út (naponta 14–17, Hunter's csapolt sör akciós áron) – összesen 7 hely, a becsült sávok maradnak.
+
+## A pesti gyűrűig (2026-12-08): Róbert Károly – Hungária – Könyves Kálmán körút
+
+Hét új terület, a Margitsziget nélkül: `angyalfold` (8), `kulso-terezvaros` (27), `zuglo-belso` (10), `erzsebetvaros-fasor` (15), `nepszinhaz` (4), `kulso-jozsefvaros` (5), `kulso-ferencvaros` (2) – a körúton kívül az OpenStreetMapben kevés kocsma szerepel. A területek között nincs átfedés és nincs rés (rácspontos ellenőrzés).
+
+Helyszűrés (scripts/osm-filter.mjs): az ételbár, salátabár, kollagénbár, cukrászda nem kocsma; 10 ilyen hely kikerült.
+
+Árak: Anonymus Bar & More (Városliget, 8 ital) és Ferdinánd Monarchia Sörház (3 prémium sör; a 0,3 / 0,5 l-es csapolt söröknél egy ár áll két kiszereléssel, ezért kimaradtak). Összesen 40 hely, 204 ital. Kimaradt: Nyereg, Pántlika, Zsiráf (csak étel), Pizziozo (csak üdítő), Gólya, Guri, Káosz (nincs szöveges ár), Sparty, Pavilon, Laza Tető, Oriental Bar, Keleti Waiting Room (elérhetetlen / foglalási oldal), The Studios (robots.txt tiltja).

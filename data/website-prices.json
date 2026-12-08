@@ -2426,5 +2426,141 @@
     "fetchedAt": "2026-12-08"
    }
   }
+ ],
+ "osm-node-1160266900": [
+  {
+   "id": "w-osm-node-1160266900-0",
+   "name": "Soproni (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 1190,
+   "source": {
+    "kind": "website",
+    "url": "https://anonymusbar.hu/anonymus-etlap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1160266900-1",
+   "name": "Soproni (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1690,
+   "source": {
+    "kind": "website",
+    "url": "https://anonymusbar.hu/anonymus-etlap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1160266900-2",
+   "name": "Heineken (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1890,
+   "source": {
+    "kind": "website",
+    "url": "https://anonymusbar.hu/anonymus-etlap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1160266900-3",
+   "name": "Soproni IPA",
+   "style": "ipa",
+   "volumeL": 0.33,
+   "price": 1890,
+   "source": {
+    "kind": "website",
+    "url": "https://anonymusbar.hu/anonymus-etlap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1160266900-4",
+   "name": "Gösser",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1790,
+   "source": {
+    "kind": "website",
+    "url": "https://anonymusbar.hu/anonymus-etlap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1160266900-5",
+   "name": "Edelweiss búza",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://anonymusbar.hu/anonymus-etlap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1160266900-6",
+   "name": "Somersby alma",
+   "style": "cider",
+   "volumeL": 0.33,
+   "price": 1690,
+   "source": {
+    "kind": "website",
+    "url": "https://anonymusbar.hu/anonymus-etlap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1160266900-7",
+   "name": "Coca-Cola",
+   "style": "nonalcoholic",
+   "volumeL": 0.25,
+   "price": 990,
+   "source": {
+    "kind": "website",
+    "url": "https://anonymusbar.hu/anonymus-etlap/",
+    "fetchedAt": "2026-12-08"
+   }
+  }
+ ],
+ "osm-node-4463208770": [
+  {
+   "id": "w-osm-node-4463208770-0",
+   "name": "Ferdinánd prémium búza",
+   "style": "wheat",
+   "volumeL": 0.4,
+   "price": 1700,
+   "source": {
+    "kind": "website",
+    "url": "https://ferdi.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-4463208770-1",
+   "name": "Ferdinánd prémium IPA",
+   "style": "ipa",
+   "volumeL": 0.4,
+   "price": 1700,
+   "source": {
+    "kind": "website",
+    "url": "https://ferdi.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-4463208770-2",
+   "name": "Ferdinánd prémium szűretlen",
+   "style": "craft",
+   "volumeL": 0.4,
+   "price": 1600,
+   "source": {
+    "kind": "website",
+    "url": "https://ferdi.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  }
  ]
 }
