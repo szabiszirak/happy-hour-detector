@@ -12660,5 +12660,23 @@
       "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
       "isSynthetic": true
     }
+  ],
+  "osm-node-5421198637": [
+    {
+      "id": "hh-osm-node-5421198637",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "16:00",
+      "end": "19:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
   ]
 }

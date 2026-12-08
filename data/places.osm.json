@@ -10627,8 +10627,8 @@
       "phone": "",
       "brewery": "yes",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "var"
+      "area": "var",
+      "checkNeeded": false
     }
   },
   {
