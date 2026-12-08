@@ -129,3 +129,24 @@ még nem volt ár. Új árak: **Pivo and Bar** (15 ital: csapolt sörök 0,3 / 0
 - Kimaradt: Füge Udvar (havonta változó italakció), Place Bár („-tól” árak, kiszerelés nélkül), Saddle & Sky, The Duchess,
   Spago, Kandalló, Solid (csak koktél), Seven (webshop és kitöltő szöveg), Davy Byrne's, Harat's, Cafe Brunch, Spíler,
   Tuning Burger, Pintxo, Púder, Remix (csak étel / nincs italár), Morrison's 2 (csak akciók és korlátlan italfogyasztás).
+
+## Mélyebb bejárás és nyitvatartás – 2026-12-08 délután
+
+- A letöltő mostantól a kapcsolat- / rólunk-oldalakat is letölti (legfeljebb 2), több itallap-kulcsszót ismer
+  (kínálat, borok, food…), és itallap-link nélküli honlapon kipróbálja a /itallap, /menu, /drinks, /arlap címeket
+  (a nyitóoldalt visszaadó „soft 404” válaszokat eldobja).
+- Eredmény: 81 → 97 honlapon van szöveges ár. Új árak: **Cactus Juice** (16 ital: csapolt és üveges sörök, borok 1 dl,
+  Red Bull) és **Stifler Beerhouse** (9 csapolt sör 0,2 / 0,4 l, az Untappd-csaplapjukról). Összesen 44 hely, 258 ital.
+- Kimaradt: Bontxo (a honlap egy másik hely, a Sabore itallapjára mutat), Iguana (csak bor, széttördelt PDF-betűk),
+  St. Andrea (csak koktél), Unity Brewing (webshop), Nyereg, Gólya, Vörös Neon, Remix (nincs italár).
+
+## Nyitvatartás a honlapokról – 2026-12-08
+
+- `src/domain/websiteHours.ts`: szigorú, modell nélküli értelmező. Csak a „Nyitvatartás” / „Opening hours” cím alatti,
+  a hét mind a 7 napját egyértelműen megadó blokkot fogadja el; kimarad a konyha-, ünnepi és szezonális nyitvatartás,
+  az egymásnak ellentmondó blokk (pl. külön biliárdszalon és koktélbár), a lánc-honlap és a „minden nap zárva”.
+- `data/website-opening-hours.json`: 65 hely (forrás-URL, dátum, a forrásszöveg). Az app ott használja, ahol az
+  OpenStreetMapben nincs nyitvatartás („A hely honlapjáról · 2026. dec. ↗”); eltérésnél az OSM marad, és az eltérés
+  az Ellenőrző panelre kerül („Nyitvatartás: a honlapon más áll”).
+- Frissítés: a havi „Itallapok letöltése…” futás automatikusan; értelmező-javítás után a „Nyitvatartás újraolvasása”
+  munkafolyamat egy korábbi letöltésből (run_id).

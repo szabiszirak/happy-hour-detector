@@ -2914,5 +2914,309 @@
     "fetchedAt": "2026-12-08"
    }
   }
+ ],
+ "osm-node-856442307": [
+  {
+   "id": "w-osm-node-856442307-0",
+   "name": "Heineken (csapolt)",
+   "style": "lager",
+   "volumeL": 0.25,
+   "price": 950,
+   "source": {
+    "kind": "website",
+    "url": "https://cactusjuice.hu/etel-ital/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-856442307-1",
+   "name": "Heineken (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1580,
+   "source": {
+    "kind": "website",
+    "url": "https://cactusjuice.hu/etel-ital/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-856442307-2",
+   "name": "Soproni 1895 (csapolt)",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 920,
+   "source": {
+    "kind": "website",
+    "url": "https://cactusjuice.hu/etel-ital/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-856442307-3",
+   "name": "Soproni 1895 (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1380,
+   "source": {
+    "kind": "website",
+    "url": "https://cactusjuice.hu/etel-ital/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-856442307-4",
+   "name": "Soproni Óvatos Duhaj IPA (csapolt)",
+   "style": "ipa",
+   "volumeL": 0.33,
+   "price": 950,
+   "source": {
+    "kind": "website",
+    "url": "https://cactusjuice.hu/etel-ital/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-856442307-5",
+   "name": "Soproni Óvatos Duhaj IPA (csapolt)",
+   "style": "ipa",
+   "volumeL": 0.5,
+   "price": 1480,
+   "source": {
+    "kind": "website",
+    "url": "https://cactusjuice.hu/etel-ital/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-856442307-6",
+   "name": "Edelweiss (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.3,
+   "price": 990,
+   "source": {
+    "kind": "website",
+    "url": "https://cactusjuice.hu/etel-ital/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-856442307-7",
+   "name": "Edelweiss (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 1690,
+   "source": {
+    "kind": "website",
+    "url": "https://cactusjuice.hu/etel-ital/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-856442307-8",
+   "name": "Krušovice világos (csapolt)",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 940,
+   "source": {
+    "kind": "website",
+    "url": "https://cactusjuice.hu/etel-ital/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-856442307-9",
+   "name": "Krušovice világos (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1490,
+   "source": {
+    "kind": "website",
+    "url": "https://cactusjuice.hu/etel-ital/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-856442307-10",
+   "name": "Mort Subite (csapolt)",
+   "style": "craft",
+   "volumeL": 0.25,
+   "price": 990,
+   "source": {
+    "kind": "website",
+    "url": "https://cactusjuice.hu/etel-ital/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-856442307-11",
+   "name": "Mort Subite (csapolt)",
+   "style": "craft",
+   "volumeL": 0.4,
+   "price": 1690,
+   "source": {
+    "kind": "website",
+    "url": "https://cactusjuice.hu/etel-ital/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-856442307-12",
+   "name": "Heineken (üveges)",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 1040,
+   "source": {
+    "kind": "website",
+    "url": "https://cactusjuice.hu/etel-ital/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-856442307-13",
+   "name": "Varsányi Sauvignon Blanc",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 570,
+   "source": {
+    "kind": "website",
+    "url": "https://cactusjuice.hu/etel-ital/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-856442307-14",
+   "name": "Ákos Nyárest Rosé",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 570,
+   "source": {
+    "kind": "website",
+    "url": "https://cactusjuice.hu/etel-ital/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-856442307-15",
+   "name": "Red Bull",
+   "style": "nonalcoholic",
+   "volumeL": 0.25,
+   "price": 1190,
+   "source": {
+    "kind": "website",
+    "url": "https://cactusjuice.hu/etel-ital/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  }
+ ],
+ "osm-node-5590494521": [
+  {
+   "id": "w-osm-node-5590494521-0",
+   "name": "MONYO Lager (csapolt)",
+   "style": "pilsner",
+   "volumeL": 0.4,
+   "price": 1690,
+   "source": {
+    "kind": "website",
+    "url": "https://stiflerbeerhouse.hu/wp-content/uploads/2026/11/2026-11-13.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-5590494521-1",
+   "name": "MONYO Lager (csapolt)",
+   "style": "pilsner",
+   "volumeL": 0.2,
+   "price": 890,
+   "source": {
+    "kind": "website",
+    "url": "https://stiflerbeerhouse.hu/wp-content/uploads/2026/11/2026-11-13.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-5590494521-2",
+   "name": "Bohemia Regent Petr Vok (csapolt)",
+   "style": "lager",
+   "volumeL": 0.4,
+   "price": 1690,
+   "source": {
+    "kind": "website",
+    "url": "https://stiflerbeerhouse.hu/wp-content/uploads/2026/11/2026-11-13.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-5590494521-3",
+   "name": "Bohemia Regent Petr Vok (csapolt)",
+   "style": "lager",
+   "volumeL": 0.2,
+   "price": 890,
+   "source": {
+    "kind": "website",
+    "url": "https://stiflerbeerhouse.hu/wp-content/uploads/2026/11/2026-11-13.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-5590494521-4",
+   "name": "Rohozec Čertova Ruka 13° (csapolt)",
+   "style": "dark",
+   "volumeL": 0.4,
+   "price": 1690,
+   "source": {
+    "kind": "website",
+    "url": "https://stiflerbeerhouse.hu/wp-content/uploads/2026/11/2026-11-13.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-5590494521-5",
+   "name": "Rohozec Čertova Ruka 13° (csapolt)",
+   "style": "dark",
+   "volumeL": 0.2,
+   "price": 890,
+   "source": {
+    "kind": "website",
+    "url": "https://stiflerbeerhouse.hu/wp-content/uploads/2026/11/2026-11-13.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-5590494521-6",
+   "name": "Primátor Weizen (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.4,
+   "price": 1690,
+   "source": {
+    "kind": "website",
+    "url": "https://stiflerbeerhouse.hu/wp-content/uploads/2026/11/2026-11-13.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-5590494521-7",
+   "name": "Primátor Weizen (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.2,
+   "price": 890,
+   "source": {
+    "kind": "website",
+    "url": "https://stiflerbeerhouse.hu/wp-content/uploads/2026/11/2026-11-13.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-5590494521-8",
+   "name": "Fehér Nyúl Redy (csapolt)",
+   "style": "craft",
+   "volumeL": 0.4,
+   "price": 2290,
+   "source": {
+    "kind": "website",
+    "url": "https://stiflerbeerhouse.hu/wp-content/uploads/2026/11/2026-11-13.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  }
  ]
 }

@@ -116,8 +116,11 @@ async function crawl(site, idx) {
       save("pdf", r.finalUrl || l.url, pdfToText(r.buf));
     } else if (/html|text/i.test(r.type)) {
       const html = r.buf.toString("utf8");
+      const text = htmlToText(html);
+      // a kitalált cím (/itallap…) sok honlapon a nyitóoldalt adja vissza „soft 404”-ként – ezt nem mentjük
+      if (l.guessed && text === homeText) continue;
       rec.menuImage ||= hasMenuImage(html);
-      save("html", r.finalUrl || l.url, htmlToText(html));
+      save("html", r.finalUrl || l.url, text);
       // egy szinttel mélyebbről csak a PDF-eket és a további itallap-oldalakat vesszük
       for (const n of pickMenuLinks(extractLinks(html, r.finalUrl || l.url), base, 4)) if (!done.has(n.url)) queue.push(n);
     }
