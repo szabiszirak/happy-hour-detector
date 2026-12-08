@@ -2596,12 +2596,13 @@
     "name": "Víziváros: Lánchíd – Duna – Margit híd – Margit körút – Keleti Károly utca – Széll Kálmán tér – Batthyány utca – Donáti utca – Clark Ádám tér",
     "postcodes": [
       "1011",
+      "1012",
       "1013",
       "1015",
       "1024",
       "1027"
     ],
-    "edgeToleranceM": 20,
+    "edgeToleranceM": 35,
     "corners": [
       {
         "name": "Duna (Lánchíd)",

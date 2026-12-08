@@ -394,8 +394,8 @@ export const AREAS = [
       "Margit híd (budai hídfő)",
       "Duna (Margit híd)",
     ],
-    postcodes: ["1011", "1013", "1015", "1024", "1027"],
-    edgeToleranceM: 20, // a Margit körút északi oldalának házai (pl. Bem mozi) a középvonaltól ~15–20 m-re vannak
+    postcodes: ["1011", "1012", "1013", "1015", "1024", "1027"],
+    edgeToleranceM: 35, // a Margit körút északi oldalának házai (pl. Bem mozi) a középvonaltól ~30 m-re vannak
   },
 ];
 

@@ -2145,6 +2145,32 @@
     }
   },
   {
+    "id": "osm-node-1337351500",
+    "osmId": "node/1337351500",
+    "name": "Bem Mozi",
+    "address": "1024 Budapest, Margit körút 5",
+    "location": {
+      "lat": 47.514707,
+      "lng": 19.03614
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Fr 15:00-02:00; Sa, Su 16:00-02:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "checkNeeded": false,
+      "area": "vizivaros"
+    }
+  },
+  {
     "id": "osm-node-11222338768",
     "osmId": "node/11222338768",
     "name": "Ben The Goose Coffe Bar",
@@ -3313,6 +3339,30 @@
       "inMvp": true,
       "area": "ujlipotvaros",
       "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-5954254107",
+    "osmId": "node/5954254107",
+    "name": "Cafe Unplugged",
+    "address": "1012 Budapest, Várfok utca 15b",
+    "location": {
+      "lat": 47.506119,
+      "lng": 19.025736
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Th 16:00-23:45; Fr-Sa 16:00-02:00",
+      "website": "",
+      "phone": "+36 70 243 8123",
+      "brewery": "",
+      "inMvp": true,
+      "checkNeeded": false,
+      "area": "vizivaros"
     }
   },
   {
@@ -18176,31 +18226,6 @@
     }
   },
   {
-    "id": "osm-node-1337351500",
-    "osmId": "node/1337351500",
-    "name": "Bem Mozi",
-    "address": "1024 Budapest, Margit körút 5",
-    "location": {
-      "lat": 47.514707,
-      "lng": 19.03614
-    },
-    "vibes": [
-      "garden"
-    ],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "pub",
-      "source": "osm",
-      "openingHours": "Mo-Fr 15:00-02:00; Sa, Su 16:00-02:00",
-      "website": "",
-      "phone": "",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
     "id": "osm-way-1123422916",
     "osmId": "way/1123422916",
     "name": "Budapest Park",
@@ -18246,29 +18271,6 @@
       "brewery": "",
       "inMvp": false,
       "checkNeeded": true
-    }
-  },
-  {
-    "id": "osm-node-5954254107",
-    "osmId": "node/5954254107",
-    "name": "Cafe Unplugged",
-    "address": "1012 Budapest, Várfok utca 15b",
-    "location": {
-      "lat": 47.506119,
-      "lng": 19.025736
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "pub",
-      "source": "osm",
-      "openingHours": "Mo-Th 16:00-23:45; Fr-Sa 16:00-02:00",
-      "website": "",
-      "phone": "+36 70 243 8123",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
     }
   },
   {
