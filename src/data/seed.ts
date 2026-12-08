@@ -1,6 +1,7 @@
 // Kezdő adatok: a valódi helyek az MVP-négyszögből (OpenStreetMap + webes kiegészítés).
 // Forrás: data/places.osm.json – frissítése: .github/workflows/import-osm.yml
 // Happy hour idősávok: data/happy-hours.json (valós adatok + normál eloszlással becsült, megjelölt idősávok).
+// Nyitvatartás: OpenStreetMap; ahol hiányzik, a hely saját honlapjáról (data/website-opening-hours.json).
 // Itallapok: 2026-12-05 óta csak forrással ellátott ár (a hely saját honlapja: data/website-prices.json).
 // A korábbi data/drinks.json (Google Térkép menüfotóiból kiolvasott árak, 2026-12-07-én törölve) nem használható: a projekt szabálya szerint
 // Google-ből csak place_id-t használunk (lásd docs/menu-megerosites.md).
@@ -9,7 +10,9 @@ import raw from "../../data/places.osm.json";
 import happyHoursByPlace from "../../data/happy-hours.json";
 import websitePrices from "../../data/website-prices.json";
 import websiteHH from "../../data/website-happy-hours.json";
+import websiteHours from "../../data/website-opening-hours.json";
 import { websiteDrinks, websiteHappyHours } from "../domain/priceSource";
+import { hoursInfo } from "../domain/websiteHours";
 
 interface RawPlace {
   id: string;
@@ -53,7 +56,8 @@ export function seedPlaces(): Place[] {
       vibes: p.vibes ?? [],
       info: {
         kind: p.osm.amenity,
-        openingHours: p.osm.openingHours || undefined,
+        // OSM-nyitvatartás; ha hiányzik, a hely honlapjáról (forrással), eltérésnél OSM + jelzés
+        ...hoursInfo(p.osm.openingHours || undefined, (websiteHours as Record<string, unknown>)[p.id]),
         website: p.osm.website || undefined,
         phone: p.osm.phone || undefined,
         source: p.osm.source,

@@ -4,11 +4,12 @@
 //   node scripts/fetch-menus.mjs <data-mappa> <kimeneti-mappa>
 //
 // Szabályok: robots.txt betartása, bemutatkozó User-Agent, honlaponként egyszerre egy kérés és 1,5 mp szünet,
-// legfeljebb 8 aloldal / PDF honlaponként, közösségi oldalakat (Facebook, Instagram…) nem töltünk le.
+// legfeljebb 8 itallap-aloldal / PDF + 2 kapcsolat-/nyitvatartás-oldal honlaponként; ha a nyitóoldalon nincs itallap-link,
+// néhány szokásos címet (/itallap, /menu…) is megpróbál. Közösségi oldalakat (Facebook, Instagram…) nem töltünk le.
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { countHappyHour, countPrices, extractLinks, hasMenuImage, hostOf, htmlToText, parseRobots, pickMenuLinks, skipReason, USER_AGENT } from "./menu-crawl-lib.mjs";
+import { countHappyHour, countPrices, extractLinks, guessMenuUrls, hasMenuImage, hostOf, htmlToText, parseRobots, pickInfoLinks, pickMenuLinks, skipReason, USER_AGENT } from "./menu-crawl-lib.mjs";
 
 const [dataDir = "data", outDir = "menus-raw"] = process.argv.slice(2);
 const DELAY_MS = 1500;
@@ -93,9 +94,12 @@ async function crawl(site, idx) {
   rec.menuImage ||= hasMenuImage(homeHtml);
   save(/pdf/i.test(home.type) ? "pdf" : "html", base, homeText);
 
-  const queue = pickMenuLinks(extractLinks(homeHtml, base), base, 8);
+  const homeLinks = extractLinks(homeHtml, base);
+  const menuLinks = pickMenuLinks(homeLinks, base, 8);
+  // nyitvatartáshoz: kapcsolat / rólunk oldalak; itallap-link nélküli honlapon a szokásos itallap-címek
+  const queue = [...menuLinks, ...pickInfoLinks(homeLinks, base, 2), ...(menuLinks.length ? [] : guessMenuUrls(base))];
   const done = new Set([base]);
-  while (queue.length && rec.pages.length < 9) {
+  while (queue.length && rec.pages.length < 12) {
     const l = queue.shift();
     if (done.has(l.url)) continue;
     done.add(l.url);
@@ -106,6 +110,8 @@ async function crawl(site, idx) {
     const r = await get(l.url);
     await sleep(DELAY_MS);
     if (!r.ok) continue;
+    // a kitalált cím csak akkor számít, ha nem a nyitóoldalra irányít vissza
+    if (l.guessed && (r.finalUrl || l.url).replace(/\/+$/, "") === base.replace(/\/+$/, "")) continue;
     if (/pdf/i.test(r.type) || /\.pdf(\?|$)/i.test(l.url)) {
       save("pdf", r.finalUrl || l.url, pdfToText(r.buf));
     } else if (/html|text/i.test(r.type)) {

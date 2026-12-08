@@ -30,6 +30,11 @@ jobs:
       - run: node scripts/fetch-menus.mjs data menus-raw
       - name: Honlapok elérhetősége (data/site-health.json)
         run: node scripts/site-health.mjs data menus-raw/index.json
+      # Nyitvatartás a honlapokról: szigorú, modell nélküli értelmező (src/domain/websiteHours.ts)
+      - run: npm ci --no-audit --no-fund
+      - name: Nyitvatartás kiolvasása (data/website-opening-hours.json)
+        continue-on-error: true
+        run: npx vite-node scripts/extract-hours.ts -- menus-raw data
       # Havi ár-frissítés: a modell kiolvassa, a forrásszöveg-ellenőrzés szűr (csak alátámasztott ár kerül be).
       # Kulcs nélkül a lépés nem csinál semmit. Kocsmárosú helyen az app jóváhagyást kér a változásra.
       - name: Árak kiolvasása (data/website-prices.json)
@@ -42,11 +47,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add data/site-health.json data/website-prices.json
+          git add data/site-health.json data/website-prices.json data/website-opening-hours.json
           if git diff --cached --quiet; then
             echo "Nincs változás."
           else
-            git commit -m "Havi frissítés: honlapok elérhetősége és italárak"
+            git commit -m "Havi frissítés: honlapok elérhetősége, italárak, nyitvatartás"
             git pull --rebase origin main
             git push
           fi

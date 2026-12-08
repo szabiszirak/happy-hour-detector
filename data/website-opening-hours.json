@@ -1,0 +1,165 @@
+{
+ "_info": "Nyitvatartás a helyek SAJÁT, nyilvános honlapjáról (scripts/extract-hours.ts, szigorú értelmező: csak a hét mind a 7 napját egyértelműen megadó blokk). Az app csak ott használja, ahol az OpenStreetMapben nincs nyitvatartás; eltérés esetén az OSM marad, az eltérés az Ellenőrző panelre kerül.",
+ "osm-node-10315054810": {
+  "openingHours": "Mo-Th 15:00-02:00; Fr-Sa 15:00-04:00; Su 17:00-02:00",
+  "text": "Hétfő: 15:00–02:00 Kedd: 15:00–02:00 Szerda: 15:00–02:00 Csütörtök: 15:00–02:00 Péntek: 15:00–04:00 Szombat: 15:00–04:00 Vasárnap: 17:00–02:00",
+  "url": "https://placebar.hu/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-10716135297": {
+  "openingHours": "Mo off; Tu-Sa 17:00-23:00; Su off",
+  "text": "Kedd- szombat 17.00- 23.00 Vasárnap- hétfő: Zárva",
+  "url": "https://www.azoszver.hu/italok-kontyalavalok/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-10926027805": {
+  "openingHours": "Mo-Sa 12:00-23:00; Su 12:00-22:00",
+  "text": "H-Szo.: 12:00 - 23:00 | V.: 12:00 - 22:00",
+  "url": "https://hugobar.hu/etlap/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-1217565779": {
+  "openingHours": "Mo-Tu 09:00-22:00; We-Sa 09:00-24:00; Su 09:00-22:00",
+  "text": "Hétfő: 09:00 – 22:00 Kedd: 09:00 – 22:00 Szerda: 09:00 – 00:00 Csütörtök: 09:00 – 00:00 Péntek: 09:00 – 00:00 Szombat: 09:00 – 00:00 Vasárnap: 09:00 – 22:00",
+  "url": "https://centralgrandcafe.hu/etlap/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-12450285005": {
+  "openingHours": "Mo 16:00-24:00; Tu-Th 16:00-02:00; Fr-Sa 16:00-04:00; Su 16:00-24:00",
+  "text": "Kedd - Csütörtök: 16:00 - 02:00 Péntek - Szombat: 16:00 - 04:00 Vasárnap - Hétfő: 16:00 - 00:00",
+  "url": "https://passionbar.hu/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-12725349001": {
+  "openingHours": "Mo-Su 16:00-04:00",
+  "text": "Minden nap 16:00 – 04:00",
+  "url": "https://szenatus.hu/itallap",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-1762984266": {
+  "openingHours": "Mo-Th 11:30-23:00; Fr-Sa 11:30-24:00; Su 11:30-23:00",
+  "text": "Hétfő–Csütörtök 11:30–23:00 Péntek–Szombat 11:30–00:00 Vasárnap 11:30–23:00",
+  "url": "https://www.stexhaz.hu/hu",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-1768073769": {
+  "openingHours": "Mo-Su 11:00-22:00",
+  "text": "Hétfőtől- vasárnapig 11:00h-22:00h",
+  "url": "https://www.nyeregitato.hu/kinalat",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-1937976045": {
+  "openingHours": "Mo-Tu 08:00-24:00; We 08:00-01:00; Th-Sa 08:00-04:00; Su 10:00-24:00",
+  "text": "Hétfő-Kedd: 08:00–00:00 Szerda: 08:00–01:00 Csütörtök-Szombat: 08:00–04:00 Vasárnap: 10:00-00:00",
+  "url": "https://agrund.hu/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-1981759043": {
+  "openingHours": "Mo off; Tu 17:00-01:00; We-Th 16:00-01:00; Fr-Sa 16:00-04:00; Su off",
+  "text": "Hétfő Zárva Kedd 17:00 – 01:00 Szerda 16:00 – 01:00 Csütörtök 16:00 – 01:00 Péntek 16:00 – 04:00 Szombat 16:00 – 04:00 Vasárnap Zárva",
+  "url": "https://pivoandbar.hu/itallap",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-2306177543": {
+  "openingHours": "Mo-Fr 12:00-24:00; Sa-Su 10:00-24:00",
+  "text": "Monday 12:00 - 00:00 Tuesday 12:00 - 00:00 Wednesday 12:00 - 00:00 Thursday 12:00 - 00:00 ​ Friday 12:00 - 00:00 Saturday 10:00 - 00:00 Sunday 10:00 - 00:00",
+  "url": "https://www.davybyrnes.hu/menu",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-2306194980": {
+  "openingHours": "Mo off; Tu-Fr 18:00-23:00; Sa 12:00-23:00; Su off",
+  "text": "Kedd-péntek 18.00 -23.00 Szombat 12.00 – 23.00 Vasárnap – hétfő: ZÁRVA",
+  "url": "https://www.primesteakhouse.hu/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-2389877116": {
+  "openingHours": "Mo-We 14:00-22:00; Th-Sa 14:00-23:00; Su off",
+  "text": "Hétfő-Szerda: 14-22h Csütörtök-Szombat: 14-23h Vasárnap: zárva",
+  "url": "https://www.csakajosor.hu/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-2419774698": {
+  "openingHours": "Mo-Th 12:00-22:30; Fr-Sa 11:00-24:00; Su 11:00-22:30",
+  "text": "Hétfő - Csütörtök: 12:00 - 22:30 Péntek - Szombat: 11:00 - 24:00 Vasárnap: 11:00 - 22:30",
+  "url": "https://sausageandbeerhouse.hu/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-3212852285": {
+  "openingHours": "Mo-Su 11:00-23:00",
+  "text": "MINDEN NAP 11:00 - 23:00",
+  "url": "https://goodbar.hu/hu/etlap-itallap-goodfood",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-3990944430": {
+  "openingHours": "Mo-Th 12:00-23:00; Fr-Su 12:00-24:00",
+  "text": "Monday - Thursday: 12:00 - 23:00 Friday - Sunday: 12:00 - 00:00",
+  "url": "https://mazeltov.hu/en/etlap",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-4513702338": {
+  "openingHours": "Mo-Th 17:00-24:00; Fr-Sa 12:00-02:00; Su 12:00-22:30",
+  "text": "​HÉTFŐ-CSÜTÖRTÖK: 17:00-24:00 PÉNTEK-SZOMBAT: 12:00-02:00 VASÁRNAP: 12:00-22:30-IG",
+  "url": "https://kandallopub.hu/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-5158801321": {
+  "openingHours": "Mo-Th 16:00-24:00; Fr-Su 14:00-24:00",
+  "text": "Hétfő – Csütörtök: 16:00 – 0:00 Péntek – Vasárnap: 14:00 – 0:00",
+  "url": "https://highnoteskybar.hu/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-5198011522": {
+  "openingHours": "Mo-We 10:30-23:00; Th-Sa 10:30-24:00; Su 10:30-23:00",
+  "text": "Hétfőtől-szerdáig: 10:30 - 23:00 Csütörtöktől-szombatig: 10:30 - 24:00 Vasárnap: 10:30 - 23:00",
+  "url": "https://tapasbarbyfelisa.hu/etlap/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-6146139085": {
+  "openingHours": "Mo-Su 17:30-01:00",
+  "text": "Monday - Sunday 17:30 - 01:00 Music : FRI+SAT",
+  "url": "https://bluefoxthebar.com/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-6612047394": {
+  "openingHours": "Mo-Th 16:00-02:00; Fr-Sa 16:00-04:00; Su 16:00-02:00",
+  "text": "Hétfő – Csütörtök 16:00 – 02:00 Péntek – Szombat 16:00 – 04:00 Vasárnap 16:00 – 02:00",
+  "url": "https://bakelitcafe.hu/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-6708251293": {
+  "openingHours": "Mo-Tu off; We-Th 20:00-02:00; Fr-Sa 17:00-02:00; Su off",
+  "text": "Szerda-Csütörtök: 20h-02h Péntek-Szombat: 17h-02h Vasárnap-Hétfő-Kedd: ZÁRVA",
+  "url": "https://sevenhillsdistillery.com/seven-cocktail-bar-84",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-6770710893": {
+  "openingHours": "Mo-Th 11:30-23:00; Fr-Sa 11:30-24:00; Su 11:30-23:00",
+  "text": "H-Cs: 11:30-23:00 P-Szo :11:30-0:00 V: 11:30-23:00",
+  "url": "https://i55.hu/hu/ebedmenu/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-7935645886": {
+  "openingHours": "Mo-Su 14:00-22:00",
+  "text": "Hétfő 14:00–22:00 Kedd 14:00–22:00 Szerda 14:00–22:00 Csütörtök 14:00–22:00 Péntek 14:00–22:00 Szombat 14:00–22:00 Vasárnap 14:00–22:00",
+  "url": "https://www.parabolicbrewery.com/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-9019124617": {
+  "openingHours": "Mo-Su 11:00-24:00",
+  "text": "Open every day, 11:00 to midnight",
+  "url": "https://bestgoulashbudapest.com/bazilika/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-way-25367031": {
+  "openingHours": "Mo-Su 12:00-23:00",
+  "text": "Minden nap: 12:00 – 23:00",
+  "url": "https://www.boatanic.hu/",
+  "fetchedAt": "2026-12-08"
+ },
+ "web-puderbarszinhaz": {
+  "openingHours": "Mo-Tu 12:00-24:00; We-Th 12:00-01:00; Fr-Sa 12:00-02:00; Su 12:00-24:00",
+  "text": "Hétfő 12.00-00.00 Kedd 12.00-00.00 Szerda 12.00-01.00 Csütörtök 12.00-01.00 Péntek 12.00-02.00 Szombat 12.00-02.00 Vasárnap 12.00-00.00",
+  "url": "https://puderbar.hu/",
+  "fetchedAt": "2026-12-08"
+ }
+}

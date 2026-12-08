@@ -6,6 +6,7 @@ import { promotionEnded } from "../domain/pricing";
 import { timeAgo } from "../domain/reports";
 import { CLOSURE_REASON_LABELS, closureReasons, isClosureSuspect } from "../domain/closure";
 import { SITE_HEALTH } from "../data/siteHealth";
+import { formatOpeningHours } from "../domain/openingHours";
 
 /**
  * Elbírálói felület: kocsmáros-igénylések és kiemelési kérések.
@@ -21,6 +22,7 @@ export function ReviewPanel({ api, onClose }: { api: ReviewApi; onClose: () => v
   const suspects = places
     .filter((p) => isClosureSuspect(p, SITE_HEALTH[p.id], closures[p.id]))
     .map((p) => ({ place: p, reasons: closureReasons(p, SITE_HEALTH[p.id]) }));
+  const hourConflicts = places.filter((p) => p.info?.websiteHoursConflict && p.info.openingHours);
 
   const run = async (f: () => Promise<void>, ok: string) => {
     try {
@@ -106,6 +108,30 @@ export function ReviewPanel({ api, onClose }: { api: ReviewApi; onClose: () => v
                 <button className="mini ok" onClick={() => run(() => api.decideClosure(place.id, "open"), `${place.name}: nyitva van, jelzés elrejtve.`)}>
                   Nyitva van
                 </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h3 className="sec">Nyitvatartás: a honlapon más áll ({hourConflicts.length})</h3>
+          {hourConflicts.length === 0 && <p className="empty">Nincs eltérés.</p>}
+          <p className="muted small">
+            Az appban az OpenStreetMap nyitvatartása marad. Ha a honlapé a friss, az OpenStreetMapben érdemes javítani (vagy a
+            kocsmáros a Szerkesztésben átírhatja).
+          </p>
+          <ul className="promo-list">
+            {hourConflicts.map((p) => (
+              <li key={p.id}>
+                <div>
+                  <strong>{p.name}</strong>
+                  <span className="muted small block">OpenStreetMap: {formatOpeningHours(p.info!.openingHours!)}</span>
+                  <span className="muted small block">
+                    Honlap: {formatOpeningHours(p.info!.websiteHoursConflict!.openingHours)}
+                    {" · "}
+                    <a href={p.info!.websiteHoursConflict!.url} target="_blank" rel="noopener noreferrer">forrás ↗</a>
+                  </span>
+                </div>
               </li>
             ))}
           </ul>

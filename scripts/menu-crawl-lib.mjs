@@ -69,7 +69,7 @@ export function parseRobots(text, agent = "happyhourdetector-bot") {
 }
 
 /** Itallapra utaló link (cím vagy linkszöveg alapján). */
-const MENU_HINT = /happy|itallap|ital-lap|itallista|italok|italkinálat|italkínálat|\bmen[uü]\b|menu|menü|étlap|etlap|drinks?|cocktail|koktél|koktel|\bbeers?\b|sörlap|sorlap|söreink|soreink|\bsör\b|tap-?list|csapolt|árlista|arlista|árlap|arlap|\bárak\b|\barak\b|price/i;
+const MENU_HINT = /happy|itallap|ital-lap|itallista|italok|italkinálat|italkínálat|kínálat|kinalat|\bbar-?menu|\bfood\b|ételek|etelek|sörök|sorok|\bborok\b|borlap|\bwines?\b|spirits|pálinkák|palinkak|\bmen[uü]\b|menu|menü|étlap|etlap|drinks?|cocktail|koktél|koktel|\bbeers?\b|sörlap|sorlap|söreink|soreink|\bsör\b|tap-?list|csapolt|árlista|arlista|árlap|arlap|\bárak\b|\barak\b|price/i;
 const SKIP_LINK = /\.(jpe?g|png|gif|webp|svg|mp4|zip|docx?|xlsx?)(\?|#|$)|^mailto:|^tel:|^javascript:|#$/i;
 
 /** A HTML-ből kigyűjti a linkeket (abszolút címmel, linkszöveggel). */
@@ -115,6 +115,38 @@ export function pickMenuLinks(links, siteUrl, max = 8) {
     if (picked.length >= max) break;
   }
   return picked;
+}
+
+/** Kapcsolat- / bemutatkozó / nyitvatartás-oldal (a nyitvatartáshoz): azonos honlapon belül, legfeljebb `max` darab. */
+const INFO_HINT = /kapcsolat|elérhetőség|elerhetoseg|contact|rólunk|rolunk|\babout\b|nyitva\s*tart|nyitvatart|opening[-\s]*hours|\bhours\b|információ|informacio|\binfo\b/i;
+export function pickInfoLinks(links, siteUrl, max = 2) {
+  const siteHost = hostOf(siteUrl);
+  const seen = new Set();
+  const picked = [];
+  for (const l of links) {
+    const host = hostOf(l.url);
+    if (!host || seen.has(l.url) || /\.pdf(\?|$)/i.test(l.url)) continue;
+    const sameSite = host === siteHost || host.endsWith("." + siteHost) || siteHost.endsWith("." + host);
+    if (!sameSite || skipReason(l.url)) continue;
+    if (!INFO_HINT.test(decodeURIComponentSafe(l.url)) && !INFO_HINT.test(l.text)) continue;
+    if (MENU_HINT.test(decodeURIComponentSafe(l.url))) continue; // az itallap-oldalakat a pickMenuLinks már viszi
+    seen.add(l.url);
+    picked.push(l);
+    if (picked.length >= max) break;
+  }
+  return picked;
+}
+
+/** Ha a nyitóoldalon nincs itallapra utaló link (pl. képes vagy szkriptes menü), ezeket a szokásos címeket próbáljuk. */
+export const GUESS_MENU_PATHS = ["/itallap", "/menu", "/drinks", "/arlap"];
+export function guessMenuUrls(baseUrl) {
+  let u;
+  try {
+    u = new URL(baseUrl);
+  } catch {
+    return [];
+  }
+  return GUESS_MENU_PATHS.map((p) => ({ url: new URL(p, u.origin).toString(), text: "", guessed: true }));
 }
 
 function decodeURIComponentSafe(s) {

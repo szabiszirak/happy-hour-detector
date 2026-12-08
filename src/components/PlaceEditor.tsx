@@ -4,6 +4,7 @@ import { PLACE_ICON_IDS, PLACE_ICON_LABELS } from "../domain/placeIcon";
 import { iconOf } from "../data/placeIcons";
 import { PlaceIconTile } from "./PlaceIcon";
 import { formatOpeningHours, parseOpeningHours } from "../domain/openingHours";
+import { withEditedHours } from "../domain/websiteHours";
 import { useApp } from "../context";
 import { brandSuggestions, canonicalBrand, catalogHint, CATEGORY_LABELS, CATEGORY_OF, CATEGORY_ORDER, hintPatch } from "../domain/drinkCatalog";
 import { inferSubtype, SUBTYPE_CATEGORY, SUBTYPE_LABELS, SUBTYPE_OPTIONS, type SubtypeCategory } from "../domain/tasteProfile";
@@ -172,7 +173,7 @@ export function PlaceEditor({ place: shown, onClose, ownerMode = false }: { plac
               <span>Nyitvatartás (OSM formátum)</span>
               <input
                 value={p.info?.openingHours ?? ""}
-                onChange={(e) => setP({ ...p, info: { ...(p.info ?? {}), openingHours: e.target.value || undefined } })}
+                onChange={(e) => setP({ ...p, info: withEditedHours(p.info, e.target.value) })}
                 placeholder="Mo-Th 16:00-24:00; Fr-Sa 16:00-02:00; Su off"
               />
               {p.info?.openingHours && (

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countHappyHour, countPrices, extractLinks, hasMenuImage, htmlToText, parseRobots, pickMenuLinks, skipReason } from "./menu-crawl-lib.mjs";
+import { countHappyHour, countPrices, extractLinks, guessMenuUrls, hasMenuImage, htmlToText, parseRobots, pickInfoLinks, pickMenuLinks, skipReason } from "./menu-crawl-lib.mjs";
 
 describe("honlap-letöltő segédfüggvényei", () => {
   it("közösségi oldalakról és hibás címekről nem töltünk le", () => {
@@ -54,4 +54,28 @@ describe("honlap-letöltő segédfüggvényei", () => {
     const picked = pickMenuLinks(extractLinks('<a href="/happy-hour">Akciók</a>', "https://pelda.hu/"), "https://pelda.hu/").map((l) => l.url);
     expect(picked).toEqual(["https://pelda.hu/happy-hour"]);
   });
+
+  it("kapcsolat-/nyitvatartás-oldalak: azonos honlap, legfeljebb 2, az itallap-oldalak nélkül", () => {
+    const links = extractLinks(
+      '<a href="/kapcsolat">Kapcsolat</a><a href="https://facebook.com/x">Kapcsolat</a><a href="/itallap">Itallap</a><a href="/rolunk">Rólunk</a><a href="/en/contact">Contact</a><a href="/galeria">Galéria</a>',
+      "https://pelda.hu/",
+    );
+    expect(pickInfoLinks(links, "https://pelda.hu/").map((l) => l.url)).toEqual(["https://pelda.hu/kapcsolat", "https://pelda.hu/rolunk"]);
+  });
+
+  it("bővebb itallap-kulcsszavak (kínálat, borok, food)", () => {
+    const links = extractLinks('<a href="/kinalatunk">Kínálatunk</a><a href="/borok">Borok</a><a href="/food-drinks">Food & drinks</a><a href="/galeria">Galéria</a>', "https://pelda.hu/");
+    expect(pickMenuLinks(links, "https://pelda.hu/").map((l) => l.url)).toEqual(["https://pelda.hu/kinalatunk", "https://pelda.hu/borok", "https://pelda.hu/food-drinks"]);
+  });
+
+  it("szokásos itallap-címek kitalálása a honlap gyökeréből", () => {
+    expect(guessMenuUrls("https://www.pelda.hu/hu/fooldal").map((l) => l.url)).toEqual([
+      "https://www.pelda.hu/itallap",
+      "https://www.pelda.hu/menu",
+      "https://www.pelda.hu/drinks",
+      "https://www.pelda.hu/arlap",
+    ]);
+    expect(guessMenuUrls("nem cím")).toEqual([]);
+  });
 });
+

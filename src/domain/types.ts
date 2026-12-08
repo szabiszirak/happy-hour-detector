@@ -120,6 +120,10 @@ export interface PlaceInfo {
   iconUrl?: string;
   /** OSM opening_hours formátum, pl. "Mo-Fr 16:00-24:00". */
   openingHours?: string;
+  /** Ha a nyitvatartás nem az OpenStreetMapből, hanem a hely saját honlapjáról jött (data/website-opening-hours.json). */
+  openingHoursSource?: PriceSource;
+  /** A honlapon más nyitvatartás áll, mint az OpenStreetMapben – az OSM marad, az eltérés az Ellenőrző panelre kerül. */
+  websiteHoursConflict?: { openingHours: string; url: string; fetchedAt: string };
   website?: string;
   phone?: string;
   /** "osm" vagy "web: <forrás>" */

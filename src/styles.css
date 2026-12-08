@@ -804,6 +804,7 @@ body {
 
 /* árlefedettség jelzése a listák alatt */
 .result-count .coverage { opacity: 0.85; }
+.tag-source.tag-hours { display: table; margin: 4px 0 0; }
 .tag-source { margin-left: 8px; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--accent, #3ddc97); color: var(--accent, #3ddc97); text-decoration: none; }
 /* kocsmáros által megadott ár (elsőbbséget élvez) */
 .tag-owner { display: inline-block; width: fit-content; align-self: flex-start; margin: 3px 6px 0 0; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; color: var(--on-accent); background: var(--ok); box-shadow: 0 0 10px color-mix(in srgb, var(--ok) 45%, transparent); }

@@ -145,7 +145,14 @@ export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => vo
           {place.info?.openingHours && (
             <>
               <dt>Nyitvatartás</dt>
-              <dd>{formatOpeningHours(place.info.openingHours)}</dd>
+              <dd>
+                {formatOpeningHours(place.info.openingHours)}
+                {place.info.openingHoursSource && (
+                  <a className="tag-source tag-hours" href={place.info.openingHoursSource.url} target="_blank" rel="noopener noreferrer">
+                    {priceSourceLabel(place.info.openingHoursSource, now)} ↗
+                  </a>
+                )}
+              </dd>
             </>
           )}
           {place.info?.website && (
