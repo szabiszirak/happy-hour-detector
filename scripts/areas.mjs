@@ -79,6 +79,18 @@ export const CORNERS = {
   "Batthyány utca / Donáti utca": { lat: 47.506665, lng: 19.034906, pinned: true },
   "Donáti utca / Hunyadi János út": { lat: 47.501088, lng: 19.036232, pinned: true },
   "Clark Ádám tér (budai hídfő)": { lat: 47.498559, lng: 19.040554, pinned: true },
+  // Buda – Krisztinaváros, Déli pályaudvar, Tabán és a Vár (2026-12-08 este)
+  "Attila út / Krisztina körút (észak)": { lat: 47.504888, lng: 19.024431, pinned: true },
+  "Krisztina tér": { lat: 47.495698, lng: 19.035798, pinned: true },
+  "Attila út / Döbrentei tér": { lat: 47.490824, lng: 19.045039, pinned: true },
+  "Hegyalja út / Döbrentei tér": { lat: 47.490181, lng: 19.045725, pinned: true },
+  "Erzsébet híd (budai hídfő)": { lat: 47.490099, lng: 19.046943, pinned: true },
+  "Hegyalja út / Jagelló út": { lat: 47.487029, lng: 19.023854, pinned: true },
+  "Jagelló út / Böszörményi út": { lat: 47.490639, lng: 19.016014, pinned: true },
+  "Böszörményi út (Déli pályaudvar)": { lat: 47.4982, lng: 19.0215, pinned: true },
+  "Városmajor utca / Krisztina körút": { lat: 47.501673, lng: 19.023622, pinned: true },
+  "Városmajor utca / Csaba utca": { lat: 47.504502, lng: 19.01965, pinned: true },
+  "Krisztina körút / Csaba utca": { lat: 47.50638, lng: 19.022977, pinned: true },
   // felirat nélküli határpontok
   "Népszínház utca / Fiumei út": { lat: 47.493155, lng: 19.087104, fixed: true },
   "Népszínház utca / József körút": { lat: 47.496232, lng: 19.070903, fixed: true },
@@ -105,6 +117,12 @@ export const CORNERS = {
  * így a szomszédos területek közös határa pontosan egybeesik.
  */
 export const ROUTES = {
+  "Attila út (észak)": { from: "Attila út / Krisztina körút (észak)", to: "Krisztina tér", via: [{"lat": 47.502198, "lng": 19.026924}] },
+  "Attila út (Tabán)": { from: "Krisztina tér", to: "Attila út / Döbrentei tér", via: [{"lat": 47.493595, "lng": 19.039272}, {"lat": 47.492206, "lng": 19.043064}, {"lat": 47.492182, "lng": 19.043712}, {"lat": 47.491829, "lng": 19.04364}, {"lat": 47.491138, "lng": 19.044866}] },
+  "Hegyalja út": { from: "Hegyalja út / Jagelló út", to: "Hegyalja út / Döbrentei tér", via: [{"lat": 47.487486, "lng": 19.02439}, {"lat": 47.488174, "lng": 19.026347}, {"lat": 47.488311, "lng": 19.030382}, {"lat": 47.488791, "lng": 19.033494}, {"lat": 47.489979, "lng": 19.036925}, {"lat": 47.490559, "lng": 19.04082}, {"lat": 47.490174, "lng": 19.044205}] },
+  "Jagelló út": { from: "Jagelló út / Böszörményi út", to: "Hegyalja út / Jagelló út", via: [{"lat": 47.490463, "lng": 19.016641}, {"lat": 47.487301, "lng": 19.022462}] },
+  "Böszörményi út": { from: "Böszörményi út (Déli pályaudvar)", to: "Jagelló út / Böszörményi út", via: [{"lat": 47.497843, "lng": 19.021069}, {"lat": 47.495333, "lng": 19.019586}, {"lat": 47.492872, "lng": 19.016746}] },
+  "Városmajor utca": { from: "Városmajor utca / Krisztina körút", to: "Városmajor utca / Csaba utca", via: [{"lat": 47.50183, "lng": 19.022901}, {"lat": 47.502422, "lng": 19.021893}, {"lat": 47.503874, "lng": 19.020681}] },
   "Margit körút (budai)": { from: "Margit híd (budai hídfő)", to: "Margit körút / Keleti Károly utca", via: [{"lat": 47.514576, "lng": 19.036941}, {"lat": 47.514373, "lng": 19.035813}, {"lat": 47.511864, "lng": 19.034386}] },
   "Keleti Károly utca": { from: "Margit körút / Keleti Károly utca", to: "Keleti Károly utca / Marczibányi tér", via: [{"lat": 47.511888, "lng": 19.030189}, {"lat": 47.511824, "lng": 19.029887}, {"lat": 47.512666, "lng": 19.025817}] },
   "Garas utca": { from: "Marczibányi tér / Garas utca", to: "Garas utca / Szilágyi Erzsébet fasor", via: [{"lat": 47.511453, "lng": 19.019453}] },
@@ -396,6 +414,47 @@ export const AREAS = [
     ],
     postcodes: ["1011", "1012", "1013", "1015", "1024", "1027"],
     edgeToleranceM: 35, // a Margit körút északi oldalának házai (pl. Bem mozi) a középvonaltól ~30 m-re vannak
+  },
+  {
+    id: "krisztinavaros",
+    name: "Krisztinaváros és Déli pályaudvar: Krisztina körút – Attila út – Döbrentei tér – Hegyalja út – Jagelló út – Böszörményi út – Városmajor utca – Csaba utca",
+    // 2026-12-08 este. A Vár nyugati lába (Attila út) és a Déli pályaudvar környéke a Böszörményi útig, a Naphegy és a Tabán.
+    corners: [
+      "Attila út / Krisztina körút (észak)",
+      "Krisztina tér",
+      "Attila út / Döbrentei tér",
+      "Hegyalja út / Döbrentei tér",
+      "Hegyalja út / Jagelló út",
+      "Jagelló út / Böszörményi út",
+      "Böszörményi út (Déli pályaudvar)",
+      "Városmajor utca / Krisztina körút",
+      "Városmajor utca / Csaba utca",
+      "Krisztina körút / Csaba utca",
+    ],
+    postcodes: ["1012", "1013", "1016", "1122", "1123", "1124", "1126"],
+    edgeToleranceM: 10,
+  },
+  {
+    id: "var",
+    name: "A Vár és a Várkert: Várfok utca – Batthyány utca – Donáti utca – Clark Ádám tér – Duna – Erzsébet híd – Attila út – Krisztina körút",
+    // 2026-12-08 este. A Várhegy, a Várkert Bazár és a Palota út; a Víziváros és Krisztinaváros közé illeszkedik.
+    corners: [
+      "Várfok utca / Batthyány utca",
+      "Batthyány utca / Donáti utca",
+      "Donáti utca / Hunyadi János út",
+      "Clark Ádám tér (budai hídfő)",
+      "Duna (Lánchíd)",
+      "Duna (Erzsébet híd)",
+      "Erzsébet híd (budai hídfő)",
+      "Hegyalja út / Döbrentei tér",
+      "Attila út / Döbrentei tér",
+      "Krisztina tér",
+      "Attila út / Krisztina körút (észak)",
+      "Krisztina körút / Csaba utca",
+      "Széll Kálmán tér / Krisztina körút",
+    ],
+    postcodes: ["1011", "1012", "1013", "1014", "1016"],
+    edgeToleranceM: 10,
   },
 ];
 

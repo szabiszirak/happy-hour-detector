@@ -2786,5 +2786,380 @@
         "hidden": true
       }
     ]
+  },
+  {
+    "id": "krisztinavaros",
+    "name": "Krisztinaváros és Déli pályaudvar: Krisztina körút – Attila út – Döbrentei tér – Hegyalja út – Jagelló út – Böszörményi út – Városmajor utca – Csaba utca",
+    "postcodes": [
+      "1012",
+      "1013",
+      "1016",
+      "1122",
+      "1123",
+      "1124",
+      "1126"
+    ],
+    "edgeToleranceM": 10,
+    "corners": [
+      {
+        "name": "Attila út / Krisztina körút (észak)",
+        "lat": 47.504888,
+        "lng": 19.024431
+      },
+      {
+        "name": "Attila út (észak) 1",
+        "lat": 47.502198,
+        "lng": 19.026924,
+        "hidden": true
+      },
+      {
+        "name": "Krisztina tér",
+        "lat": 47.495698,
+        "lng": 19.035798
+      },
+      {
+        "name": "Attila út (Tabán) 1",
+        "lat": 47.493595,
+        "lng": 19.039272,
+        "hidden": true
+      },
+      {
+        "name": "Attila út (Tabán) 2",
+        "lat": 47.492206,
+        "lng": 19.043064,
+        "hidden": true
+      },
+      {
+        "name": "Attila út (Tabán) 3",
+        "lat": 47.492182,
+        "lng": 19.043712,
+        "hidden": true
+      },
+      {
+        "name": "Attila út (Tabán) 4",
+        "lat": 47.491829,
+        "lng": 19.04364,
+        "hidden": true
+      },
+      {
+        "name": "Attila út (Tabán) 5",
+        "lat": 47.491138,
+        "lng": 19.044866,
+        "hidden": true
+      },
+      {
+        "name": "Attila út / Döbrentei tér",
+        "lat": 47.490824,
+        "lng": 19.045039
+      },
+      {
+        "name": "Hegyalja út / Döbrentei tér",
+        "lat": 47.490181,
+        "lng": 19.045725
+      },
+      {
+        "name": "Hegyalja út 7",
+        "lat": 47.490174,
+        "lng": 19.044205,
+        "hidden": true
+      },
+      {
+        "name": "Hegyalja út 6",
+        "lat": 47.490559,
+        "lng": 19.04082,
+        "hidden": true
+      },
+      {
+        "name": "Hegyalja út 5",
+        "lat": 47.489979,
+        "lng": 19.036925,
+        "hidden": true
+      },
+      {
+        "name": "Hegyalja út 4",
+        "lat": 47.488791,
+        "lng": 19.033494,
+        "hidden": true
+      },
+      {
+        "name": "Hegyalja út 3",
+        "lat": 47.488311,
+        "lng": 19.030382,
+        "hidden": true
+      },
+      {
+        "name": "Hegyalja út 2",
+        "lat": 47.488174,
+        "lng": 19.026347,
+        "hidden": true
+      },
+      {
+        "name": "Hegyalja út 1",
+        "lat": 47.487486,
+        "lng": 19.02439,
+        "hidden": true
+      },
+      {
+        "name": "Hegyalja út / Jagelló út",
+        "lat": 47.487029,
+        "lng": 19.023854
+      },
+      {
+        "name": "Jagelló út 2",
+        "lat": 47.487301,
+        "lng": 19.022462,
+        "hidden": true
+      },
+      {
+        "name": "Jagelló út 1",
+        "lat": 47.490463,
+        "lng": 19.016641,
+        "hidden": true
+      },
+      {
+        "name": "Jagelló út / Böszörményi út",
+        "lat": 47.490639,
+        "lng": 19.016014
+      },
+      {
+        "name": "Böszörményi út 3",
+        "lat": 47.492872,
+        "lng": 19.016746,
+        "hidden": true
+      },
+      {
+        "name": "Böszörményi út 2",
+        "lat": 47.495333,
+        "lng": 19.019586,
+        "hidden": true
+      },
+      {
+        "name": "Böszörményi út 1",
+        "lat": 47.497843,
+        "lng": 19.021069,
+        "hidden": true
+      },
+      {
+        "name": "Böszörményi út (Déli pályaudvar)",
+        "lat": 47.4982,
+        "lng": 19.0215
+      },
+      {
+        "name": "Városmajor utca / Krisztina körút",
+        "lat": 47.501673,
+        "lng": 19.023622
+      },
+      {
+        "name": "Városmajor utca 1",
+        "lat": 47.50183,
+        "lng": 19.022901,
+        "hidden": true
+      },
+      {
+        "name": "Városmajor utca 2",
+        "lat": 47.502422,
+        "lng": 19.021893,
+        "hidden": true
+      },
+      {
+        "name": "Városmajor utca 3",
+        "lat": 47.503874,
+        "lng": 19.020681,
+        "hidden": true
+      },
+      {
+        "name": "Városmajor utca / Csaba utca",
+        "lat": 47.504502,
+        "lng": 19.01965
+      },
+      {
+        "name": "Krisztina körút / Csaba utca",
+        "lat": 47.50638,
+        "lng": 19.022977
+      }
+    ]
+  },
+  {
+    "id": "var",
+    "name": "A Vár és a Várkert: Várfok utca – Batthyány utca – Donáti utca – Clark Ádám tér – Duna – Erzsébet híd – Attila út – Krisztina körút",
+    "postcodes": [
+      "1011",
+      "1012",
+      "1013",
+      "1014",
+      "1016"
+    ],
+    "edgeToleranceM": 10,
+    "corners": [
+      {
+        "name": "Várfok utca / Batthyány utca",
+        "lat": 47.505946,
+        "lng": 19.025453
+      },
+      {
+        "name": "Batthyány utca 1",
+        "lat": 47.507188,
+        "lng": 19.029929,
+        "hidden": true
+      },
+      {
+        "name": "Batthyány utca 2",
+        "lat": 47.507135,
+        "lng": 19.032346,
+        "hidden": true
+      },
+      {
+        "name": "Batthyány utca / Donáti utca",
+        "lat": 47.506665,
+        "lng": 19.034906
+      },
+      {
+        "name": "Donáti utca 1",
+        "lat": 47.506226,
+        "lng": 19.035054,
+        "hidden": true
+      },
+      {
+        "name": "Donáti utca 2",
+        "lat": 47.505069,
+        "lng": 19.03613,
+        "hidden": true
+      },
+      {
+        "name": "Donáti utca 3",
+        "lat": 47.50365,
+        "lng": 19.036467,
+        "hidden": true
+      },
+      {
+        "name": "Donáti utca 4",
+        "lat": 47.502996,
+        "lng": 19.037147,
+        "hidden": true
+      },
+      {
+        "name": "Donáti utca 5",
+        "lat": 47.50241,
+        "lng": 19.036781,
+        "hidden": true
+      },
+      {
+        "name": "Donáti utca 6",
+        "lat": 47.501495,
+        "lng": 19.03673,
+        "hidden": true
+      },
+      {
+        "name": "Donáti utca / Hunyadi János út",
+        "lat": 47.501088,
+        "lng": 19.036232
+      },
+      {
+        "name": "Hunyadi János út 1",
+        "lat": 47.498217,
+        "lng": 19.039725,
+        "hidden": true
+      },
+      {
+        "name": "Clark Ádám tér (budai hídfő)",
+        "lat": 47.498559,
+        "lng": 19.040554
+      },
+      {
+        "name": "Duna (Lánchíd)",
+        "lat": 47.4985,
+        "lng": 19.044,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Erzsébet híd)",
+        "lat": 47.4915,
+        "lng": 19.0495,
+        "hidden": true
+      },
+      {
+        "name": "Erzsébet híd (budai hídfő)",
+        "lat": 47.490099,
+        "lng": 19.046943
+      },
+      {
+        "name": "Hegyalja út / Döbrentei tér",
+        "lat": 47.490181,
+        "lng": 19.045725
+      },
+      {
+        "name": "Attila út / Döbrentei tér",
+        "lat": 47.490824,
+        "lng": 19.045039
+      },
+      {
+        "name": "Attila út (Tabán) 5",
+        "lat": 47.491138,
+        "lng": 19.044866,
+        "hidden": true
+      },
+      {
+        "name": "Attila út (Tabán) 4",
+        "lat": 47.491829,
+        "lng": 19.04364,
+        "hidden": true
+      },
+      {
+        "name": "Attila út (Tabán) 3",
+        "lat": 47.492182,
+        "lng": 19.043712,
+        "hidden": true
+      },
+      {
+        "name": "Attila út (Tabán) 2",
+        "lat": 47.492206,
+        "lng": 19.043064,
+        "hidden": true
+      },
+      {
+        "name": "Attila út (Tabán) 1",
+        "lat": 47.493595,
+        "lng": 19.039272,
+        "hidden": true
+      },
+      {
+        "name": "Krisztina tér",
+        "lat": 47.495698,
+        "lng": 19.035798
+      },
+      {
+        "name": "Attila út (észak) 1",
+        "lat": 47.502198,
+        "lng": 19.026924,
+        "hidden": true
+      },
+      {
+        "name": "Attila út / Krisztina körút (észak)",
+        "lat": 47.504888,
+        "lng": 19.024431
+      },
+      {
+        "name": "Krisztina körút / Csaba utca",
+        "lat": 47.50638,
+        "lng": 19.022977
+      },
+      {
+        "name": "Széll Kálmán tér / Krisztina körút",
+        "lat": 47.507496,
+        "lng": 19.022157
+      },
+      {
+        "name": "Várfok utca 1",
+        "lat": 47.507249,
+        "lng": 19.023037,
+        "hidden": true
+      },
+      {
+        "name": "Várfok utca 2",
+        "lat": 47.50611,
+        "lng": 19.024779,
+        "hidden": true
+      }
+    ]
   }
 ]

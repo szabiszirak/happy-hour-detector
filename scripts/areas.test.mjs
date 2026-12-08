@@ -258,8 +258,27 @@ describe("Buda (2026-12-08 este): Víziváros", () => {
     expect(at("1024 Budapest, Lövőház utca 2", 47.51045, 19.02402)).toBe("vizivaros");
     expect(at("1027 Budapest, Margit körút 14", 47.51253, 19.03609)).toBe("vizivaros");
   });
-  it("a Vár és a Krisztinaváros kívül", () => {
-    expect(at("1014 Budapest, Úri utca 30", 47.5025, 19.0310)).toBeNull();
-    expect(at("1013 Budapest, Krisztina körút 23", 47.4986, 19.0230)).toBeNull();
+  it("a Vár és a Krisztinaváros nem a Vízivároshoz tartozik (2026-12-08 este óta saját területek)", () => {
+    expect(at("1014 Budapest, Úri utca 30", 47.5025, 19.0310)).toBe("var");
+    expect(at("1013 Budapest, Krisztina körút 23", 47.4986, 19.0230)).toBe("krisztinavaros");
+  });
+});
+
+describe("Buda (2026-12-08 este): Krisztinaváros és a Vár", () => {
+  const areas = buildAreas();
+  const at = (address, lat, lng) => areaOf({ address, location: { lat, lng } }, areas);
+  it("Krisztinaváros: Déli pályaudvar, Krisztina körút, Naphegy, Böszörményi út keleti oldala", () => {
+    expect(at("1012 Budapest, Krisztina körút 23", 47.50398, 19.02249)).toBe("krisztinavaros");
+    expect(at("1122 Budapest, Alkotás utca 1", 47.49857, 19.02306)).toBe("krisztinavaros");
+    expect(at("1016 Budapest, Mészáros utca 1", 47.49782, 19.03154)).toBe("krisztinavaros");
+    expect(at("1126 Budapest, Böszörményi út 9", 47.49493, 19.02104)).toBe("krisztinavaros");
+  });
+  it("a Vár: Várhegy, Várkert, Palota út", () => {
+    expect(at("1014 Budapest, Úri utca 30", 47.5025, 19.031)).toBe("var");
+    expect(at("1013 Budapest, Ybl Miklós tér 6", 47.49731, 19.03894)).toBe("var");
+  });
+  it("határok: a Böszörményi úton és a Hegyalja úton túl kívül", () => {
+    expect(at("1126 Budapest, Kiss János altábornagy utca 40", 47.4935, 19.0140)).toBeNull();
+    expect(at("1118 Budapest, Hegyalja út 50", 47.4855, 19.0300)).toBeNull();
   });
 });

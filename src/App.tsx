@@ -434,7 +434,7 @@ function Main({
             <span className="logo">🍺</span>
             <div>
               <strong>Happy Hour Detector</strong>
-              <span className="muted small">Pest a Róbert Károly – Hungária – Könyves Kálmán körútig · Buda: Víziváros, Bartók negyed, Lágymányos</span>
+              <span className="muted small">Pest a Róbert Károly – Hungária – Könyves Kálmán körútig · Buda: Víziváros, Vár, Krisztinaváros, Bartók negyed, Lágymányos</span>
             </div>
           </div>
           {repo.mode === "demo" && <span className="demo-badge">DEMÓ</span>}
