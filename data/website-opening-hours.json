@@ -72,6 +72,12 @@
   "url": "https://www.nyeregitato.hu/kinalat",
   "fetchedAt": "2026-12-08"
  },
+ "osm-node-1867111391": {
+  "openingHours": "Mo-Sa 12:00-23:00; Su 12:00-22:00",
+  "text": "szombat 12:00–23:00 vasárnap 12:00–22:00 hétfő 12:00–23:00 kedd 12:00–23:00 szerda 12:00–23:00 csütörtök 12:00–23:00 péntek 12:00–23:00",
+  "url": "https://polopub.hu/",
+  "fetchedAt": "2026-12-08"
+ },
  "osm-node-1937976045": {
   "openingHours": "Mo-Tu 08:00-24:00; We 08:00-01:00; Th-Sa 08:00-04:00; Su 10:00-24:00",
   "text": "Hétfő-Kedd: 08:00–00:00 Szerda: 08:00–01:00 Csütörtök-Szombat: 08:00–04:00 Vasárnap: 10:00-00:00",
@@ -216,6 +222,12 @@
   "url": "https://www.unitybrewing.hu/kapcsolat",
   "fetchedAt": "2026-12-08"
  },
+ "osm-node-3817842685": {
+  "openingHours": "Mo-Su 11:00-23:00,11:00-01:00",
+  "text": "Hétfő–vasárnap 11:00–23:00 11:00–01:00",
+  "url": "https://pingvinpub.hu/contact.html",
+  "fetchedAt": "2026-12-08"
+ },
  "osm-node-3990944430": {
   "openingHours": "Mo-Th 12:00-23:00; Fr-Su 12:00-24:00",
   "text": "Monday - Thursday: 12:00 - 23:00 Friday - Sunday: 12:00 - 00:00",
@@ -306,6 +318,12 @@
   "url": "https://side-quest.bar/hu",
   "fetchedAt": "2026-12-08"
  },
+ "osm-node-6611853482": {
+  "openingHours": "Mo off; Tu-Th 16:00-23:00; Fr-Sa 16:00-24:00; Su off",
+  "text": "Tue - Thu: 4pm - 11pm Fri - Sat: 4pm - 12am Sun, Mon: closed",
+  "url": "https://www.tolgyfahordo.pub/",
+  "fetchedAt": "2026-12-08"
+ },
  "osm-node-6612047394": {
   "openingHours": "Mo-Th 16:00-02:00; Fr-Sa 16:00-04:00; Su 16:00-02:00",
   "text": "Hétfő – Csütörtök 16:00 – 02:00 Péntek – Szombat 16:00 – 04:00 Vasárnap 16:00 – 02:00",
@@ -360,6 +378,12 @@
   "url": "https://spagobudapest.com/",
   "fetchedAt": "2026-12-08"
  },
+ "osm-node-891426556": {
+  "openingHours": "Mo-Su 12:00-24:00",
+  "text": "H-V: 12:00-24:00",
+  "url": "https://www.belgasorozo.com/",
+  "fetchedAt": "2026-12-08"
+ },
  "osm-node-9019124617": {
   "openingHours": "Mo-Su 11:00-24:00",
   "text": "Open every day, 11:00 to midnight",
@@ -394,6 +418,12 @@
   "openingHours": "Mo-Su 12:00-23:00",
   "text": "Minden nap: 12:00 – 23:00",
   "url": "https://www.boatanic.hu/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-way-58503209": {
+  "openingHours": "Mo-Fr 11:00-22:00; Sa 16:00-22:00; Su off",
+  "text": "H-P 11:00 - 22:00 Szo 16:00 - 22:00 V: Zárva",
+  "url": "https://www.a38.hu/hu",
   "fetchedAt": "2026-12-08"
  },
  "web-puderbarszinhaz": {
