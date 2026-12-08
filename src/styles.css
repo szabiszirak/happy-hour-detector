@@ -829,3 +829,6 @@ body {
 .website-update { border: 1px solid var(--ok); border-radius: 14px; padding: 10px 14px; box-shadow: 0 0 16px color-mix(in srgb, var(--ok) 22%, transparent); }
 .website-update ul { margin: 6px 0 10px; padding-left: 18px; display: grid; gap: 4px; }
 .website-update .row { display: flex; gap: 8px; flex-wrap: wrap; }
+/* „Összes” – kör nélkül az összes kocsma */
+.all-btn { margin-left: 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line, #2a3331); background: transparent; color: inherit; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.all-btn.on { border-color: var(--ok); color: var(--ok); box-shadow: 0 0 10px color-mix(in srgb, var(--ok) 40%, transparent); }

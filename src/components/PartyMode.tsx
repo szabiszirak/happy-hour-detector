@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useApp } from "../context";
 import { distanceM, formatDistance, walkMinutes } from "../domain/geo";
-import { formatRadius } from "../domain/searchArea";
+import { formatRadius, isAllRadius } from "../domain/searchArea";
 import {
   bearingDeg, compassHu, drawPlace, isRevealed, PARTY_EMPTY_TEXT, parseDrawn, partyCandidates, partyEveningKey, serializeDrawn,
   walkingRouteUrl, type PartyEmptyReason,
@@ -88,7 +88,7 @@ export function PartyModeSheet({ pick, setPick, onClose, onShowOnMap }: {
         <div className="sheet-head">
           <div className="sheet-title">
             <h2>🎲 Party Mode</h2>
-            <p className="muted small">Kisorsolunk egy kocsmát a {formatRadius(radiusM)}-es körödön belül – meglepetés, hova lyukadtok ki.</p>
+            <p className="muted small">Kisorsolunk egy kocsmát {isAllRadius(radiusM) ? "a teljes területről" : `a ${formatRadius(radiusM)}-es körödön belül`} – meglepetés, hova lyukadtok ki.</p>
           </div>
           <button className="icon-btn" onClick={onClose} aria-label="Bezárás">
             ✕

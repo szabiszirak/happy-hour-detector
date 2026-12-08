@@ -1,5 +1,5 @@
 import { useApp } from "../context";
-import { formatRadius, MAX_RADIUS_M, MIN_RADIUS_M, radiusIndex, RADIUS_STEPS, stepRadius } from "../domain/searchArea";
+import { ALL_RADIUS_M, DEFAULT_RADIUS_M, formatRadius, isAllRadius, MIN_RADIUS_M, radiusIndex, RADIUS_OPTIONS, stepRadius } from "../domain/searchArea";
 
 /**
  * Közös szűrősáv a fülek fölött: keresési kör (−/+ és csúszka) és „Csak nyitva”.
@@ -8,12 +8,13 @@ import { formatRadius, MAX_RADIUS_M, MIN_RADIUS_M, radiusIndex, RADIUS_STEPS, st
 export function FilterBar({ farAway, timeLabel }: { farAway: boolean; timeLabel: string | null }) {
   const { radiusM, setRadiusM, openOnly, setOpenOnly, pricedOnly, setPricedOnly } = useApp();
   const idx = radiusIndex(radiusM);
+  const all = isAllRadius(radiusM);
 
   return (
     <div className="filterbar">
       <div className="radius">
         <span className="radius-label">
-          Kör {farAway ? "a Kálvin tér körül" : "körülötted"}
+          {all ? "Az összes kocsma, kör nélkül" : `Kör ${farAway ? "a Kálvin tér körül" : "körülötted"}`}
         </span>
         <div className="radius-ctrl">
           <button
@@ -27,22 +28,30 @@ export function FilterBar({ farAway, timeLabel }: { farAway: boolean; timeLabel:
           <input
             type="range"
             min={0}
-            max={RADIUS_STEPS.length - 1}
+            max={RADIUS_OPTIONS.length - 1}
             step={1}
             value={idx}
             aria-label="Keresési kör sugara"
             aria-valuetext={formatRadius(radiusM)}
-            onChange={(e) => setRadiusM(RADIUS_STEPS[Number(e.target.value)])}
+            onChange={(e) => setRadiusM(RADIUS_OPTIONS[Number(e.target.value)])}
           />
           <button
             className="step-btn"
             aria-label="Nagyobb kör"
-            disabled={radiusM >= MAX_RADIUS_M}
+            disabled={all}
             onClick={() => setRadiusM(stepRadius(radiusM, 1))}
           >
             +
           </button>
-          <strong className="radius-value">{formatRadius(radiusM)}</strong>
+          {!all && <strong className="radius-value">{formatRadius(radiusM)}</strong>}
+          <button
+            className={`all-btn${all ? " on" : ""}`}
+            aria-pressed={all}
+            title={all ? "Vissza a körhöz" : "Kör nélkül: az összes kocsma"}
+            onClick={() => setRadiusM(all ? DEFAULT_RADIUS_M : ALL_RADIUS_M)}
+          >
+            Összes
+          </button>
         </div>
       </div>
       <label className={`open-toggle ${openOnly ? "on" : ""}`}>

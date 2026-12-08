@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_RADIUS_M, inRadius, MAX_RADIUS_M, MIN_RADIUS_M, radiusToInclude, RADIUS_STEPS, snapRadius, splitByRadius, stepRadius } from "./searchArea";
+import { ALL_RADIUS_M, formatRadius, radiusIndex, radiusPhrase, RADIUS_OPTIONS, DEFAULT_RADIUS_M, inRadius, MAX_RADIUS_M, MIN_RADIUS_M, radiusToInclude, RADIUS_STEPS, snapRadius, splitByRadius, stepRadius } from "./searchArea";
 import { filterForList, groupLook, markerVisual } from "./mapVisual";
 import { DEFAULT_POSITION, distanceM } from "./geo";
 import { classifyFix } from "./location";
@@ -17,10 +17,24 @@ describe("sugár", () => {
     expect([MIN_RADIUS_M, MAX_RADIUS_M]).toEqual([250, 3000]);
     expect(stepRadius(1000, 1)).toBe(1500);
     expect(stepRadius(250, -1)).toBe(250);
-    expect(stepRadius(3000, 1)).toBe(3000);
+    expect(stepRadius(3000, 1)).toBe(ALL_RADIUS_M); // a legnagyobb kör után: „Összes”
+    expect(stepRadius(ALL_RADIUS_M, 1)).toBe(ALL_RADIUS_M);
+    expect(stepRadius(ALL_RADIUS_M, -1)).toBe(3000);
     expect(snapRadius(1100)).toBe(1000);
     expect(snapRadius(NaN)).toBe(1000);
     expect([...RADIUS_STEPS]).toEqual([...RADIUS_STEPS].sort((a, b) => a - b));
+  });
+  it("„Összes”: nincs kör, minden hely belül van; felirat és mondatrész", () => {
+    expect(snapRadius(ALL_RADIUS_M)).toBe(ALL_RADIUS_M);
+    expect(radiusIndex(ALL_RADIUS_M)).toBe(RADIUS_OPTIONS.length - 1);
+    expect(radiusIndex(1000)).toBe(3);
+    expect(formatRadius(ALL_RADIUS_M)).toBe("Összes");
+    expect(radiusPhrase(ALL_RADIUS_M)).toBe("a teljes területen");
+    expect(radiusPhrase(1000)).toBe("a 1,0 km-es körben");
+    expect(inRadius({ location: { lat: 47.6, lng: 19.2 } }, center, ALL_RADIUS_M)).toBe(true);
+    const ps = realPlaces();
+    const r = filterForList(ps, { center, radiusM: ALL_RADIUS_M, openOnly: false, now: new Date(2026, 11, 4, 20) });
+    expect([r.shown.length, r.outsideCount]).toEqual([ps.length, 0]);
   });
   it("a kör szélén lévő hely még belül van", () => {
     const p = { location: { lat: center.lat + 0.004, lng: center.lng } };

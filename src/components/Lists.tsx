@@ -18,7 +18,7 @@ import { brandBadge, canonicalBrand } from "../domain/drinkCatalog";
 import { openState, type OpenState } from "../domain/openingHours";
 import { distanceM } from "../domain/geo";
 import { filterForList } from "../domain/mapVisual";
-import { formatRadius, stepRadius } from "../domain/searchArea";
+import { radiusPhrase, formatRadius, stepRadius } from "../domain/searchArea";
 
 function MatchBadge({ place }: { place: Place }) {
   const { profile, now } = useApp();
@@ -328,7 +328,7 @@ export function PlacesTab() {
       </div>
       <DemoOrderCard />
       <p className="muted small result-count">
-        {rows.length} hely a {formatRadius(radiusM)}-es körben{openOnly ? ", nyitva" : ""}{pricedOnly ? ", árral" : ""}
+        {rows.length} hely {radiusPhrase(radiusM)}{openOnly ? ", nyitva" : ""}{pricedOnly ? ", árral" : ""}
         <span className="coverage"> · ár {coverage.withPrice} helynél van a {coverage.total}-ból</span>
       </p>
       {rows.length === 0 && (
@@ -396,7 +396,7 @@ function OutsideHint({ count }: { count: number }) {
       <span>+{count} hely a körön kívül</span>
       {next !== radiusM && (
         <button className="mini" onClick={() => setRadiusM(next)}>
-          Kör növelése: {formatRadius(next)}
+          {next === Number.POSITIVE_INFINITY ? "Összes mutatása" : `Kör növelése: ${formatRadius(next)}`}
         </button>
       )}
     </div>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { DEFAULT_RADIUS_M, isAllRadius } from "../domain/searchArea";
 import type { LatLng } from "../domain/types";
 import { THEME } from "../theme";
 import L from "leaflet";
@@ -168,9 +169,10 @@ export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey 
   useEffect(() => {
     const m = map.current;
     if (!m) return;
+    const all = isAllRadius(radiusM);
     if (!area.current)
       area.current = L.circle([pos.lat, pos.lng], {
-        radius: radiusM,
+        radius: all ? DEFAULT_RADIUS_M : radiusM,
         color: THEME.radius,
         weight: 1.5,
         dashArray: "4 6",
@@ -178,10 +180,14 @@ export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey 
         fillOpacity: 0.07,
         interactive: false,
       }).addTo(m);
-    else area.current.setLatLng([pos.lat, pos.lng]).setRadius(radiusM);
+    else if (!all) area.current.setLatLng([pos.lat, pos.lng]).setRadius(radiusM);
+    // „Összes”: nincs kör; a térkép a teljes területre áll
+    if (all) area.current.remove();
+    else if (!m.hasLayer(area.current)) area.current.addTo(m);
     if (lastRadius.current !== radiusM) {
       lastRadius.current = radiusM;
-      m.fitBounds(area.current.getBounds(), { padding: [16, 16], maxZoom: 17 });
+      if (all) m.fitBounds(L.latLngBounds(AREA_BOUNDS.map((p) => [p.lat, p.lng] as [number, number])), { padding: [10, 10] });
+      else m.fitBounds(area.current.getBounds(), { padding: [16, 16], maxZoom: 17 });
     }
   }, [pos, radiusM]);
 
