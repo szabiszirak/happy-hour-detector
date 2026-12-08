@@ -189,6 +189,8 @@ export function parseHoursBlock(text: string): Range[][] | null {
     lastEnd = tok.end;
   }
   if (week.some((d) => d === undefined)) return null;
+  if (pending.length) return null; // idősáv nélkül maradt napok („… to midnight Friday and Saturday”) – nem egyértelmű
+  if (week.every((d) => d!.length === 0)) return null; // minden nap zárva: szezonális / ideiglenes, nem heti rend
   return week as Range[][];
 }
 
@@ -229,6 +231,7 @@ export function extractOpeningHours(pageText: string): WebsiteHours | null {
     const head = lines[i];
     if (!HEADING.test(head) || head.length > 80) continue;
     if (NOT_VENUE.test(head) || NOT_VENUE.test(lines[i - 1] ?? "")) continue;
+    if (DATE_LINE.test(head)) continue; // „Nyitvatartásunk június 20 – augusztus 20 között” – szezonális
     const block: string[] = [head.replace(/^.*?(nyitva\s*tartás|nyitvatartás|opening\s*hours|open(ing)?\s*times|open)\s*:?/i, "")];
     let misses = 0;
     for (let j = i + 1; j < Math.min(lines.length, i + 18); j++) {
@@ -281,12 +284,17 @@ export function hoursForSite(pages: { url: string; text: string }[], placeCount:
   return { ...found[0].r!, url: found[0].url };
 }
 
-/** Új futás eredménye a korábbira: amit most megtaláltunk, felülírja; a többi marad (pl. ha most elérhetetlen volt). */
+/**
+ * Új futás eredménye a korábbira: amit most megtaláltunk, felülírja; ahol a honlapot most letöltöttük, de nem volt
+ * (vagy már nem egyértelmű) nyitvatartás, a régi bejegyzés törlődik; a most elérhetetlen honlapok régi adata marad.
+ */
 export function mergeWebsiteHours(
   prev: Record<string, WebsiteHoursEntry>,
   found: Record<string, WebsiteHoursEntry>,
+  crawled: ReadonlySet<string> = new Set(),
 ): Record<string, WebsiteHoursEntry> {
-  return { ...prev, ...found };
+  const kept = Object.fromEntries(Object.entries(prev).filter(([id]) => !crawled.has(id)));
+  return { ...kept, ...found };
 }
 
 /** A data/website-opening-hours.json egy bejegyzése, ha érvényes. */

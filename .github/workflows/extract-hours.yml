@@ -1,0 +1,43 @@
+name: Nyitvatartás újraolvasása a letöltött honlapokból
+
+# Egy korábbi „Itallapok letöltése…” futás letöltési csomagjából (14 napig érhető el) újra kiolvassa a nyitvatartást
+# (src/domain/websiteHours.ts) – új letöltés nélkül, pl. az értelmező javítása után.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Az „Itallapok letöltése a helyek honlapjáról” futás azonosítója
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  hours:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: menus-raw
+          path: menus-raw
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - run: npm ci --no-audit --no-fund
+      - run: npx vite-node scripts/extract-hours.ts -- menus-raw data
+      - name: Változások mentése
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/website-opening-hours.json
+          if git diff --cached --quiet; then
+            echo "Nincs változás."
+          else
+            git commit -m "Nyitvatartás a honlapokról (újraolvasás)"
+            git pull --rebase origin main
+            git push
+          fi

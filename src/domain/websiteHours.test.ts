@@ -58,6 +58,13 @@ describe("nyitvatartás a honlap szövegéből", () => {
     expect(hours("Nyitvatartás\nH-V: 16:00-02:00\nDecember 24-26. zárva")).toBe("Mo-Su 16:00-02:00");
   });
 
+  it("szezonális vagy kivételes nyitvatartás nem kerül be", () => {
+    expect(hours("Nyitvatartásunk június 20 - augusztus 20 között.\nKedd 15-24h Szerda 15-24h Csütörtök 15-24h Péntek 15-24h Szombat 15-24h Vasárnap-hétfő zárva")).toBeNull();
+    expect(hours("Nyitvatartás május 1-től\nHétfő - Vasárnap: 11:00 - 22:00")).toBeNull();
+    expect(hours("Opening hours\nOpen daily, 11am to 11pm, to midnight Friday and Saturday")).toBeNull();
+    expect(hours("Nyitvatartás\nHétfő Zárva Kedd Zárva Szerda Zárva Csütörtök Zárva Péntek Zárva Szombat Zárva Vasárnap Zárva")).toBeNull();
+  });
+
   it("házszám nem idősáv („Minden nap 10:00-tól Belgrád rakpart 3–4.”)", () => {
     expect(hours("Nyitvatartás\nKávé nappal Minden nap 10:00-tól Belgrád rakpart 3–4. · nyitva 10:00-tól")).toBeNull();
   });
@@ -139,7 +146,8 @@ describe("honlaponkénti kiolvasás", () => {
     });
     expect(hoursForSite([page("https://a.hu/", "Nyitvatartás\nH-V 12:00-24:00"), page("https://a.hu/en", "Opening hours\nMon-Sun 14:00-24:00")], 1)).toBeNull();
   });
-  it("új futás felülírja a megtaláltakat, a többi marad", () => {
-    expect(mergeWebsiteHours({ a: WEB, b: WEB }, { b: { ...WEB, openingHours: "Mo-Su 10:00-20:00" } })).toEqual({ a: WEB, b: { ...WEB, openingHours: "Mo-Su 10:00-20:00" } });
+  it("új futás felülírja a megtaláltakat; a letöltött, de már nyitvatartás nélküli hely kikerül; az elérhetetlen marad", () => {
+    const b2 = { ...WEB, openingHours: "Mo-Su 10:00-20:00" };
+    expect(mergeWebsiteHours({ a: WEB, b: WEB, c: WEB }, { b: b2 }, new Set(["b", "c"]))).toEqual({ a: WEB, b: b2 });
   });
 });

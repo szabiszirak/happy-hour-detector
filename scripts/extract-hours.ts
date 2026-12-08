@@ -16,6 +16,7 @@ if (!indexPath) {
 const index = JSON.parse(readFileSync(indexPath, "utf8"));
 const fetchedAt = String(index.fetchedAt ?? new Date().toISOString()).slice(0, 10);
 const found: Record<string, WebsiteHoursEntry> = {};
+const crawled = new Set<string>();
 let sites = 0;
 for (const r of index.results ?? []) {
   const pages = (r.pages ?? [])
@@ -23,13 +24,14 @@ for (const r of index.results ?? []) {
     .map((p: { file: string; url: string }) => ({ url: p.url, text: readFileSync(join(rawDir, p.file), "utf8") }));
   if (!pages.length) continue;
   sites++;
+  for (const id of r.placeIds ?? []) crawled.add(id);
   const h = hoursForSite(pages, (r.placeIds ?? []).length);
   if (h) for (const id of r.placeIds) found[id] = { ...h, fetchedAt };
 }
 const file = join(dataDir, "website-opening-hours.json");
 const prev = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
 const { _info, ...prevEntries } = prev;
-const merged = mergeWebsiteHours(prevEntries, found);
+const merged = mergeWebsiteHours(prevEntries, found, crawled);
 const out = {
   _info:
     _info ??
