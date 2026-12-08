@@ -24,6 +24,56 @@
     }
   },
   {
+    "id": "osm-node-6442626012",
+    "osmId": "node/6442626012",
+    "name": "10 Sixty-Six",
+    "address": "1066 Budapest, Ó utca 37",
+    "location": {
+      "lat": 47.504879,
+      "lng": 19.059332
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Su 10:00-22:00",
+      "website": "",
+      "phone": "+36 70 369 3399",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-3991023266",
+    "osmId": "node/3991023266",
+    "name": "101 Klub",
+    "address": "1061 Budapest, Paulay Ede utca 2",
+    "location": {
+      "lat": 47.499364,
+      "lng": 19.05531
+    },
+    "vibes": [
+      "party"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "nightclub",
+      "source": "osm",
+      "openingHours": "Fr,Sa 20:00-04:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-2766675225",
     "osmId": "node/2766675225",
     "name": "2k bár",
@@ -68,6 +118,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "kozepso-jozsefvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-3496660690",
+    "osmId": "node/3496660690",
+    "name": "360 Bar",
+    "address": "1061 Budapest, Andrássy út 39",
+    "location": {
+      "lat": 47.503638,
+      "lng": 19.061633
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-We 14:00-00:00, Th-Sa 14:00-02:00, Su 14:00-00:00",
+      "website": "http://www.360bar.hu/",
+      "phone": "+36 30 356 3047",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
       "checkNeeded": false
     }
   },
@@ -244,6 +318,30 @@
     }
   },
   {
+    "id": "osm-node-4908984822",
+    "osmId": "node/4908984822",
+    "name": "9bar Coffee",
+    "address": "",
+    "location": {
+      "lat": 47.501982,
+      "lng": 19.055923
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "cafe",
+      "source": "osm",
+      "openingHours": "Mo-Fr 08:00-18:00; Sa 10:00-16:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
+    }
+  },
+  {
     "id": "osm-node-1937976045",
     "osmId": "node/1937976045",
     "name": "A Grund",
@@ -390,6 +488,30 @@
     }
   },
   {
+    "id": "osm-node-3134145212",
+    "osmId": "node/3134145212",
+    "name": "AIDA Sandwich Bar",
+    "address": "1066 Budapest, Zichy Jenő utca 16",
+    "location": {
+      "lat": 47.5042,
+      "lng": 19.056801
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Mo-Su 00:00-03:00,14:00-24:00",
+      "website": "",
+      "phone": "+36 1 877 5828",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
+    }
+  },
+  {
     "id": "osm-node-417031690",
     "osmId": "node/417031690",
     "name": "Akácfa söröző",
@@ -490,6 +612,30 @@
     }
   },
   {
+    "id": "osm-node-9268736117",
+    "osmId": "node/9268736117",
+    "name": "Alaplé Bár - Nagymező utca",
+    "address": "1065 Budapest, Nagymező utca 10",
+    "location": {
+      "lat": 47.502491,
+      "lng": 19.06136
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Mo-Fr 10:00-19:00",
+      "website": "https://alaplebar.hu/",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
+    }
+  },
+  {
     "id": "osm-node-2508882161",
     "osmId": "node/2508882161",
     "name": "Albert Bar",
@@ -564,6 +710,56 @@
     }
   },
   {
+    "id": "osm-node-2103314591",
+    "osmId": "node/2103314591",
+    "name": "Alterego",
+    "address": "1066 Budapest, Dessewffy utca 33",
+    "location": {
+      "lat": 47.505522,
+      "lng": 19.057604
+    },
+    "vibes": [
+      "party"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "nightclub",
+      "source": "osm",
+      "openingHours": "Fr,Sa 22:00-06:00",
+      "website": "http://alteregoclub.hu/",
+      "phone": "+36 70 345 4302",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-4004583572",
+    "osmId": "node/4004583572",
+    "name": "Amigo",
+    "address": "1074 Budapest, Hársfa utca 1",
+    "location": {
+      "lat": 47.498362,
+      "lng": 19.073427
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Fr 15:00-00:00, Sa 18:00-00:00",
+      "website": "http://amigobar.hu/",
+      "phone": "+36 1 352 1424",
+      "brewery": "",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-3063185884",
     "osmId": "node/3063185884",
     "name": "Andersen 2",
@@ -614,6 +810,30 @@
     }
   },
   {
+    "id": "osm-node-419017262",
+    "osmId": "node/419017262",
+    "name": "Andrássy Food and Wine",
+    "address": "1061 Budapest, Andrássy út 41",
+    "location": {
+      "lat": 47.503874,
+      "lng": 19.061666
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Mo-Su 08:00-22:00",
+      "website": "https://www.andrassybudapest.com/",
+      "phone": "+36 70 881 5796",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
+    }
+  },
+  {
     "id": "osm-node-3903088667",
     "osmId": "node/3903088667",
     "name": "Angyal Söröző",
@@ -637,6 +857,30 @@
       "inMvp": true,
       "area": "kozepso-ferencvaros",
       "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-4034556208",
+    "osmId": "node/4034556208",
+    "name": "Ape Regina",
+    "address": "1065 Budapest, Podmaniczky utca 18",
+    "location": {
+      "lat": 47.508598,
+      "lng": 19.057288
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "12:00-24:00",
+      "website": "http://aperegina.hu/",
+      "phone": "+36 30 779 7545",
+      "brewery": "yes",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
     }
   },
   {
@@ -689,6 +933,32 @@
     }
   },
   {
+    "id": "osm-node-1487889855",
+    "osmId": "node/1487889855",
+    "name": "Atlantis Bisztró & Biliárd",
+    "address": "1136 Budapest, Hegedűs Gyula utca 2",
+    "location": {
+      "lat": 47.512511,
+      "lng": 19.05241
+    },
+    "vibes": [
+      "sport"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Su 12:00-24:00",
+      "website": "https://www.atlantisbiliard.hu/",
+      "phone": "+36 1 349 4946",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-3224581296",
     "osmId": "node/3224581296",
     "name": "Auróra Kioszk",
@@ -733,6 +1003,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "lipotvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-10716135297",
+    "osmId": "node/10716135297",
+    "name": "Az Öszvér",
+    "address": "",
+    "location": {
+      "lat": 47.50576,
+      "lng": 19.059055
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Tu-Sa 15:00-22:00",
+      "website": "https://www.azoszver.hu/",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
       "checkNeeded": false
     }
   },
@@ -833,6 +1127,54 @@
     }
   },
   {
+    "id": "osm-node-4118559791",
+    "osmId": "node/4118559791",
+    "name": "Bajusz bár",
+    "address": "",
+    "location": {
+      "lat": 47.506252,
+      "lng": 19.05597
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-2097458534",
+    "osmId": "node/2097458534",
+    "name": "Bakegér Borozó",
+    "address": "",
+    "location": {
+      "lat": 47.505874,
+      "lng": 19.060761
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Su 09:00-01:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-6612047394",
     "osmId": "node/6612047394",
     "name": "Bakelit Café",
@@ -853,6 +1195,32 @@
       "brewery": "",
       "inMvp": true,
       "area": "belso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-6363335259",
+    "osmId": "node/6363335259",
+    "name": "Balmore Pub",
+    "address": "1066 Budapest, Teréz körút 12",
+    "location": {
+      "lat": 47.504598,
+      "lng": 19.063842
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "biergarten",
+      "source": "osm",
+      "openingHours": "Mo,Su 11:00-24:00; Tu-Sa 00:00-02:00,11:00-24:00",
+      "website": "http://www.pubandbar.hu",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
       "checkNeeded": false
     }
   },
@@ -926,6 +1294,84 @@
       "inMvp": true,
       "area": "ferencvaros",
       "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-13308333558",
+    "osmId": "node/13308333558",
+    "name": "Baráti Kávézó",
+    "address": "",
+    "location": {
+      "lat": 47.499008,
+      "lng": 19.070165
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Su 09:00-24:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-4339052100",
+    "osmId": "node/4339052100",
+    "name": "Baráti Kávézó 2",
+    "address": "1066 Budapest, Teréz körút 6",
+    "location": {
+      "lat": 47.504161,
+      "lng": 19.064384
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "cafe",
+      "source": "osm",
+      "openingHours": "Mo-Th 00:00-02:00,11:00-24:00; Fr,Sa 00:00-03:00,11:00-24:00; Su 00:00-01:00,11:00-24:00",
+      "website": "https://baratikavezo.hu/",
+      "phone": "+36 1 607 1320",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-4290484178",
+    "osmId": "node/4290484178",
+    "name": "Barcraft 2 Esport Bár",
+    "address": "1065 Budapest, Bajcsy-Zsilinszky út 59",
+    "location": {
+      "lat": 47.508724,
+      "lng": 19.055336
+    },
+    "vibes": [
+      "sport"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Fr 16:00-24:00; Sa,Su 00:00-02:00,14:00-24:00",
+      "website": "https://barcraft.hu/nyugati/",
+      "phone": "+36 1 406 2201",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -1005,6 +1451,54 @@
     }
   },
   {
+    "id": "osm-node-1577560507",
+    "osmId": "node/1577560507",
+    "name": "Barrio Latino Cafe",
+    "address": "1066 Budapest, Ó utca 33",
+    "location": {
+      "lat": 47.504753,
+      "lng": 19.059099
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Fr-Sa 20:00-03:00",
+      "website": "http://www.salsaclub.hu/",
+      "phone": "+36 70 941 4769",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-4138568503",
+    "osmId": "node/4138568503",
+    "name": "Basil Ica Salátabár és Palacsintázó",
+    "address": "1065 Budapest, Révay köz 2",
+    "location": {
+      "lat": 47.501073,
+      "lng": 19.055406
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "cafe",
+      "source": "osm",
+      "openingHours": "Mo-Th 07:30-17:00; Fr 07:30-15:00; Sa,Su,PH off",
+      "website": "",
+      "phone": "+36 20 623 8491",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
+    }
+  },
+  {
     "id": "osm-node-9019124617",
     "osmId": "node/9019124617",
     "name": "Bazilika - Goulash & Langosh Bar",
@@ -1050,6 +1544,30 @@
       "inMvp": true,
       "area": "belso-erzsebetvaros",
       "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-9290353819",
+    "osmId": "node/9290353819",
+    "name": "Becketts Irish Bar & Restaurant",
+    "address": "1061 Budapest, Liszt Ferenc tér 11",
+    "location": {
+      "lat": 47.504388,
+      "lng": 19.062955
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-We 11:30-24:00; Th 11:30-01:00; Fr-Sa 11:30-02:00; Su 11:30-24:00",
+      "website": "",
+      "phone": "+36 1 413 6764",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -1099,6 +1617,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "belvaros-eszak",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-13163049081",
+    "osmId": "node/13163049081",
+    "name": "Beer People",
+    "address": "1065 Budapest, Lázár utca 7",
+    "location": {
+      "lat": 47.502123,
+      "lng": 19.05613
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Fr 16:00-24:00; Sa,Su 00:00-01:00,16:00-24:00",
+      "website": "https://beerpeoplebudapest.com",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
       "checkNeeded": false
     }
   },
@@ -1173,6 +1715,82 @@
       "brewery": "",
       "inMvp": true,
       "area": "ferencvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-14155569497",
+    "osmId": "node/14155569497",
+    "name": "Billy's pub",
+    "address": "",
+    "location": {
+      "lat": 47.507499,
+      "lng": 19.059754
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-1487889805",
+    "osmId": "node/1487889805",
+    "name": "Billy's Pub",
+    "address": "1137 Budapest, Szent István körút 16",
+    "location": {
+      "lat": 47.512105,
+      "lng": 19.05177
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Su 11:00-24:00",
+      "website": "",
+      "phone": "+36 30 083 3777",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-3735545380",
+    "osmId": "node/3735545380",
+    "name": "Billy's Pub",
+    "address": "1073 Budapest, Erzsébet körút 53",
+    "location": {
+      "lat": 47.50319,
+      "lng": 19.066178
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "24/7",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
       "checkNeeded": false
     }
   },
@@ -1663,6 +2281,78 @@
     }
   },
   {
+    "id": "osm-node-9290583917",
+    "osmId": "node/9290583917",
+    "name": "Boutiq'Bar",
+    "address": "1061 Budapest, Paulay Ede utca 5",
+    "location": {
+      "lat": 47.499497,
+      "lng": 19.056053
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "We 18:00-24:00, Th 18:00-01:00, Fr,Sa 18:00-02:00",
+      "website": "https://www.boutiqbar.com/",
+      "phone": "+36 30 554 2323",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-4899080491",
+    "osmId": "node/4899080491",
+    "name": "Broadway",
+    "address": "",
+    "location": {
+      "lat": 47.504484,
+      "lng": 19.058996
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-2494393424",
+    "osmId": "node/2494393424",
+    "name": "BroadwayClub Café Bar Latino",
+    "address": "1065 Budapest, Nagymező utca 64",
+    "location": {
+      "lat": 47.506192,
+      "lng": 19.056146
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "https://coctailbar.hu",
+      "phone": "+36 30 480 7070",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-2980970663",
     "osmId": "node/2980970663",
     "name": "Bródy Italintézet",
@@ -1709,6 +2399,78 @@
       "area": "palotanegyed",
       "checkNeeded": false,
       "missingSince": "2026-12-05"
+    }
+  },
+  {
+    "id": "osm-node-4899080485",
+    "osmId": "node/4899080485",
+    "name": "Bubble Chic",
+    "address": "",
+    "location": {
+      "lat": 47.504121,
+      "lng": 19.057349
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-856442307",
+    "osmId": "node/856442307",
+    "name": "Cactus Juice",
+    "address": "1061 Budapest, Jókai tér 5",
+    "location": {
+      "lat": 47.50485,
+      "lng": 19.062315
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "We,Th 16:00-24:00, Fr,Sa 16:00-02:00",
+      "website": "https://www.cactusjuice.hu/",
+      "phone": "+36 1 302 2116",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-2671786224",
+    "osmId": "node/2671786224",
+    "name": "Caesar's Söröző",
+    "address": "",
+    "location": {
+      "lat": 47.501296,
+      "lng": 19.061512
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "24/7",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -1810,6 +2572,106 @@
     }
   },
   {
+    "id": "osm-node-838127240",
+    "osmId": "node/838127240",
+    "name": "Cafe Room",
+    "address": "1133 Budapest, Gogol utca 22",
+    "location": {
+      "lat": 47.520504,
+      "lng": 19.057812
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-881943484",
+    "osmId": "node/881943484",
+    "name": "Café Vian kávéház",
+    "address": "",
+    "location": {
+      "lat": 47.503711,
+      "lng": 19.063791
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-13163049087",
+    "osmId": "node/13163049087",
+    "name": "California Poké Bar",
+    "address": "",
+    "location": {
+      "lat": 47.503274,
+      "lng": 19.058443
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Mo-Fr 10:00-20:00; Sa,Su 11:00-20:00",
+      "website": "https://californiapoke.hu",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-276308112",
+    "osmId": "node/276308112",
+    "name": "Captain Cook",
+    "address": "1065 Budapest, Bajcsy-Zsilinszky út 19/A",
+    "location": {
+      "lat": 47.501803,
+      "lng": 19.055316
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Su 12:00-24:00",
+      "website": "",
+      "phone": "+36 1 269 2357",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-1919590855",
     "osmId": "node/1919590855",
     "name": "Cat",
@@ -1856,6 +2718,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "belvaros-del",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-3725441425",
+    "osmId": "node/3725441425",
+    "name": "Cech-in Sörtár",
+    "address": "1065 Budapest, Lázár utca 7",
+    "location": {
+      "lat": 47.502044,
+      "lng": 19.05601
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
       "checkNeeded": false
     }
   },
@@ -1932,6 +2818,56 @@
       "brewery": "",
       "inMvp": true,
       "area": "belso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-6564421077",
+    "osmId": "node/6564421077",
+    "name": "Cheers Pub",
+    "address": "1065 Budapest, Nagymező utca 35",
+    "location": {
+      "lat": 47.505444,
+      "lng": 19.057556
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-2669330187",
+    "osmId": "node/2669330187",
+    "name": "Cheho",
+    "address": "",
+    "location": {
+      "lat": 47.50513,
+      "lng": 19.058023
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
       "checkNeeded": false
     }
   },
@@ -2106,6 +3042,32 @@
     }
   },
   {
+    "id": "osm-node-13256661352",
+    "osmId": "node/13256661352",
+    "name": "Club Söröző",
+    "address": "",
+    "location": {
+      "lat": 47.505626,
+      "lng": 19.069977
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-2497283696",
     "osmId": "node/2497283696",
     "name": "Cochon",
@@ -2128,6 +3090,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "belso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-14032259411",
+    "osmId": "node/14032259411",
+    "name": "Coco",
+    "address": "",
+    "location": {
+      "lat": 47.500667,
+      "lng": 19.060045
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
       "checkNeeded": false
     }
   },
@@ -2225,6 +3211,30 @@
       "inMvp": true,
       "area": "belso-erzsebetvaros",
       "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-5807556654",
+    "osmId": "node/5807556654",
+    "name": "Cork Breakfast & Wine",
+    "address": "",
+    "location": {
+      "lat": 47.503452,
+      "lng": 19.058187
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
     }
   },
   {
@@ -2520,6 +3530,30 @@
     }
   },
   {
+    "id": "osm-node-860222369",
+    "osmId": "node/860222369",
+    "name": "Deák Pince",
+    "address": "",
+    "location": {
+      "lat": 47.524635,
+      "lng": 19.059555
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-13202523233",
     "osmId": "node/13202523233",
     "name": "Diófa Pinyó Bar",
@@ -2764,6 +3798,30 @@
     }
   },
   {
+    "id": "osm-node-9152790117",
+    "osmId": "node/9152790117",
+    "name": "Edith",
+    "address": "",
+    "location": {
+      "lat": 47.504759,
+      "lng": 19.058641
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-5051273121",
     "osmId": "node/5051273121",
     "name": "Eiffel Bistro & Bar",
@@ -2785,6 +3843,32 @@
       "inMvp": true,
       "area": "lipotvaros",
       "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-6442959390",
+    "osmId": "node/6442959390",
+    "name": "El Cañonazo de la Habana",
+    "address": "1066 Budapest, Ó utca 24-26",
+    "location": {
+      "lat": 47.504115,
+      "lng": 19.057906
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Th 17:00-24:00, Fr,Sa 17:00-01:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -2884,6 +3968,30 @@
     }
   },
   {
+    "id": "osm-node-11764452794",
+    "osmId": "node/11764452794",
+    "name": "EPA Söröző",
+    "address": "",
+    "location": {
+      "lat": 47.515871,
+      "lng": 19.056347
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Th 12:00-23:00; Fr 12:00-24:00; Sa 14:00-24:00",
+      "website": "",
+      "phone": "+36 30 662 5457",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-2671786225",
     "osmId": "node/2671786225",
     "name": "Epic",
@@ -2904,6 +4012,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "belso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-846417530",
+    "osmId": "node/846417530",
+    "name": "Eszéki Söröző",
+    "address": "",
+    "location": {
+      "lat": 47.51992,
+      "lng": 19.060254
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
       "checkNeeded": false
     }
   },
@@ -3202,6 +4334,30 @@
     }
   },
   {
+    "id": "osm-node-9312181518",
+    "osmId": "node/9312181518",
+    "name": "Fleischer Restobar",
+    "address": "1065 Budapest, Nagymező utca 7",
+    "location": {
+      "lat": 47.502893,
+      "lng": 19.061399
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Mo-Su 12:00-23:30",
+      "website": "https://www.fleischerrestobar.com",
+      "phone": "+36 30 080 9333",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
+    }
+  },
+  {
     "id": "osm-node-4004583574",
     "osmId": "node/4004583574",
     "name": "Fogas",
@@ -3225,6 +4381,32 @@
       "inMvp": true,
       "area": "belso-erzsebetvaros",
       "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-2306469031",
+    "osmId": "node/2306469031",
+    "name": "For Sale Pub",
+    "address": "",
+    "location": {
+      "lat": 47.507986,
+      "lng": 19.058021
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "12:00-22:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
     }
   },
   {
@@ -3426,6 +4608,78 @@
     }
   },
   {
+    "id": "osm-node-4290484181",
+    "osmId": "node/4290484181",
+    "name": "Game Up 2",
+    "address": "1137 Budapest, Katona József utca 21",
+    "location": {
+      "lat": 47.51354,
+      "lng": 19.052867
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Sa 16:00-24:00",
+      "website": "https://gameup.hu/2/",
+      "phone": "+36 70 271 8759",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-4290484179",
+    "osmId": "node/4290484179",
+    "name": "Game Up Pub",
+    "address": "1066 Budapest, Zichy Jenő utca 4",
+    "location": {
+      "lat": 47.503528,
+      "lng": 19.055821
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Tu,We 16:00-23:00, Th,Fr 16:00-01:00, Sa 14:00-01:00, Su 14:00-22:00",
+      "website": "https://gameup.hu/",
+      "phone": "+36 30 287 8766",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-7457503327",
+    "osmId": "node/7457503327",
+    "name": "Garden 79 Restaurant & Bar",
+    "address": "1065 Budapest, Lázár utca 11-13",
+    "location": {
+      "lat": 47.502442,
+      "lng": 19.056697
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Mo-Fr 06:00-01:00; Sa-Su 07:00-01:00",
+      "website": "",
+      "phone": "+36 1 211 3050",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
+    }
+  },
+  {
     "id": "osm-node-3375589262",
     "osmId": "node/3375589262",
     "name": "Gepárd és Űrhajó Borbár",
@@ -3446,6 +4700,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "belvaros-del",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-6436456443",
+    "osmId": "node/6436456443",
+    "name": "Gieno",
+    "address": "",
+    "location": {
+      "lat": 47.503728,
+      "lng": 19.062428
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
       "checkNeeded": false
     }
   },
@@ -3474,6 +4752,30 @@
     }
   },
   {
+    "id": "osm-node-9642968417",
+    "osmId": "node/9642968417",
+    "name": "Gisell Café & Aperitivo Bar",
+    "address": "",
+    "location": {
+      "lat": 47.50383,
+      "lng": 19.059579
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "cafe",
+      "source": "osm",
+      "openingHours": "Su 10:00-20:00; We-Th 12:00-21:30; Fr-Sa 12:00-00:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
+    }
+  },
+  {
     "id": "osm-node-4939178498",
     "osmId": "node/4939178498",
     "name": "Gold Rogers Pub",
@@ -3496,6 +4798,58 @@
       "area": "palotanegyed",
       "checkNeeded": false,
       "missingSince": "2026-12-05"
+    }
+  },
+  {
+    "id": "osm-node-8991941115",
+    "osmId": "node/8991941115",
+    "name": "Gong Café 2 presszó",
+    "address": "1073 Budapest, Erzsébet körút 21",
+    "location": {
+      "lat": 47.500302,
+      "lng": 19.06921
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "cafe",
+      "source": "osm",
+      "openingHours": "Su,Mo 10:00-01:00, Tu,We 10:00-02:00, Th 10:00-03:00, Fr,Sa 10:00-04:00",
+      "website": "",
+      "phone": "+36 20 561 8727",
+      "brewery": "",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-10557068227",
+    "osmId": "node/10557068227",
+    "name": "Gong Cafe presszó",
+    "address": "",
+    "location": {
+      "lat": 47.499126,
+      "lng": 19.070079
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -3620,6 +4974,32 @@
     }
   },
   {
+    "id": "osm-node-10114497178",
+    "osmId": "node/10114497178",
+    "name": "Gödör Klub",
+    "address": "1061 Budapest, Király utca 50",
+    "location": {
+      "lat": 47.50156,
+      "lng": 19.061882
+    },
+    "vibes": [
+      "party"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "nightclub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "https://godorunderground.hu/",
+      "phone": "+36 20 944 0922",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-2199373155",
     "osmId": "node/2199373155",
     "name": "Grafika Söröző",
@@ -3665,6 +5045,30 @@
       "inMvp": true,
       "area": "ferencvaros",
       "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-276304612",
+    "osmId": "node/276304612",
+    "name": "Green House Cafe Brunch & Bar",
+    "address": "1065 Budapest, Bajcsy-Zsilinszky út 35",
+    "location": {
+      "lat": 47.505169,
+      "lng": 19.055223
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "cafe",
+      "source": "osm",
+      "openingHours": "08:30-22:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
     }
   },
   {
@@ -3790,6 +5194,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "belso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-11101391767",
+    "osmId": "node/11101391767",
+    "name": "Habibi",
+    "address": "",
+    "location": {
+      "lat": 47.504106,
+      "lng": 19.05919
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
       "checkNeeded": false
     }
   },
@@ -4380,6 +5808,30 @@
     }
   },
   {
+    "id": "osm-node-10574304718",
+    "osmId": "node/10574304718",
+    "name": "Humbák Borkápolna",
+    "address": "1073 Budapest, Erzsébet körút 19",
+    "location": {
+      "lat": 47.500115,
+      "lng": 19.069358
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "yes",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-2385679995",
     "osmId": "node/2385679995",
     "name": "Hummus bar",
@@ -4402,6 +5854,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "belso-erzsebetvaros",
+      "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-2391860314",
+    "osmId": "node/2391860314",
+    "name": "Hummus Bar",
+    "address": "1136 Budapest, Hollán Ernő utca 6",
+    "location": {
+      "lat": 47.513571,
+      "lng": 19.049426
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Mo-Fr 10:00-22:00; Sa-Su 12:00-22:00",
+      "website": "http://www.hummusbar.hu/ettermeink/",
+      "phone": "+36 70 932 8015",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
       "checkNeeded": true
     }
   },
@@ -4896,6 +6372,54 @@
     }
   },
   {
+    "id": "osm-node-9176342171",
+    "osmId": "node/9176342171",
+    "name": "Jenő BÁR",
+    "address": "1066 Budapest, Zichy Jenő utca 22",
+    "location": {
+      "lat": 47.504765,
+      "lng": 19.057557
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Tu-Th 16:00-24:00; Fr-Sa 16:00-02:00",
+      "website": "http://www.jenobarbudapest.hu/menu",
+      "phone": "+36 30 635 6768",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-2102391440",
+    "osmId": "node/2102391440",
+    "name": "Joiner's",
+    "address": "",
+    "location": {
+      "lat": 47.509341,
+      "lng": 19.05628
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-We 16:00-24:00; Th-Sa 16:00-03:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-2508882111",
     "osmId": "node/2508882111",
     "name": "Jópipa Söröző",
@@ -4944,6 +6468,30 @@
     }
   },
   {
+    "id": "osm-node-2671786227",
+    "osmId": "node/2671786227",
+    "name": "Kadarka óstoló bár",
+    "address": "1061 Budapest, Király utca 42",
+    "location": {
+      "lat": 47.501006,
+      "lng": 19.061085
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "16:00-24:00",
+      "website": "",
+      "phone": "+36 1 266 5094",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-4695060389",
     "osmId": "node/4695060389",
     "name": "Kafja e Naser Tikut",
@@ -4988,6 +6536,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "kozepso-jozsefvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-2314523563",
+    "osmId": "node/2314523563",
+    "name": "Kaledonia Skót Pub",
+    "address": "",
+    "location": {
+      "lat": 47.504827,
+      "lng": 19.060699
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
       "checkNeeded": false
     }
   },
@@ -5060,6 +6632,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "belso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-835887286",
+    "osmId": "node/835887286",
+    "name": "Kávés Katica",
+    "address": "",
+    "location": {
+      "lat": 47.519807,
+      "lng": 19.060874
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
       "checkNeeded": false
     }
   },
@@ -5137,6 +6733,56 @@
       "inMvp": true,
       "area": "belvaros-del",
       "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-835887288",
+    "osmId": "node/835887288",
+    "name": "Két Korsó",
+    "address": "",
+    "location": {
+      "lat": 47.517603,
+      "lng": 19.05785
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Th 09:00-23:00; Fr,Sa 09:00-24:00; Su 10:00-22:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-1989574647",
+    "osmId": "node/1989574647",
+    "name": "Kiadó",
+    "address": "1061 Budapest, Jókai tér 3",
+    "location": {
+      "lat": 47.504807,
+      "lng": 19.061588
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Th 12:00-24:00, Fr 12:00-02:00, Sa 16:00-02:00, Su 16:00-24:00",
+      "website": "",
+      "phone": "+363311955",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -5233,6 +6879,30 @@
       "inMvp": true,
       "area": "kozepso-ferencvaros",
       "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-2330586808",
+    "osmId": "node/2330586808",
+    "name": "Kiskakukk Étterem ",
+    "address": "",
+    "location": {
+      "lat": 47.515264,
+      "lng": 19.049188
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Mo-Su 12:00-23:00",
+      "website": "http://www.kiskakukk.hu/",
+      "phone": "+36 1 786 3439",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
+      "checkNeeded": true
     }
   },
   {
@@ -5662,6 +7332,30 @@
     }
   },
   {
+    "id": "osm-node-2102391024",
+    "osmId": "node/2102391024",
+    "name": "Lalibela",
+    "address": "",
+    "location": {
+      "lat": 47.509417,
+      "lng": 19.056215
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Fr 10:00-16:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-1943897713",
     "osmId": "node/1943897713",
     "name": "Lámpás Bisztró",
@@ -5709,6 +7403,30 @@
       "inMvp": true,
       "area": "belso-erzsebetvaros",
       "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-13654055659",
+    "osmId": "node/13654055659",
+    "name": "Le Petit Beefbar",
+    "address": "",
+    "location": {
+      "lat": 47.501958,
+      "lng": 19.059009
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
     }
   },
   {
@@ -5954,6 +7672,80 @@
     }
   },
   {
+    "id": "osm-node-14193473073",
+    "osmId": "node/14193473073",
+    "name": "Mabelle",
+    "address": "",
+    "location": {
+      "lat": 47.503025,
+      "lng": 19.061245
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-10573229409",
+    "osmId": "node/10573229409",
+    "name": "Madhouse",
+    "address": "",
+    "location": {
+      "lat": 47.498113,
+      "lng": 19.055537
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo,Tu 12:00-01:00, We,Th 12:00-02:00, Fr,Sa 12:00-04:00, Su 12:00-01:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-2295858666",
+    "osmId": "node/2295858666",
+    "name": "Madhouse Budapest",
+    "address": "1061 Budapest, Anker köz 1-3",
+    "location": {
+      "lat": 47.498109,
+      "lng": 19.055547
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Su-Tu 12:00-01:00",
+      "website": "https://madhousebudapest.hu/",
+      "phone": "+36 70 621 0741",
+      "brewery": "Madhouse",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-3760092741",
     "osmId": "node/3760092741",
     "name": "Maestro Café & Pub",
@@ -6022,6 +7814,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "lipotvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-10749022981",
+    "osmId": "node/10749022981",
+    "name": "Marx tér",
+    "address": "",
+    "location": {
+      "lat": 47.508482,
+      "lng": 19.055351
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Th 12:00-24:00, Fr,Sa 12:00-02:00, Su 17:00-22:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
       "checkNeeded": false
     }
   },
@@ -6100,6 +7916,30 @@
     }
   },
   {
+    "id": "osm-node-7900531491",
+    "osmId": "node/7900531491",
+    "name": "Meataly Trattoria & Grillbar",
+    "address": "1065 Budapest, Bajcsy-Zsilinszky út 35",
+    "location": {
+      "lat": 47.504919,
+      "lng": 19.055193
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
+    }
+  },
+  {
     "id": "osm-node-14017783321",
     "osmId": "node/14017783321",
     "name": "Meder",
@@ -6144,6 +7984,54 @@
       "brewery": "",
       "inMvp": true,
       "area": "kozepso-ferencvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-1194692433",
+    "osmId": "node/1194692433",
+    "name": "Mekka;Kata Söröző",
+    "address": "",
+    "location": {
+      "lat": 47.51858,
+      "lng": 19.057951
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-3134154429",
+    "osmId": "node/3134154429",
+    "name": "Meltdown Budapest",
+    "address": "1066 Budapest, Zichy Jenő utca 4",
+    "location": {
+      "lat": 47.503656,
+      "lng": 19.056015
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Tu-Sa 17:00-01:00",
+      "website": "https://www.meltdown.bar/budapest",
+      "phone": "+36 70 223 9648",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
       "checkNeeded": false
     }
   },
@@ -6322,6 +8210,30 @@
     }
   },
   {
+    "id": "osm-node-2314525558",
+    "osmId": "node/2314525558",
+    "name": "Mozsár Jazztaurant",
+    "address": "",
+    "location": {
+      "lat": 47.504726,
+      "lng": 19.060119
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
+    }
+  },
+  {
     "id": "osm-node-4939179666",
     "osmId": "node/4939179666",
     "name": "Mr Bobby",
@@ -6439,6 +8351,30 @@
       "inMvp": true,
       "area": "lipotvaros",
       "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-11101391769",
+    "osmId": "node/11101391769",
+    "name": "N28 Wine&Kitchen",
+    "address": "",
+    "location": {
+      "lat": 47.504006,
+      "lng": 19.05934
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Mo-Th 12:00-23:00; Fr-Sa 12:00-24:00; Su 12:00-22:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
     }
   },
   {
@@ -6586,6 +8522,57 @@
     }
   },
   {
+    "id": "osm-node-2624456058",
+    "osmId": "node/2624456058",
+    "name": "Noir Chocobar",
+    "address": "",
+    "location": {
+      "lat": 47.50325,
+      "lng": 19.062007
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "cafe",
+      "source": "osm",
+      "openingHours": "Mo-Su 14:00-00:00",
+      "website": "https://www.noirchocobar.hu/",
+      "phone": "+36 20 222 8555",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-2625950777",
+    "osmId": "node/2625950777",
+    "name": "Noiret Biliárd & Darts Szalon Pub és Koktélbár",
+    "address": "1066 Budapest, Dessewffy utca 8-10",
+    "location": {
+      "lat": 47.504754,
+      "lng": 19.056224
+    },
+    "vibes": [
+      "garden",
+      "sport"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-We,Su 10:00-02:00; Th-Sa 10:00-04:00",
+      "website": "https://noiret.hu",
+      "phone": "+36 1 331 6103",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-12450285011",
     "osmId": "node/12450285011",
     "name": "Nours Cafe & Bar",
@@ -6607,6 +8594,54 @@
       "inMvp": true,
       "area": "belso-erzsebetvaros",
       "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-9324764928",
+    "osmId": "node/9324764928",
+    "name": "Óbester Borozó",
+    "address": "1074 Budapest, Huszár utca 5",
+    "location": {
+      "lat": 47.49976,
+      "lng": 19.077312
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "+36 30 854 0541",
+      "brewery": "",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-1247724114",
+    "osmId": "node/1247724114",
+    "name": "Oké Hungária",
+    "address": "",
+    "location": {
+      "lat": 47.512436,
+      "lng": 19.05388
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -6710,6 +8745,54 @@
     }
   },
   {
+    "id": "osm-node-7252413779",
+    "osmId": "node/7252413779",
+    "name": "Opera Pub",
+    "address": "1066 Budapest, Zichy Jenő utca 37",
+    "location": {
+      "lat": 47.505396,
+      "lng": 19.058838
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-13959216777",
+    "osmId": "node/13959216777",
+    "name": "Oporto 2",
+    "address": "1074 Budapest, Hársfa utca 61",
+    "location": {
+      "lat": 47.503708,
+      "lng": 19.066889
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "+36 20 522 6608",
+      "brewery": "",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-2660464815",
     "osmId": "node/2660464815",
     "name": "Opus Jazz Club",
@@ -6731,6 +8814,30 @@
       "inMvp": true,
       "area": "ferencvaros",
       "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-2969225836",
+    "osmId": "node/2969225836",
+    "name": "Orfeum",
+    "address": "",
+    "location": {
+      "lat": 47.502533,
+      "lng": 19.066935
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Th-Sa 20:00-01:00",
+      "website": "",
+      "phone": "+36 30 948 6448",
+      "brewery": "",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -6986,6 +9093,102 @@
     }
   },
   {
+    "id": "osm-node-14358681848",
+    "osmId": "node/14358681848",
+    "name": "Palermo Pub",
+    "address": "",
+    "location": {
+      "lat": 47.500626,
+      "lng": 19.078398
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-11101513233",
+    "osmId": "node/11101513233",
+    "name": "Pálinka Múzeum",
+    "address": "",
+    "location": {
+      "lat": 47.499167,
+      "lng": 19.05807
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-7935645886",
+    "osmId": "node/7935645886",
+    "name": "Parabolic Lazarus Brewpub",
+    "address": "1065 Budapest, Lázár utca 4",
+    "location": {
+      "lat": 47.502237,
+      "lng": 19.056035
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "https://www.parabolicbrewery.com",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-3803121908",
+    "osmId": "node/3803121908",
+    "name": "ParaNoir Pub",
+    "address": "1074 Budapest, Hársfa utca 41",
+    "location": {
+      "lat": 47.501804,
+      "lng": 19.0694
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-1624491422",
     "osmId": "node/1624491422",
     "name": "Paris, Texas",
@@ -7032,6 +9235,104 @@
       "brewery": "",
       "inMvp": true,
       "area": "belso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-4834362846",
+    "osmId": "node/4834362846",
+    "name": "Patent",
+    "address": "",
+    "location": {
+      "lat": 47.501524,
+      "lng": 19.061835
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-275474045",
+    "osmId": "node/275474045",
+    "name": "Peaches and Cream",
+    "address": "1065 Budapest, Nagymező utca 46-48",
+    "location": {
+      "lat": 47.505338,
+      "lng": 19.057371
+    },
+    "vibes": [
+      "party"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "nightclub",
+      "source": "osm",
+      "openingHours": "Th-Sa 22:00-05:00",
+      "website": "https://peachesandcream.hu/",
+      "phone": "+36 70 381 8380",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-5174863024",
+    "osmId": "node/5174863024",
+    "name": "Pécsi Sör Beer & Traditional Food",
+    "address": "1061 Budapest, Káldy Gyula utca 5",
+    "location": {
+      "lat": 47.499887,
+      "lng": 19.057678
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Tu-Fr 12:00-22:00; Sa 15:00-22:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-2435307140",
+    "osmId": "node/2435307140",
+    "name": "Pezsegő bár",
+    "address": "",
+    "location": {
+      "lat": 47.50407,
+      "lng": 19.057391
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
       "checkNeeded": false
     }
   },
@@ -7112,6 +9413,32 @@
     }
   },
   {
+    "id": "osm-node-13017998185",
+    "osmId": "node/13017998185",
+    "name": "Piccolo sörbár",
+    "address": "1137 Budapest, Pozsonyi út 3",
+    "location": {
+      "lat": 47.514302,
+      "lng": 19.048923
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-12198762382",
     "osmId": "node/12198762382",
     "name": "pici",
@@ -7184,6 +9511,32 @@
       "brewery": "",
       "inMvp": true,
       "area": "belso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-1531888029",
+    "osmId": "node/1531888029",
+    "name": "PIVO Söröző",
+    "address": "1136 Budapest, Hegedűs Gyula utca 22",
+    "location": {
+      "lat": 47.515211,
+      "lng": 19.054389
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Fr 15:00-23:00; Sa 16:00-23:00",
+      "website": "https://www.pivo.hu/",
+      "phone": "+36 20 959 0621",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
       "checkNeeded": false
     }
   },
@@ -7338,6 +9691,30 @@
     }
   },
   {
+    "id": "osm-node-5837183186",
+    "osmId": "node/5837183186",
+    "name": "Pointer Pub",
+    "address": "1065 Budapest, Bajcsy-Zsilinszky út 21",
+    "location": {
+      "lat": 47.502454,
+      "lng": 19.055201
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Su-Th 12:00-24:00, Fr,Sa 12:00-02:00; PH off",
+      "website": "https://pointerpub.hu",
+      "phone": "+36 20 412 5384",
+      "brewery": "Hunter's Gold;Dreher;HB;Bombardier;Pilsner Urquell;Bernard Dark;Chopper IPA;Guiness;Pointer's Craft;London Pride;Doria Cider",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-13734451495",
     "osmId": "node/13734451495",
     "name": "Pók Büfé",
@@ -7383,6 +9760,30 @@
       "inMvp": true,
       "area": "belvaros-del",
       "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-839145000",
+    "osmId": "node/839145000",
+    "name": "Pozsonyi Söröző",
+    "address": "",
+    "location": {
+      "lat": 47.520039,
+      "lng": 19.052245
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -7482,6 +9883,32 @@
     }
   },
   {
+    "id": "osm-node-5922136786",
+    "osmId": "node/5922136786",
+    "name": "Publin Irish Bar",
+    "address": "1061 Budapest, Andrássy út 46",
+    "location": {
+      "lat": 47.504808,
+      "lng": 19.062372
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-2677755014",
     "osmId": "node/2677755014",
     "name": "Publin Irish Pub",
@@ -7550,6 +9977,30 @@
       "inMvp": true,
       "area": "belso-erzsebetvaros",
       "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-11710878796",
+    "osmId": "node/11710878796",
+    "name": "Rabbit Hole bar&cafe",
+    "address": "",
+    "location": {
+      "lat": 47.507111,
+      "lng": 19.059165
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Tu-Su 16:00-22:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -7653,6 +10104,30 @@
     }
   },
   {
+    "id": "osm-node-3397054668",
+    "osmId": "node/3397054668",
+    "name": "Retox",
+    "address": "1066 Budapest, Ó utca 41",
+    "location": {
+      "lat": 47.505147,
+      "lng": 19.05976
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Tu 12:00-24:00; We 12:00-03:00; Th 12:00-23:00; Fr 12:00-24:00; Sa-Su 12:00-03:00",
+      "website": "http://retoxbackpackersbar.com/",
+      "phone": "+36 70 634 0949",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-2305183307",
     "osmId": "node/2305183307",
     "name": "Retro Lángos",
@@ -7676,6 +10151,30 @@
       "inMvp": true,
       "area": "lipotvaros",
       "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-2199366704",
+    "osmId": "node/2199366704",
+    "name": "Riff",
+    "address": "1137 Budapest, Szent István körút 2",
+    "location": {
+      "lat": 47.513184,
+      "lng": 19.048346
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "We-Sa 17:00-00:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -7775,6 +10274,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "belso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-6444761686",
+    "osmId": "node/6444761686",
+    "name": "roots",
+    "address": "",
+    "location": {
+      "lat": 47.504557,
+      "lng": 19.067929
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "+36 30 670 2420",
+      "brewery": "",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
       "checkNeeded": false
     }
   },
@@ -7951,6 +10474,30 @@
     }
   },
   {
+    "id": "osm-node-416891499",
+    "osmId": "node/416891499",
+    "name": "Sárga Gumikacsa",
+    "address": "1071 Budapest, Rottenbiller utca 39",
+    "location": {
+      "lat": 47.506015,
+      "lng": 19.073574
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Th 16:00-24:00, Fr,Sa 14:00-24:00, Su 18:00-24:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-5000445934",
     "osmId": "node/5000445934",
     "name": "Sark",
@@ -8101,6 +10648,54 @@
     }
   },
   {
+    "id": "osm-node-4593707825",
+    "osmId": "node/4593707825",
+    "name": "Sherlock Holmes pub és söröző",
+    "address": "1136 Budapest, Pannónia utca 3",
+    "location": {
+      "lat": 47.513061,
+      "lng": 19.051492
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Su 15:00-23:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-2306462775",
+    "osmId": "node/2306462775",
+    "name": "ShowRum",
+    "address": "1065 Budapest, Hajós utca 23",
+    "location": {
+      "lat": 47.503785,
+      "lng": 19.057745
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-5931210486",
     "osmId": "node/5931210486",
     "name": "SideQuest Bar",
@@ -8175,6 +10770,30 @@
     }
   },
   {
+    "id": "osm-node-7819904086",
+    "osmId": "node/7819904086",
+    "name": "Sky Bar & Pool by Cortile",
+    "address": "",
+    "location": {
+      "lat": 47.505084,
+      "lng": 19.056517
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "+36 30 288 4683",
+      "brewery": "First",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-10096234333",
     "osmId": "node/10096234333",
     "name": "Solid",
@@ -8197,6 +10816,30 @@
       "area": "belvaros-del",
       "checkNeeded": false,
       "missingSince": "2026-12-05"
+    }
+  },
+  {
+    "id": "osm-node-1247724033",
+    "osmId": "node/1247724033",
+    "name": "Sörbarát Club",
+    "address": "",
+    "location": {
+      "lat": 47.513508,
+      "lng": 19.054649
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -8322,6 +10965,54 @@
     }
   },
   {
+    "id": "osm-node-5860578373",
+    "osmId": "node/5860578373",
+    "name": "Spitz and Burger",
+    "address": "",
+    "location": {
+      "lat": 47.502716,
+      "lng": 19.063848
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "14:00-02:00",
+      "website": "http://legjobbkocsma.hu/hely/spitzburger/",
+      "phone": "+36 20 200 1000",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-2671786229",
+    "osmId": "node/2671786229",
+    "name": "Spot Bistro",
+    "address": "",
+    "location": {
+      "lat": 47.50162,
+      "lng": 19.061939
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-7732167492",
     "osmId": "node/7732167492",
     "name": "St. Andrea Wine & Skybar",
@@ -8394,6 +11085,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "palotanegyed",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-6528784515",
+    "osmId": "node/6528784515",
+    "name": "Stifler bar",
+    "address": "1073 Budapest, Erzsébet körút 19",
+    "location": {
+      "lat": 47.49994,
+      "lng": 19.069478
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Su 11:00-05:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
       "checkNeeded": false
     }
   },
@@ -8542,6 +11257,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "kozepso-ferencvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-14303710101",
+    "osmId": "node/14303710101",
+    "name": "Szenátus Bár",
+    "address": "1073 Budapest, Erzsébet körút 35",
+    "location": {
+      "lat": 47.501528,
+      "lng": 19.068052
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
       "checkNeeded": false
     }
   },
@@ -8890,6 +11629,30 @@
     }
   },
   {
+    "id": "osm-node-6794019352",
+    "osmId": "node/6794019352",
+    "name": "The Pointer Pub",
+    "address": "1066 Budapest, Teréz körút 34",
+    "location": {
+      "lat": 47.506935,
+      "lng": 19.060553
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Th 14:00-02:00; Fr-Sa 13:00-03:00; Su 13:00-24:00",
+      "website": "http://pointerpub.hu/pubok/",
+      "phone": "+36 1 607 6194",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-8090137006",
     "osmId": "node/8090137006",
     "name": "The Pointer Pub",
@@ -9091,6 +11854,30 @@
     }
   },
   {
+    "id": "osm-node-1641031936",
+    "osmId": "node/1641031936",
+    "name": "Tortilla Borozó",
+    "address": "1137 Budapest, Budai Nagy Antal utca 3",
+    "location": {
+      "lat": 47.51402,
+      "lng": 19.049424
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Su 08:00-21:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-260911189",
     "osmId": "node/260911189",
     "name": "Tóth Kocsma",
@@ -9138,6 +11925,32 @@
       "inMvp": true,
       "area": "belvaros-del",
       "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-2385680019",
+    "osmId": "node/2385680019",
+    "name": "Trap café",
+    "address": "",
+    "location": {
+      "lat": 47.502113,
+      "lng": 19.067367
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -9238,6 +12051,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "kozepso-jozsefvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-6744643085",
+    "osmId": "node/6744643085",
+    "name": "Tuk Tuk Bár",
+    "address": "1061 Budapest, Paulay Ede utca 31",
+    "location": {
+      "lat": 47.501138,
+      "lng": 19.058862
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "We-Mo 17:00-24:00",
+      "website": "https://www.tuktukbar.hu/",
+      "phone": "+36 1 343 1198",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
       "checkNeeded": false
     }
   },
@@ -9394,6 +12231,30 @@
     }
   },
   {
+    "id": "osm-node-12408870418",
+    "osmId": "node/12408870418",
+    "name": "Uncensored",
+    "address": "",
+    "location": {
+      "lat": 47.502635,
+      "lng": 19.066828
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Th-Sa 19:30-22:00",
+      "website": "https://www.uncensoredrestaurant.com/",
+      "phone": "+36301718011",
+      "brewery": "",
+      "inMvp": true,
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": true
+    }
+  },
+  {
     "id": "osm-node-13152843325",
     "osmId": "node/13152843325",
     "name": "Unterwelt",
@@ -9491,6 +12352,54 @@
       "inMvp": true,
       "area": "kozepso-jozsefvaros",
       "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-5885199581",
+    "osmId": "node/5885199581",
+    "name": "Vault 51",
+    "address": "1066 Budapest, Ó utca 51",
+    "location": {
+      "lat": 47.50575,
+      "lng": 19.060578
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Tu-Th,Su 14:00-24:00; Fr-Sa 14:00-02:00; PH off",
+      "website": "https://www.vault51gamerbar.hu/",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-4585086090",
+    "osmId": "node/4585086090",
+    "name": "Vegan Garden",
+    "address": "1061 Budapest, Király utca 8-10",
+    "location": {
+      "lat": 47.498772,
+      "lng": 19.056581
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Mo-We 12:00-22:00; Th 12:00-23:00; Fr,Sa 11:00-23:00; Su 11:00-22:00",
+      "website": "https://vegangardenbudapest.com/",
+      "phone": "+36 1 619 2649",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": true
     }
   },
   {
@@ -9640,6 +12549,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "belso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-3619917693",
+    "osmId": "node/3619917693",
+    "name": "Vidor Söröző",
+    "address": "1137 Budapest, Katona József utca 20",
+    "location": {
+      "lat": 47.514334,
+      "lng": 19.049816
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "10:00-22:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "ujlipotvaros",
       "checkNeeded": false
     }
   },
@@ -10046,6 +12979,30 @@
     }
   },
   {
+    "id": "osm-node-4172685847",
+    "osmId": "node/4172685847",
+    "name": "Wunder Sörművek",
+    "address": "1066 Budapest, Zichy Jenő utca 41",
+    "location": {
+      "lat": 47.505648,
+      "lng": 19.059186
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Sa 17:00-22:00",
+      "website": "http://wunderbeer.hu/",
+      "phone": "+36 70 394 9460",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-4340374289",
     "osmId": "node/4340374289",
     "name": "Yellow Zebra",
@@ -10215,106 +13172,6 @@
     }
   },
   {
-    "id": "osm-node-13308333558",
-    "osmId": "node/13308333558",
-    "name": "Baráti Kávézó",
-    "address": "",
-    "location": {
-      "lat": 47.499008,
-      "lng": 19.070165
-    },
-    "vibes": [
-      "garden"
-    ],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "pub",
-      "source": "osm",
-      "openingHours": "Mo-Su 09:00-24:00",
-      "website": "",
-      "phone": "",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-4290484178",
-    "osmId": "node/4290484178",
-    "name": "Barcraft 2 Esport Bár",
-    "address": "1065 Budapest, Bajcsy-Zsilinszky út 59",
-    "location": {
-      "lat": 47.508724,
-      "lng": 19.055336
-    },
-    "vibes": [
-      "sport"
-    ],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "bar",
-      "source": "osm",
-      "openingHours": "Mo-Fr 16:00-24:00; Sa,Su 00:00-02:00,14:00-24:00",
-      "website": "https://barcraft.hu/nyugati/",
-      "phone": "+36 1 406 2201",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-1487889805",
-    "osmId": "node/1487889805",
-    "name": "Billy's Pub",
-    "address": "1137 Budapest, Szent István körút 16",
-    "location": {
-      "lat": 47.512105,
-      "lng": 19.05177
-    },
-    "vibes": [
-      "garden"
-    ],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "pub",
-      "source": "osm",
-      "openingHours": "Mo-Su 11:00-24:00",
-      "website": "",
-      "phone": "+36 30 083 3777",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-3735545380",
-    "osmId": "node/3735545380",
-    "name": "Billy's Pub",
-    "address": "1073 Budapest, Erzsébet körút 53",
-    "location": {
-      "lat": 47.50319,
-      "lng": 19.066178
-    },
-    "vibes": [
-      "garden"
-    ],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "pub",
-      "source": "osm",
-      "openingHours": "24/7",
-      "website": "",
-      "phone": "",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
     "id": "osm-node-12640429736",
     "osmId": "node/12640429736",
     "name": "Borbarát Borozó",
@@ -10338,13 +13195,13 @@
     }
   },
   {
-    "id": "osm-node-2671786224",
-    "osmId": "node/2671786224",
-    "name": "Caesar's Söröző",
+    "id": "osm-node-12546545686",
+    "osmId": "node/12546545686",
+    "name": "Csóri Mama",
     "address": "",
     "location": {
-      "lat": 47.501296,
-      "lng": 19.061512
+      "lat": 47.517842,
+      "lng": 19.061038
     },
     "vibes": [],
     "drinks": [],
@@ -10352,7 +13209,7 @@
     "osm": {
       "amenity": "pub",
       "source": "osm",
-      "openingHours": "24/7",
+      "openingHours": "",
       "website": "",
       "phone": "",
       "brewery": "",
@@ -10361,44 +13218,134 @@
     }
   },
   {
-    "id": "osm-node-276308112",
-    "osmId": "node/276308112",
-    "name": "Captain Cook",
-    "address": "1065 Budapest, Bajcsy-Zsilinszky út 19/A",
+    "id": "osm-node-12002588072",
+    "osmId": "node/12002588072",
+    "name": "Drunk Monkeys kocsma pub",
+    "address": "1077 Budapest, Wesselényi utca 63",
     "location": {
-      "lat": 47.501803,
-      "lng": 19.055316
+      "lat": 47.502827,
+      "lng": 19.072861
     },
-    "vibes": [
-      "garden"
-    ],
+    "vibes": [],
     "drinks": [],
     "happyHours": [],
     "osm": {
       "amenity": "pub",
       "source": "osm",
-      "openingHours": "Mo-Su 12:00-24:00",
-      "website": "",
-      "phone": "+36 1 269 2357",
+      "openingHours": "Mo-Su 08:00-23:00",
+      "website": "https://drunkmonkeys.hu/",
+      "phone": "+36 70 637 0714",
       "brewery": "",
       "inMvp": false,
       "checkNeeded": false
     }
   },
   {
-    "id": "osm-node-14032259411",
-    "osmId": "node/14032259411",
-    "name": "Coco",
+    "id": "osm-node-3485815906",
+    "osmId": "node/3485815906",
+    "name": "Early Specialty Coffee Bar",
+    "address": "1132 Budapest, Kresz Géza utca 38",
+    "location": {
+      "lat": 47.516072,
+      "lng": 19.057852
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "cafe",
+      "source": "osm",
+      "openingHours": "Mo-Fr 07:30-16:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": false,
+      "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-12546545690",
+    "osmId": "node/12546545690",
+    "name": "Feltételes Megálló",
     "address": "",
     "location": {
-      "lat": 47.500667,
-      "lng": 19.060045
+      "lat": 47.518121,
+      "lng": 19.061193
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": false,
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-4463208770",
+    "osmId": "node/4463208770",
+    "name": "Ferdinánd Monarchia Sörház",
+    "address": "1068 Budapest, Király utca 76",
+    "location": {
+      "lat": 47.504155,
+      "lng": 19.066783
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Mo-Fr 11:30-23:00; Sa-Su 12:00-23:00",
+      "website": "https://ferdi.hu/",
+      "phone": "+36 1 312 2077",
+      "brewery": "",
+      "inMvp": false,
+      "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-4446633607",
+    "osmId": "node/4446633607",
+    "name": "Filter Klub",
+    "address": "1077 Budapest, Almássy utca 1",
+    "location": {
+      "lat": 47.50042,
+      "lng": 19.072308
     },
     "vibes": [],
     "drinks": [],
     "happyHours": [],
     "osm": {
       "amenity": "bar",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": false,
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-12546545688",
+    "osmId": "node/12546545688",
+    "name": "Galéria söröző",
+    "address": "",
+    "location": {
+      "lat": 47.518226,
+      "lng": 19.061191
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
       "source": "osm",
       "openingHours": "",
       "website": "",
@@ -10432,42 +13379,15 @@
     }
   },
   {
-    "id": "osm-node-8991941115",
-    "osmId": "node/8991941115",
-    "name": "Gong Café 2 presszó",
-    "address": "1073 Budapest, Erzsébet körút 21",
+    "id": "osm-node-3205785564",
+    "osmId": "node/3205785564",
+    "name": "Íjász Söröző",
+    "address": "1132 Budapest, Váci út 8",
     "location": {
-      "lat": 47.500302,
-      "lng": 19.06921
+      "lat": 47.512311,
+      "lng": 19.056735
     },
-    "vibes": [
-      "garden"
-    ],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "cafe",
-      "source": "osm",
-      "openingHours": "Su,Mo 10:00-01:00, Tu,We 10:00-02:00, Th 10:00-03:00, Fr,Sa 10:00-04:00",
-      "website": "",
-      "phone": "+36 20 561 8727",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": true
-    }
-  },
-  {
-    "id": "osm-node-10557068227",
-    "osmId": "node/10557068227",
-    "name": "Gong Cafe presszó",
-    "address": "",
-    "location": {
-      "lat": 47.499126,
-      "lng": 19.070079
-    },
-    "vibes": [
-      "garden"
-    ],
+    "vibes": [],
     "drinks": [],
     "happyHours": [],
     "osm": {
@@ -10477,77 +13397,6 @@
       "website": "",
       "phone": "",
       "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-10114497178",
-    "osmId": "node/10114497178",
-    "name": "Gödör Klub",
-    "address": "1061 Budapest, Király utca 50",
-    "location": {
-      "lat": 47.50156,
-      "lng": 19.061882
-    },
-    "vibes": [
-      "party"
-    ],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "nightclub",
-      "source": "osm",
-      "openingHours": "",
-      "website": "https://godorunderground.hu/",
-      "phone": "+36 20 944 0922",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-276304612",
-    "osmId": "node/276304612",
-    "name": "Green House Cafe Brunch & Bar",
-    "address": "1065 Budapest, Bajcsy-Zsilinszky út 35",
-    "location": {
-      "lat": 47.505169,
-      "lng": 19.055223
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "cafe",
-      "source": "osm",
-      "openingHours": "08:30-22:00",
-      "website": "",
-      "phone": "",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": true
-    }
-  },
-  {
-    "id": "osm-node-10574304718",
-    "osmId": "node/10574304718",
-    "name": "Humbák Borkápolna",
-    "address": "1073 Budapest, Erzsébet körút 19",
-    "location": {
-      "lat": 47.500115,
-      "lng": 19.069358
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "bar",
-      "source": "osm",
-      "openingHours": "",
-      "website": "",
-      "phone": "",
-      "brewery": "yes",
       "inMvp": false,
       "checkNeeded": false
     }
@@ -10576,13 +13425,13 @@
     }
   },
   {
-    "id": "osm-node-2671786227",
-    "osmId": "node/2671786227",
-    "name": "Kadarka óstoló bár",
-    "address": "1061 Budapest, Király utca 42",
+    "id": "osm-node-6437548788",
+    "osmId": "node/6437548788",
+    "name": "Káosz Drink Station",
+    "address": "1068 Budapest, Szófia utca 7",
     "location": {
-      "lat": 47.501006,
-      "lng": 19.061085
+      "lat": 47.504158,
+      "lng": 19.0655
     },
     "vibes": [],
     "drinks": [],
@@ -10590,9 +13439,32 @@
     "osm": {
       "amenity": "pub",
       "source": "osm",
-      "openingHours": "16:00-24:00",
+      "openingHours": "Mo-Sa 17:00-23:00",
+      "website": "https://www.kaoszbudapest.hu",
+      "phone": "",
+      "brewery": "",
+      "inMvp": false,
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-5476648921",
+    "osmId": "node/5476648921",
+    "name": "Katakomba - drink & darts",
+    "address": "1067 Budapest, Szondi utca 5",
+    "location": {
+      "lat": 47.508227,
+      "lng": 19.060075
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Sa 14:00-00:00",
       "website": "",
-      "phone": "+36 1 266 5094",
+      "phone": "",
       "brewery": "",
       "inMvp": false,
       "checkNeeded": false
@@ -10645,13 +13517,13 @@
     }
   },
   {
-    "id": "osm-node-10573229409",
-    "osmId": "node/10573229409",
-    "name": "Madhouse",
-    "address": "",
+    "id": "osm-node-3504255519",
+    "osmId": "node/3504255519",
+    "name": "Legenda Sörfőzde Pub",
+    "address": "1077 Budapest, Dob utca 99",
     "location": {
-      "lat": 47.498113,
-      "lng": 19.055537
+      "lat": 47.504365,
+      "lng": 19.072482
     },
     "vibes": [],
     "drinks": [],
@@ -10659,8 +13531,8 @@
     "osm": {
       "amenity": "pub",
       "source": "osm",
-      "openingHours": "Mo,Tu 12:00-01:00, We,Th 12:00-02:00, Fr,Sa 12:00-04:00, Su 12:00-01:00",
-      "website": "",
+      "openingHours": "Mo-Sa 14:00-24:00",
+      "website": "https://www.legendasorfozde.hu/",
       "phone": "",
       "brewery": "",
       "inMvp": false,
@@ -10668,36 +13540,13 @@
     }
   },
   {
-    "id": "osm-node-2295858666",
-    "osmId": "node/2295858666",
-    "name": "Madhouse Budapest",
-    "address": "1061 Budapest, Anker köz 1-3",
+    "id": "osm-node-11763522696",
+    "osmId": "node/11763522696",
+    "name": "Megálló Café & Bar",
+    "address": "1132 Budapest, Váci út 34",
     "location": {
-      "lat": 47.498109,
-      "lng": 19.055547
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "bar",
-      "source": "osm",
-      "openingHours": "Su-Tu 12:00-01:00",
-      "website": "https://madhousebudapest.hu/",
-      "phone": "+36 70 621 0741",
-      "brewery": "Madhouse",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-10749022981",
-    "osmId": "node/10749022981",
-    "name": "Marx tér",
-    "address": "",
-    "location": {
-      "lat": 47.508482,
-      "lng": 19.055351
+      "lat": 47.515565,
+      "lng": 19.059252
     },
     "vibes": [],
     "drinks": [],
@@ -10705,35 +13554,12 @@
     "osm": {
       "amenity": "pub",
       "source": "osm",
-      "openingHours": "Mo-Th 12:00-24:00, Fr,Sa 12:00-02:00, Su 17:00-22:00",
-      "website": "",
-      "phone": "",
-      "brewery": "",
+      "openingHours": "Mo-Tu 12:00-01:00; We-Sa 12:00-02:00; Su 12:00-24:00",
+      "website": "https://megallopub.hu/",
+      "phone": "+36 70 943 0003",
+      "brewery": "Borsodi;Stella Artois;Staropramen;Belle-Vue;Hoegaarden",
       "inMvp": false,
       "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-7900531491",
-    "osmId": "node/7900531491",
-    "name": "Meataly Trattoria & Grillbar",
-    "address": "1065 Budapest, Bajcsy-Zsilinszky út 35",
-    "location": {
-      "lat": 47.504919,
-      "lng": 19.055193
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "restaurant",
-      "source": "osm",
-      "openingHours": "",
-      "website": "",
-      "phone": "",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": true
     }
   },
   {
@@ -10760,82 +13586,13 @@
     }
   },
   {
-    "id": "osm-node-2969225836",
-    "osmId": "node/2969225836",
-    "name": "Orfeum",
-    "address": "",
+    "id": "osm-node-3582738460",
+    "osmId": "node/3582738460",
+    "name": "New Palm",
+    "address": "1088 Budapest, Rákóczi út 49",
     "location": {
-      "lat": 47.502533,
-      "lng": 19.066935
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "bar",
-      "source": "osm",
-      "openingHours": "Th-Sa 20:00-01:00",
-      "website": "",
-      "phone": "+36 30 948 6448",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-11101513233",
-    "osmId": "node/11101513233",
-    "name": "Pálinka Múzeum",
-    "address": "",
-    "location": {
-      "lat": 47.499167,
-      "lng": 19.05807
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "bar",
-      "source": "osm",
-      "openingHours": "",
-      "website": "",
-      "phone": "",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-4834362846",
-    "osmId": "node/4834362846",
-    "name": "Patent",
-    "address": "",
-    "location": {
-      "lat": 47.501524,
-      "lng": 19.061835
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "bar",
-      "source": "osm",
-      "openingHours": "",
-      "website": "",
-      "phone": "",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-5837183186",
-    "osmId": "node/5837183186",
-    "name": "Pointer Pub",
-    "address": "1065 Budapest, Bajcsy-Zsilinszky út 21",
-    "location": {
-      "lat": 47.502454,
-      "lng": 19.055201
+      "lat": 47.49762,
+      "lng": 19.072871
     },
     "vibes": [],
     "drinks": [],
@@ -10843,10 +13600,79 @@
     "osm": {
       "amenity": "pub",
       "source": "osm",
-      "openingHours": "Su-Th 12:00-24:00, Fr,Sa 12:00-02:00; PH off",
-      "website": "https://pointerpub.hu",
-      "phone": "+36 20 412 5384",
-      "brewery": "Hunter's Gold;Dreher;HB;Bombardier;Pilsner Urquell;Bernard Dark;Chopper IPA;Guiness;Pointer's Craft;London Pride;Doria Cider",
+      "openingHours": "Mo-We, Su 14:00-23:00; Th-Sa 14:00-00:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": false,
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-3782243173",
+    "osmId": "node/3782243173",
+    "name": "Nincs Pardon",
+    "address": "1077 Budapest, Almássy tér 11",
+    "location": {
+      "lat": 47.501815,
+      "lng": 19.072126
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": false,
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-12546545689",
+    "osmId": "node/12546545689",
+    "name": "Pikoló Söröző",
+    "address": "",
+    "location": {
+      "lat": 47.518348,
+      "lng": 19.061234
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": false,
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-5349507754",
+    "osmId": "node/5349507754",
+    "name": "Polyhistor Pub",
+    "address": "1077 Budapest, Izabella utca 37",
+    "location": {
+      "lat": 47.505616,
+      "lng": 19.070315
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Th 17:00-12:00, Fr-Sa 14:00-12:00, Su 17:00-12:00",
+      "website": "",
+      "phone": "+36 20 210 8243",
+      "brewery": "",
       "inMvp": false,
       "checkNeeded": false
     }
@@ -10875,59 +13701,13 @@
     }
   },
   {
-    "id": "osm-node-2199366704",
-    "osmId": "node/2199366704",
-    "name": "Riff",
-    "address": "1137 Budapest, Szent István körút 2",
+    "id": "osm-node-5427030963",
+    "osmId": "node/5427030963",
+    "name": "Shot BP Bistro",
+    "address": "1132 Budapest, Váci út 6",
     "location": {
-      "lat": 47.513184,
-      "lng": 19.048346
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "pub",
-      "source": "osm",
-      "openingHours": "We-Sa 17:00-00:00",
-      "website": "",
-      "phone": "",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-5860578373",
-    "osmId": "node/5860578373",
-    "name": "Spitz and Burger",
-    "address": "",
-    "location": {
-      "lat": 47.502716,
-      "lng": 19.063848
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "pub",
-      "source": "osm",
-      "openingHours": "14:00-02:00",
-      "website": "http://legjobbkocsma.hu/hely/spitzburger/",
-      "phone": "+36 20 200 1000",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-2671786229",
-    "osmId": "node/2671786229",
-    "name": "Spot Bistro",
-    "address": "",
-    "location": {
-      "lat": 47.50162,
-      "lng": 19.061939
+      "lat": 47.512035,
+      "lng": 19.056529
     },
     "vibes": [],
     "drinks": [],
@@ -10944,13 +13724,13 @@
     }
   },
   {
-    "id": "osm-node-6528784515",
-    "osmId": "node/6528784515",
-    "name": "Stifler bar",
-    "address": "1073 Budapest, Erzsébet körút 19",
+    "id": "osm-node-3502500644",
+    "osmId": "node/3502500644",
+    "name": "Snaps Belga Söröző",
+    "address": "1077 Budapest, Király utca 95",
     "location": {
-      "lat": 47.49994,
-      "lng": 19.069478
+      "lat": 47.506032,
+      "lng": 19.070372
     },
     "vibes": [],
     "drinks": [],
@@ -10958,49 +13738,24 @@
     "osm": {
       "amenity": "pub",
       "source": "osm",
-      "openingHours": "Mo-Su 11:00-05:00",
-      "website": "",
-      "phone": "",
+      "openingHours": "Mo-Fr 14:00-00:00; Sa 18:00-00:00",
+      "website": "http://www.snapsgaleria.hu/",
+      "phone": "+36 1 321 5323",
       "brewery": "",
       "inMvp": false,
       "checkNeeded": false
     }
   },
   {
-    "id": "osm-node-14303710101",
-    "osmId": "node/14303710101",
-    "name": "Szenátus Bár",
-    "address": "1073 Budapest, Erzsébet körút 35",
-    "location": {
-      "lat": 47.501528,
-      "lng": 19.068052
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "bar",
-      "source": "osm",
-      "openingHours": "",
-      "website": "",
-      "phone": "",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-2385680019",
-    "osmId": "node/2385680019",
-    "name": "Trap café",
+    "id": "osm-node-12546545691",
+    "osmId": "node/12546545691",
+    "name": "Szöszi Presszó",
     "address": "",
     "location": {
-      "lat": 47.502113,
-      "lng": 19.067367
+      "lat": 47.518099,
+      "lng": 19.060914
     },
-    "vibes": [
-      "garden"
-    ],
+    "vibes": [],
     "drinks": [],
     "happyHours": [],
     "osm": {
@@ -11015,26 +13770,49 @@
     }
   },
   {
-    "id": "osm-node-12408870418",
-    "osmId": "node/12408870418",
-    "name": "Uncensored",
-    "address": "",
+    "id": "osm-node-2576545333",
+    "osmId": "node/2576545333",
+    "name": "Tarajos Gőte Leitató Központ",
+    "address": "1077 Budapest, Király utca 69",
     "location": {
-      "lat": 47.502635,
-      "lng": 19.066828
+      "lat": 47.503657,
+      "lng": 19.066955
     },
     "vibes": [],
     "drinks": [],
     "happyHours": [],
     "osm": {
-      "amenity": "restaurant",
+      "amenity": "pub",
       "source": "osm",
-      "openingHours": "Th-Sa 19:30-22:00",
-      "website": "https://www.uncensoredrestaurant.com/",
-      "phone": "+36301718011",
+      "openingHours": "",
+      "website": "",
+      "phone": "+36 20 403 6094",
       "brewery": "",
       "inMvp": false,
-      "checkNeeded": true
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-3789345541",
+    "osmId": "node/3789345541",
+    "name": "Unity Brewing",
+    "address": "1077 Budapest, Király utca 101",
+    "location": {
+      "lat": 47.50665,
+      "lng": 19.071427
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Tu-Th 16:00-22:00; Fr-Sa 15:00-23:00",
+      "website": "https://unitybrewing.hu/",
+      "phone": "",
+      "brewery": "",
+      "inMvp": false,
+      "checkNeeded": false
     }
   },
   {
@@ -11058,29 +13836,6 @@
       "brewery": "",
       "inMvp": false,
       "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-4585086090",
-    "osmId": "node/4585086090",
-    "name": "Vegan Garden",
-    "address": "1061 Budapest, Király utca 8-10",
-    "location": {
-      "lat": 47.498772,
-      "lng": 19.056581
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "restaurant",
-      "source": "osm",
-      "openingHours": "Mo-We 12:00-22:00; Th 12:00-23:00; Fr,Sa 11:00-23:00; Su 11:00-22:00",
-      "website": "https://vegangardenbudapest.com/",
-      "phone": "+36 1 619 2649",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": true
     }
   },
   {
