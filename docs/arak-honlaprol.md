@@ -161,3 +161,15 @@ még nem volt ár. Új árak: **Pivo and Bar** (15 ital: csapolt sörök 0,3 / 0
   Összesen 47 hely, 269 ital.
 - Kimaradt: Bajor Burger & Beer (itallap képként), KEG (csak napi menü), Béla., Borpatika, Édes Érzés, Guri, Palack
   (nincs ár a szövegben), BarCraft, Rizmajer, Szatyor (a honlap nem volt elérhető).
+
+## Buda: Lágymányos, Feneketlen-tó, Víziváros – 2026-12-08 este
+
+- Új területek: lagymanyos (13 hely), feneketlen-to (9), vizivaros (56); a Bartók negyed 38 hely.
+- Új árak (ellenőrizve a forrásszövegen): **A38 Hajó** (sörök, cider), **Belgian Brasserie Henri** (bor 1 dl, üdítő; a
+  sörlapjuk nem töltődött le), **Bem Étterem – Söröző** (csapolt Krušovice és Soproni 0,3 / 0,5 l, házibor), **Pingvin
+  Söröző** (8 csapolt + üveges sör), **Corvin Gastropub**, **Polo** (csapolt sörök 0,3 / 0,5 l, bor), **Tölgyfa Hordó
+  Pub**, **Lock**, **Leo Rooftop**, **ONO** (Víziváros, a lánc közös étlapja). Összesen 57 hely, 335 ital.
+- Kimaradt: CoolTourBar (több egység itallapja, nem tudni, melyik a Lövőház utcai), Jégkert („715 Ft-tól”, sörönként
+  nincs ár), Huso és Zsiráf Buda (itallap képként), Kassa, Kolbászda, Oscar, Vigadó (nincs ár a szövegben), Marxim,
+  Osterbrau, Regnum, Bohém 16 (a honlap nem volt elérhető), Edelweiss a Bem sörözőben (a kiszerelés túl messze áll).
+- Nyitvatartás-értelmező: két egymást átfedő idősáv ugyanarra a napra („11:00–23:00 11:00–01:00”) már nem egyértelmű.

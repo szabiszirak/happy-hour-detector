@@ -65,6 +65,10 @@ describe("nyitvatartás a honlap szövegéből", () => {
     expect(hours("Nyitvatartás\nHétfő Zárva Kedd Zárva Szerda Zárva Csütörtök Zárva Péntek Zárva Szombat Zárva Vasárnap Zárva")).toBeNull();
   });
 
+  it("egymást átfedő két sáv ugyanarra a napra nem egyértelmű", () => {
+    expect(hours("Nyitvatartás\nHétfő–vasárnap 11:00–23:00 11:00–01:00")).toBeNull();
+  });
+
   it("házszám nem idősáv („Minden nap 10:00-tól Belgrád rakpart 3–4.”)", () => {
     expect(hours("Nyitvatartás\nKávé nappal Minden nap 10:00-tól Belgrád rakpart 3–4. · nyitva 10:00-tól")).toBeNull();
   });

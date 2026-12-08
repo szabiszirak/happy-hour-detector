@@ -145,7 +145,11 @@ export function parseHoursBlock(text: string): Range[][] | null {
   const assign = (days: number[], ranges: Range[], append: boolean): boolean => {
     for (const d of days) {
       const cur = week[d];
-      if (append && cur) week[d] = [...cur, ...ranges];
+      if (append && cur) {
+        // második sáv csak akkor, ha nem fedi át az elsőt („11:00–23:00 11:00–01:00” = két külön rend, nem egyértelmű)
+        if (ranges.some(([a, b]) => cur.some(([c, d2]) => a < d2 && c < b))) return false;
+        week[d] = [...cur, ...ranges];
+      }
       else if (cur && !sameRanges(cur, ranges)) return false;
       else week[d] = ranges;
     }
