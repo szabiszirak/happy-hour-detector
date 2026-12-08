@@ -7,9 +7,10 @@
  },
  "osm-node-10043711714": {
   "url": "https://oldmamagoulashandlangoshbar.hu/",
-  "consecutiveFails": 0,
+  "consecutiveFails": 1,
   "lastCheck": "2026-12-08",
-  "lastOk": "2026-12-08"
+  "lastOk": "2026-12-08",
+  "firstFailAt": "2026-12-08"
  },
  "osm-node-10044791627": {
   "url": "https://www.lizandchain.com/",
@@ -247,12 +248,19 @@
  },
  "osm-node-14453759321": {
   "url": "https://papasmamas-goulashandlangoshbar.hu",
+  "consecutiveFails": 1,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08",
+  "firstFailAt": "2026-12-08"
+ },
+ "osm-node-1487889855": {
+  "url": "https://www.atlantisbiliard.hu/",
   "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
  },
- "osm-node-1487889855": {
-  "url": "https://www.atlantisbiliard.hu/",
+ "osm-node-1507816921": {
+  "url": "https://bajorburgerandbeer.hu/",
   "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
@@ -280,6 +288,12 @@
   "consecutiveFails": 2,
   "lastCheck": "2026-12-08",
   "firstFailAt": "2026-12-07"
+ },
+ "osm-node-1661185101": {
+  "url": "https://palackborbar.hu/",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
  },
  "osm-node-1686027181": {
   "url": "https://szimpla.hu/",
@@ -322,6 +336,18 @@
   "consecutiveFails": 2,
   "lastCheck": "2026-12-08",
   "firstFailAt": "2026-12-07"
+ },
+ "osm-node-1796383731": {
+  "url": "http://www.szatyorbar.com/",
+  "consecutiveFails": 1,
+  "lastCheck": "2026-12-08",
+  "firstFailAt": "2026-12-08"
+ },
+ "osm-node-1796384211": {
+  "url": "http://borpatika1986.x3.hu/",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
  },
  "osm-node-1919590855": {
   "url": "https://catbudapest.hu/",
@@ -401,6 +427,12 @@
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
  },
+ "osm-node-2295896917": {
+  "url": "https://guri.hu",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
+ },
  "osm-node-2303780279": {
   "url": "https://www.whynotcafe.hu/",
   "consecutiveFails": 0,
@@ -427,9 +459,10 @@
  },
  "osm-node-2306163976": {
   "url": "https://www.dropshop.hu/",
-  "consecutiveFails": 0,
+  "consecutiveFails": 1,
   "lastCheck": "2026-12-08",
-  "lastOk": "2026-12-08"
+  "lastOk": "2026-12-08",
+  "firstFailAt": "2026-12-08"
  },
  "osm-node-2306177543": {
   "url": "https://davybyrnes.hu",
@@ -487,9 +520,10 @@
  },
  "osm-node-2387177386": {
   "url": "https://bestgoulashbudapest.com/bonnie/",
-  "consecutiveFails": 0,
+  "consecutiveFails": 1,
   "lastCheck": "2026-12-08",
-  "lastOk": "2026-12-08"
+  "lastOk": "2026-12-08",
+  "firstFailAt": "2026-12-08"
  },
  "osm-node-2389877116": {
   "url": "https://csakajosor.hu",
@@ -571,9 +605,10 @@
  },
  "osm-node-264052543": {
   "url": "https://terv-goulashandlangoshbar.hu/",
-  "consecutiveFails": 0,
+  "consecutiveFails": 1,
   "lastCheck": "2026-12-08",
-  "lastOk": "2026-12-08"
+  "lastOk": "2026-12-08",
+  "firstFailAt": "2026-12-08"
  },
  "osm-node-264115648": {
   "url": "https://www.muzsa.com/",
@@ -803,11 +838,18 @@
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
  },
- "osm-node-3588514312": {
-  "url": "https://goulashandlangoshbar.hu/",
+ "osm-node-3508489263": {
+  "url": "https://edeserzes.hu/",
   "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
+ },
+ "osm-node-3588514312": {
+  "url": "https://goulashandlangoshbar.hu/",
+  "consecutiveFails": 1,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08",
+  "firstFailAt": "2026-12-08"
  },
  "osm-node-3626917749": {
   "url": "https://www.beerosag.hu/",
@@ -1109,6 +1151,12 @@
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
  },
+ "osm-node-463164903": {
+  "url": "https://rizmajersor.hu/moricz.php",
+  "consecutiveFails": 1,
+  "lastCheck": "2026-12-08",
+  "firstFailAt": "2026-12-08"
+ },
  "osm-node-4666197782": {
   "url": "https://guri.hu",
   "consecutiveFails": 0,
@@ -1123,6 +1171,12 @@
  },
  "osm-node-4785822223": {
   "url": "https://www.konyvbar.hu/",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
+ },
+ "osm-node-4808419921": {
+  "url": "https://pokebowl.hu/",
   "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
@@ -1181,11 +1235,18 @@
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
  },
- "osm-node-5158801321": {
-  "url": "https://highnoteskybar.hu/",
+ "osm-node-5151606627": {
+  "url": "https://www.exklub.hu/",
   "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
+ },
+ "osm-node-5158801321": {
+  "url": "https://highnoteskybar.hu/",
+  "consecutiveFails": 1,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08",
+  "firstFailAt": "2026-12-08"
  },
  "osm-node-5198011522": {
   "url": "https://felisatapasbar.hu/",
@@ -1295,6 +1356,12 @@
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
  },
+ "osm-node-6216833447": {
+  "url": "https://barcraft.eu/home?l=buda",
+  "consecutiveFails": 1,
+  "lastCheck": "2026-12-08",
+  "firstFailAt": "2026-12-08"
+ },
  "osm-node-6363335259": {
   "url": "http://www.pubandbar.hu",
   "consecutiveFails": 1,
@@ -1318,6 +1385,12 @@
   "consecutiveFails": 2,
   "lastCheck": "2026-12-08",
   "firstFailAt": "2026-12-07"
+ },
+ "osm-node-6593257906": {
+  "url": "https://www.belabudapest.com/",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
  },
  "osm-node-6610022034": {
   "url": "https://pokebowl.hu/",
@@ -1367,8 +1440,20 @@
   "lastCheck": "2026-12-08",
   "firstFailAt": "2026-12-07"
  },
+ "osm-node-6841706814": {
+  "url": "https://www.kegsormuvhaz.hu/",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
+ },
  "osm-node-6882449594": {
   "url": "http://gozsdu.divinoborbar.hu/",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
+ },
+ "osm-node-7001756754": {
+  "url": "https://feketedelfinbar.hu",
   "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
@@ -1459,9 +1544,10 @@
  },
  "osm-node-9019124617": {
   "url": "https://bestgoulashbudapest.com/bazilika/",
-  "consecutiveFails": 0,
+  "consecutiveFails": 1,
   "lastCheck": "2026-12-08",
-  "lastOk": "2026-12-08"
+  "lastOk": "2026-12-08",
+  "firstFailAt": "2026-12-08"
  },
  "osm-node-9176342171": {
   "url": "http://www.jenobarbudapest.hu/menu",

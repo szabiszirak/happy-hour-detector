@@ -48,6 +48,18 @@
   "url": "https://075bistro.hu/",
   "fetchedAt": "2026-12-08"
  },
+ "osm-node-1507816921": {
+  "openingHours": "Mo-We 11:00-23:00; Th-Fr 11:00-24:00; Sa 12:00-24:00; Su 12:00-23:00",
+  "text": "Hétfő – Szerda 11:00 – 23:00 Csütörtök – Péntek 11:00 – 00:00 Szombat 12:00 – 00:00 Vasárnap 12:00 – 23:00",
+  "url": "https://bajorburgerandbeer.hu/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-1661185101": {
+  "openingHours": "Mo-Tu 12:00-23:00; We-Sa 12:00-24:00; Su 12:00-22:00",
+  "text": "H-K: 12-23 SZe-CS-P-SZo: 12-24 V: 12-22",
+  "url": "https://palackborbar.hu/",
+  "fetchedAt": "2026-12-08"
+ },
  "osm-node-1762984266": {
   "openingHours": "Mo-Th 11:30-23:00; Fr-Sa 11:30-24:00; Su 11:30-23:00",
   "text": "Hétfő–Csütörtök 11:30–23:00 Péntek–Szombat 11:30–00:00 Vasárnap 11:30–23:00",
