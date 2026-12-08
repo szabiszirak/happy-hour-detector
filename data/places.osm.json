@@ -557,8 +557,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "kulso-erzsebetvaros"
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -979,8 +979,8 @@
       "phone": "+36 30 690 79 70",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "terezvaros"
+      "area": "terezvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -2422,8 +2422,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "ujlipotvaros"
+      "area": "ujlipotvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -2957,8 +2957,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "kulso-jozsefvaros"
+      "area": "kulso-jozsefvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -4205,8 +4205,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "kulso-jozsefvaros"
+      "area": "kulso-jozsefvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -4253,8 +4253,8 @@
       "phone": "+36 70 637 0714",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "kulso-erzsebetvaros"
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -4327,8 +4327,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": true,
-      "area": "ujlipotvaros"
+      "area": "ujlipotvaros",
+      "checkNeeded": true
     }
   },
   {
@@ -4889,8 +4889,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "kulso-erzsebetvaros"
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -6823,8 +6823,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "ujlipotvaros"
+      "area": "ujlipotvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -7239,8 +7239,8 @@
       "phone": "",
       "brewery": "Heineken;Königsburg",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "ferencvaros"
+      "area": "ferencvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -8441,8 +8441,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "kulso-erzsebetvaros"
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -9071,8 +9071,8 @@
       "phone": "+36 70 943 0003",
       "brewery": "Borsodi;Stella Artois;Staropramen;Belle-Vue;Hoegaarden",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "ujlipotvaros"
+      "area": "ujlipotvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -9265,8 +9265,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "palotanegyed"
+      "area": "palotanegyed",
+      "checkNeeded": false
     }
   },
   {
@@ -9701,8 +9701,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "nepszinhaz"
+      "area": "nepszinhaz",
+      "checkNeeded": false
     }
   },
   {
@@ -9725,8 +9725,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "kulso-erzsebetvaros"
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -11286,8 +11286,8 @@
       "phone": "+36 20 210 8243",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "kulso-erzsebetvaros"
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -11310,8 +11310,8 @@
       "phone": "+36 30 832 3746",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "lipotvaros"
+      "area": "lipotvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -12365,8 +12365,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "ujlipotvaros"
+      "area": "ujlipotvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -12511,8 +12511,8 @@
       "phone": "+36 1 321 5323",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "kulso-erzsebetvaros"
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -12656,8 +12656,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "kulso-jozsefvaros"
+      "area": "kulso-jozsefvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -13370,8 +13370,8 @@
       "phone": "+36 20 403 6094",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "kulso-erzsebetvaros"
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
     }
   },
   {
@@ -14318,8 +14318,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "kulso-erzsebetvaros"
+      "area": "kulso-erzsebetvaros",
+      "checkNeeded": false
     }
   },
   {
