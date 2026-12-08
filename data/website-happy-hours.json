@@ -126,5 +126,27 @@
     "fetchedAt": "2026-12-07"
    }
   }
+ ],
+ "osm-node-5837183186": [
+  {
+   "id": "w-hh-pointer-bajcsy-0",
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "start": "14:00",
+   "end": "17:00",
+   "note": "Délutáni ajánlat: Hunter's csapolt sör akciós áron (0,3 l 590 Ft, 0,5 l 690 Ft, 1 l 1190 Ft)",
+   "source": {
+    "kind": "website",
+    "url": "https://pointerpub.hu/",
+    "fetchedAt": "2026-12-08"
+   }
+  }
  ]
 }

@@ -2068,5 +2068,363 @@
     "fetchedAt": "2026-12-07"
    }
   }
+ ],
+ "osm-node-2625950777": [
+  {
+   "id": "w-osm-node-2625950777-0",
+   "name": "Dreher (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1190,
+   "source": {
+    "kind": "website",
+    "url": "https://noiret.hu/etlap-itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-2625950777-1",
+   "name": "Dreher (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 770,
+   "source": {
+    "kind": "website",
+    "url": "https://noiret.hu/etlap-itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-2625950777-2",
+   "name": "Pilsner Urquell (csapolt)",
+   "style": "pilsner",
+   "volumeL": 0.5,
+   "price": 1470,
+   "source": {
+    "kind": "website",
+    "url": "https://noiret.hu/etlap-itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-2625950777-3",
+   "name": "Erdinger búza (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://noiret.hu/etlap-itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-2625950777-4",
+   "name": "Peroni (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1580,
+   "source": {
+    "kind": "website",
+    "url": "https://noiret.hu/etlap-itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-2625950777-5",
+   "name": "Guinness (csapolt)",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 2690,
+   "source": {
+    "kind": "website",
+    "url": "https://noiret.hu/etlap-itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-2625950777-6",
+   "name": "Peroni (üveges)",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 1100,
+   "source": {
+    "kind": "website",
+    "url": "https://noiret.hu/etlap-itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  }
+ ],
+ "osm-node-10716135297": [
+  {
+   "id": "w-osm-node-10716135297-0",
+   "name": "Černá Hora Lezák (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 990,
+   "source": {
+    "kind": "website",
+    "url": "https://www.azoszver.hu/sorpince/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-10716135297-1",
+   "name": "Černá Hora Lezák (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 850,
+   "source": {
+    "kind": "website",
+    "url": "https://www.azoszver.hu/sorpince/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-10716135297-2",
+   "name": "Bernard Premium (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1290,
+   "source": {
+    "kind": "website",
+    "url": "https://www.azoszver.hu/sorpince/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-10716135297-3",
+   "name": "Flying Cloud IPA (csapolt)",
+   "style": "ipa",
+   "volumeL": 0.5,
+   "price": 1290,
+   "source": {
+    "kind": "website",
+    "url": "https://www.azoszver.hu/sorpince/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-10716135297-4",
+   "name": "Lobkowicz Premium Barna",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 1290,
+   "source": {
+    "kind": "website",
+    "url": "https://www.azoszver.hu/sorpince/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-10716135297-5",
+   "name": "Velen szűretlen búza",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 1290,
+   "source": {
+    "kind": "website",
+    "url": "https://www.azoszver.hu/sorpince/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-10716135297-6",
+   "name": "Coca-Cola / Zero",
+   "style": "nonalcoholic",
+   "volumeL": 0.5,
+   "price": 1000,
+   "source": {
+    "kind": "website",
+    "url": "https://www.azoszver.hu/italok-kontyalavalok/",
+    "fetchedAt": "2026-12-08"
+   }
+  }
+ ],
+ "osm-node-2295858666": [
+  {
+   "id": "w-osm-node-2295858666-0",
+   "name": "Etyeki Afterwork Helles (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1890,
+   "source": {
+    "kind": "website",
+    "url": "https://madhousebudapest.hu/wp-content/uploads/2026/11/madhouse-budapest-sor-itallap_202611.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-2295858666-1",
+   "name": "Krušovice (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1890,
+   "source": {
+    "kind": "website",
+    "url": "https://madhousebudapest.hu/wp-content/uploads/2026/11/madhouse-budapest-sor-itallap_202611.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-2295858666-2",
+   "name": "Birra Moretti (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1890,
+   "source": {
+    "kind": "website",
+    "url": "https://madhousebudapest.hu/wp-content/uploads/2026/11/madhouse-budapest-sor-itallap_202611.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-2295858666-3",
+   "name": "Budweiser Budvar (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1890,
+   "source": {
+    "kind": "website",
+    "url": "https://madhousebudapest.hu/wp-content/uploads/2026/11/madhouse-budapest-sor-itallap_202611.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-2295858666-4",
+   "name": "Guinness (csapolt)",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 2790,
+   "source": {
+    "kind": "website",
+    "url": "https://madhousebudapest.hu/wp-content/uploads/2026/11/madhouse-budapest-sor-itallap_202611.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-2295858666-5",
+   "name": "Hoegaarden (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 2890,
+   "source": {
+    "kind": "website",
+    "url": "https://madhousebudapest.hu/wp-content/uploads/2026/11/madhouse-budapest-sor-itallap_202611.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-2295858666-6",
+   "name": "Popstar IPA (Mad Scientist)",
+   "style": "ipa",
+   "volumeL": 0.4,
+   "price": 3290,
+   "source": {
+    "kind": "website",
+    "url": "https://madhousebudapest.hu/wp-content/uploads/2026/11/madhouse-budapest-sor-itallap_202611.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  }
+ ],
+ "osm-node-9312181518": [
+  {
+   "id": "w-osm-node-9312181518-0",
+   "name": "Peroni Nastro Azzurro (csapolt)",
+   "style": "lager",
+   "volumeL": 0.4,
+   "price": 1450,
+   "source": {
+    "kind": "website",
+    "url": "https://39d3c60d-4309-4f5b-b87c-20f5e9b0dfa8.filesusr.com/ugd/9bfe26_386926f5837a47ba837da119dda45464.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-9312181518-1",
+   "name": "Horizont Gentle Bastard IPA (csapolt)",
+   "style": "ipa",
+   "volumeL": 0.4,
+   "price": 2450,
+   "source": {
+    "kind": "website",
+    "url": "https://39d3c60d-4309-4f5b-b87c-20f5e9b0dfa8.filesusr.com/ugd/9bfe26_386926f5837a47ba837da119dda45464.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-9312181518-2",
+   "name": "Pannonhalmi Dubbel",
+   "style": "craft",
+   "volumeL": 0.33,
+   "price": 2950,
+   "source": {
+    "kind": "website",
+    "url": "https://39d3c60d-4309-4f5b-b87c-20f5e9b0dfa8.filesusr.com/ugd/9bfe26_386926f5837a47ba837da119dda45464.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-9312181518-3",
+   "name": "Pannonhalmi Witbier",
+   "style": "wheat",
+   "volumeL": 0.33,
+   "price": 2950,
+   "source": {
+    "kind": "website",
+    "url": "https://39d3c60d-4309-4f5b-b87c-20f5e9b0dfa8.filesusr.com/ugd/9bfe26_386926f5837a47ba837da119dda45464.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-9312181518-4",
+   "name": "Coca-Cola",
+   "style": "nonalcoholic",
+   "volumeL": 0.25,
+   "price": 890,
+   "source": {
+    "kind": "website",
+    "url": "https://39d3c60d-4309-4f5b-b87c-20f5e9b0dfa8.filesusr.com/ugd/9bfe26_386926f5837a47ba837da119dda45464.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-9312181518-5",
+   "name": "Tanqueray gin",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1450,
+   "source": {
+    "kind": "website",
+    "url": "https://39d3c60d-4309-4f5b-b87c-20f5e9b0dfa8.filesusr.com/ugd/9bfe26_386926f5837a47ba837da119dda45464.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  }
+ ],
+ "osm-node-7935645886": [
+  {
+   "id": "w-osm-node-7935645886-0",
+   "name": "Coca-Cola / Zero",
+   "style": "nonalcoholic",
+   "volumeL": 0.3,
+   "price": 1490,
+   "source": {
+    "kind": "website",
+    "url": "https://www.parabolicbrewery.com/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-7935645886-1",
+   "name": "FEIND száraz vörösbor",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 1100,
+   "source": {
+    "kind": "website",
+    "url": "https://www.parabolicbrewery.com/",
+    "fetchedAt": "2026-12-08"
+   }
+  }
  ]
 }

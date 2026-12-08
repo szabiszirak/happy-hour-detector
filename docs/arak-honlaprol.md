@@ -103,3 +103,11 @@ A `fetch-menus` munkafolyamat (minden hónap 1-jén) a letöltés után lefuttat
 Kimaradt: Eiffel Bistro (az itallap oldal láthatóan régi – 2016-os tartalom, irreálisan alacsony árak), Blue Fox, Boatanic, St. Andrea, High Note (csak koktél kiszerelés nélkül), Dojo Club (csak üveges ár), Bazilika (csak étel), Drop Shop (borkereskedés), I55 (ebédmenü).
 
 Valódi happy hour (összesen 6 hely, még mindig 10 alatt – a becsült sávok maradnak): Pointer Pub Váci utca (naponta 14–17, Hunter's csapolt sör akciós áron), The Pointer Pub Szent István körút (naponta 14–17, ajándék sör a megjelölt főételekhez), Morrison's 2 (hétfőnként 21–23, korsó sör 299 Ft).
+
+## Bővítés: Terézváros, Külső-Erzsébetváros, Újlipótváros (2026-12-08)
+
+Új területek: `terezvaros` (82 hely), `kulso-erzsebetvaros` (18), `ujlipotvaros` (21). A 2026-12-08-i letöltésből 5 helynél 29 ital került be (mind a forrásszövegen ellenőrizve): Noiret Biliárd & Darts, Az Öszvér, Madhouse Budapest, Fleischer Restobar, Parabolic Lazarus Brewpub (a sörlista ott nem szöveges, csak üdítő és bor).
+
+Kimaradt: Alaplé Bár (csak „alaplevek”), Andrássy Food and Wine (webshop), Ape Regina, California Poké, Kiskakukk (étel), Az Öszvér tömények (a kiszerelés túl messze áll a tételtől), Peaches and Cream; képként közölt itallap: 360 Bar, Cactus Juice, Vault 51, Atlantis; elérhetetlen honlap: Balmore, Game Up, Jenő Bár, Meltdown, Retox, Wunder Sörművek és mások.
+
+Valódi happy hour: + Pointer Pub Bajcsy-Zsilinszky út (naponta 14–17, Hunter's csapolt sör akciós áron) – összesen 7 hely, a becsült sávok maradnak.
