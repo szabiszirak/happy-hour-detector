@@ -2562,5 +2562,357 @@
     "fetchedAt": "2026-12-08"
    }
   }
+ ],
+ "osm-node-1981759043": [
+  {
+   "id": "w-osm-node-1981759043-0",
+   "name": "Dreher Gold (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 990,
+   "source": {
+    "kind": "website",
+    "url": "https://pivoandbar.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1981759043-1",
+   "name": "Dreher Gold (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1650,
+   "source": {
+    "kind": "website",
+    "url": "https://pivoandbar.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1981759043-2",
+   "name": "Dreher Meggy (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 1320,
+   "source": {
+    "kind": "website",
+    "url": "https://pivoandbar.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1981759043-3",
+   "name": "Dreher Meggy (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 2200,
+   "source": {
+    "kind": "website",
+    "url": "https://pivoandbar.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1981759043-4",
+   "name": "HB Búza (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.3,
+   "price": 1320,
+   "source": {
+    "kind": "website",
+    "url": "https://pivoandbar.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1981759043-5",
+   "name": "HB Búza (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 2200,
+   "source": {
+    "kind": "website",
+    "url": "https://pivoandbar.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1981759043-6",
+   "name": "Pilsner Urquell (csapolt)",
+   "style": "pilsner",
+   "volumeL": 0.3,
+   "price": 1320,
+   "source": {
+    "kind": "website",
+    "url": "https://pivoandbar.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1981759043-7",
+   "name": "Pilsner Urquell (csapolt)",
+   "style": "pilsner",
+   "volumeL": 0.5,
+   "price": 2200,
+   "source": {
+    "kind": "website",
+    "url": "https://pivoandbar.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1981759043-8",
+   "name": "Peroni Nastro Azzurro (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 1320,
+   "source": {
+    "kind": "website",
+    "url": "https://pivoandbar.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1981759043-9",
+   "name": "Peroni Nastro Azzurro (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 2200,
+   "source": {
+    "kind": "website",
+    "url": "https://pivoandbar.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1981759043-10",
+   "name": "Liefmans Fruitesse",
+   "style": "craft",
+   "volumeL": 0.25,
+   "price": 2420,
+   "source": {
+    "kind": "website",
+    "url": "https://pivoandbar.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1981759043-11",
+   "name": "Bujdosó Torony olaszrizling (a ház bora)",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 825,
+   "source": {
+    "kind": "website",
+    "url": "https://pivoandbar.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1981759043-12",
+   "name": "Bujdosó Mentőöv rosé (a ház bora)",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 880,
+   "source": {
+    "kind": "website",
+    "url": "https://pivoandbar.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1981759043-13",
+   "name": "Bujdosó Sirály merlot (a ház bora)",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 935,
+   "source": {
+    "kind": "website",
+    "url": "https://pivoandbar.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-1981759043-14",
+   "name": "Beefeater Pink gin",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1650,
+   "source": {
+    "kind": "website",
+    "url": "https://pivoandbar.hu/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  }
+ ],
+ "osm-node-3990944430": [
+  {
+   "id": "w-osm-node-3990944430-0",
+   "name": "Soproni 1895",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 1490,
+   "source": {
+    "kind": "website",
+    "url": "https://mazeltov.hu/en/szeszes-italok",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-3990944430-1",
+   "name": "Soproni 1895",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://mazeltov.hu/en/szeszes-italok",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-3990944430-2",
+   "name": "Soproni IPA",
+   "style": "ipa",
+   "volumeL": 0.3,
+   "price": 1490,
+   "source": {
+    "kind": "website",
+    "url": "https://mazeltov.hu/en/szeszes-italok",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-3990944430-3",
+   "name": "Soproni IPA",
+   "style": "ipa",
+   "volumeL": 0.5,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://mazeltov.hu/en/szeszes-italok",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-3990944430-4",
+   "name": "Heineken",
+   "style": "lager",
+   "volumeL": 0.25,
+   "price": 1590,
+   "source": {
+    "kind": "website",
+    "url": "https://mazeltov.hu/en/szeszes-italok",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-3990944430-5",
+   "name": "Heineken",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 2090,
+   "source": {
+    "kind": "website",
+    "url": "https://mazeltov.hu/en/szeszes-italok",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-3990944430-6",
+   "name": "Edelweiss",
+   "style": "wheat",
+   "volumeL": 0.3,
+   "price": 1490,
+   "source": {
+    "kind": "website",
+    "url": "https://mazeltov.hu/en/szeszes-italok",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-3990944430-7",
+   "name": "Edelweiss",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 2590,
+   "source": {
+    "kind": "website",
+    "url": "https://mazeltov.hu/en/szeszes-italok",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-3990944430-8",
+   "name": "Birra Moretti",
+   "style": "lager",
+   "volumeL": 0.25,
+   "price": 1490,
+   "source": {
+    "kind": "website",
+    "url": "https://mazeltov.hu/en/szeszes-italok",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-3990944430-9",
+   "name": "Birra Moretti",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 2390,
+   "source": {
+    "kind": "website",
+    "url": "https://mazeltov.hu/en/szeszes-italok",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-3990944430-10",
+   "name": "Guinness",
+   "style": "dark",
+   "volumeL": 0.3,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://mazeltov.hu/en/szeszes-italok",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-3990944430-11",
+   "name": "Guinness",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 3490,
+   "source": {
+    "kind": "website",
+    "url": "https://mazeltov.hu/en/szeszes-italok",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-3990944430-12",
+   "name": "Bols Vodka",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1890,
+   "source": {
+    "kind": "website",
+    "url": "https://mazeltov.hu/en/szeszes-italok",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-3990944430-13",
+   "name": "Pepsi",
+   "style": "nonalcoholic",
+   "volumeL": 0.25,
+   "price": 1290,
+   "source": {
+    "kind": "website",
+    "url": "https://mazeltov.hu/en/itallap",
+    "fetchedAt": "2026-12-08"
+   }
+  }
  ]
 }

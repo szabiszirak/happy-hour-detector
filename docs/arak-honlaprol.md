@@ -119,3 +119,13 @@ Hét új terület, a Margitsziget nélkül: `angyalfold` (8), `kulso-terezvaros`
 Helyszűrés (scripts/osm-filter.mjs): az ételbár, salátabár, kollagénbár, cukrászda nem kocsma; 10 ilyen hely kikerült.
 
 Árak: Anonymus Bar & More (Városliget, 8 ital) és Ferdinánd Monarchia Sörház (3 prémium sör; a 0,3 / 0,5 l-es csapolt söröknél egy ár áll két kiszereléssel, ezért kimaradtak). Összesen 40 hely, 204 ital. Kimaradt: Nyereg, Pántlika, Zsiráf (csak étel), Pizziozo (csak üdítő), Gólya, Guri, Káosz (nincs szöveges ár), Sparty, Pavilon, Laza Tető, Oriental Bar, Keleti Waiting Room (elérhetetlen / foglalási oldal), The Studios (robots.txt tiltja).
+
+## Feldolgozatlan szövegek átnézése – 2026-12-08 délután
+
+A 2026-12-08-i letöltésből (242 honlap; 81-en volt szöveges ár) mind a 45 olyan honlapot átnéztem, amelynek helyéhez
+még nem volt ár. Új árak: **Pivo and Bar** (15 ital: csapolt sörök 0,3 / 0,5 l, a ház borai 1 dl, gin 4 cl) és
+**Mazel Tov** (14 ital: sörök két kiszerelésben, vodka 4 cl, üdítő). Összesen 42 hely, 233 ital.
+- Az ellenőrző mostantól az angol ezres-elválasztót is elfogadja („Ft 1,490” = 1490 Ft); a tizedes alakot („1,49”) nem.
+- Kimaradt: Füge Udvar (havonta változó italakció), Place Bár („-tól” árak, kiszerelés nélkül), Saddle & Sky, The Duchess,
+  Spago, Kandalló, Solid (csak koktél), Seven (webshop és kitöltő szöveg), Davy Byrne's, Harat's, Cafe Brunch, Spíler,
+  Tuning Burger, Pintxo, Púder, Remix (csak étel / nincs italár), Morrison's 2 (csak akciók és korlátlan italfogyasztás).

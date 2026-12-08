@@ -6,7 +6,12 @@ const lines = TEXT.split("\n");
 const files = [{ file: "01.txt", url: "https://kocsma.hu/itallap", lines }];
 
 describe("forrás-ellenőrzés (a modell nem találhat ki árat)", () => {
-  it("ár-alakok", () => expect(priceForms(1290)).toEqual(expect.arrayContaining(["1290", "1 290", "1.290"])));
+  it("ár-alakok", () => expect(priceForms(1290)).toEqual(expect.arrayContaining(["1290", "1 290", "1.290", "1,290"])));
+  it("angol ezres-elválasztó („Ft 1,490”) is igazol, de tizedes („1,49”) nem", () => {
+    const lines = ["Soproni 1895", "(300 ml)", "Ft 1,490"];
+    expect(verifyEntry(lines, { line: 2, name: "Soproni 1895", volumeL: 0.3, price: 1490 })).toBeNull();
+    expect(verifyEntry(["Soproni 1895 (300 ml) 1,49"], { line: 0, name: "Soproni 1895", volumeL: 0.3, price: 1490 })).toBe("ár nincs a sorban");
+  });
   it("elfogadja az alátámasztott tételt (szakaszcímben lévő kiszereléssel is)", () => {
     expect(verifyEntry(lines, { line: 4, name: "Soproni", volumeL: 0.5, price: 990 })).toBeNull();
     expect(verifyEntry(lines, { line: 5, name: "Kozel Premium", volumeL: 0.5, price: 1190 })).toBeNull();

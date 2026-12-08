@@ -19,7 +19,7 @@ export const tokens = (name) => (norm(name).match(/[a-z0-9]+/g) ?? []).filter((t
 export function priceForms(p) {
   const s = String(p);
   const f = new Set([s]);
-  if (p >= 1000) for (const sep of [" ", ".", " ", " "]) f.add(s.slice(0, -3) + sep + s.slice(-3));
+  if (p >= 1000) for (const sep of [" ", ".", ",", " ", " "]) f.add(s.slice(0, -3) + sep + s.slice(-3));
   return [...f];
 }
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
