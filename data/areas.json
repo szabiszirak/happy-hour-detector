@@ -2355,6 +2355,11 @@
         "lng": 19.046414
       },
       {
+        "name": "Fehérvári út / Móricz Zsigmond körtér",
+        "lat": 47.476287,
+        "lng": 19.047042
+      },
+      {
         "name": "Móricz Zsigmond körtér / Karinthy Frigyes út",
         "lat": 47.47763,
         "lng": 19.048241
@@ -2397,6 +2402,386 @@
         "name": "Duna (Petőfi híd)",
         "lat": 47.4795,
         "lng": 19.063,
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "id": "lagymanyos",
+    "name": "Lágymányos: Móricz Zsigmond körtér – Karinthy Frigyes út – Petőfi híd – Duna – Rákóczi híd – Dombóvári út – Fehérvári út",
+    "postcodes": [
+      "1111",
+      "1114",
+      "1117"
+    ],
+    "edgeToleranceM": 10,
+    "corners": [
+      {
+        "name": "Fehérvári út / Móricz Zsigmond körtér",
+        "lat": 47.476287,
+        "lng": 19.047042
+      },
+      {
+        "name": "Móricz Zsigmond körtér / Karinthy Frigyes út",
+        "lat": 47.47763,
+        "lng": 19.048241
+      },
+      {
+        "name": "Karinthy Frigyes út 1",
+        "lat": 47.477313,
+        "lng": 19.04905,
+        "hidden": true
+      },
+      {
+        "name": "Karinthy Frigyes út 2",
+        "lat": 47.475557,
+        "lng": 19.055171,
+        "hidden": true
+      },
+      {
+        "name": "Karinthy Frigyes út / Irinyi József utca",
+        "lat": 47.475332,
+        "lng": 19.055682
+      },
+      {
+        "name": "Irinyi József utca 1",
+        "lat": 47.475434,
+        "lng": 19.056371,
+        "hidden": true
+      },
+      {
+        "name": "Irinyi József utca 2",
+        "lat": 47.477413,
+        "lng": 19.060499,
+        "hidden": true
+      },
+      {
+        "name": "Petőfi híd (budai hídfő)",
+        "lat": 47.477541,
+        "lng": 19.060915
+      },
+      {
+        "name": "Duna (Petőfi híd)",
+        "lat": 47.4795,
+        "lng": 19.063,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Millenniumi)",
+        "lat": 47.474,
+        "lng": 19.0665,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Rákóczi híd)",
+        "lat": 47.4675,
+        "lng": 19.0675,
+        "hidden": true
+      },
+      {
+        "name": "Rákóczi híd (budai hídfő)",
+        "lat": 47.468639,
+        "lng": 19.064602
+      },
+      {
+        "name": "Dombóvári út 1",
+        "lat": 47.468167,
+        "lng": 19.06381,
+        "hidden": true
+      },
+      {
+        "name": "Dombóvári út 2",
+        "lat": 47.468525,
+        "lng": 19.057428,
+        "hidden": true
+      },
+      {
+        "name": "Dombóvári út 3",
+        "lat": 47.469201,
+        "lng": 19.053552,
+        "hidden": true
+      },
+      {
+        "name": "Dombóvári út 4",
+        "lat": 47.469898,
+        "lng": 19.050759,
+        "hidden": true
+      },
+      {
+        "name": "Fehérvári út / Dombóvári út",
+        "lat": 47.47083,
+        "lng": 19.04532
+      },
+      {
+        "name": "Fehérvári út / Hamzsabégi út",
+        "lat": 47.471503,
+        "lng": 19.045387
+      }
+    ]
+  },
+  {
+    "id": "feneketlen-to",
+    "name": "Feneketlen-tó: Móricz Zsigmond körtér – Villányi út – Tas vezér utca – Bartók Béla út – Bukarest utca – Hamzsabégi út – Fehérvári út",
+    "postcodes": [
+      "1113",
+      "1114",
+      "1117",
+      "1118"
+    ],
+    "edgeToleranceM": 10,
+    "corners": [
+      {
+        "name": "Himfy utca / Villányi út",
+        "lat": 47.477949,
+        "lng": 19.046414
+      },
+      {
+        "name": "Villányi út 1",
+        "lat": 47.478384,
+        "lng": 19.042329,
+        "hidden": true
+      },
+      {
+        "name": "Villányi út / Tas vezér utca",
+        "lat": 47.478932,
+        "lng": 19.040439
+      },
+      {
+        "name": "Tas vezér utca 1",
+        "lat": 47.475733,
+        "lng": 19.038312,
+        "hidden": true
+      },
+      {
+        "name": "Tas vezér utca / Bartók Béla út",
+        "lat": 47.474734,
+        "lng": 19.037958
+      },
+      {
+        "name": "Bukarest utca / Bartók Béla út",
+        "lat": 47.474929,
+        "lng": 19.039947
+      },
+      {
+        "name": "Bukarest utca 1",
+        "lat": 47.474296,
+        "lng": 19.040058,
+        "hidden": true
+      },
+      {
+        "name": "Bukarest utca 2",
+        "lat": 47.472889,
+        "lng": 19.039018,
+        "hidden": true
+      },
+      {
+        "name": "Bukarest utca / Hamzsabégi út",
+        "lat": 47.472565,
+        "lng": 19.039792
+      },
+      {
+        "name": "Fehérvári út / Hamzsabégi út",
+        "lat": 47.471503,
+        "lng": 19.045387
+      },
+      {
+        "name": "Fehérvári út / Móricz Zsigmond körtér",
+        "lat": 47.476287,
+        "lng": 19.047042
+      }
+    ]
+  },
+  {
+    "id": "vizivaros",
+    "name": "Víziváros: Lánchíd – Duna – Margit híd – Margit körút – Keleti Károly utca – Széll Kálmán tér – Batthyány utca – Donáti utca – Clark Ádám tér",
+    "postcodes": [
+      "1011",
+      "1013",
+      "1015",
+      "1024",
+      "1027"
+    ],
+    "edgeToleranceM": 20,
+    "corners": [
+      {
+        "name": "Duna (Lánchíd)",
+        "lat": 47.4985,
+        "lng": 19.044,
+        "hidden": true
+      },
+      {
+        "name": "Clark Ádám tér (budai hídfő)",
+        "lat": 47.498559,
+        "lng": 19.040554
+      },
+      {
+        "name": "Hunyadi János út 1",
+        "lat": 47.498217,
+        "lng": 19.039725,
+        "hidden": true
+      },
+      {
+        "name": "Donáti utca / Hunyadi János út",
+        "lat": 47.501088,
+        "lng": 19.036232
+      },
+      {
+        "name": "Donáti utca 6",
+        "lat": 47.501495,
+        "lng": 19.03673,
+        "hidden": true
+      },
+      {
+        "name": "Donáti utca 5",
+        "lat": 47.50241,
+        "lng": 19.036781,
+        "hidden": true
+      },
+      {
+        "name": "Donáti utca 4",
+        "lat": 47.502996,
+        "lng": 19.037147,
+        "hidden": true
+      },
+      {
+        "name": "Donáti utca 3",
+        "lat": 47.50365,
+        "lng": 19.036467,
+        "hidden": true
+      },
+      {
+        "name": "Donáti utca 2",
+        "lat": 47.505069,
+        "lng": 19.03613,
+        "hidden": true
+      },
+      {
+        "name": "Donáti utca 1",
+        "lat": 47.506226,
+        "lng": 19.035054,
+        "hidden": true
+      },
+      {
+        "name": "Batthyány utca / Donáti utca",
+        "lat": 47.506665,
+        "lng": 19.034906
+      },
+      {
+        "name": "Batthyány utca 2",
+        "lat": 47.507135,
+        "lng": 19.032346,
+        "hidden": true
+      },
+      {
+        "name": "Batthyány utca 1",
+        "lat": 47.507188,
+        "lng": 19.029929,
+        "hidden": true
+      },
+      {
+        "name": "Várfok utca / Batthyány utca",
+        "lat": 47.505946,
+        "lng": 19.025453
+      },
+      {
+        "name": "Várfok utca 2",
+        "lat": 47.50611,
+        "lng": 19.024779,
+        "hidden": true
+      },
+      {
+        "name": "Várfok utca 1",
+        "lat": 47.507249,
+        "lng": 19.023037,
+        "hidden": true
+      },
+      {
+        "name": "Széll Kálmán tér / Krisztina körút",
+        "lat": 47.507496,
+        "lng": 19.022157
+      },
+      {
+        "name": "Szilágyi Erzsébet fasor / Széll Kálmán tér",
+        "lat": 47.508233,
+        "lng": 19.021395
+      },
+      {
+        "name": "Szilágyi Erzsébet fasor 1",
+        "lat": 47.508855,
+        "lng": 19.017878,
+        "hidden": true
+      },
+      {
+        "name": "Garas utca / Szilágyi Erzsébet fasor",
+        "lat": 47.509161,
+        "lng": 19.017329
+      },
+      {
+        "name": "Garas utca 1",
+        "lat": 47.511453,
+        "lng": 19.019453,
+        "hidden": true
+      },
+      {
+        "name": "Marczibányi tér / Garas utca",
+        "lat": 47.513241,
+        "lng": 19.020408
+      },
+      {
+        "name": "Keleti Károly utca / Marczibányi tér",
+        "lat": 47.512826,
+        "lng": 19.023761
+      },
+      {
+        "name": "Keleti Károly utca 3",
+        "lat": 47.512666,
+        "lng": 19.025817,
+        "hidden": true
+      },
+      {
+        "name": "Keleti Károly utca 2",
+        "lat": 47.511824,
+        "lng": 19.029887,
+        "hidden": true
+      },
+      {
+        "name": "Keleti Károly utca 1",
+        "lat": 47.511888,
+        "lng": 19.030189,
+        "hidden": true
+      },
+      {
+        "name": "Margit körút / Keleti Károly utca",
+        "lat": 47.511183,
+        "lng": 19.032521
+      },
+      {
+        "name": "Margit körút (budai) 3",
+        "lat": 47.511864,
+        "lng": 19.034386,
+        "hidden": true
+      },
+      {
+        "name": "Margit körút (budai) 2",
+        "lat": 47.514373,
+        "lng": 19.035813,
+        "hidden": true
+      },
+      {
+        "name": "Margit körút (budai) 1",
+        "lat": 47.514576,
+        "lng": 19.036941,
+        "hidden": true
+      },
+      {
+        "name": "Margit híd (budai hídfő)",
+        "lat": 47.514523,
+        "lng": 19.038553
+      },
+      {
+        "name": "Duna (Margit híd)",
+        "lat": 47.5125,
+        "lng": 19.0445,
         "hidden": true
       }
     ]

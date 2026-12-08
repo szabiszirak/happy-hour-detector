@@ -219,11 +219,47 @@ describe("Buda, első terület (2026-12-08): Bartók negyed", () => {
   });
   it("határok: Gellért-hegy, Móricz nyugati oldala, Karinthy Frigyes út déli oldala nélkül", () => {
     expect(at("1118 Budapest, Kelenhegyi út 30", 47.4830, 19.0460)).toBeNull(); // Gellért-hegy, a Mányoki úton túl
-    expect(at("1114 Budapest, Bartók Béla út 76", 47.4780, 19.0442)).toBeNull(); // a Móricz Zsigmond körtéren túl
-    expect(at("1117 Budapest, Irinyi József utca 30", 47.4738, 19.0550)).toBeNull(); // Lágymányos déli része
+    expect(at("1114 Budapest, Bartók Béla út 76", 47.4780, 19.0442)).toBe("feneketlen-to"); // a Móricz Zsigmond körtéren túl (2026-12-08 este óta saját terület)
+    expect(at("1117 Budapest, Irinyi József utca 30", 47.4738, 19.0550)).toBe("lagymanyos"); // Lágymányos (2026-12-08 este óta saját terület)
   });
   it("a Duna közepén a pesti Ferencvárossal érintkezik, átfedés nélkül", () => {
     expect(at("", 47.4825, 19.0585)).toBe("bartok-negyed"); // budai oldal (Műegyetem rakpart előtt)
     expect(at("1093 Budapest, Közraktár utca 10", 47.4840, 19.0630)).toBe("ferencvaros");
+  });
+});
+
+describe("Buda (2026-12-08 este): Lágymányos és a Feneketlen-tó környéke", () => {
+  const areas = buildAreas();
+  const at = (address, lat, lng) => areaOf({ address, location: { lat, lng } }, areas);
+  it("Lágymányos: egyetemi negyed, A38, a Fehérvári út keleti oldala", () => {
+    expect(at("1117 Budapest, Petőfi híd budai hídfő", 47.47653, 19.06294)).toBe("lagymanyos"); // A38
+    expect(at("1111 Budapest, Irinyi József utca 2", 47.4743, 19.05527)).toBe("lagymanyos");
+    expect(at("1117 Budapest, Fehérvári út 10", 47.47283, 19.04718)).toBe("lagymanyos");
+    expect(at("1111 Budapest, Karinthy Frigyes út 15", 47.47697, 19.0495)).toBe("lagymanyos"); // a Karinthy déli oldala
+  });
+  it("Feneketlen-tó: a Móricz nyugati oldala", () => {
+    expect(at("1114 Budapest, Bartók Béla út 51", 47.47796, 19.04416)).toBe("feneketlen-to");
+    expect(at("1114 Budapest, Fadrusz utca 6", 47.47537, 19.04306)).toBe("feneketlen-to");
+    expect(at("1114 Budapest, Kosztolányi Dezső tér", 47.47728, 19.04033)).toBe("feneketlen-to");
+  });
+  it("határok: a Dombóvári úttól délre és a Tas vezér utcán túl kívül; a Móriczon három terület érintkezik", () => {
+    expect(at("1117 Budapest, Fehérvári út 50", 47.46846, 19.04741)).toBeNull();
+    expect(at("1113 Budapest, Villányi út 40", 47.4818, 19.0322)).toBeNull();
+    expect(at("", 47.4772, 19.0469)).not.toBeNull(); // Móricz Zsigmond körtér közepe
+  });
+});
+
+describe("Buda (2026-12-08 este): Víziváros", () => {
+  const areas = buildAreas();
+  const at = (address, lat, lng) => areaOf({ address, location: { lat, lng } }, areas);
+  it("Fő utca, Batthyány tér, Széll Kálmán tér – Lövőház utca, a Margit körút déli oldala", () => {
+    expect(at("1011 Budapest, Fő utca 4", 47.49896, 19.04009)).toBe("vizivaros"); // Clark Ádám tér
+    expect(at("1011 Budapest, Fő utca 37", 47.5024, 19.03957)).toBe("vizivaros");
+    expect(at("1024 Budapest, Lövőház utca 2", 47.51045, 19.02402)).toBe("vizivaros");
+    expect(at("1027 Budapest, Margit körút 14", 47.51253, 19.03609)).toBe("vizivaros");
+  });
+  it("a Vár és a Krisztinaváros kívül", () => {
+    expect(at("1014 Budapest, Úri utca 30", 47.5025, 19.0310)).toBeNull();
+    expect(at("1013 Budapest, Krisztina körút 23", 47.4986, 19.0230)).toBeNull();
   });
 });

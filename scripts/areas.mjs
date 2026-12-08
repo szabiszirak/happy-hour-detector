@@ -58,6 +58,27 @@ export const CORNERS = {
   "Móricz Zsigmond körtér / Karinthy Frigyes út": { lat: 47.47763, lng: 19.048241, pinned: true },
   "Karinthy Frigyes út / Irinyi József utca": { lat: 47.475332, lng: 19.055682, pinned: true },
   "Petőfi híd (budai hídfő)": { lat: 47.477541, lng: 19.060915, pinned: true },
+  // Buda – Lágymányos és a Feneketlen-tó környéke (2026-12-08 este)
+  "Fehérvári út / Móricz Zsigmond körtér": { lat: 47.476287, lng: 19.047042, pinned: true },
+  "Fehérvári út / Hamzsabégi út": { lat: 47.471503, lng: 19.045387, pinned: true },
+  "Fehérvári út / Dombóvári út": { lat: 47.47083, lng: 19.04532, pinned: true },
+  "Rákóczi híd (budai hídfő)": { lat: 47.468639, lng: 19.064602, pinned: true },
+  "Villányi út / Tas vezér utca": { lat: 47.478932, lng: 19.040439, pinned: true },
+  "Tas vezér utca / Bartók Béla út": { lat: 47.474734, lng: 19.037958, pinned: true },
+  "Bukarest utca / Bartók Béla út": { lat: 47.474929, lng: 19.039947, pinned: true },
+  "Bukarest utca / Hamzsabégi út": { lat: 47.472565, lng: 19.039792, pinned: true },
+  // Buda – Víziváros és a Széll Kálmán tér környéke (2026-12-08 este)
+  "Margit híd (budai hídfő)": { lat: 47.514523, lng: 19.038553, pinned: true },
+  "Margit körút / Keleti Károly utca": { lat: 47.511183, lng: 19.032521, pinned: true },
+  "Keleti Károly utca / Marczibányi tér": { lat: 47.512826, lng: 19.023761, pinned: true },
+  "Marczibányi tér / Garas utca": { lat: 47.513241, lng: 19.020408, pinned: true },
+  "Garas utca / Szilágyi Erzsébet fasor": { lat: 47.509161, lng: 19.017329, pinned: true },
+  "Szilágyi Erzsébet fasor / Széll Kálmán tér": { lat: 47.508233, lng: 19.021395, pinned: true },
+  "Széll Kálmán tér / Krisztina körút": { lat: 47.507496, lng: 19.022157, pinned: true },
+  "Várfok utca / Batthyány utca": { lat: 47.505946, lng: 19.025453, pinned: true },
+  "Batthyány utca / Donáti utca": { lat: 47.506665, lng: 19.034906, pinned: true },
+  "Donáti utca / Hunyadi János út": { lat: 47.501088, lng: 19.036232, pinned: true },
+  "Clark Ádám tér (budai hídfő)": { lat: 47.498559, lng: 19.040554, pinned: true },
   // felirat nélküli határpontok
   "Népszínház utca / Fiumei út": { lat: 47.493155, lng: 19.087104, fixed: true },
   "Népszínház utca / József körút": { lat: 47.496232, lng: 19.070903, fixed: true },
@@ -84,6 +105,18 @@ export const CORNERS = {
  * így a szomszédos területek közös határa pontosan egybeesik.
  */
 export const ROUTES = {
+  "Margit körút (budai)": { from: "Margit híd (budai hídfő)", to: "Margit körút / Keleti Károly utca", via: [{"lat": 47.514576, "lng": 19.036941}, {"lat": 47.514373, "lng": 19.035813}, {"lat": 47.511864, "lng": 19.034386}] },
+  "Keleti Károly utca": { from: "Margit körút / Keleti Károly utca", to: "Keleti Károly utca / Marczibányi tér", via: [{"lat": 47.511888, "lng": 19.030189}, {"lat": 47.511824, "lng": 19.029887}, {"lat": 47.512666, "lng": 19.025817}] },
+  "Garas utca": { from: "Marczibányi tér / Garas utca", to: "Garas utca / Szilágyi Erzsébet fasor", via: [{"lat": 47.511453, "lng": 19.019453}] },
+  "Szilágyi Erzsébet fasor": { from: "Garas utca / Szilágyi Erzsébet fasor", to: "Szilágyi Erzsébet fasor / Széll Kálmán tér", via: [{"lat": 47.508855, "lng": 19.017878}] },
+  "Várfok utca": { from: "Széll Kálmán tér / Krisztina körút", to: "Várfok utca / Batthyány utca", via: [{"lat": 47.507249, "lng": 19.023037}, {"lat": 47.50611, "lng": 19.024779}] },
+  "Batthyány utca": { from: "Várfok utca / Batthyány utca", to: "Batthyány utca / Donáti utca", via: [{"lat": 47.507188, "lng": 19.029929}, {"lat": 47.507135, "lng": 19.032346}] },
+  "Donáti utca": { from: "Batthyány utca / Donáti utca", to: "Donáti utca / Hunyadi János út", via: [{"lat": 47.506226, "lng": 19.035054}, {"lat": 47.505069, "lng": 19.03613}, {"lat": 47.50365, "lng": 19.036467}, {"lat": 47.502996, "lng": 19.037147}, {"lat": 47.50241, "lng": 19.036781}, {"lat": 47.501495, "lng": 19.03673}] },
+  "Hunyadi János út": { from: "Donáti utca / Hunyadi János út", to: "Clark Ádám tér (budai hídfő)", via: [{"lat": 47.498217, "lng": 19.039725}] },
+  "Dombóvári út": { from: "Rákóczi híd (budai hídfő)", to: "Fehérvári út / Dombóvári út", via: [{"lat": 47.468167, "lng": 19.06381}, {"lat": 47.468525, "lng": 19.057428}, {"lat": 47.469201, "lng": 19.053552}, {"lat": 47.469898, "lng": 19.050759}] },
+  "Villányi út": { from: "Himfy utca / Villányi út", to: "Villányi út / Tas vezér utca", via: [{"lat": 47.478384, "lng": 19.042329}] },
+  "Tas vezér utca": { from: "Villányi út / Tas vezér utca", to: "Tas vezér utca / Bartók Béla út", via: [{"lat": 47.475733, "lng": 19.038312}] },
+  "Bukarest utca": { from: "Bukarest utca / Bartók Béla út", to: "Bukarest utca / Hamzsabégi út", via: [{"lat": 47.474296, "lng": 19.040058}, {"lat": 47.472889, "lng": 19.039018}] },
   "Kelenhegyi út": { from: "Szent Gellért tér (budai hídfő)", to: "Kelenhegyi út / Mányoki út", via: [{"lat": 47.48453, "lng": 19.052628}, {"lat": 47.484011, "lng": 19.050505}, {"lat": 47.483746, "lng": 19.050139}] },
   "Mányoki út": { from: "Kelenhegyi út / Mányoki út", to: "Mányoki út / Ménesi út", via: [{"lat": 47.482011, "lng": 19.049625}, {"lat": 47.481458, "lng": 19.049624}, {"lat": 47.481066, "lng": 19.049773}, {"lat": 47.480178, "lng": 19.049562}, {"lat": 47.479846, "lng": 19.049319}] },
   "Ménesi út": { from: "Mányoki út / Ménesi út", to: "Ménesi út / Himfy utca", via: [{"lat": 47.479726, "lng": 19.047851}] },
@@ -297,6 +330,7 @@ export const AREAS = [
       "Mányoki út / Ménesi út",
       "Ménesi út / Himfy utca",
       "Himfy utca / Villányi út",
+      "Fehérvári út / Móricz Zsigmond körtér", // a Móricz körtér közepe: a három budai terület itt találkozik
       "Móricz Zsigmond körtér / Karinthy Frigyes út",
       "Karinthy Frigyes út / Irinyi József utca",
       "Petőfi híd (budai hídfő)",
@@ -304,6 +338,64 @@ export const AREAS = [
     ],
     postcodes: ["1111", "1114", "1118"], // Lágymányos északi része, Szentimreváros keleti széle, a Gellért-hegy lába (Ménesi út eleje)
     edgeToleranceM: 10,
+  },
+  {
+    id: "lagymanyos",
+    name: "Lágymányos: Móricz Zsigmond körtér – Karinthy Frigyes út – Petőfi híd – Duna – Rákóczi híd – Dombóvári út – Fehérvári út",
+    // 2026-12-08 este. A Fehérvári út keleti oldala (Fehérvári úti vásárcsarnok, presszók) és az egyetemi negyed (A38, Kamra, Szertár).
+    corners: [
+      "Fehérvári út / Móricz Zsigmond körtér",
+      "Móricz Zsigmond körtér / Karinthy Frigyes út",
+      "Karinthy Frigyes út / Irinyi József utca",
+      "Petőfi híd (budai hídfő)",
+      "Duna (Petőfi híd)",
+      "Duna (Millenniumi)", // ugyanaz a Duna-közép, mint a pesti Külső-Ferencvárosnál
+      "Duna (Rákóczi híd)",
+      "Rákóczi híd (budai hídfő)",
+      "Fehérvári út / Dombóvári út",
+      "Fehérvári út / Hamzsabégi út",
+    ],
+    postcodes: ["1111", "1114", "1117"],
+    edgeToleranceM: 10,
+  },
+  {
+    id: "feneketlen-to",
+    name: "Feneketlen-tó: Móricz Zsigmond körtér – Villányi út – Tas vezér utca – Bartók Béla út – Bukarest utca – Hamzsabégi út – Fehérvári út",
+    // 2026-12-08 este. A Móricz nyugati oldala: Bartók Béla út nyugati szakasza, Fadrusz utca, Kosztolányi Dezső tér, Feneketlen-tó.
+    corners: [
+      "Himfy utca / Villányi út",
+      "Villányi út / Tas vezér utca",
+      "Tas vezér utca / Bartók Béla út",
+      "Bukarest utca / Bartók Béla út",
+      "Bukarest utca / Hamzsabégi út",
+      "Fehérvári út / Hamzsabégi út",
+      "Fehérvári út / Móricz Zsigmond körtér",
+    ],
+    postcodes: ["1113", "1114", "1117", "1118"],
+    edgeToleranceM: 10,
+  },
+  {
+    id: "vizivaros",
+    name: "Víziváros: Lánchíd – Duna – Margit híd – Margit körút – Keleti Károly utca – Széll Kálmán tér – Batthyány utca – Donáti utca – Clark Ádám tér",
+    // 2026-12-08 este. A Fő utca, a Batthyány tér, a Margit körút déli oldala és a Széll Kálmán tér – Lövőház utca – Mammut
+    // környéke; a Vár (Várfok utca – Batthyány utca – Donáti utca – Hunyadi János út felett) kimarad.
+    corners: [
+      "Duna (Lánchíd)",
+      "Clark Ádám tér (budai hídfő)",
+      "Donáti utca / Hunyadi János út",
+      "Batthyány utca / Donáti utca",
+      "Várfok utca / Batthyány utca",
+      "Széll Kálmán tér / Krisztina körút",
+      "Szilágyi Erzsébet fasor / Széll Kálmán tér",
+      "Garas utca / Szilágyi Erzsébet fasor",
+      "Marczibányi tér / Garas utca",
+      "Keleti Károly utca / Marczibányi tér",
+      "Margit körút / Keleti Károly utca",
+      "Margit híd (budai hídfő)",
+      "Duna (Margit híd)",
+    ],
+    postcodes: ["1011", "1013", "1015", "1024", "1027"],
+    edgeToleranceM: 20, // a Margit körút északi oldalának házai (pl. Bem mozi) a középvonaltól ~15–20 m-re vannak
   },
 ];
 
