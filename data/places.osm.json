@@ -9714,6 +9714,32 @@
     }
   },
   {
+    "id": "osm-node-6521284547",
+    "osmId": "node/6521284547",
+    "name": "Ménesi Borbár",
+    "address": "1118 Budapest, Ménesi út 1",
+    "location": {
+      "lat": 47.478896,
+      "lng": 19.049501
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Sa 17:00-23:00",
+      "website": "",
+      "phone": "+36 30 202 0816",
+      "brewery": "",
+      "inMvp": true,
+      "checkNeeded": false,
+      "area": "bartok-negyed"
+    }
+  },
+  {
     "id": "osm-node-6394213699",
     "osmId": "node/6394213699",
     "name": "Menny Kultúrkocsma",
@@ -16322,31 +16348,6 @@
       "openingHours": "Mo-Su 10:00-23:00",
       "website": "",
       "phone": "+36 70 600 5949",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-6521284547",
-    "osmId": "node/6521284547",
-    "name": "Ménesi Borbár",
-    "address": "1118 Budapest, Ménesi út 1",
-    "location": {
-      "lat": 47.478896,
-      "lng": 19.049501
-    },
-    "vibes": [
-      "garden"
-    ],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "bar",
-      "source": "osm",
-      "openingHours": "Mo-Sa 17:00-23:00",
-      "website": "",
-      "phone": "+36 30 202 0816",
       "brewery": "",
       "inMvp": false,
       "checkNeeded": false

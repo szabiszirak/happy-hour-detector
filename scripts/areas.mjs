@@ -302,7 +302,7 @@ export const AREAS = [
       "Petőfi híd (budai hídfő)",
       "Duna (Petőfi híd)",
     ],
-    postcodes: ["1111", "1114"], // Lágymányos északi része, Szentimreváros keleti széle
+    postcodes: ["1111", "1114", "1118"], // Lágymányos északi része, Szentimreváros keleti széle, a Gellért-hegy lába (Ménesi út eleje)
     edgeToleranceM: 10,
   },
 ];

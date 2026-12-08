@@ -215,6 +215,7 @@ describe("Buda, első terület (2026-12-08): Bartók negyed", () => {
     expect(at("1114 Budapest, Bartók Béla út 36", 47.4790, 19.0498)).toBe("bartok-negyed"); // nyugati oldal
     expect(at("1111 Budapest, Mészöly utca 4", 47.4788, 19.0503)).toBe("bartok-negyed");
     expect(at("1111 Budapest, Budafoki út 7", 47.4824, 19.0537)).toBe("bartok-negyed");
+    expect(at("1118 Budapest, Ménesi út 1", 47.478896, 19.049501)).toBe("bartok-negyed"); // a Gellért-hegy lába, a Mányoki úton belül
   });
   it("határok: Gellért-hegy, Móricz nyugati oldala, Karinthy Frigyes út déli oldala nélkül", () => {
     expect(at("1118 Budapest, Kelenhegyi út 30", 47.4830, 19.0460)).toBeNull(); // Gellért-hegy, a Mányoki úton túl
