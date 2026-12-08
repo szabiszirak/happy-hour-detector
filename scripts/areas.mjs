@@ -453,7 +453,7 @@ export const AREAS = [
       "Krisztina körút / Csaba utca",
       "Széll Kálmán tér / Krisztina körút",
     ],
-    postcodes: ["1011", "1012", "1013", "1014", "1016"],
+    postcodes: ["1011", "1012", "1013", "1014", "1015", "1016"], // 1015: a Vár északi lába (Fiáth János utca)
     edgeToleranceM: 10,
   },
 ];
