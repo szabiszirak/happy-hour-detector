@@ -11,6 +11,7 @@
 // házsorában lévő helyek se vesszenek el; ezek „inMvp: false” jelölést kapnak.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { isBarLike } from "./osm-filter.mjs";
 import { classify, toCsv } from "./classify-places.mjs";
 import { buffer, loadAreas, M_PER_LAT, mergeWithPrevious, mPerLng } from "./areas.mjs";
 
@@ -32,15 +33,7 @@ ${polyStrs.map((polyStr) => `  nwr["amenity"~"^(${AMENITIES})$"](poly:"${polyStr
 out center tags;
 `;
 
-// Kávézók, éttermek közül csak azok kellenek, amelyek bárként is működnek.
-const BARLIKE_NAME = /(b[aá]r\b|bar\b|pub\b|s[öo]r|bor[oó]z|kocsma|tap\s?house|taproom|csapsz|pince|presszó|brewing|wine|jazz)/i;
-const isBarLike = (t) =>
-  ["pub", "bar", "biergarten", "nightclub"].includes(t.amenity) ||
-  t.craft === "brewery" ||
-  t.bar === "yes" ||
-  t["drink:beer"] === "yes" || t["drink:wine"] === "yes" || t["drink:cocktail"] === "yes" ||
-  Boolean(t.brewery) ||
-  BARLIKE_NAME.test(t.name ?? "");
+// Kávézók, éttermek közül csak azok kellenek, amelyek bárként is működnek (scripts/osm-filter.mjs).
 const ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
