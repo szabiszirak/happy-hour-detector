@@ -132,7 +132,7 @@ export const AREAS = [
     name: "Fővám – Kálvin – Corvin – Boráros",
     // 2026-12-08: a Duna felőli oldal a folyóban fut (a Boráros és a Fővám tér között nincs rés a szomszédokkal)
     corners: ["Fővám tér", "Kálvin tér", "Corvin negyed", "Boráros tér", "Duna (Petőfi híd)", "Duna (Szabadság híd)"],
-    postcodes: ["1091", "1092", "1093"], // Belső-Ferencváros
+    postcodes: ["1091", "1092", "1093", "1095"], // Belső-Ferencváros
   },
   {
     id: "belvaros-del",
@@ -146,7 +146,7 @@ export const AREAS = [
     id: "palotanegyed",
     name: "Astoria – Blaha – Corvin – Kálvin",
     corners: ["Astoria", "Blaha Lujza tér", "Népszínház utca / József körút", "Corvin negyed", "Kálvin tér"],
-    postcodes: ["1085", "1088"], // Belső-Józsefváros (a József körút belső oldala)
+    postcodes: ["1082", "1085", "1088"], // Belső-Józsefváros (a József körút belső oldala)
     // A határ itt az utcák középvonalán fut (ROUTES), a belső házsor így a sokszögön belül van; a József körút
     // túloldalán is előfordul 1085-ös cím, ezért a tűrés kicsi.
     edgeToleranceM: 10,
@@ -192,7 +192,7 @@ export const AREAS = [
     id: "lipotvaros",
     name: "Széchenyi tér – Deák – Nyugati tér – Jászai Mari tér",
     corners: ["Széchenyi István tér", "József Attila utca / Bajcsy-Zsilinszky út", "Nyugati tér", "Jászai Mari tér", "Duna (Margit híd)", "Duna (Lánchíd)"],
-    postcodes: ["1051", "1054", "1055"],
+    postcodes: ["1051", "1052", "1054", "1055"],
     edgeToleranceM: 10,
   },
   {
@@ -200,7 +200,7 @@ export const AREAS = [
     id: "terezvaros",
     name: "Deák – Nyugati tér – Oktogon – Király utca",
     corners: ["Deák Ferenc tér", "József Attila utca / Bajcsy-Zsilinszky út", "Nyugati tér", "Király utca / Erzsébet körút"],
-    postcodes: ["1061", "1065", "1066"],
+    postcodes: ["1061", "1065", "1066", "1068"],
     edgeToleranceM: 10,
   },
   {
@@ -208,7 +208,7 @@ export const AREAS = [
     id: "kulso-erzsebetvaros",
     name: "Erzsébet körút – Lövölde tér – Rottenbiller utca – Rákóczi út",
     corners: ["Király utca / Erzsébet körút", "Király utca / Rottenbiller utca", "Rákóczi út / Rottenbiller utca", "Blaha Lujza tér"],
-    postcodes: ["1071", "1073", "1074", "1076", "1078"],
+    postcodes: ["1071", "1073", "1074", "1076", "1077", "1078"],
     edgeToleranceM: 10,
   },
   {
@@ -216,7 +216,7 @@ export const AREAS = [
     id: "ujlipotvaros",
     name: "Jászai Mari tér – Nyugati tér – Váci út – Dráva utca",
     corners: ["Jászai Mari tér", "Nyugati tér", "Váci út / Dráva utca", "Dráva utca (rakpart)", "Duna (Dráva utca)", "Duna (Margit híd)"],
-    postcodes: ["1133", "1136", "1137"],
+    postcodes: ["1132", "1133", "1136", "1137"],
     edgeToleranceM: 10,
   },
   // ---- 2026-12-08: a pesti oldal a Róbert Károly – Hungária – Könyves Kálmán körútig (Margitsziget nélkül) ----
@@ -253,14 +253,14 @@ export const AREAS = [
     id: "nepszinhaz",
     name: "Blaha Lujza tér – Rákóczi út – Fiumei út – Népszínház utca",
     corners: ["Blaha Lujza tér", "Rákóczi út / Rottenbiller utca", "Népszínház utca / Fiumei út", "Népszínház utca / József körút"],
-    postcodes: ["1081", "1083", "1084", "1086", "1087"],
+    postcodes: ["1081", "1083", "1084", "1086", "1087", "1088"],
     edgeToleranceM: 10,
   },
   {
     id: "kulso-jozsefvaros",
     name: "Keleti – Kerepesi út – Hungária körút – Könyves Kálmán körút – Üllői út – Orczy tér",
     corners: ["Rákóczi út / Rottenbiller utca", "Baross tér", "Dózsa György út / Thököly út", "Dózsa György út / Kerepesi út", "Kerepesi út / Hungária körút", "Hungária körút / Kőbányai út", "Könyves Kálmán körút / Üllői út", "Nagyvárad tér", "Orczy tér", "Népszínház utca / Fiumei út"],
-    postcodes: ["1084", "1086", "1087", "1089", "1101"],
+    postcodes: ["1076", "1084", "1086", "1087", "1089", "1101"],
     edgeToleranceM: 10,
   },
   {

@@ -5,7 +5,8 @@
     "postcodes": [
       "1091",
       "1092",
-      "1093"
+      "1093",
+      "1095"
     ],
     "corners": [
       {
@@ -142,6 +143,7 @@
     "id": "palotanegyed",
     "name": "Astoria – Blaha – Corvin – Kálvin",
     "postcodes": [
+      "1082",
       "1085",
       "1088"
     ],
@@ -824,6 +826,7 @@
     "name": "Széchenyi tér – Deák – Nyugati tér – Jászai Mari tér",
     "postcodes": [
       "1051",
+      "1052",
       "1054",
       "1055"
     ],
@@ -893,7 +896,8 @@
     "postcodes": [
       "1061",
       "1065",
-      "1066"
+      "1066",
+      "1068"
     ],
     "edgeToleranceM": 10,
     "corners": [
@@ -975,6 +979,7 @@
       "1073",
       "1074",
       "1076",
+      "1077",
       "1078"
     ],
     "edgeToleranceM": 10,
@@ -1041,6 +1046,7 @@
     "id": "ujlipotvaros",
     "name": "Jászai Mari tér – Nyugati tér – Váci út – Dráva utca",
     "postcodes": [
+      "1132",
       "1133",
       "1136",
       "1137"
@@ -1678,7 +1684,8 @@
       "1083",
       "1084",
       "1086",
-      "1087"
+      "1087",
+      "1088"
     ],
     "edgeToleranceM": 10,
     "corners": [
@@ -1776,6 +1783,7 @@
     "id": "kulso-jozsefvaros",
     "name": "Keleti – Kerepesi út – Hungária körút – Könyves Kálmán körút – Üllői út – Orczy tér",
     "postcodes": [
+      "1076",
       "1084",
       "1086",
       "1087",
