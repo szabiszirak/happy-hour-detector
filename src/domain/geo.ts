@@ -25,6 +25,8 @@ export interface Area {
  *  - terezvaros: Deák tér → Bajcsy-Zsilinszky út → Nyugati tér → Teréz körút → Király utca (2026-12-08)
  *  - kulso-erzsebetvaros: Erzsébet körút → Király utca → Rottenbiller utca → Rákóczi út (2026-12-08)
  *  - ujlipotvaros: Szent István körút → Váci út → Dráva utca → Duna (2026-12-08)
+ *  - 2026-12-08, a pesti gyűrűig: angyalfold, kulso-terezvaros, zuglo-belso, erzsebetvaros-fasor, nepszinhaz,
+ *    kulso-jozsefvaros, kulso-ferencvaros (Margitsziget nélkül) – részletek: scripts/areas.mjs
  */
 export const AREAS: Area[] = (areasJson as { id: string; name: string; edgeToleranceM?: number; corners: { name: string; lat: number; lng: number; hidden?: boolean }[] }[]).map((a) => ({
   id: a.id,

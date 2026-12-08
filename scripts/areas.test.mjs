@@ -126,9 +126,10 @@ describe("bővítés a Nagyvárad térig (2026-12-05)", () => {
     expect(at("1094 Budapest, Üllői út 61", 47.4845, 19.0745)).toBeNull(); // IX-es cím, de a pont az út VIII. oldalán
   });
   it("a Haller utcán, az Orczy úton és a Népszínház utcán túl kimarad", () => {
-    expect(at("1096 Budapest, Thaly Kálmán utca 40", 47.4745, 19.0830)).toBeNull(); // a Haller utcán túl
-    expect(at("1089 Budapest, Orczy út 30", 47.4850, 19.0960)).toBeNull(); // az Orczy úton túl (Orczy-kert)
-    expect(at("1081 Budapest, Népszínház utca 20", 47.4955, 19.0790)).toBeNull(); // a Népszínház utca északi oldala
+    // 2026-12-08 óta ezek is bent vannak, a saját (külső) területükön
+    expect(at("1096 Budapest, Thaly Kálmán utca 40", 47.4745, 19.0830)).toBe("kulso-ferencvaros"); // a Haller utcán túl
+    expect(at("1089 Budapest, Orczy út 30", 47.4850, 19.0960)).toBe("kulso-jozsefvaros"); // az Orczy úton túl (Orczy-kert)
+    expect(at("1081 Budapest, Népszínház utca 20", 47.4955, 19.0790)).toBe("nepszinhaz"); // a Népszínház utca északi oldala
   });
   it("a Nagykörút belső oldala továbbra is a Palotanegyed", () => {
     expect(at("1085 Budapest, József körút 47", 47.4936, 19.0706)).toBe("palotanegyed");
@@ -165,18 +166,43 @@ describe("Terézváros, Külső-Erzsébetváros, Újlipótváros (2026-12-08)", 
     expect(at("1061 Budapest, Király utca 42", 47.50164, 19.06142)).toBe("terezvaros"); // Király utca páros (északi) oldal
     expect(at("1065 Budapest, Nagymező utca 20", 47.50402, 19.05967)).toBe("terezvaros");
     expect(at("1072 Budapest, Király utca 41", 47.50148, 19.06225)).toBe("belso-erzsebetvaros"); // a túloldal
-    expect(at("1067 Budapest, Teréz körút 30", 47.50694, 19.06248)).toBeNull(); // a körúton túl
+    expect(at("1067 Budapest, Teréz körút 30", 47.50694, 19.06248)).toBe("kulso-terezvaros"); // a körúton túl (2026-12-08 óta)
   });
   it("Külső-Erzsébetváros: Erzsébet körút – Király utca – Rottenbiller utca – Rákóczi út", () => {
     expect(at("1073 Budapest, Erzsébet körút 19", 47.49945, 19.07079)).toBe("kulso-erzsebetvaros");
     expect(at("1074 Budapest, Dohány utca 84", 47.50162, 19.07526)).toBe("kulso-erzsebetvaros");
-    expect(at("1078 Budapest, István utca 10", 47.50245, 19.08155)).toBeNull(); // a Rottenbiller utcán túl
-    expect(at("1088 Budapest, Rákóczi út 70", 47.49814, 19.07583)).toBeNull(); // a Rákóczi út déli oldala (VIII.)
+    expect(at("1078 Budapest, István utca 10", 47.50245, 19.08155)).toBe("erzsebetvaros-fasor"); // a Rottenbiller utcán túl (2026-12-08 óta)
+    expect(at("1081 Budapest, Rákóczi út 63", 47.49814, 19.07583)).toBe("nepszinhaz"); // a Rákóczi út déli oldala (2026-12-08 óta)
   });
   it("Újlipótváros: Szent István körút – Váci út – Dráva utca – Duna", () => {
     expect(at("1137 Budapest, Pozsonyi út 20", 47.51816, 19.05285)).toBe("ujlipotvaros");
     expect(at("1136 Budapest, Tátra utca 10", 47.51685, 19.05506)).toBe("ujlipotvaros");
-    expect(at("1134 Budapest, Váci út 30", 47.51653, 19.06199)).toBeNull(); // a Váci út túloldala (Angyalföld)
+    expect(at("1134 Budapest, Váci út 30", 47.51653, 19.06199)).toBe("kulso-terezvaros"); // a Váci út túloldala (Lehel tér, 2026-12-08 óta)
     expect(at("1138 Budapest, Margitsziget", 47.52, 19.0475)).toBeNull(); // Margitsziget
+  });
+});
+
+describe("a pesti gyűrűig (2026-12-08): Angyalföld, Külső-Terézváros, Zugló, Józsefváros, Ferencváros", () => {
+  const areas = buildAreas();
+  const at = (address, lat, lng) => areaOf({ address, location: { lat, lng } }, areas);
+  it("Angyalföld: Dráva utca – Dózsa György út – Hungária – Róbert Károly körút – Duna; a Margitsziget kimarad", () => {
+    expect(at("1134 Budapest, Lehel utca 30", 47.5270, 19.0700)).toBe("angyalfold");
+    expect(at("1138 Budapest, Népfürdő utca 20", 47.5300, 19.0580)).toBe("angyalfold"); // Vizafogó
+    expect(at("1138 Budapest, Margitsziget", 47.5300, 19.0500)).toBeNull(); // a sziget északi része
+    expect(at("1139 Budapest, Váci út 99", 47.5380, 19.0700)).toBeNull(); // a Róbert Károly körúton túl
+  });
+  it("Zugló belső része: a Városliget és a Hungária körútig, a Thököly útig", () => {
+    expect(at("1146 Budapest, Városliget, Vajdahunyad sétány", 47.5150, 19.0830)).toBe("zuglo-belso");
+    expect(at("1143 Budapest, Stefánia út 20", 47.5085, 19.0960)).toBe("zuglo-belso");
+    expect(at("1149 Budapest, Egressy út 20", 47.5130, 19.1100)).toBeNull(); // a Hungária körúton túl
+  });
+  it("Józsefváros: a Keleti, a Kerepesi temető, az Orczy-kert – a Hungária és Könyves Kálmán körútig", () => {
+    expect(at("1087 Budapest, Kerepesi út 2", 47.4990, 19.0870)).toBe("kulso-jozsefvaros");
+    expect(at("1089 Budapest, Diószeghy Sámuel utca 30", 47.4830, 19.0990)).toBe("kulso-jozsefvaros");
+    expect(at("1101 Budapest, Hungária körút 40", 47.4950, 19.1150)).toBeNull(); // a körúton túl (Kőbánya)
+  });
+  it("Ferencváros külső része: a Haller utcától a Könyves Kálmán körútig és a Dunáig", () => {
+    expect(at("1095 Budapest, Komor Marcell utca 1", 47.4690, 19.0705)).toBe("kulso-ferencvaros"); // MÜPA
+    expect(at("1097 Budapest, Gubacsi út 10", 47.4660, 19.0830)).toBeNull(); // a Könyves Kálmán körúton túl
   });
 });

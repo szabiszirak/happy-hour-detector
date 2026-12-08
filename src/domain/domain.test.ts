@@ -21,11 +21,11 @@ describe("geo", () => {
     expect(isInsideArea({ lat: 47.527, lng: 19.047 })).toBe(false);
   });
   it("tizenegy terület: …, a Nagyvárad térig, és 2026-12-08 óta Belváros-észak, Lipótváros, Terézváros, Külső-Erzsébetváros, Újlipótváros", () => {
-    expect(AREAS.map((a) => a.id)).toEqual(["ferencvaros", "belvaros-del", "palotanegyed", "belso-erzsebetvaros", "kozepso-ferencvaros", "kozepso-jozsefvaros", "belvaros-eszak", "lipotvaros", "terezvaros", "kulso-erzsebetvaros", "ujlipotvaros"]);
+    expect(AREAS.map((a) => a.id)).toEqual(["ferencvaros", "belvaros-del", "palotanegyed", "belso-erzsebetvaros", "kozepso-ferencvaros", "kozepso-jozsefvaros", "belvaros-eszak", "lipotvaros", "terezvaros", "kulso-erzsebetvaros", "ujlipotvaros", "angyalfold", "kulso-terezvaros", "zuglo-belso", "erzsebetvaros-fasor", "nepszinhaz", "kulso-jozsefvaros", "kulso-ferencvaros"]);
     expect(AREAS[1].corners.map((c) => c.name)).toEqual(["Március 15. tér", "Astoria", "Kálvin tér", "Fővám tér"]);
     // a közös sarkok egyszer szerepelnek
     expect(AREA_CORNERS.map((c) => c.name).sort()).toEqual(
-      ["Astoria", "Boráros tér", "Corvin negyed", "Fővám tér", "Kálvin tér", "Március 15. tér", "Blaha Lujza tér", "Deák Ferenc tér", "Király utca / Erzsébet körút", "Nagyvárad tér", "Haller utca / Soroksári út", "Orczy tér", "József Attila utca / Bajcsy-Zsilinszky út", "Széchenyi István tér", "Nyugati tér", "Jászai Mari tér", "Király utca / Rottenbiller utca", "Rákóczi út / Rottenbiller utca", "Váci út / Dráva utca", "Dráva utca (rakpart)"].sort(),
+      ["Astoria", "Boráros tér", "Corvin negyed", "Fővám tér", "Kálvin tér", "Március 15. tér", "Blaha Lujza tér", "Deák Ferenc tér", "Király utca / Erzsébet körút", "Nagyvárad tér", "Haller utca / Soroksári út", "Orczy tér", "József Attila utca / Bajcsy-Zsilinszky út", "Széchenyi István tér", "Nyugati tér", "Jászai Mari tér", "Király utca / Rottenbiller utca", "Rákóczi út / Rottenbiller utca", "Váci út / Dráva utca", "Dráva utca (rakpart)", "Hősök tere", "Kacsóh Pongrác út / Hermina út", "Kacsóh Pongrác út / Hungária körút", "Róbert Károly körút / Hungária körút", "Árpád híd", "Dózsa György út / Városligeti fasor", "Dózsa György út / Thököly út", "Baross tér", "Thököly út / Hungária körút", "Dózsa György út / Kerepesi út", "Kerepesi út / Hungária körút", "Hungária körút / Kőbányai út", "Könyves Kálmán körút / Üllői út", "Könyves Kálmán körút / Soroksári út"].sort(),
     );
   });
   it("bővítés (2026-12-05): Palotanegyed és Belső-Erzsébetváros a Blaha Lujza térig", () => {
@@ -56,8 +56,11 @@ describe("geo", () => {
     expect(areaAt({ lat: 47.4955, lng: 19.0560 })?.id).toBe("belvaros-eszak"); // Kossuth Lajos utcától északra (2026-12-08 óta bent)
     expect(areaAt({ lat: 47.5031, lng: 19.0565 })?.id).toBe("terezvaros"); // a Bajcsy-Zsilinszky út túloldala (2026-12-08 óta bent)
     expect(areaAt({ lat: 47.5125, lng: 19.0525 })?.id).toBe("ujlipotvaros"); // a Szent István körúton túl (2026-12-08 óta bent)
-    expect(isInsideArea({ lat: 47.5080, lng: 19.0640 })).toBe(false); // a Teréz körúton túl (külső Terézváros)
-    expect(isInsideArea({ lat: 47.5040, lng: 19.0800 })).toBe(false); // a Rottenbiller utcán túl
+    expect(areaAt({ lat: 47.5080, lng: 19.0640 })?.id).toBe("kulso-terezvaros"); // a Teréz körúton túl (2026-12-08 óta bent)
+    expect(areaAt({ lat: 47.5040, lng: 19.0800 })?.id).toBe("erzsebetvaros-fasor"); // a Rottenbiller utcán túl (2026-12-08 óta bent)
+    expect(isInsideArea({ lat: 47.5200, lng: 19.0950 })).toBe(false); // a Hungária körúton túl
+    expect(isInsideArea({ lat: 47.4700, lng: 19.0900 })).toBe(false); // a Könyves Kálmán körúton túl
+    expect(isInsideArea({ lat: 47.5400, lng: 19.0700 })).toBe(false); // a Róbert Károly körúton túl
     expect(isInsideArea({ lat: 47.4880, lng: 19.0500 })).toBe(false); // a Duna
   });
   it("Kálvin tér – Boráros tér kb. 1 km", () => {
@@ -241,6 +244,11 @@ describe("helymeghatározás", () => {
     expect(classifyFix({ lat: 47.5130, lng: 19.0780 }, 20).usePosition).toBe(true); // Városliget széle, ~1 km
     expect(distanceToAreasM({ lat: 47.4888, lng: 19.0622 })).toBe(0); // Kálvin tér
     expect(distanceToAreasM({ lat: 47.541, lng: 19.035 })).toBeGreaterThan(1500); // Óbuda
+  });
+  it("a gyűrű széleiről (Árpád híd, Puskás Aréna, Könyves Kálmán krt.) is követjük", () => {
+    expect(classifyFix({ lat: 47.5350, lng: 19.0620 }, 20).usePosition).toBe(true);
+    expect(classifyFix({ lat: 47.5030, lng: 19.1000 }, 20).usePosition).toBe(true);
+    expect(classifyFix({ lat: 47.4760, lng: 19.0960 }, 20).usePosition).toBe(true);
   });
   it("letiltás vs. egyéb hiba", () => {
     expect(classifyError(1).kind).toBe("denied");

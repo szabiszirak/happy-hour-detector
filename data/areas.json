@@ -51,6 +51,18 @@
         "name": "Boráros tér",
         "lat": 47.480488,
         "lng": 19.067308
+      },
+      {
+        "name": "Duna (Petőfi híd)",
+        "lat": 47.4795,
+        "lng": 19.063,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Szabadság híd)",
+        "lat": 47.486,
+        "lng": 19.0552,
+        "hidden": true
       }
     ]
   },
@@ -1107,6 +1119,1134 @@
         "name": "Duna (Margit híd)",
         "lat": 47.5125,
         "lng": 19.0445,
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "id": "angyalfold",
+    "name": "Dráva utca – Dózsa György út – Hungária körút – Róbert Károly körút – Duna",
+    "postcodes": [
+      "1131",
+      "1132",
+      "1133",
+      "1134",
+      "1135",
+      "1138",
+      "1139",
+      "1143",
+      "1146"
+    ],
+    "edgeToleranceM": 10,
+    "corners": [
+      {
+        "name": "Váci út / Dráva utca",
+        "lat": 47.52454,
+        "lng": 19.06327
+      },
+      {
+        "name": "Dózsa György út (Váci út – Hősök tere) 1",
+        "lat": 47.519558,
+        "lng": 19.071159,
+        "hidden": true
+      },
+      {
+        "name": "Hősök tere",
+        "lat": 47.514434,
+        "lng": 19.077104
+      },
+      {
+        "name": "Állatkerti körút 1",
+        "lat": 47.515847,
+        "lng": 19.077731,
+        "hidden": true
+      },
+      {
+        "name": "Kacsóh Pongrác út / Hermina út",
+        "lat": 47.518552,
+        "lng": 19.08561
+      },
+      {
+        "name": "Kacsóh Pongrác út 1",
+        "lat": 47.519003,
+        "lng": 19.086678,
+        "hidden": true
+      },
+      {
+        "name": "Kacsóh Pongrác út 2",
+        "lat": 47.518856,
+        "lng": 19.087354,
+        "hidden": true
+      },
+      {
+        "name": "Kacsóh Pongrác út 3",
+        "lat": 47.519427,
+        "lng": 19.086756,
+        "hidden": true
+      },
+      {
+        "name": "Kacsóh Pongrác út / Hungária körút",
+        "lat": 47.51966,
+        "lng": 19.086977
+      },
+      {
+        "name": "Róbert Károly körút / Hungária körút",
+        "lat": 47.522238,
+        "lng": 19.082906
+      },
+      {
+        "name": "Róbert Károly körút 1",
+        "lat": 47.528297,
+        "lng": 19.073613,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 2",
+        "lat": 47.529624,
+        "lng": 19.071445,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 3",
+        "lat": 47.529652,
+        "lng": 19.07113,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 4",
+        "lat": 47.530203,
+        "lng": 19.07078,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 5",
+        "lat": 47.530231,
+        "lng": 19.070465,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 6",
+        "lat": 47.530812,
+        "lng": 19.069803,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 7",
+        "lat": 47.531123,
+        "lng": 19.068794,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 8",
+        "lat": 47.531425,
+        "lng": 19.06883,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 9",
+        "lat": 47.531709,
+        "lng": 19.068138,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 10",
+        "lat": 47.532051,
+        "lng": 19.067874,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 11",
+        "lat": 47.531973,
+        "lng": 19.06742,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 12",
+        "lat": 47.532098,
+        "lng": 19.067229,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 13",
+        "lat": 47.532702,
+        "lng": 19.06695,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 14",
+        "lat": 47.532813,
+        "lng": 19.066388,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 15",
+        "lat": 47.533195,
+        "lng": 19.066175,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 16",
+        "lat": 47.533063,
+        "lng": 19.065652,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 17",
+        "lat": 47.533833,
+        "lng": 19.065234,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 18",
+        "lat": 47.533905,
+        "lng": 19.064622,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 19",
+        "lat": 47.534515,
+        "lng": 19.063998,
+        "hidden": true
+      },
+      {
+        "name": "Róbert Károly körút 20",
+        "lat": 47.535313,
+        "lng": 19.062558,
+        "hidden": true
+      },
+      {
+        "name": "Árpád híd",
+        "lat": 47.536462,
+        "lng": 19.058707
+      },
+      {
+        "name": "Duna (Árpád híd)",
+        "lat": 47.5362,
+        "lng": 19.056,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Vizafogó)",
+        "lat": 47.533,
+        "lng": 19.0553,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Népfürdő)",
+        "lat": 47.53,
+        "lng": 19.0544,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Dráva utca)",
+        "lat": 47.527,
+        "lng": 19.0525,
+        "hidden": true
+      },
+      {
+        "name": "Dráva utca (rakpart)",
+        "lat": 47.52648,
+        "lng": 19.05501
+      },
+      {
+        "name": "Dráva utca 2",
+        "lat": 47.5262,
+        "lng": 19.0572,
+        "hidden": true
+      },
+      {
+        "name": "Dráva utca 1",
+        "lat": 47.5256,
+        "lng": 19.0589,
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "id": "kulso-terezvaros",
+    "name": "Nyugati tér – Lehel tér – Hősök tere – Városligeti fasor – Teréz körút",
+    "postcodes": [
+      "1061",
+      "1062",
+      "1063",
+      "1064",
+      "1065",
+      "1066",
+      "1067",
+      "1068",
+      "1132",
+      "1134"
+    ],
+    "edgeToleranceM": 10,
+    "corners": [
+      {
+        "name": "Nyugati tér",
+        "lat": 47.5103,
+        "lng": 19.0553
+      },
+      {
+        "name": "Váci út 1",
+        "lat": 47.510812,
+        "lng": 19.055926,
+        "hidden": true
+      },
+      {
+        "name": "Váci út 2",
+        "lat": 47.512555,
+        "lng": 19.057376,
+        "hidden": true
+      },
+      {
+        "name": "Váci út 3",
+        "lat": 47.515478,
+        "lng": 19.059468,
+        "hidden": true
+      },
+      {
+        "name": "Váci út 4",
+        "lat": 47.517754,
+        "lng": 19.06033,
+        "hidden": true
+      },
+      {
+        "name": "Váci út / Dráva utca",
+        "lat": 47.52454,
+        "lng": 19.06327
+      },
+      {
+        "name": "Dózsa György út (Váci út – Hősök tere) 1",
+        "lat": 47.519558,
+        "lng": 19.071159,
+        "hidden": true
+      },
+      {
+        "name": "Hősök tere",
+        "lat": 47.514434,
+        "lng": 19.077104
+      },
+      {
+        "name": "Dózsa György út / Városligeti fasor",
+        "lat": 47.511164,
+        "lng": 19.080674
+      },
+      {
+        "name": "Király utca / Rottenbiller utca",
+        "lat": 47.50714,
+        "lng": 19.07198
+      },
+      {
+        "name": "Király utca / Erzsébet körút",
+        "lat": 47.503328,
+        "lng": 19.065624
+      },
+      {
+        "name": "Teréz körút 3",
+        "lat": 47.504977,
+        "lng": 19.06378,
+        "hidden": true
+      },
+      {
+        "name": "Teréz körút 2",
+        "lat": 47.508846,
+        "lng": 19.058224,
+        "hidden": true
+      },
+      {
+        "name": "Teréz körút 1",
+        "lat": 47.509794,
+        "lng": 19.056995,
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "id": "zuglo-belso",
+    "name": "Városliget – Hungária körút – Kerepesi út – Dózsa György út",
+    "postcodes": [
+      "1141",
+      "1142",
+      "1143",
+      "1144",
+      "1145",
+      "1146",
+      "1147",
+      "1148",
+      "1149"
+    ],
+    "edgeToleranceM": 10,
+    "corners": [
+      {
+        "name": "Hősök tere",
+        "lat": 47.514434,
+        "lng": 19.077104
+      },
+      {
+        "name": "Állatkerti körút 1",
+        "lat": 47.515847,
+        "lng": 19.077731,
+        "hidden": true
+      },
+      {
+        "name": "Kacsóh Pongrác út / Hermina út",
+        "lat": 47.518552,
+        "lng": 19.08561
+      },
+      {
+        "name": "Kacsóh Pongrác út 1",
+        "lat": 47.519003,
+        "lng": 19.086678,
+        "hidden": true
+      },
+      {
+        "name": "Kacsóh Pongrác út 2",
+        "lat": 47.518856,
+        "lng": 19.087354,
+        "hidden": true
+      },
+      {
+        "name": "Kacsóh Pongrác út 3",
+        "lat": 47.519427,
+        "lng": 19.086756,
+        "hidden": true
+      },
+      {
+        "name": "Kacsóh Pongrác út / Hungária körút",
+        "lat": 47.51966,
+        "lng": 19.086977
+      },
+      {
+        "name": "Hungária körút (Kacsóh – Thököly) 1",
+        "lat": 47.519046,
+        "lng": 19.088141,
+        "hidden": true
+      },
+      {
+        "name": "Hungária körút (Kacsóh – Thököly) 2",
+        "lat": 47.518708,
+        "lng": 19.088388,
+        "hidden": true
+      },
+      {
+        "name": "Hungária körút (Kacsóh – Thököly) 3",
+        "lat": 47.518659,
+        "lng": 19.088695,
+        "hidden": true
+      },
+      {
+        "name": "Hungária körút (Kacsóh – Thököly) 4",
+        "lat": 47.513033,
+        "lng": 19.096916,
+        "hidden": true
+      },
+      {
+        "name": "Thököly út / Hungária körút",
+        "lat": 47.511453,
+        "lng": 19.098782
+      },
+      {
+        "name": "Hungária körút (Thököly – Kerepesi út) 1",
+        "lat": 47.511158,
+        "lng": 19.099355,
+        "hidden": true
+      },
+      {
+        "name": "Hungária körút (Thököly – Kerepesi út) 2",
+        "lat": 47.507744,
+        "lng": 19.10337,
+        "hidden": true
+      },
+      {
+        "name": "Hungária körút (Thököly – Kerepesi út) 3",
+        "lat": 47.505796,
+        "lng": 19.105289,
+        "hidden": true
+      },
+      {
+        "name": "Hungária körút (Thököly – Kerepesi út) 4",
+        "lat": 47.502745,
+        "lng": 19.107572,
+        "hidden": true
+      },
+      {
+        "name": "Kerepesi út / Hungária körút",
+        "lat": 47.500219,
+        "lng": 19.10836
+      },
+      {
+        "name": "Kerepesi út 1",
+        "lat": 47.499616,
+        "lng": 19.103454,
+        "hidden": true
+      },
+      {
+        "name": "Dózsa György út / Kerepesi út",
+        "lat": 47.499686,
+        "lng": 19.102768
+      },
+      {
+        "name": "Dózsa György út (Thököly út – Kerepesi út) 3",
+        "lat": 47.500413,
+        "lng": 19.102427,
+        "hidden": true
+      },
+      {
+        "name": "Dózsa György út (Thököly út – Kerepesi út) 2",
+        "lat": 47.501727,
+        "lng": 19.092499,
+        "hidden": true
+      },
+      {
+        "name": "Dózsa György út (Thököly út – Kerepesi út) 1",
+        "lat": 47.502136,
+        "lng": 19.091022,
+        "hidden": true
+      },
+      {
+        "name": "Dózsa György út / Thököly út",
+        "lat": 47.503964,
+        "lng": 19.088895
+      },
+      {
+        "name": "Dózsa György út / Városligeti fasor",
+        "lat": 47.511164,
+        "lng": 19.080674
+      }
+    ]
+  },
+  {
+    "id": "erzsebetvaros-fasor",
+    "name": "Lövölde tér – Városligeti fasor – Dózsa György út – Baross tér – Rottenbiller utca",
+    "postcodes": [
+      "1071",
+      "1074",
+      "1076",
+      "1077",
+      "1078"
+    ],
+    "edgeToleranceM": 10,
+    "corners": [
+      {
+        "name": "Király utca / Rottenbiller utca",
+        "lat": 47.50714,
+        "lng": 19.07198
+      },
+      {
+        "name": "Dózsa György út / Városligeti fasor",
+        "lat": 47.511164,
+        "lng": 19.080674
+      },
+      {
+        "name": "Dózsa György út / Thököly út",
+        "lat": 47.503964,
+        "lng": 19.088895
+      },
+      {
+        "name": "Baross tér",
+        "lat": 47.5007,
+        "lng": 19.082
+      },
+      {
+        "name": "Rákóczi út / Rottenbiller utca",
+        "lat": 47.49949,
+        "lng": 19.07916
+      },
+      {
+        "name": "Rottenbiller utca 3",
+        "lat": 47.49995,
+        "lng": 19.07928,
+        "hidden": true
+      },
+      {
+        "name": "Rottenbiller utca 2",
+        "lat": 47.505169,
+        "lng": 19.07458,
+        "hidden": true
+      },
+      {
+        "name": "Rottenbiller utca 1",
+        "lat": 47.505469,
+        "lng": 19.074287,
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "id": "nepszinhaz",
+    "name": "Blaha Lujza tér – Rákóczi út – Fiumei út – Népszínház utca",
+    "postcodes": [
+      "1081",
+      "1083",
+      "1084",
+      "1086",
+      "1087"
+    ],
+    "edgeToleranceM": 10,
+    "corners": [
+      {
+        "name": "Blaha Lujza tér",
+        "lat": 47.497175,
+        "lng": 19.070623
+      },
+      {
+        "name": "Rákóczi út / Rottenbiller utca",
+        "lat": 47.49949,
+        "lng": 19.07916
+      },
+      {
+        "name": "Fiumei út (északi) 7",
+        "lat": 47.499316,
+        "lng": 19.080384,
+        "hidden": true
+      },
+      {
+        "name": "Fiumei út (északi) 6",
+        "lat": 47.497171,
+        "lng": 19.082396,
+        "hidden": true
+      },
+      {
+        "name": "Fiumei út (északi) 5",
+        "lat": 47.496536,
+        "lng": 19.083344,
+        "hidden": true
+      },
+      {
+        "name": "Fiumei út (északi) 4",
+        "lat": 47.496232,
+        "lng": 19.083224,
+        "hidden": true
+      },
+      {
+        "name": "Fiumei út (északi) 3",
+        "lat": 47.495818,
+        "lng": 19.084145,
+        "hidden": true
+      },
+      {
+        "name": "Fiumei út (északi) 2",
+        "lat": 47.49507,
+        "lng": 19.084484,
+        "hidden": true
+      },
+      {
+        "name": "Fiumei út (északi) 1",
+        "lat": 47.494956,
+        "lng": 19.085108,
+        "hidden": true
+      },
+      {
+        "name": "Népszínház utca / Fiumei út",
+        "lat": 47.493155,
+        "lng": 19.087104,
+        "hidden": true
+      },
+      {
+        "name": "Népszínház utca 1",
+        "lat": 47.493334,
+        "lng": 19.085936,
+        "hidden": true
+      },
+      {
+        "name": "Népszínház utca 2",
+        "lat": 47.493608,
+        "lng": 19.082183,
+        "hidden": true
+      },
+      {
+        "name": "Népszínház utca 3",
+        "lat": 47.495553,
+        "lng": 19.0736,
+        "hidden": true
+      },
+      {
+        "name": "Népszínház utca / József körút",
+        "lat": 47.496232,
+        "lng": 19.070903,
+        "hidden": true
+      },
+      {
+        "name": "József körút 1",
+        "lat": 47.496541,
+        "lng": 19.070677,
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "id": "kulso-jozsefvaros",
+    "name": "Keleti – Kerepesi út – Hungária körút – Könyves Kálmán körút – Üllői út – Orczy tér",
+    "postcodes": [
+      "1084",
+      "1086",
+      "1087",
+      "1089",
+      "1101"
+    ],
+    "edgeToleranceM": 10,
+    "corners": [
+      {
+        "name": "Rákóczi út / Rottenbiller utca",
+        "lat": 47.49949,
+        "lng": 19.07916
+      },
+      {
+        "name": "Baross tér",
+        "lat": 47.5007,
+        "lng": 19.082
+      },
+      {
+        "name": "Dózsa György út / Thököly út",
+        "lat": 47.503964,
+        "lng": 19.088895
+      },
+      {
+        "name": "Dózsa György út (Thököly út – Kerepesi út) 1",
+        "lat": 47.502136,
+        "lng": 19.091022,
+        "hidden": true
+      },
+      {
+        "name": "Dózsa György út (Thököly út – Kerepesi út) 2",
+        "lat": 47.501727,
+        "lng": 19.092499,
+        "hidden": true
+      },
+      {
+        "name": "Dózsa György út (Thököly út – Kerepesi út) 3",
+        "lat": 47.500413,
+        "lng": 19.102427,
+        "hidden": true
+      },
+      {
+        "name": "Dózsa György út / Kerepesi út",
+        "lat": 47.499686,
+        "lng": 19.102768
+      },
+      {
+        "name": "Kerepesi út 1",
+        "lat": 47.499616,
+        "lng": 19.103454,
+        "hidden": true
+      },
+      {
+        "name": "Kerepesi út / Hungária körút",
+        "lat": 47.500219,
+        "lng": 19.10836
+      },
+      {
+        "name": "Hungária körút (Kerepesi út – Kőbányai út) 1",
+        "lat": 47.496544,
+        "lng": 19.109115,
+        "hidden": true
+      },
+      {
+        "name": "Hungária körút (Kerepesi út – Kőbányai út) 2",
+        "lat": 47.493129,
+        "lng": 19.109027,
+        "hidden": true
+      },
+      {
+        "name": "Hungária körút (Kerepesi út – Kőbányai út) 3",
+        "lat": 47.491511,
+        "lng": 19.108965,
+        "hidden": true
+      },
+      {
+        "name": "Hungária körút (Kerepesi út – Kőbányai út) 4",
+        "lat": 47.49043,
+        "lng": 19.108736,
+        "hidden": true
+      },
+      {
+        "name": "Hungária körút / Kőbányai út",
+        "lat": 47.488749,
+        "lng": 19.108644
+      },
+      {
+        "name": "Könyves Kálmán körút (Kőbányai út – Üllői út) 1",
+        "lat": 47.487515,
+        "lng": 19.108425,
+        "hidden": true
+      },
+      {
+        "name": "Könyves Kálmán körút (Kőbányai út – Üllői út) 2",
+        "lat": 47.487457,
+        "lng": 19.108007,
+        "hidden": true
+      },
+      {
+        "name": "Könyves Kálmán körút (Kőbányai út – Üllői út) 3",
+        "lat": 47.487061,
+        "lng": 19.107986,
+        "hidden": true
+      },
+      {
+        "name": "Könyves Kálmán körút (Kőbányai út – Üllői út) 4",
+        "lat": 47.486949,
+        "lng": 19.107725,
+        "hidden": true
+      },
+      {
+        "name": "Könyves Kálmán körút (Kőbányai út – Üllői út) 5",
+        "lat": 47.486506,
+        "lng": 19.107845,
+        "hidden": true
+      },
+      {
+        "name": "Könyves Kálmán körút (Kőbányai út – Üllői út) 6",
+        "lat": 47.476576,
+        "lng": 19.099194,
+        "hidden": true
+      },
+      {
+        "name": "Könyves Kálmán körút (Kőbányai út – Üllői út) 7",
+        "lat": 47.476202,
+        "lng": 19.099112,
+        "hidden": true
+      },
+      {
+        "name": "Könyves Kálmán körút (Kőbányai út – Üllői út) 8",
+        "lat": 47.475946,
+        "lng": 19.098682,
+        "hidden": true
+      },
+      {
+        "name": "Könyves Kálmán körút / Üllői út",
+        "lat": 47.475535,
+        "lng": 19.098763
+      },
+      {
+        "name": "Üllői út (Nagyvárad tér – Könyves Kálmán körút) 4",
+        "lat": 47.476561,
+        "lng": 19.095891,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (Nagyvárad tér – Könyves Kálmán körút) 3",
+        "lat": 47.476761,
+        "lng": 19.095752,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (Nagyvárad tér – Könyves Kálmán körút) 2",
+        "lat": 47.476628,
+        "lng": 19.095337,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (Nagyvárad tér – Könyves Kálmán körút) 1",
+        "lat": 47.476827,
+        "lng": 19.095198,
+        "hidden": true
+      },
+      {
+        "name": "Nagyvárad tér",
+        "lat": 47.479111,
+        "lng": 19.089319
+      },
+      {
+        "name": "Orczy út 1",
+        "lat": 47.479644,
+        "lng": 19.090445,
+        "hidden": true
+      },
+      {
+        "name": "Orczy út 2",
+        "lat": 47.480385,
+        "lng": 19.092276,
+        "hidden": true
+      },
+      {
+        "name": "Orczy út 3",
+        "lat": 47.480841,
+        "lng": 19.093253,
+        "hidden": true
+      },
+      {
+        "name": "Orczy út 4",
+        "lat": 47.481185,
+        "lng": 19.093463,
+        "hidden": true
+      },
+      {
+        "name": "Orczy út 5",
+        "lat": 47.488161,
+        "lng": 19.09248,
+        "hidden": true
+      },
+      {
+        "name": "Orczy út 6",
+        "lat": 47.488537,
+        "lng": 19.092334,
+        "hidden": true
+      },
+      {
+        "name": "Orczy út 7",
+        "lat": 47.488831,
+        "lng": 19.091073,
+        "hidden": true
+      },
+      {
+        "name": "Orczy tér",
+        "lat": 47.48916,
+        "lng": 19.0913
+      },
+      {
+        "name": "Fiumei út 1",
+        "lat": 47.489611,
+        "lng": 19.091091,
+        "hidden": true
+      },
+      {
+        "name": "Népszínház utca / Fiumei út",
+        "lat": 47.493155,
+        "lng": 19.087104,
+        "hidden": true
+      },
+      {
+        "name": "Fiumei út (északi) 1",
+        "lat": 47.494956,
+        "lng": 19.085108,
+        "hidden": true
+      },
+      {
+        "name": "Fiumei út (északi) 2",
+        "lat": 47.49507,
+        "lng": 19.084484,
+        "hidden": true
+      },
+      {
+        "name": "Fiumei út (északi) 3",
+        "lat": 47.495818,
+        "lng": 19.084145,
+        "hidden": true
+      },
+      {
+        "name": "Fiumei út (északi) 4",
+        "lat": 47.496232,
+        "lng": 19.083224,
+        "hidden": true
+      },
+      {
+        "name": "Fiumei út (északi) 5",
+        "lat": 47.496536,
+        "lng": 19.083344,
+        "hidden": true
+      },
+      {
+        "name": "Fiumei út (északi) 6",
+        "lat": 47.497171,
+        "lng": 19.082396,
+        "hidden": true
+      },
+      {
+        "name": "Fiumei út (északi) 7",
+        "lat": 47.499316,
+        "lng": 19.080384,
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "id": "kulso-ferencvaros",
+    "name": "Boráros tér – Haller utca – Nagyvárad tér – Könyves Kálmán körút – Duna",
+    "postcodes": [
+      "1091",
+      "1092",
+      "1093",
+      "1094",
+      "1095",
+      "1096",
+      "1097",
+      "1098"
+    ],
+    "edgeToleranceM": 10,
+    "corners": [
+      {
+        "name": "Boráros tér",
+        "lat": 47.480488,
+        "lng": 19.067308
+      },
+      {
+        "name": "Soroksári út 7",
+        "lat": 47.480205,
+        "lng": 19.067988,
+        "hidden": true
+      },
+      {
+        "name": "Soroksári út 6",
+        "lat": 47.479656,
+        "lng": 19.068085,
+        "hidden": true
+      },
+      {
+        "name": "Soroksári út 5",
+        "lat": 47.479317,
+        "lng": 19.06826,
+        "hidden": true
+      },
+      {
+        "name": "Soroksári út 4",
+        "lat": 47.479121,
+        "lng": 19.068235,
+        "hidden": true
+      },
+      {
+        "name": "Soroksári út 3",
+        "lat": 47.478965,
+        "lng": 19.068381,
+        "hidden": true
+      },
+      {
+        "name": "Soroksári út 2",
+        "lat": 47.478769,
+        "lng": 19.068358,
+        "hidden": true
+      },
+      {
+        "name": "Soroksári út 1",
+        "lat": 47.475971,
+        "lng": 19.069408,
+        "hidden": true
+      },
+      {
+        "name": "Haller utca / Soroksári út",
+        "lat": 47.474756,
+        "lng": 19.070306
+      },
+      {
+        "name": "Haller utca 6",
+        "lat": 47.475151,
+        "lng": 19.070669,
+        "hidden": true
+      },
+      {
+        "name": "Haller utca 5",
+        "lat": 47.475236,
+        "lng": 19.070907,
+        "hidden": true
+      },
+      {
+        "name": "Haller utca 4",
+        "lat": 47.476088,
+        "lng": 19.076657,
+        "hidden": true
+      },
+      {
+        "name": "Haller utca 3",
+        "lat": 47.476246,
+        "lng": 19.077139,
+        "hidden": true
+      },
+      {
+        "name": "Haller utca 2",
+        "lat": 47.476193,
+        "lng": 19.077446,
+        "hidden": true
+      },
+      {
+        "name": "Haller utca 1",
+        "lat": 47.477233,
+        "lng": 19.084786,
+        "hidden": true
+      },
+      {
+        "name": "Nagyvárad tér",
+        "lat": 47.479111,
+        "lng": 19.089319
+      },
+      {
+        "name": "Üllői út (Nagyvárad tér – Könyves Kálmán körút) 1",
+        "lat": 47.476827,
+        "lng": 19.095198,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (Nagyvárad tér – Könyves Kálmán körút) 2",
+        "lat": 47.476628,
+        "lng": 19.095337,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (Nagyvárad tér – Könyves Kálmán körút) 3",
+        "lat": 47.476761,
+        "lng": 19.095752,
+        "hidden": true
+      },
+      {
+        "name": "Üllői út (Nagyvárad tér – Könyves Kálmán körút) 4",
+        "lat": 47.476561,
+        "lng": 19.095891,
+        "hidden": true
+      },
+      {
+        "name": "Könyves Kálmán körút / Üllői út",
+        "lat": 47.475535,
+        "lng": 19.098763
+      },
+      {
+        "name": "Könyves Kálmán körút (Üllői út – Soroksári út) 1",
+        "lat": 47.475188,
+        "lng": 19.098262,
+        "hidden": true
+      },
+      {
+        "name": "Könyves Kálmán körút (Üllői út – Soroksári út) 2",
+        "lat": 47.474844,
+        "lng": 19.098195,
+        "hidden": true
+      },
+      {
+        "name": "Könyves Kálmán körút (Üllői út – Soroksári út) 3",
+        "lat": 47.47496,
+        "lng": 19.097829,
+        "hidden": true
+      },
+      {
+        "name": "Könyves Kálmán körút (Üllői út – Soroksári út) 4",
+        "lat": 47.47463,
+        "lng": 19.097753,
+        "hidden": true
+      },
+      {
+        "name": "Könyves Kálmán körút (Üllői út – Soroksári út) 5",
+        "lat": 47.473829,
+        "lng": 19.09682,
+        "hidden": true
+      },
+      {
+        "name": "Könyves Kálmán körút (Üllői út – Soroksári út) 6",
+        "lat": 47.468983,
+        "lng": 19.080512,
+        "hidden": true
+      },
+      {
+        "name": "Könyves Kálmán körút (Üllői út – Soroksári út) 7",
+        "lat": 47.468604,
+        "lng": 19.077855,
+        "hidden": true
+      },
+      {
+        "name": "Könyves Kálmán körút / Soroksári út",
+        "lat": 47.468781,
+        "lng": 19.075936
+      },
+      {
+        "name": "Duna (Rákóczi híd)",
+        "lat": 47.4675,
+        "lng": 19.0675,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Millenniumi)",
+        "lat": 47.474,
+        "lng": 19.0665,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Petőfi híd)",
+        "lat": 47.4795,
+        "lng": 19.063,
         "hidden": true
       }
     ]

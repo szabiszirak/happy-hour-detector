@@ -34,6 +34,21 @@ export const CORNERS = {
   "Rákóczi út / Rottenbiller utca": { lat: 47.49949, lng: 19.07916, pinned: true },
   "Váci út / Dráva utca": { lat: 47.52454, lng: 19.06327, pinned: true },
   "Dráva utca (rakpart)": { lat: 47.52648, lng: 19.05501, pinned: true },
+  // 2026-12-08: a pesti gyűrűig (Róbert Károly – Hungária – Könyves Kálmán krt.); kereszteződések a térkép utcavonalaiból
+  "Hősök tere": { lat: 47.514434, lng: 19.077104, pinned: true }, // Dózsa György út × Andrássy út
+  "Kacsóh Pongrác út / Hermina út": { lat: 47.518552, lng: 19.08561, pinned: true }, // az Állatkerti körút vége
+  "Kacsóh Pongrác út / Hungária körút": { lat: 47.51966, lng: 19.086977, pinned: true },
+  "Róbert Károly körút / Hungária körút": { lat: 47.522238, lng: 19.082906, pinned: true },
+  "Árpád híd": { lat: 47.536462, lng: 19.058707, pinned: true }, // a Róbert Károly körút vége
+  "Dózsa György út / Városligeti fasor": { lat: 47.511164, lng: 19.080674, pinned: true },
+  "Dózsa György út / Thököly út": { lat: 47.503964, lng: 19.088895, pinned: true },
+  "Baross tér": { lat: 47.5007, lng: 19.082, pinned: true }, // a Thököly út eleje
+  "Thököly út / Hungária körút": { lat: 47.511453, lng: 19.098782, pinned: true },
+  "Dózsa György út / Kerepesi út": { lat: 47.499686, lng: 19.102768, pinned: true }, // a Dózsa György út déli vége
+  "Kerepesi út / Hungária körút": { lat: 47.500219, lng: 19.10836, pinned: true },
+  "Hungária körút / Kőbányai út": { lat: 47.488749, lng: 19.108644, pinned: true }, // innen Könyves Kálmán körút
+  "Könyves Kálmán körút / Üllői út": { lat: 47.475535, lng: 19.098763, pinned: true },
+  "Könyves Kálmán körút / Soroksári út": { lat: 47.468781, lng: 19.075936, pinned: true },
   // felirat nélküli határpontok
   "Népszínház utca / Fiumei út": { lat: 47.493155, lng: 19.087104, fixed: true },
   "Népszínház utca / József körút": { lat: 47.496232, lng: 19.070903, fixed: true },
@@ -44,6 +59,13 @@ export const CORNERS = {
   "Duna (Lánchíd)": { lat: 47.4985, lng: 19.044, fixed: true },
   "Duna (Margit híd)": { lat: 47.5125, lng: 19.0445, fixed: true },
   "Duna (Dráva utca)": { lat: 47.527, lng: 19.0525, fixed: true },
+  // a Margitsziget és Pest közötti ágban (a térkép vízfelületéből) – a sziget kimarad
+  "Duna (Népfürdő)": { lat: 47.53, lng: 19.0544, fixed: true },
+  "Duna (Vizafogó)": { lat: 47.533, lng: 19.0553, fixed: true },
+  "Duna (Árpád híd)": { lat: 47.5362, lng: 19.056, fixed: true },
+  "Duna (Petőfi híd)": { lat: 47.4795, lng: 19.063, fixed: true },
+  "Duna (Millenniumi)": { lat: 47.474, lng: 19.0665, fixed: true },
+  "Duna (Rákóczi híd)": { lat: 47.4675, lng: 19.0675, fixed: true },
 };
 
 /**
@@ -80,6 +102,26 @@ export const ROUTES = {
   "Rákóczi út (külső)": { from: "Blaha Lujza tér", to: "Rákóczi út / Rottenbiller utca", via: [] },
   "Váci út": { from: "Nyugati tér", to: "Váci út / Dráva utca", via: [{"lat": 47.510812, "lng": 19.055926}, {"lat": 47.512555, "lng": 19.057376}, {"lat": 47.515478, "lng": 19.059468}, {"lat": 47.517754, "lng": 19.06033}] },
   "Dráva utca": { from: "Váci út / Dráva utca", to: "Dráva utca (rakpart)", via: [{"lat": 47.5256, "lng": 19.0589}, {"lat": 47.5262, "lng": 19.0572}] },
+  // 2026-12-08: a pesti gyűrű határai (töréspontok ≤12 m eltéréssel a középvonaltól)
+  "Dózsa György út (Váci út – Hősök tere)": { from: "Váci út / Dráva utca", to: "Hősök tere", via: [{"lat": 47.519558, "lng": 19.071159}] },
+  "Állatkerti körút": { from: "Hősök tere", to: "Kacsóh Pongrác út / Hermina út", via: [{"lat": 47.515847, "lng": 19.077731}] },
+  "Kacsóh Pongrác út": { from: "Kacsóh Pongrác út / Hermina út", to: "Kacsóh Pongrác út / Hungária körút", via: [{"lat": 47.519003, "lng": 19.086678}, {"lat": 47.518856, "lng": 19.087354}, {"lat": 47.519427, "lng": 19.086756}] },
+  "Hungária körút (Kacsóh – Róbert Károly)": { from: "Kacsóh Pongrác út / Hungária körút", to: "Róbert Károly körút / Hungária körút", via: [] },
+  "Róbert Károly körút": { from: "Róbert Károly körút / Hungária körút", to: "Árpád híd", via: [{"lat": 47.528297, "lng": 19.073613}, {"lat": 47.529624, "lng": 19.071445}, {"lat": 47.529652, "lng": 19.07113}, {"lat": 47.530203, "lng": 19.07078}, {"lat": 47.530231, "lng": 19.070465}, {"lat": 47.530812, "lng": 19.069803}, {"lat": 47.531123, "lng": 19.068794}, {"lat": 47.531425, "lng": 19.06883}, {"lat": 47.531709, "lng": 19.068138}, {"lat": 47.532051, "lng": 19.067874}, {"lat": 47.531973, "lng": 19.06742}, {"lat": 47.532098, "lng": 19.067229}, {"lat": 47.532702, "lng": 19.06695}, {"lat": 47.532813, "lng": 19.066388}, {"lat": 47.533195, "lng": 19.066175}, {"lat": 47.533063, "lng": 19.065652}, {"lat": 47.533833, "lng": 19.065234}, {"lat": 47.533905, "lng": 19.064622}, {"lat": 47.534515, "lng": 19.063998}, {"lat": 47.535313, "lng": 19.062558}] },
+  "Dózsa György út (Hősök tere – Városligeti fasor)": { from: "Hősök tere", to: "Dózsa György út / Városligeti fasor", via: [] },
+  "Városligeti fasor": { from: "Dózsa György út / Városligeti fasor", to: "Király utca / Rottenbiller utca", via: [] },
+  "Dózsa György út (Városligeti fasor – Thököly út)": { from: "Dózsa György út / Városligeti fasor", to: "Dózsa György út / Thököly út", via: [] },
+  "Thököly út (Baross tér – Dózsa György út)": { from: "Baross tér", to: "Dózsa György út / Thököly út", via: [] },
+  "Thököly út (Dózsa György út – Hungária körút)": { from: "Dózsa György út / Thököly út", to: "Thököly út / Hungária körút", via: [] },
+  "Hungária körút (Kacsóh – Thököly)": { from: "Kacsóh Pongrác út / Hungária körút", to: "Thököly út / Hungária körút", via: [{"lat": 47.519046, "lng": 19.088141}, {"lat": 47.518708, "lng": 19.088388}, {"lat": 47.518659, "lng": 19.088695}, {"lat": 47.513033, "lng": 19.096916}] },
+  "Hungária körút (Thököly – Kerepesi út)": { from: "Thököly út / Hungária körút", to: "Kerepesi út / Hungária körút", via: [{"lat": 47.511158, "lng": 19.099355}, {"lat": 47.507744, "lng": 19.10337}, {"lat": 47.505796, "lng": 19.105289}, {"lat": 47.502745, "lng": 19.107572}] },
+  "Hungária körút (Kerepesi út – Kőbányai út)": { from: "Kerepesi út / Hungária körút", to: "Hungária körút / Kőbányai út", via: [{"lat": 47.496544, "lng": 19.109115}, {"lat": 47.493129, "lng": 19.109027}, {"lat": 47.491511, "lng": 19.108965}, {"lat": 47.49043, "lng": 19.108736}] },
+  "Dózsa György út (Thököly út – Kerepesi út)": { from: "Dózsa György út / Thököly út", to: "Dózsa György út / Kerepesi út", via: [{"lat": 47.502136, "lng": 19.091022}, {"lat": 47.501727, "lng": 19.092499}, {"lat": 47.500413, "lng": 19.102427}] },
+  "Kerepesi út": { from: "Dózsa György út / Kerepesi út", to: "Kerepesi út / Hungária körút", via: [{"lat": 47.499616, "lng": 19.103454}] },
+  "Könyves Kálmán körút (Kőbányai út – Üllői út)": { from: "Hungária körút / Kőbányai út", to: "Könyves Kálmán körút / Üllői út", via: [{"lat": 47.487515, "lng": 19.108425}, {"lat": 47.487457, "lng": 19.108007}, {"lat": 47.487061, "lng": 19.107986}, {"lat": 47.486949, "lng": 19.107725}, {"lat": 47.486506, "lng": 19.107845}, {"lat": 47.476576, "lng": 19.099194}, {"lat": 47.476202, "lng": 19.099112}, {"lat": 47.475946, "lng": 19.098682}] },
+  "Üllői út (Nagyvárad tér – Könyves Kálmán körút)": { from: "Nagyvárad tér", to: "Könyves Kálmán körút / Üllői út", via: [{"lat": 47.476827, "lng": 19.095198}, {"lat": 47.476628, "lng": 19.095337}, {"lat": 47.476761, "lng": 19.095752}, {"lat": 47.476561, "lng": 19.095891}] },
+  "Könyves Kálmán körút (Üllői út – Soroksári út)": { from: "Könyves Kálmán körút / Üllői út", to: "Könyves Kálmán körút / Soroksári út", via: [{"lat": 47.475188, "lng": 19.098262}, {"lat": 47.474844, "lng": 19.098195}, {"lat": 47.47496, "lng": 19.097829}, {"lat": 47.47463, "lng": 19.097753}, {"lat": 47.473829, "lng": 19.09682}, {"lat": 47.468983, "lng": 19.080512}, {"lat": 47.468604, "lng": 19.077855}] },
+  "Fiumei út (északi)": { from: "Népszínház utca / Fiumei út", to: "Rákóczi út / Rottenbiller utca", via: [{"lat": 47.494956, "lng": 19.085108}, {"lat": 47.49507, "lng": 19.084484}, {"lat": 47.495818, "lng": 19.084145}, {"lat": 47.496232, "lng": 19.083224}, {"lat": 47.496536, "lng": 19.083344}, {"lat": 47.497171, "lng": 19.082396}, {"lat": 47.499316, "lng": 19.080384}] },
   "Károly körút": { from: "Astoria", to: "Deák Ferenc tér", via: [{"lat": 47.495487, "lng": 19.059145}, {"lat": 47.495773, "lng": 19.058818}, {"lat": 47.497331, "lng": 19.055481}] },
 };
 
@@ -88,7 +130,8 @@ export const AREAS = [
   {
     id: "ferencvaros",
     name: "Fővám – Kálvin – Corvin – Boráros",
-    corners: ["Fővám tér", "Kálvin tér", "Corvin negyed", "Boráros tér"],
+    // 2026-12-08: a Duna felőli oldal a folyóban fut (a Boráros és a Fővám tér között nincs rés a szomszédokkal)
+    corners: ["Fővám tér", "Kálvin tér", "Corvin negyed", "Boráros tér", "Duna (Petőfi híd)", "Duna (Szabadság híd)"],
     postcodes: ["1091", "1092", "1093"], // Belső-Ferencváros
   },
   {
@@ -174,6 +217,57 @@ export const AREAS = [
     name: "Jászai Mari tér – Nyugati tér – Váci út – Dráva utca",
     corners: ["Jászai Mari tér", "Nyugati tér", "Váci út / Dráva utca", "Dráva utca (rakpart)", "Duna (Dráva utca)", "Duna (Margit híd)"],
     postcodes: ["1133", "1136", "1137"],
+    edgeToleranceM: 10,
+  },
+  // ---- 2026-12-08: a pesti oldal a Róbert Károly – Hungária – Könyves Kálmán körútig (Margitsziget nélkül) ----
+  {
+    id: "angyalfold",
+    name: "Dráva utca – Dózsa György út – Hungária körút – Róbert Károly körút – Duna",
+    corners: ["Váci út / Dráva utca", "Hősök tere", "Kacsóh Pongrác út / Hermina út", "Kacsóh Pongrác út / Hungária körút", "Róbert Károly körút / Hungária körút", "Árpád híd", "Duna (Árpád híd)", "Duna (Vizafogó)", "Duna (Népfürdő)", "Duna (Dráva utca)", "Dráva utca (rakpart)"],
+    postcodes: ["1131", "1132", "1133", "1134", "1135", "1138", "1139", "1143", "1146"],
+    edgeToleranceM: 10,
+  },
+  {
+    id: "kulso-terezvaros",
+    name: "Nyugati tér – Lehel tér – Hősök tere – Városligeti fasor – Teréz körút",
+    corners: ["Nyugati tér", "Váci út / Dráva utca", "Hősök tere", "Dózsa György út / Városligeti fasor", "Király utca / Rottenbiller utca", "Király utca / Erzsébet körút"],
+    postcodes: ["1061", "1062", "1063", "1064", "1065", "1066", "1067", "1068", "1132", "1134"],
+    edgeToleranceM: 10,
+  },
+  {
+    id: "zuglo-belso",
+    name: "Városliget – Hungária körút – Kerepesi út – Dózsa György út",
+    // a Thököly út és a Kerepesi út közötti ék (Puskás Aréna, Stefánia út déli vége) is Zugló
+    corners: ["Hősök tere", "Kacsóh Pongrác út / Hermina út", "Kacsóh Pongrác út / Hungária körút", "Thököly út / Hungária körút", "Kerepesi út / Hungária körút", "Dózsa György út / Kerepesi út", "Dózsa György út / Thököly út", "Dózsa György út / Városligeti fasor"],
+    postcodes: ["1141", "1142", "1143", "1144", "1145", "1146", "1147", "1148", "1149"],
+    edgeToleranceM: 10,
+  },
+  {
+    id: "erzsebetvaros-fasor",
+    name: "Lövölde tér – Városligeti fasor – Dózsa György út – Baross tér – Rottenbiller utca",
+    corners: ["Király utca / Rottenbiller utca", "Dózsa György út / Városligeti fasor", "Dózsa György út / Thököly út", "Baross tér", "Rákóczi út / Rottenbiller utca"],
+    postcodes: ["1071", "1074", "1076", "1077", "1078"],
+    edgeToleranceM: 10,
+  },
+  {
+    id: "nepszinhaz",
+    name: "Blaha Lujza tér – Rákóczi út – Fiumei út – Népszínház utca",
+    corners: ["Blaha Lujza tér", "Rákóczi út / Rottenbiller utca", "Népszínház utca / Fiumei út", "Népszínház utca / József körút"],
+    postcodes: ["1081", "1083", "1084", "1086", "1087"],
+    edgeToleranceM: 10,
+  },
+  {
+    id: "kulso-jozsefvaros",
+    name: "Keleti – Kerepesi út – Hungária körút – Könyves Kálmán körút – Üllői út – Orczy tér",
+    corners: ["Rákóczi út / Rottenbiller utca", "Baross tér", "Dózsa György út / Thököly út", "Dózsa György út / Kerepesi út", "Kerepesi út / Hungária körút", "Hungária körút / Kőbányai út", "Könyves Kálmán körút / Üllői út", "Nagyvárad tér", "Orczy tér", "Népszínház utca / Fiumei út"],
+    postcodes: ["1084", "1086", "1087", "1089", "1101"],
+    edgeToleranceM: 10,
+  },
+  {
+    id: "kulso-ferencvaros",
+    name: "Boráros tér – Haller utca – Nagyvárad tér – Könyves Kálmán körút – Duna",
+    corners: ["Boráros tér", "Haller utca / Soroksári út", "Nagyvárad tér", "Könyves Kálmán körút / Üllői út", "Könyves Kálmán körút / Soroksári út", "Duna (Rákóczi híd)", "Duna (Millenniumi)", "Duna (Petőfi híd)"],
+    postcodes: ["1091", "1092", "1093", "1094", "1095", "1096", "1097", "1098"],
     edgeToleranceM: 10,
   },
 ];
