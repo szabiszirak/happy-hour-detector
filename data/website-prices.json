@@ -4168,5 +4168,93 @@
     "fetchedAt": "2026-12-07"
    }
   }
+ ],
+ "osm-node-2330688383": [
+  {
+   "id": "w-osm-node-2330688383-0",
+   "name": "Pilsner Urquell (üveges)",
+   "style": "pilsner",
+   "volumeL": 0.33,
+   "price": 1190,
+   "source": {
+    "kind": "website",
+    "url": "https://www.sunhillbistro.hu/menu/itallap.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-2330688383-1",
+   "name": "HB Weisse búzasör (üveges)",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 1590,
+   "source": {
+    "kind": "website",
+    "url": "https://www.sunhillbistro.hu/menu/itallap.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-2330688383-2",
+   "name": "Dreher Bak (üveges)",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 1290,
+   "source": {
+    "kind": "website",
+    "url": "https://www.sunhillbistro.hu/menu/itallap.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-2330688383-3",
+   "name": "Dreher Meggy (üveges)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1290,
+   "source": {
+    "kind": "website",
+    "url": "https://www.sunhillbistro.hu/menu/itallap.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-2330688383-4",
+   "name": "Coca-Cola",
+   "style": "nonalcoholic",
+   "volumeL": 0.25,
+   "price": 990,
+   "source": {
+    "kind": "website",
+    "url": "https://www.sunhillbistro.hu/menu/itallap.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  }
+ ],
+ "osm-node-8746381779": [
+  {
+   "id": "w-osm-node-8746381779-0",
+   "name": "Hübris Hüs (csapolt)",
+   "style": "lager",
+   "volumeL": 0.2,
+   "price": 1490,
+   "source": {
+    "kind": "website",
+    "url": "https://felixbudapest.hu/wp-content/uploads/2026/11/Felix_drinks_nov.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-8746381779-1",
+   "name": "Hübris Hüs (csapolt)",
+   "style": "lager",
+   "volumeL": 0.4,
+   "price": 2490,
+   "source": {
+    "kind": "website",
+    "url": "https://felixbudapest.hu/wp-content/uploads/2026/11/Felix_drinks_nov.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  }
  ]
 }

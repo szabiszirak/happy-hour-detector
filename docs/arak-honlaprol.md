@@ -173,3 +173,11 @@ még nem volt ár. Új árak: **Pivo and Bar** (15 ital: csapolt sörök 0,3 / 0
   nincs ár), Huso és Zsiráf Buda (itallap képként), Kassa, Kolbászda, Oscar, Vigadó (nincs ár a szövegben), Marxim,
   Osterbrau, Regnum, Bohém 16 (a honlap nem volt elérhető), Edelweiss a Bem sörözőben (a kiszerelés túl messze áll).
 - Nyitvatartás-értelmező: két egymást átfedő idősáv ugyanarra a napra („11:00–23:00 11:00–01:00”) már nem egyértelmű.
+
+## Buda: Krisztinaváros és a Vár – 2026-12-08 este
+
+- Új területek: krisztinavaros (17 hely: Déli pályaudvar, Naphegy, Tabán), var (8 hely: Várkert, Palota út, Országház utca).
+- Új árak: **Sunhill Bistro & Skybar** (üveges sörök, Coca-Cola) és **FELIX Kitchen & Bar** (Hübris Hüs csapolt 0,2 / 0,4 l;
+  a számlához 15% szervizdíj jön). Összesen 59 hely, 342 ital.
+- Kimaradt: Vagon Étterem (az itallap láthatóan nagyon régi: csapolt sör 390 Ft), Cheap-Cheap Csóka, Galéria 12, Jaromír
+  (nincs ár a szövegben), Bed and Beers, Clock Pub, Maros, Serpince (a honlap nem volt elérhető).
