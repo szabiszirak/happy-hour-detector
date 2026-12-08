@@ -2,10 +2,10 @@
   "_comment": "Generált fájl: npm run icons:fetch (scripts/fetch-favicons.ts) vagy a „Honlap-ikonok frissítése” GitHub Actions munkafolyamat. A képek a public/icons/places/ mappában vannak. Egy hely ikonja kikapcsolható: \"<hely-id>\": { \"status\": \"disabled\" }.",
   "osm-node-10012147909": {
     "status": "error",
-    "errorKind": "timeout",
+    "errorKind": "http",
     "page": "https://winebarbudapest.com/",
-    "error": "oldal: https://winebarbudapest.com/: This operation was aborted | http://winebarbudapest.com/: This operation was aborted",
-    "fetchedAt": "2026-12-08T11:01:48.738Z"
+    "error": "oldal: https://winebarbudapest.com/: HTTP 403 | http://winebarbudapest.com/: HTTP 403",
+    "fetchedAt": "2026-12-08T11:10:19.725Z"
   },
   "osm-node-10043711714": {
     "status": "ok",
@@ -34,7 +34,7 @@
     "errorKind": "http",
     "page": "https://www.clubheavenbudapest.com/",
     "error": "oldal: https://www.clubheavenbudapest.com/: HTTP 403 | http://www.clubheavenbudapest.com/: HTTP 403",
-    "fetchedAt": "2026-12-08T11:03:57.181Z"
+    "fetchedAt": "2026-12-08T11:10:41.489Z"
   },
   "osm-node-10062587039": {
     "status": "ok",
@@ -129,14 +129,14 @@
     "errorKind": "unreachable",
     "page": "https://elysianbudapest.com/",
     "error": "oldal: https://elysianbudapest.com/: túl nagy | http://elysianbudapest.com/: túl nagy",
-    "fetchedAt": "2026-12-08T11:01:51.643Z"
+    "fetchedAt": "2026-12-08T11:10:25.884Z"
   },
   "osm-node-1160266900": {
     "status": "not-found",
     "errorKind": "http",
     "page": "https://anonymusbar.hu/",
     "error": "https://anonymusbar.hu/favicon.ico: HTTP 404",
-    "fetchedAt": "2026-12-08T11:01:31.873Z"
+    "fetchedAt": "2026-12-08T11:09:59.413Z"
   },
   "osm-node-11694031802": {
     "status": "ok",
@@ -165,14 +165,14 @@
     "errorKind": "http",
     "page": "https://l0.proweb.hu/",
     "error": "https://l0.proweb.hu/favicon.ico: HTTP 404",
-    "fetchedAt": "2026-12-08T11:05:55.571Z"
+    "fetchedAt": "2026-12-08T11:12:17.539Z"
   },
   "osm-node-11830299332": {
     "status": "not-found",
     "errorKind": "http",
     "page": "https://gravitybp.com/",
     "error": "https://gravitybp.com/favicon.ico: HTTP 404",
-    "fetchedAt": "2026-12-08T11:03:55.101Z"
+    "fetchedAt": "2026-12-08T11:10:41.215Z"
   },
   "osm-node-11886437035": {
     "status": "ok",
@@ -190,7 +190,7 @@
     "errorKind": "unreachable",
     "page": "https://drunkmonkeys.hu/",
     "error": "oldal: https://drunkmonkeys.hu/: fetch failed | http://drunkmonkeys.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:06:19.163Z"
+    "fetchedAt": "2026-12-08T11:10:22.897Z"
   },
   "osm-node-12093728319": {
     "status": "ok",
@@ -230,14 +230,14 @@
     "errorKind": "http",
     "page": "https://uncensoredrestaurant.com/",
     "error": "https://uncensoredrestaurant.com/favicon.ico: HTTP 404",
-    "fetchedAt": "2026-12-08T11:06:12.617Z"
+    "fetchedAt": "2026-12-08T11:12:39.594Z"
   },
   "osm-node-12450285005": {
     "status": "not-found",
     "errorKind": "http",
     "page": "https://passionbar.hu/",
     "error": "https://passionbar.hu/favicon.ico: HTTP 404",
-    "fetchedAt": "2026-12-08T11:05:05.985Z"
+    "fetchedAt": "2026-12-08T11:11:33.020Z"
   },
   "osm-node-12640429736": {
     "status": "ok",
@@ -266,7 +266,7 @@
     "errorKind": "http",
     "page": "https://keletiwaitingroom.hu/en/main-page",
     "error": "oldal: https://keletiwaitingroom.hu/en/main-page: HTTP 404 | http://keletiwaitingroom.hu/en/main-page: HTTP 404",
-    "fetchedAt": "2026-12-08T11:05:59.080Z"
+    "fetchedAt": "2026-12-08T11:12:27.661Z"
   },
   "osm-node-13152675016": {
     "status": "ok",
@@ -390,14 +390,14 @@
     "errorKind": "not-image",
     "page": "https://www.bobek.hu/",
     "error": "https://www.bobek.hu/favicon.ico: nem kép",
-    "fetchedAt": "2026-12-08T11:01:40.940Z"
+    "fetchedAt": "2026-12-08T11:10:09.560Z"
   },
   "osm-node-14397110274": {
     "status": "not-found",
     "errorKind": "not-image",
     "page": "https://075bistro.hu/",
     "error": "https://075bistro.hu/favicon.ico: nem kép",
-    "fetchedAt": "2026-12-08T11:01:16.646Z"
+    "fetchedAt": "2026-12-08T11:09:46.725Z"
   },
   "osm-node-14453759321": {
     "status": "ok",
@@ -422,39 +422,39 @@
     "fetchedAt": "2026-12-08T09:53:05.361Z"
   },
   "osm-node-1531888029": {
-    "status": "not-found",
-    "errorKind": "unreachable",
+    "status": "error",
+    "errorKind": "timeout",
     "page": "https://www.pivo.hu/",
-    "error": "https://www.pivo.hu/favicon.ico: túl nagy",
-    "fetchedAt": "2026-12-08T11:05:10.232Z"
+    "error": "oldal: https://www.pivo.hu/: This operation was aborted | http://www.pivo.hu/: This operation was aborted",
+    "fetchedAt": "2026-12-08T11:11:35.346Z"
   },
   "osm-node-1577560507": {
     "status": "error",
     "errorKind": "unreachable",
     "page": "http://www.salsaclub.hu/",
     "error": "oldal: http://www.salsaclub.hu/: fetch failed | https://www.salsaclub.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:01:38.626Z"
+    "fetchedAt": "2026-12-08T11:10:08.661Z"
   },
   "osm-node-1624491422": {
     "status": "error",
     "errorKind": "unreachable",
     "page": "http://paristexaskavehaz.hu/",
     "error": "oldal: http://paristexaskavehaz.hu/: fetch failed | https://paristexaskavehaz.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:05:03.739Z"
+    "fetchedAt": "2026-12-08T11:11:30.031Z"
   },
   "osm-node-1648766578": {
     "status": "error",
     "errorKind": "http",
     "page": "https://hotelpresident.hu/hu/etterem/intermezzo-terrace",
     "error": "oldal: https://hotelpresident.hu/hu/etterem/intermezzo-terrace: HTTP 404 | http://hotelpresident.hu/hu/etterem/intermezzo-terrace: HTTP 404",
-    "fetchedAt": "2026-12-08T11:04:14.697Z"
+    "fetchedAt": "2026-12-08T11:10:54.490Z"
   },
   "osm-node-1686027181": {
     "status": "not-found",
     "errorKind": "http",
     "page": "https://szimpla.hu/",
     "error": "https://szimpla.hu/favicon.ico: HTTP 404",
-    "fetchedAt": "2026-12-08T11:06:07.872Z"
+    "fetchedAt": "2026-12-08T11:12:33.638Z"
   },
   "osm-node-1702464652": {
     "status": "ok",
@@ -472,7 +472,7 @@
     "errorKind": "unreachable",
     "page": "http://www.clubremix.hu/",
     "error": "oldal: http://www.clubremix.hu/: túl nagy | https://www.clubremix.hu/: túl nagy",
-    "fetchedAt": "2026-12-08T11:05:36.940Z"
+    "fetchedAt": "2026-12-08T11:11:59.246Z"
   },
   "osm-node-1762984266": {
     "status": "ok",
@@ -510,14 +510,14 @@
     "errorKind": "http",
     "page": "https://hunnia-bisztro.business.site/",
     "error": "oldal: https://hunnia-bisztro.business.site/: HTTP 404 | http://hunnia-bisztro.business.site/: HTTP 404",
-    "fetchedAt": "2026-12-08T11:04:08.223Z"
+    "fetchedAt": "2026-12-08T11:10:51.114Z"
   },
   "osm-node-1919590855": {
     "status": "not-found",
     "errorKind": "not-image",
     "page": "https://catbudapest.hu/cgi-sys/suspendedpage.cgi",
     "error": "https://catbudapest.hu/favicon.ico: nem kép",
-    "fetchedAt": "2026-12-08T11:01:45.589Z"
+    "fetchedAt": "2026-12-08T11:10:14.592Z"
   },
   "osm-node-1937976045": {
     "status": "ok",
@@ -535,7 +535,7 @@
     "errorKind": "unreachable",
     "page": "http://alampas.com/",
     "error": "oldal: http://alampas.com/: fetch failed | https://alampas.com/: fetch failed",
-    "fetchedAt": "2026-12-08T11:04:39.359Z"
+    "fetchedAt": "2026-12-08T11:11:07.705Z"
   },
   "osm-node-1970729495": {
     "status": "ok",
@@ -595,7 +595,7 @@
     "errorKind": "http",
     "page": "https://andersenpub.hu/",
     "error": "oldal: https://andersenpub.hu/: fetch failed | http://andersenpub.hu/: HTTP 403",
-    "fetchedAt": "2026-12-08T11:01:23.113Z"
+    "fetchedAt": "2026-12-08T11:09:54.274Z"
   },
   "osm-node-2103314591": {
     "status": "ok",
@@ -655,21 +655,21 @@
     "errorKind": "http",
     "page": "https://sorforrasetterem.hu/",
     "error": "oldal: https://sorforrasetterem.hu/: HTTP 403 | http://sorforrasetterem.hu/: HTTP 403",
-    "fetchedAt": "2026-12-08T11:05:56.748Z"
+    "fetchedAt": "2026-12-08T11:12:25.861Z"
   },
   "osm-node-2305186955": {
     "status": "error",
     "errorKind": "unreachable",
     "page": "https://www.cafebrunchbudapest.com/cafebrunch-fovamter",
     "error": "oldal: https://www.cafebrunchbudapest.com/cafebrunch-fovamter: túl nagy | http://www.cafebrunchbudapest.com/cafebrunch-fovamter: túl nagy",
-    "fetchedAt": "2026-12-08T11:01:44.037Z"
+    "fetchedAt": "2026-12-08T11:10:12.895Z"
   },
   "osm-node-2306130377": {
     "status": "not-found",
     "errorKind": "http",
     "page": "https://fatmo.hu/",
     "error": "https://fatmo.hu/favicon.ico: HTTP 404",
-    "fetchedAt": "2026-12-08T11:01:53.149Z"
+    "fetchedAt": "2026-12-08T11:10:27.534Z"
   },
   "osm-node-2306158741": {
     "status": "ok",
@@ -694,7 +694,7 @@
     "errorKind": "unreachable",
     "page": "https://davybyrnes.hu/",
     "error": "oldal: https://davybyrnes.hu/: túl nagy | http://davybyrnes.hu/: túl nagy",
-    "fetchedAt": "2026-12-08T11:01:49.887Z"
+    "fetchedAt": "2026-12-08T11:10:20.777Z"
   },
   "osm-node-2306194980": {
     "status": "ok",
@@ -734,14 +734,14 @@
     "errorKind": "http",
     "page": "http://hrabal-sorozo.webnode.hu/",
     "error": "oldal: http://hrabal-sorozo.webnode.hu/: HTTP 404 | https://hrabal-sorozo.webnode.hu/: HTTP 404",
-    "fetchedAt": "2026-12-08T11:04:00.127Z"
+    "fetchedAt": "2026-12-08T11:10:45.381Z"
   },
   "osm-node-2321783015": {
     "status": "error",
     "errorKind": "unreachable",
     "page": "https://www.bluesbar.hu/",
     "error": "oldal: https://www.bluesbar.hu/: fetch failed | http://www.bluesbar.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:05:42.210Z"
+    "fetchedAt": "2026-12-08T11:12:03.704Z"
   },
   "osm-node-2325633572": {
     "status": "ok",
@@ -803,14 +803,14 @@
     "errorKind": "http",
     "page": "http://www.hummusbar.hu/ettermeink/",
     "error": "oldal: http://www.hummusbar.hu/ettermeink/: HTTP 404 | https://www.hummusbar.hu/ettermeink/: HTTP 404",
-    "fetchedAt": "2026-12-08T11:04:02.287Z"
+    "fetchedAt": "2026-12-08T11:10:46.438Z"
   },
   "osm-node-2401667897": {
     "status": "error",
-    "errorKind": "timeout",
+    "errorKind": "http",
     "page": "https://goodspiritbar.hu/",
-    "error": "oldal: https://goodspiritbar.hu/: This operation was aborted | http://goodspiritbar.hu/: This operation was aborted",
-    "fetchedAt": "2026-12-08T11:03:17.354Z"
+    "error": "oldal: https://goodspiritbar.hu/: HTTP 403 | http://goodspiritbar.hu/: HTTP 403",
+    "fetchedAt": "2026-12-08T11:10:36.260Z"
   },
   "osm-node-2419774698": {
     "status": "ok",
@@ -839,7 +839,7 @@
     "errorKind": "unreachable",
     "page": "https://coctailbar.hu/",
     "error": "oldal: https://coctailbar.hu/: fetch failed | http://coctailbar.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:01:42.865Z"
+    "fetchedAt": "2026-12-08T11:10:11.650Z"
   },
   "osm-node-2504292587": {
     "status": "ok",
@@ -868,7 +868,7 @@
     "errorKind": "http",
     "page": "http://www.vinowonka.hu/",
     "error": "oldal: http://www.vinowonka.hu/: HTTP 403 | https://www.vinowonka.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:06:14.533Z"
+    "fetchedAt": "2026-12-08T11:12:41.985Z"
   },
   "osm-node-2615662154": {
     "status": "ok",
@@ -886,21 +886,21 @@
     "errorKind": "http",
     "page": "https://noirchocobar.hu/",
     "error": "https://noirchocobar.hu/favicon.ico: HTTP 404",
-    "fetchedAt": "2026-12-08T11:04:53.321Z"
+    "fetchedAt": "2026-12-08T11:11:21.203Z"
   },
   "osm-node-2625950777": {
     "status": "not-found",
     "errorKind": "http",
     "page": "https://noiret.hu/",
     "error": "https://noiret.hu/favicon.ico: HTTP 404",
-    "fetchedAt": "2026-12-08T11:04:56.514Z"
+    "fetchedAt": "2026-12-08T11:11:21.717Z"
   },
   "osm-node-263988061": {
     "status": "not-found",
     "errorKind": "http",
     "page": "https://www.iguana.hu/",
     "error": "https://www.iguana.hu/favicon.ico: HTTP 404",
-    "fetchedAt": "2026-12-08T11:04:10.691Z"
+    "fetchedAt": "2026-12-08T11:10:51.376Z"
   },
   "osm-node-264052543": {
     "status": "ok",
@@ -940,7 +940,7 @@
     "errorKind": "http",
     "page": "http://www.corvinuscafe.com/",
     "error": "http://www.corvinuscafe.com/favicon.ico: HTTP 404",
-    "fetchedAt": "2026-12-08T11:01:47.829Z"
+    "fetchedAt": "2026-12-08T11:10:18.340Z"
   },
   "osm-node-2677755006": {
     "status": "ok",
@@ -1031,7 +1031,7 @@
     "errorKind": "unreachable",
     "page": "https://marcieknal.hu/",
     "error": "oldal: https://marcieknal.hu/: fetch failed | http://marcieknal.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:04:47.603Z"
+    "fetchedAt": "2026-12-08T11:11:17.872Z"
   },
   "osm-node-276311620": {
     "status": "ok",
@@ -1129,7 +1129,7 @@
     "errorKind": "http",
     "page": "https://andersenpub.hu/andersen-2/",
     "error": "oldal: https://andersenpub.hu/andersen-2/: fetch failed | http://andersenpub.hu/andersen-2/: HTTP 403",
-    "fetchedAt": "2026-12-08T11:01:21.506Z"
+    "fetchedAt": "2026-12-08T11:09:52.652Z"
   },
   "osm-node-3097277429": {
     "status": "ok",
@@ -1147,7 +1147,7 @@
     "errorKind": "unreachable",
     "page": "http://raqpart.hu/",
     "error": "oldal: http://raqpart.hu/: fetch failed | https://raqpart.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:05:22.254Z"
+    "fetchedAt": "2026-12-08T11:11:39.951Z"
   },
   "osm-node-3111802180": {
     "status": "ok",
@@ -1163,7 +1163,7 @@
     "errorKind": "unreachable",
     "page": "https://www.meltdown.bar/budapest",
     "error": "oldal: https://www.meltdown.bar/budapest: fetch failed | http://www.meltdown.bar/budapest: fetch failed",
-    "fetchedAt": "2026-12-08T11:04:49.879Z"
+    "fetchedAt": "2026-12-08T11:11:19.368Z"
   },
   "osm-node-3201734541": {
     "status": "ok",
@@ -1212,7 +1212,7 @@
     "errorKind": "unreachable",
     "page": "https://auroraonline.hu/",
     "error": "oldal: https://auroraonline.hu/: fetch failed | http://auroraonline.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:01:31.884Z"
+    "fetchedAt": "2026-12-08T11:09:59.428Z"
   },
   "osm-node-3250154167": {
     "status": "ok",
@@ -1239,14 +1239,14 @@
     "errorKind": "unreachable",
     "page": "http://www.borszertar.com/",
     "error": "oldal: http://www.borszertar.com/: fetch failed | https://www.borszertar.com/: fetch failed",
-    "fetchedAt": "2026-12-08T11:03:10.743Z"
+    "fetchedAt": "2026-12-08T11:10:34.229Z"
   },
   "osm-node-3397054668": {
     "status": "error",
     "errorKind": "unreachable",
     "page": "http://retoxbackpackersbar.com/",
     "error": "oldal: http://retoxbackpackersbar.com/: fetch failed | https://retoxbackpackersbar.com/: fetch failed",
-    "fetchedAt": "2026-12-08T11:05:54.417Z"
+    "fetchedAt": "2026-12-08T11:12:16.348Z"
   },
   "osm-node-340978690": {
     "status": "ok",
@@ -1275,7 +1275,7 @@
     "errorKind": "not-image",
     "page": "http://www.snapsgaleria.hu/",
     "error": "http://www.snapsgaleria.hu/favicon.ico: nem kép",
-    "fetchedAt": "2026-12-08T11:06:19.443Z"
+    "fetchedAt": "2026-12-08T11:12:22.232Z"
   },
   "osm-node-3504255519": {
     "status": "ok",
@@ -1301,17 +1301,17 @@
   },
   "osm-node-3626917749": {
     "status": "error",
-    "errorKind": "timeout",
+    "errorKind": "http",
     "page": "https://www.beerosag.hu/",
-    "error": "oldal: https://www.beerosag.hu/: This operation was aborted | http://www.beerosag.hu/: This operation was aborted",
-    "fetchedAt": "2026-12-08T11:04:41.252Z"
+    "error": "oldal: https://www.beerosag.hu/: HTTP 403 | http://www.beerosag.hu/: HTTP 403",
+    "fetchedAt": "2026-12-08T11:11:13.701Z"
   },
   "osm-node-3760098388": {
     "status": "error",
     "errorKind": "http",
     "page": "https://tompaangyal.hu/",
     "error": "oldal: https://tompaangyal.hu/: HTTP 403 | http://tompaangyal.hu/: HTTP 403",
-    "fetchedAt": "2026-12-08T11:06:11.933Z"
+    "fetchedAt": "2026-12-08T11:12:38.362Z"
   },
   "osm-node-3789345541": {
     "status": "ok",
@@ -1336,7 +1336,7 @@
     "errorKind": "unreachable",
     "page": "http://londonstonepub.hu/",
     "error": "oldal: http://londonstonepub.hu/: fetch failed | https://londonstonepub.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:04:45.299Z"
+    "fetchedAt": "2026-12-08T11:11:14.893Z"
   },
   "osm-node-3988505194": {
     "status": "ok",
@@ -1394,7 +1394,7 @@
     "errorKind": "unreachable",
     "page": "http://gozsdu-skyterrace.hu/",
     "error": "oldal: http://gozsdu-skyterrace.hu/: fetch failed | https://gozsdu-skyterrace.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:03:52.869Z"
+    "fetchedAt": "2026-12-08T11:10:38.474Z"
   },
   "osm-node-3992951124": {
     "status": "ok",
@@ -1432,14 +1432,14 @@
     "errorKind": "http",
     "page": "https://alcatraz.hu/",
     "error": "https://domrain.com/domrain_com_logo_text.ico: HTTP 404 | https://alcatraz.hu/favicon.ico: nem kép",
-    "fetchedAt": "2026-12-08T11:01:19.564Z"
+    "fetchedAt": "2026-12-08T11:09:49.749Z"
   },
   "osm-node-4004583572": {
     "status": "not-found",
     "errorKind": "http",
     "page": "http://amigobar.hu/",
     "error": "http://amigobar.hu/favicon.ico: HTTP 404",
-    "fetchedAt": "2026-12-08T11:01:21.393Z"
+    "fetchedAt": "2026-12-08T11:09:52.196Z"
   },
   "osm-node-4004583573": {
     "status": "ok",
@@ -1476,10 +1476,10 @@
   },
   "osm-node-4007401852": {
     "status": "error",
-    "errorKind": "timeout",
+    "errorKind": "http",
     "page": "https://froccsterasz.hu/",
-    "error": "oldal: https://froccsterasz.hu/: This operation was aborted | http://froccsterasz.hu/: This operation was aborted",
-    "fetchedAt": "2026-12-08T11:01:55.347Z"
+    "error": "oldal: https://froccsterasz.hu/: HTTP 403 | http://froccsterasz.hu/: HTTP 403",
+    "fetchedAt": "2026-12-08T11:10:27.756Z"
   },
   "osm-node-4007835117": {
     "status": "ok",
@@ -1537,18 +1537,18 @@
     "fetchedAt": "2026-12-08T09:53:03.371Z"
   },
   "osm-node-4036460540": {
-    "status": "error",
-    "errorKind": "timeout",
+    "status": "not-found",
+    "errorKind": "http",
     "page": "https://hopaholic.hu/ontap.html",
-    "error": "oldal: https://hopaholic.hu/ontap.html: This operation was aborted | http://hopaholic.hu/ontap.html: This operation was aborted",
-    "fetchedAt": "2026-12-08T11:03:58.358Z"
+    "error": "https://hopaholic.hu/favicon.ico: HTTP 404",
+    "fetchedAt": "2026-12-08T11:10:43.808Z"
   },
   "osm-node-4141518189": {
     "status": "error",
     "errorKind": "unreachable",
     "page": "https://bacchusbp.com/",
     "error": "oldal: https://bacchusbp.com/: fetch failed | http://bacchusbp.com/: fetch failed",
-    "fetchedAt": "2026-12-08T11:01:34.177Z"
+    "fetchedAt": "2026-12-08T11:10:02.393Z"
   },
   "osm-node-417031671": {
     "status": "ok",
@@ -1566,7 +1566,7 @@
     "errorKind": "unreachable",
     "page": "http://wunderbeer.hu/",
     "error": "oldal: http://wunderbeer.hu/: fetch failed | https://wunderbeer.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:06:16.379Z"
+    "fetchedAt": "2026-12-08T11:12:43.342Z"
   },
   "osm-node-418019373": {
     "status": "ok",
@@ -1582,14 +1582,14 @@
     "errorKind": "http",
     "page": "https://www.illegal.co.hu/",
     "error": "https://www.illegal.co.hu/favicon.ico: HTTP 404",
-    "fetchedAt": "2026-12-08T11:04:12.659Z"
+    "fetchedAt": "2026-12-08T11:10:53.842Z"
   },
   "osm-node-419017259": {
     "status": "not-found",
     "errorKind": "http",
     "page": "https://szimpla.hu/",
     "error": "https://szimpla.hu/favicon.ico: HTTP 404",
-    "fetchedAt": "2026-12-08T11:06:09.573Z"
+    "fetchedAt": "2026-12-08T11:12:36.070Z"
   },
   "osm-node-419017262": {
     "status": "ok",
@@ -1626,17 +1626,17 @@
   },
   "osm-node-4290484179": {
     "status": "error",
-    "errorKind": "timeout",
+    "errorKind": "http",
     "page": "https://gameup.hu/",
-    "error": "oldal: https://gameup.hu/: This operation was aborted | http://gameup.hu/: This operation was aborted",
-    "fetchedAt": "2026-12-08T11:02:36.350Z"
+    "error": "oldal: https://gameup.hu/: HTTP 403 | http://gameup.hu/: HTTP 403",
+    "fetchedAt": "2026-12-08T11:10:32.549Z"
   },
   "osm-node-4290484181": {
     "status": "error",
-    "errorKind": "timeout",
+    "errorKind": "http",
     "page": "https://gameup.hu/2/",
-    "error": "oldal: https://gameup.hu/2/: This operation was aborted | http://gameup.hu/2/: This operation was aborted",
-    "fetchedAt": "2026-12-08T11:02:29.741Z"
+    "error": "oldal: https://gameup.hu/2/: HTTP 403 | http://gameup.hu/2/: HTTP 403",
+    "fetchedAt": "2026-12-08T11:10:30.149Z"
   },
   "osm-node-4290484184": {
     "status": "ok",
@@ -1654,14 +1654,14 @@
     "errorKind": "http",
     "page": "https://legjobbkocsma.hu/pub/bemutatkozas/karpit",
     "error": "oldal: https://legjobbkocsma.hu/pub/bemutatkozas/karpit: HTTP 404 | http://legjobbkocsma.hu/pub/bemutatkozas/karpit: HTTP 404",
-    "fetchedAt": "2026-12-08T11:04:24.807Z"
+    "fetchedAt": "2026-12-08T11:10:59.847Z"
   },
   "osm-node-4339052100": {
     "status": "error",
     "errorKind": "unreachable",
     "page": "https://baratikavezo.hu/",
     "error": "oldal: https://baratikavezo.hu/: fetch failed | http://baratikavezo.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:01:36.907Z"
+    "fetchedAt": "2026-12-08T11:10:03.599Z"
   },
   "osm-node-4340348386": {
     "status": "ok",
@@ -1710,7 +1710,7 @@
     "errorKind": "unreachable",
     "page": "http://www.chupitobudapest.com/",
     "error": "oldal: http://www.chupitobudapest.com/: fetch failed | https://www.chupitobudapest.com/: fetch failed",
-    "fetchedAt": "2026-12-08T11:01:46.710Z"
+    "fetchedAt": "2026-12-08T11:10:17.134Z"
   },
   "osm-node-4455506592": {
     "status": "ok",
@@ -1779,7 +1779,7 @@
     "errorKind": "http",
     "page": "https://www.thestudios.life/",
     "error": "oldal: https://www.thestudios.life/: HTTP 404 | http://www.thestudios.life/: HTTP 404",
-    "fetchedAt": "2026-12-08T11:06:10.823Z"
+    "fetchedAt": "2026-12-08T11:12:37.423Z"
   },
   "osm-node-4785822223": {
     "status": "ok",
@@ -1828,7 +1828,7 @@
     "errorKind": "http",
     "page": "https://westend.hu/uzletek/laza-cafebar?location=341",
     "error": "oldal: https://westend.hu/uzletek/laza-cafebar?location=341: HTTP 404 | http://westend.hu/uzletek/laza-cafebar?location=341: HTTP 404",
-    "fetchedAt": "2026-12-08T11:04:40.487Z"
+    "fetchedAt": "2026-12-08T11:11:08.957Z"
   },
   "osm-node-4933473939": {
     "status": "ok",
@@ -1857,7 +1857,7 @@
     "errorKind": "unreachable",
     "page": "http://mrbobby.pub/",
     "error": "oldal: http://mrbobby.pub/: fetch failed | https://mrbobby.pub/: fetch failed",
-    "fetchedAt": "2026-12-08T11:04:51.853Z"
+    "fetchedAt": "2026-12-08T11:11:20.421Z"
   },
   "osm-node-5000445934": {
     "status": "ok",
@@ -1966,7 +1966,7 @@
     "errorKind": "unreachable",
     "page": "http://wodorbar.com/",
     "error": "oldal: http://wodorbar.com/: fetch failed | https://wodorbar.com/: fetch failed",
-    "fetchedAt": "2026-12-08T11:06:15.215Z"
+    "fetchedAt": "2026-12-08T11:12:42.103Z"
   },
   "osm-node-5801288654": {
     "status": "ok",
@@ -1993,7 +1993,7 @@
     "errorKind": "http",
     "page": "http://legjobbkocsma.hu/hely/spitzburger/",
     "error": "oldal: http://legjobbkocsma.hu/hely/spitzburger/: HTTP 404 | https://legjobbkocsma.hu/hely/spitzburger/: HTTP 404",
-    "fetchedAt": "2026-12-08T11:05:58.308Z"
+    "fetchedAt": "2026-12-08T11:12:26.984Z"
   },
   "osm-node-5885199581": {
     "status": "ok",
@@ -2042,7 +2042,7 @@
     "errorKind": "unreachable",
     "page": "https://kupakbarcafe.hu/",
     "error": "oldal: https://kupakbarcafe.hu/: fetch failed | http://kupakbarcafe.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:04:38.965Z"
+    "fetchedAt": "2026-12-08T11:11:04.741Z"
   },
   "osm-node-6100739607": {
     "status": "not-found",
@@ -2067,7 +2067,7 @@
     "errorKind": "http",
     "page": "http://www.pubandbar.hu/",
     "error": "oldal: http://www.pubandbar.hu/: HTTP 404 | https://www.pubandbar.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:01:35.323Z"
+    "fetchedAt": "2026-12-08T11:10:03.304Z"
   },
   "osm-node-6403982785": {
     "status": "ok",
@@ -2085,14 +2085,14 @@
     "errorKind": "unreachable",
     "page": "https://www.kaoszbudapest.hu/",
     "error": "oldal: https://www.kaoszbudapest.hu/: túl nagy | http://www.kaoszbudapest.hu/: túl nagy",
-    "fetchedAt": "2026-12-08T11:04:20.322Z"
+    "fetchedAt": "2026-12-08T11:10:58.135Z"
   },
   "osm-node-6543594786": {
     "status": "error",
-    "errorKind": "timeout",
+    "errorKind": "http",
     "page": "https://froccsterasz.hu/",
-    "error": "oldal: https://froccsterasz.hu/: This operation was aborted | http://froccsterasz.hu/: This operation was aborted",
-    "fetchedAt": "2026-12-08T11:03:11.867Z"
+    "error": "oldal: https://froccsterasz.hu/: HTTP 403 | http://froccsterasz.hu/: HTTP 403",
+    "fetchedAt": "2026-12-08T11:10:35.414Z"
   },
   "osm-node-6610022034": {
     "status": "ok",
@@ -2174,7 +2174,7 @@
     "errorKind": "http",
     "page": "http://hummusbar.hu/",
     "error": "oldal: http://hummusbar.hu/: HTTP 403 | https://hummusbar.hu/: HTTP 403",
-    "fetchedAt": "2026-12-08T11:04:05.244Z"
+    "fetchedAt": "2026-12-08T11:10:48.018Z"
   },
   "osm-node-6882449594": {
     "status": "ok",
@@ -2233,10 +2233,10 @@
   },
   "osm-node-7215615787": {
     "status": "error",
-    "errorKind": "timeout",
+    "errorKind": "http",
     "page": "https://portobellobudapest.com/",
-    "error": "oldal: https://portobellobudapest.com/: This operation was aborted | http://portobellobudapest.com/: This operation was aborted",
-    "fetchedAt": "2026-12-08T11:05:13.414Z"
+    "error": "oldal: https://portobellobudapest.com/: HTTP 403 | http://portobellobudapest.com/: HTTP 403",
+    "fetchedAt": "2026-12-08T11:11:36.254Z"
   },
   "osm-node-738753846": {
     "status": "ok",
@@ -2299,7 +2299,7 @@
     "errorKind": "unreachable",
     "page": "http://www.oregora.hu/",
     "error": "oldal: http://www.oregora.hu/: fetch failed | https://www.oregora.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:04:59.278Z"
+    "fetchedAt": "2026-12-08T11:11:25.537Z"
   },
   "osm-node-856442307": {
     "status": "ok",
@@ -2337,7 +2337,7 @@
     "errorKind": "unreachable",
     "page": "http://www.jenobarbudapest.hu/menu",
     "error": "oldal: http://www.jenobarbudapest.hu/menu: fetch failed | https://www.jenobarbudapest.hu/menu: fetch failed",
-    "fetchedAt": "2026-12-08T11:04:17.411Z"
+    "fetchedAt": "2026-12-08T11:10:56.885Z"
   },
   "osm-node-919485140": {
     "status": "ok",
@@ -2399,7 +2399,7 @@
     "errorKind": "unreachable",
     "page": "http://www.aftermusicclub.hu/",
     "error": "oldal: http://www.aftermusicclub.hu/: fetch failed | https://www.aftermusicclub.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:01:16.657Z"
+    "fetchedAt": "2026-12-08T11:09:46.737Z"
   },
   "osm-node-9752651107": {
     "status": "ok",
@@ -2492,14 +2492,14 @@
     "errorKind": "unreachable",
     "page": "https://pavilonkert.hu/",
     "error": "oldal: https://pavilonkert.hu/: fetch failed | http://pavilonkert.hu/: fetch failed",
-    "fetchedAt": "2026-12-08T11:05:07.914Z"
+    "fetchedAt": "2026-12-08T11:11:33.237Z"
   },
   "osm-way-633289873": {
     "status": "not-found",
     "errorKind": "http",
     "page": "https://www.pantlika.hu/",
     "error": "https://www.pantlika.hu/favicon.ico: HTTP 404",
-    "fetchedAt": "2026-12-08T11:05:01.449Z"
+    "fetchedAt": "2026-12-08T11:11:28.064Z"
   },
   "web-puderbarszinhaz": {
     "status": "ok",
