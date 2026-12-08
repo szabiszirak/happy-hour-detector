@@ -545,11 +545,23 @@
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
  },
+ "osm-node-2330688383": {
+  "url": "https://www.sunhillbistro.hu",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
+ },
  "osm-node-2340691112": {
   "url": "https://9kert.hu/muzeumpub/",
   "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
+ },
+ "osm-node-2343354455": {
+  "url": "https://clockpub.hu/",
+  "consecutiveFails": 1,
+  "lastCheck": "2026-12-08",
+  "firstFailAt": "2026-12-08"
  },
  "osm-node-2387177386": {
   "url": "https://bestgoulashbudapest.com/bonnie/",
@@ -586,6 +598,12 @@
   "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
+ },
+ "osm-node-2471418062": {
+  "url": "http://www.bedandbeers.hu/",
+  "consecutiveFails": 1,
+  "lastCheck": "2026-12-08",
+  "firstFailAt": "2026-12-08"
  },
  "osm-node-2494393424": {
   "url": "https://coctailbar.hu",
@@ -803,6 +821,12 @@
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
  },
+ "osm-node-3208101680": {
+  "url": "https://galeria12.hu/",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
+ },
  "osm-node-3212852285": {
   "url": "https://www.goodbar.hu/",
   "consecutiveFails": 0,
@@ -922,6 +946,12 @@
   "consecutiveFails": 2,
   "lastCheck": "2026-12-08",
   "firstFailAt": "2026-12-07"
+ },
+ "osm-node-3864764346": {
+  "url": "http://www.serpince.hu/",
+  "consecutiveFails": 1,
+  "lastCheck": "2026-12-08",
+  "firstFailAt": "2026-12-08"
  },
  "osm-node-3988505194": {
   "url": "https://akvariumklub.hu/",
@@ -1205,6 +1235,12 @@
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
  },
+ "osm-node-4588225255": {
+  "url": "http://www.marossorozo.hu/",
+  "consecutiveFails": 1,
+  "lastCheck": "2026-12-08",
+  "firstFailAt": "2026-12-08"
+ },
  "osm-node-463164903": {
   "url": "https://rizmajersor.hu/moricz.php",
   "consecutiveFails": 1,
@@ -1219,9 +1255,10 @@
  },
  "osm-node-4703130690": {
   "url": "https://www.thestudios.life/",
-  "consecutiveFails": 0,
+  "consecutiveFails": 1,
   "lastCheck": "2026-12-08",
-  "lastOk": "2026-12-08"
+  "lastOk": "2026-12-08",
+  "firstFailAt": "2026-12-08"
  },
  "osm-node-4785822223": {
   "url": "https://www.konyvbar.hu/",
@@ -1596,6 +1633,12 @@
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
  },
+ "osm-node-8278423178": {
+  "url": "https://www.jaromir.hu/",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
+ },
  "osm-node-8462177670": {
   "url": "https://winenotbudapest.wordpress.com/",
   "consecutiveFails": 0,
@@ -1610,6 +1653,12 @@
  },
  "osm-node-856442307": {
   "url": "https://www.cactusjuice.hu/",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
+ },
+ "osm-node-8746381779": {
+  "url": "https://felixbudapest.hu/",
   "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"
@@ -1754,6 +1803,18 @@
  },
  "osm-way-25367031": {
   "url": "https://www.boatanic.hu",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
+ },
+ "osm-way-268364305": {
+  "url": "http://www.vagonetterem.hu/",
+  "consecutiveFails": 0,
+  "lastCheck": "2026-12-08",
+  "lastOk": "2026-12-08"
+ },
+ "osm-way-496977925": {
+  "url": "https://www.csokabar.hu/",
   "consecutiveFails": 0,
   "lastCheck": "2026-12-08",
   "lastOk": "2026-12-08"

@@ -138,6 +138,12 @@
   "url": "https://kiskakukk.hu/elerhetosegek",
   "fetchedAt": "2026-12-08"
  },
+ "osm-node-2330688383": {
+  "openingHours": "Mo-Su 08:00-17:00",
+  "text": "Minden nap 08:00–17:00",
+  "url": "https://www.sunhillbistro.hu/",
+  "fetchedAt": "2026-12-08"
+ },
  "osm-node-2387177386": {
   "openingHours": "Mo-Su 10:45-24:00",
   "text": "Open every day, 10:45 to midnight",
@@ -364,6 +370,12 @@
   "openingHours": "Mo-Su 14:00-22:00",
   "text": "Hétfő 14:00–22:00 Kedd 14:00–22:00 Szerda 14:00–22:00 Csütörtök 14:00–22:00 Péntek 14:00–22:00 Szombat 14:00–22:00 Vasárnap 14:00–22:00",
   "url": "https://www.parabolicbrewery.com/",
+  "fetchedAt": "2026-12-08"
+ },
+ "osm-node-8746381779": {
+  "openingHours": "Mo-Su 11:30-24:00",
+  "text": "i ideje minden nap 11:30 – 24:00.",
+  "url": "https://felixbudapest.hu/",
   "fetchedAt": "2026-12-08"
  },
  "osm-node-8863553996": {
