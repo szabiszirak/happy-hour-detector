@@ -434,7 +434,7 @@ function Main({
             <span className="logo">🍺</span>
             <div>
               <strong>Happy Hour Detector</strong>
-              <span className="muted small">Nyugati tér – Blaha – Nagyvárad tér – Boráros – Fővám</span>
+              <span className="muted small">Dráva utca – Oktogon – Rottenbiller utca – Nagyvárad tér – Fővám</span>
             </div>
           </div>
           {repo.mode === "demo" && <span className="demo-badge">DEMÓ</span>}

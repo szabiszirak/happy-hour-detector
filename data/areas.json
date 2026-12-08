@@ -874,5 +874,241 @@
         "hidden": true
       }
     ]
+  },
+  {
+    "id": "terezvaros",
+    "name": "Deák – Nyugati tér – Oktogon – Király utca",
+    "postcodes": [
+      "1061",
+      "1065",
+      "1066"
+    ],
+    "edgeToleranceM": 10,
+    "corners": [
+      {
+        "name": "Deák Ferenc tér",
+        "lat": 47.4976,
+        "lng": 19.0552
+      },
+      {
+        "name": "Bajcsy-Zsilinszky út (Deák tér) 1",
+        "lat": 47.49842,
+        "lng": 19.05479,
+        "hidden": true
+      },
+      {
+        "name": "József Attila utca / Bajcsy-Zsilinszky út",
+        "lat": 47.49951,
+        "lng": 19.05484
+      },
+      {
+        "name": "Bajcsy-Zsilinszky út 1",
+        "lat": 47.509122,
+        "lng": 19.055066,
+        "hidden": true
+      },
+      {
+        "name": "Nyugati tér",
+        "lat": 47.5103,
+        "lng": 19.0553
+      },
+      {
+        "name": "Teréz körút 1",
+        "lat": 47.509794,
+        "lng": 19.056995,
+        "hidden": true
+      },
+      {
+        "name": "Teréz körút 2",
+        "lat": 47.508846,
+        "lng": 19.058224,
+        "hidden": true
+      },
+      {
+        "name": "Teréz körút 3",
+        "lat": 47.504977,
+        "lng": 19.06378,
+        "hidden": true
+      },
+      {
+        "name": "Király utca / Erzsébet körút",
+        "lat": 47.503328,
+        "lng": 19.065624
+      },
+      {
+        "name": "Király utca 3",
+        "lat": 47.501887,
+        "lng": 19.06255,
+        "hidden": true
+      },
+      {
+        "name": "Király utca 2",
+        "lat": 47.500056,
+        "lng": 19.059956,
+        "hidden": true
+      },
+      {
+        "name": "Király utca 1",
+        "lat": 47.497822,
+        "lng": 19.055789,
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "id": "kulso-erzsebetvaros",
+    "name": "Erzsébet körút – Lövölde tér – Rottenbiller utca – Rákóczi út",
+    "postcodes": [
+      "1071",
+      "1073",
+      "1074",
+      "1076",
+      "1078"
+    ],
+    "edgeToleranceM": 10,
+    "corners": [
+      {
+        "name": "Király utca / Erzsébet körút",
+        "lat": 47.503328,
+        "lng": 19.065624
+      },
+      {
+        "name": "Király utca / Rottenbiller utca",
+        "lat": 47.50714,
+        "lng": 19.07198
+      },
+      {
+        "name": "Rottenbiller utca 1",
+        "lat": 47.505469,
+        "lng": 19.074287,
+        "hidden": true
+      },
+      {
+        "name": "Rottenbiller utca 2",
+        "lat": 47.505169,
+        "lng": 19.07458,
+        "hidden": true
+      },
+      {
+        "name": "Rottenbiller utca 3",
+        "lat": 47.49995,
+        "lng": 19.07928,
+        "hidden": true
+      },
+      {
+        "name": "Rákóczi út / Rottenbiller utca",
+        "lat": 47.49949,
+        "lng": 19.07916
+      },
+      {
+        "name": "Blaha Lujza tér",
+        "lat": 47.497175,
+        "lng": 19.070623
+      },
+      {
+        "name": "Erzsébet körút 3",
+        "lat": 47.498554,
+        "lng": 19.070159,
+        "hidden": true
+      },
+      {
+        "name": "Erzsébet körút 2",
+        "lat": 47.500494,
+        "lng": 19.068759,
+        "hidden": true
+      },
+      {
+        "name": "Erzsébet körút 1",
+        "lat": 47.502988,
+        "lng": 19.066089,
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "id": "ujlipotvaros",
+    "name": "Jászai Mari tér – Nyugati tér – Váci út – Dráva utca",
+    "postcodes": [
+      "1133",
+      "1136",
+      "1137"
+    ],
+    "edgeToleranceM": 10,
+    "corners": [
+      {
+        "name": "Jászai Mari tér",
+        "lat": 47.51317,
+        "lng": 19.04786
+      },
+      {
+        "name": "Szent István körút 1",
+        "lat": 47.510743,
+        "lng": 19.054909,
+        "hidden": true
+      },
+      {
+        "name": "Nyugati tér",
+        "lat": 47.5103,
+        "lng": 19.0553
+      },
+      {
+        "name": "Váci út 1",
+        "lat": 47.510812,
+        "lng": 19.055926,
+        "hidden": true
+      },
+      {
+        "name": "Váci út 2",
+        "lat": 47.512555,
+        "lng": 19.057376,
+        "hidden": true
+      },
+      {
+        "name": "Váci út 3",
+        "lat": 47.515478,
+        "lng": 19.059468,
+        "hidden": true
+      },
+      {
+        "name": "Váci út 4",
+        "lat": 47.517754,
+        "lng": 19.06033,
+        "hidden": true
+      },
+      {
+        "name": "Váci út / Dráva utca",
+        "lat": 47.52454,
+        "lng": 19.06327
+      },
+      {
+        "name": "Dráva utca 1",
+        "lat": 47.5256,
+        "lng": 19.0589,
+        "hidden": true
+      },
+      {
+        "name": "Dráva utca 2",
+        "lat": 47.5262,
+        "lng": 19.0572,
+        "hidden": true
+      },
+      {
+        "name": "Dráva utca (rakpart)",
+        "lat": 47.52648,
+        "lng": 19.05501
+      },
+      {
+        "name": "Duna (Dráva utca)",
+        "lat": 47.527,
+        "lng": 19.0525,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Margit híd)",
+        "lat": 47.5125,
+        "lng": 19.0445,
+        "hidden": true
+      }
+    ]
   }
 ]

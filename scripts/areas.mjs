@@ -29,6 +29,11 @@ export const CORNERS = {
   "Széchenyi István tér": { lat: 47.4987, lng: 19.04859, pinned: true }, // a József Attila utca vége
   "Nyugati tér": { lat: 47.5103, lng: 19.0553, pinned: true }, // Bajcsy-Zsilinszky út × Szent István / Teréz körút
   "Jászai Mari tér": { lat: 47.51317, lng: 19.04786, pinned: true }, // a Szent István körút vége, a Margit híd pesti hídfője
+  // 2026-12-08 (Terézváros, Külső-Erzsébetváros, Újlipótváros)
+  "Király utca / Rottenbiller utca": { lat: 47.50714, lng: 19.07198, pinned: true }, // Lövölde tér
+  "Rákóczi út / Rottenbiller utca": { lat: 47.49949, lng: 19.07916, pinned: true },
+  "Váci út / Dráva utca": { lat: 47.52454, lng: 19.06327, pinned: true },
+  "Dráva utca (rakpart)": { lat: 47.52648, lng: 19.05501, pinned: true },
   // felirat nélküli határpontok
   "Népszínház utca / Fiumei út": { lat: 47.493155, lng: 19.087104, fixed: true },
   "Népszínház utca / József körút": { lat: 47.496232, lng: 19.070903, fixed: true },
@@ -38,6 +43,7 @@ export const CORNERS = {
   "Duna (Erzsébet híd)": { lat: 47.4915, lng: 19.0495, fixed: true },
   "Duna (Lánchíd)": { lat: 47.4985, lng: 19.044, fixed: true },
   "Duna (Margit híd)": { lat: 47.5125, lng: 19.0445, fixed: true },
+  "Duna (Dráva utca)": { lat: 47.527, lng: 19.0525, fixed: true },
 };
 
 /**
@@ -67,6 +73,13 @@ export const ROUTES = {
   "József Attila utca": { from: "József Attila utca / Bajcsy-Zsilinszky út", to: "Széchenyi István tér", via: [{"lat": 47.499213, "lng": 19.054248}, {"lat": 47.499161, "lng": 19.053991}] },
   "Bajcsy-Zsilinszky út": { from: "József Attila utca / Bajcsy-Zsilinszky út", to: "Nyugati tér", via: [{"lat": 47.509122, "lng": 19.055066}] },
   "Szent István körút": { from: "Nyugati tér", to: "Jászai Mari tér", via: [{"lat": 47.510743, "lng": 19.054909}] },
+  // 2026-12-08: Terézváros, Külső-Erzsébetváros, Újlipótváros határai
+  "Teréz körút": { from: "Nyugati tér", to: "Király utca / Erzsébet körút", via: [{"lat": 47.509794, "lng": 19.056995}, {"lat": 47.508846, "lng": 19.058224}, {"lat": 47.504977, "lng": 19.06378}] },
+  "Király utca (külső)": { from: "Király utca / Erzsébet körút", to: "Király utca / Rottenbiller utca", via: [] },
+  "Rottenbiller utca": { from: "Király utca / Rottenbiller utca", to: "Rákóczi út / Rottenbiller utca", via: [{"lat": 47.505469, "lng": 19.074287}, {"lat": 47.505169, "lng": 19.07458}, {"lat": 47.49995, "lng": 19.07928}] },
+  "Rákóczi út (külső)": { from: "Blaha Lujza tér", to: "Rákóczi út / Rottenbiller utca", via: [] },
+  "Váci út": { from: "Nyugati tér", to: "Váci út / Dráva utca", via: [{"lat": 47.510812, "lng": 19.055926}, {"lat": 47.512555, "lng": 19.057376}, {"lat": 47.515478, "lng": 19.059468}, {"lat": 47.517754, "lng": 19.06033}] },
+  "Dráva utca": { from: "Váci út / Dráva utca", to: "Dráva utca (rakpart)", via: [{"lat": 47.5256, "lng": 19.0589}, {"lat": 47.5262, "lng": 19.0572}] },
   "Károly körút": { from: "Astoria", to: "Deák Ferenc tér", via: [{"lat": 47.495487, "lng": 19.059145}, {"lat": 47.495773, "lng": 19.058818}, {"lat": 47.497331, "lng": 19.055481}] },
 };
 
@@ -137,6 +150,30 @@ export const AREAS = [
     name: "Széchenyi tér – Deák – Nyugati tér – Jászai Mari tér",
     corners: ["Széchenyi István tér", "József Attila utca / Bajcsy-Zsilinszky út", "Nyugati tér", "Jászai Mari tér", "Duna (Margit híd)", "Duna (Lánchíd)"],
     postcodes: ["1051", "1054", "1055"],
+    edgeToleranceM: 10,
+  },
+  {
+    // 2026-12-08: Terézváros belső része (a Bajcsy-Zsilinszky út és a Király utca között, a Teréz körútig)
+    id: "terezvaros",
+    name: "Deák – Nyugati tér – Oktogon – Király utca",
+    corners: ["Deák Ferenc tér", "József Attila utca / Bajcsy-Zsilinszky út", "Nyugati tér", "Király utca / Erzsébet körút"],
+    postcodes: ["1061", "1065", "1066"],
+    edgeToleranceM: 10,
+  },
+  {
+    // 2026-12-08: Erzsébetváros a körúton túl (Király utca – Rottenbiller utca – Rákóczi út)
+    id: "kulso-erzsebetvaros",
+    name: "Erzsébet körút – Lövölde tér – Rottenbiller utca – Rákóczi út",
+    corners: ["Király utca / Erzsébet körút", "Király utca / Rottenbiller utca", "Rákóczi út / Rottenbiller utca", "Blaha Lujza tér"],
+    postcodes: ["1071", "1073", "1074", "1076", "1078"],
+    edgeToleranceM: 10,
+  },
+  {
+    // 2026-12-08: Újlipótváros (a Szent István körúttól a Dráva utcáig, a Váci úttól a Dunáig)
+    id: "ujlipotvaros",
+    name: "Jászai Mari tér – Nyugati tér – Váci út – Dráva utca",
+    corners: ["Jászai Mari tér", "Nyugati tér", "Váci út / Dráva utca", "Dráva utca (rakpart)", "Duna (Dráva utca)", "Duna (Margit híd)"],
+    postcodes: ["1133", "1136", "1137"],
     edgeToleranceM: 10,
   },
 ];

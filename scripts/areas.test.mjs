@@ -66,7 +66,7 @@ describe("bővítés a Blaha Lujza térig (2026-12-05)", () => {
   });
   it("az Erzsébet körút: a belső házsor bent, a túloldali (azonos irányítószámmal is) kint – valódi helyek", () => {
     expect(at("1073 Budapest, Erzsébet körút 40", 47.501304, 19.067547)).toBe("belso-erzsebetvaros"); // belső oldal, ~15 m
-    expect(at("1073 Budapest, Erzsébet körút 53", 47.50319, 19.066178)).toBeNull(); // túloldal, ~10 m
+    expect(at("1073 Budapest, Erzsébet körút 53", 47.50319, 19.066178)).toBe("kulso-erzsebetvaros"); // túloldal (2026-12-08 óta saját terület)
   });
   it("a Károly körút belső oldala (1075) bent van", () => {
     expect(at("1075 Budapest, Károly körút 1", 47.494658, 19.060349)).toBe("belso-erzsebetvaros");
@@ -83,13 +83,13 @@ describe("bővítés a Blaha Lujza térig (2026-12-05)", () => {
     expect(at("1082 Budapest, Üllői út 42", 47.4862, 19.0705)).toBe("kozepso-jozsefvaros");
   });
   it("a Király utca túloldala (VI., 1061) és a József körút külső oldala (1081) kimarad", () => {
-    expect(at("1061 Budapest, Király utca 3", 47.4993, 19.0578)).toBeNull();
-    expect(at("", 47.499167, 19.05807)).toBeNull(); // a Király utca túloldala, ~8 m
+    expect(at("1061 Budapest, Király utca 3", 47.4993, 19.0578)).toBe("terezvaros"); // 2026-12-08 óta Terézváros
+    expect(at("", 47.499167, 19.05807)).toBe("terezvaros"); // a Király utca túloldala, ~8 m
     expect(at("1081 Budapest, Bérkocsis utca 2", 47.4940, 19.0740)).not.toBe("palotanegyed");
   });
   it("irányítószám nélkül csak a pontos határon belül", () => {
     expect(at("", 47.4970, 19.0633)).toBe("belso-erzsebetvaros");
-    expect(at("", 47.50319, 19.066178)).toBeNull();
+    expect(at("", 47.50319, 19.066178)).toBe("kulso-erzsebetvaros"); // 2026-12-08 óta saját terület
   });
   it("az ívelt határutcák töréspontjai a szomszédos területekben fordított sorrendben, pontosan egyeznek", () => {
     const pts = (id) => areas.find((a) => a.id === id).corners.map((c) => `${c.lat},${c.lng}`);
@@ -146,14 +146,37 @@ describe("bővítés a Belváros és Lipótváros felé (2026-12-08)", () => {
   it("Lipótváros: a József Attila utcától a Szent István körútig, a Bajcsy-Zsilinszky útig", () => {
     expect(at("1051 Budapest, Zrínyi utca 4", 47.50038, 19.048574)).toBe("lipotvaros"); // Ötkert
     expect(at("1054 Budapest, Bajcsy-Zsilinszky út 22", 47.50308, 19.053914)).toBe("lipotvaros");
-    // a Bajcsy-Zsilinszky út túloldala már VI. kerület
-    expect(at("1065 Budapest, Bajcsy-Zsilinszky út 25", 47.5031, 19.0556)).toBeNull();
-    // a Szent István körúton túl XIII. kerület
-    expect(at("1137 Budapest, Szent István körút 13", 47.5122, 19.0515)).toBeNull();
+    // a Bajcsy-Zsilinszky út túloldala VI. kerület → Terézváros (2026-12-08 óta)
+    expect(at("1065 Budapest, Bajcsy-Zsilinszky út 25", 47.5031, 19.0556)).toBe("terezvaros");
+    // a Szent István körúton túl XIII. kerület → Újlipótváros (2026-12-08 óta)
+    expect(at("1137 Budapest, Szent István körút 13", 47.5122, 19.0515)).toBe("ujlipotvaros");
   });
   it("a közös határ (József Attila utca) mindkét területben ugyanaz", () => {
     const n = (id) => areas.find((a) => a.id === id).corners.map((c) => `${c.lat},${c.lng}`);
     const shared = n("belvaros-eszak").filter((c) => n("lipotvaros").includes(c));
     expect(shared.length).toBeGreaterThanOrEqual(4);
+  });
+});
+
+describe("Terézváros, Külső-Erzsébetváros, Újlipótváros (2026-12-08)", () => {
+  const areas = buildAreas();
+  const at = (address, lat, lng) => areaOf({ address, location: { lat, lng } }, areas);
+  it("Terézváros: Bajcsy-Zsilinszky út – Teréz körút – Király utca", () => {
+    expect(at("1061 Budapest, Király utca 42", 47.50164, 19.06142)).toBe("terezvaros"); // Király utca páros (északi) oldal
+    expect(at("1065 Budapest, Nagymező utca 20", 47.50402, 19.05967)).toBe("terezvaros");
+    expect(at("1072 Budapest, Király utca 41", 47.50148, 19.06225)).toBe("belso-erzsebetvaros"); // a túloldal
+    expect(at("1067 Budapest, Teréz körút 30", 47.50694, 19.06248)).toBeNull(); // a körúton túl
+  });
+  it("Külső-Erzsébetváros: Erzsébet körút – Király utca – Rottenbiller utca – Rákóczi út", () => {
+    expect(at("1073 Budapest, Erzsébet körút 19", 47.49945, 19.07079)).toBe("kulso-erzsebetvaros");
+    expect(at("1074 Budapest, Dohány utca 84", 47.50162, 19.07526)).toBe("kulso-erzsebetvaros");
+    expect(at("1078 Budapest, István utca 10", 47.50245, 19.08155)).toBeNull(); // a Rottenbiller utcán túl
+    expect(at("1088 Budapest, Rákóczi út 70", 47.49814, 19.07583)).toBeNull(); // a Rákóczi út déli oldala (VIII.)
+  });
+  it("Újlipótváros: Szent István körút – Váci út – Dráva utca – Duna", () => {
+    expect(at("1137 Budapest, Pozsonyi út 20", 47.51816, 19.05285)).toBe("ujlipotvaros");
+    expect(at("1136 Budapest, Tátra utca 10", 47.51685, 19.05506)).toBe("ujlipotvaros");
+    expect(at("1134 Budapest, Váci út 30", 47.51653, 19.06199)).toBeNull(); // a Váci út túloldala (Angyalföld)
+    expect(at("1138 Budapest, Margitsziget", 47.52, 19.0475)).toBeNull(); // Margitsziget
   });
 });

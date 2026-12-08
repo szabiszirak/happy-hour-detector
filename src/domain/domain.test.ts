@@ -20,20 +20,20 @@ describe("geo", () => {
     expect(isInsidePolygon({ lat: 47.527, lng: 19.047 }, MVP_POLYGON)).toBe(false);
     expect(isInsideArea({ lat: 47.527, lng: 19.047 })).toBe(false);
   });
-  it("nyolc terület: …, a Nagyvárad térig, és 2026-12-08 óta Belváros-észak és Lipótváros", () => {
-    expect(AREAS.map((a) => a.id)).toEqual(["ferencvaros", "belvaros-del", "palotanegyed", "belso-erzsebetvaros", "kozepso-ferencvaros", "kozepso-jozsefvaros", "belvaros-eszak", "lipotvaros"]);
+  it("tizenegy terület: …, a Nagyvárad térig, és 2026-12-08 óta Belváros-észak, Lipótváros, Terézváros, Külső-Erzsébetváros, Újlipótváros", () => {
+    expect(AREAS.map((a) => a.id)).toEqual(["ferencvaros", "belvaros-del", "palotanegyed", "belso-erzsebetvaros", "kozepso-ferencvaros", "kozepso-jozsefvaros", "belvaros-eszak", "lipotvaros", "terezvaros", "kulso-erzsebetvaros", "ujlipotvaros"]);
     expect(AREAS[1].corners.map((c) => c.name)).toEqual(["Március 15. tér", "Astoria", "Kálvin tér", "Fővám tér"]);
     // a közös sarkok egyszer szerepelnek
     expect(AREA_CORNERS.map((c) => c.name).sort()).toEqual(
-      ["Astoria", "Boráros tér", "Corvin negyed", "Fővám tér", "Kálvin tér", "Március 15. tér", "Blaha Lujza tér", "Deák Ferenc tér", "Király utca / Erzsébet körút", "Nagyvárad tér", "Haller utca / Soroksári út", "Orczy tér", "József Attila utca / Bajcsy-Zsilinszky út", "Széchenyi István tér", "Nyugati tér", "Jászai Mari tér"].sort(),
+      ["Astoria", "Boráros tér", "Corvin negyed", "Fővám tér", "Kálvin tér", "Március 15. tér", "Blaha Lujza tér", "Deák Ferenc tér", "Király utca / Erzsébet körút", "Nagyvárad tér", "Haller utca / Soroksári út", "Orczy tér", "József Attila utca / Bajcsy-Zsilinszky út", "Széchenyi István tér", "Nyugati tér", "Jászai Mari tér", "Király utca / Rottenbiller utca", "Rákóczi út / Rottenbiller utca", "Váci út / Dráva utca", "Dráva utca (rakpart)"].sort(),
     );
   });
   it("bővítés (2026-12-05): Palotanegyed és Belső-Erzsébetváros a Blaha Lujza térig", () => {
     expect(areaAt({ lat: 47.4925, lng: 19.0640 })?.id).toBe("palotanegyed"); // Múzeum körút keleti oldala (VIII. ker.)
     expect(areaAt({ lat: 47.4970, lng: 19.0633 })?.id).toBe("belso-erzsebetvaros"); // Kazinczy utca
-    expect(isInsideArea({ lat: 47.5, lng: 19.07 })).toBe(false); // az Erzsébet körúton túl (~60 m)
+    expect(areaAt({ lat: 47.5, lng: 19.07 })?.id).toBe("kulso-erzsebetvaros"); // az Erzsébet körúton túl (2026-12-08 óta bent)
     expect(areaAt({ lat: 47.4940, lng: 19.0740 })?.id).toBe("kozepso-jozsefvaros"); // a József körút külső oldala (2026-12-05 óta a Középső-Józsefváros)
-    expect(isInsideArea({ lat: 47.4995, lng: 19.0575 })).toBe(false); // a Király utcától északra (VI. ker., ~40 m)
+    expect(areaAt({ lat: 47.4995, lng: 19.0575 })?.id).toBe("terezvaros"); // a Király utcától északra (VI. ker., 2026-12-08 óta bent)
   });
   it("melyik terület: Ferenciek tere / Egyetem tér → Belváros-dél; Ráday utca → Ferencváros", () => {
     expect(areaAt({ lat: 47.4915, lng: 19.0565 })?.id).toBe("belvaros-del"); // Egyetem tér környéke
@@ -54,8 +54,10 @@ describe("geo", () => {
   it("a határoló utcák túloldala kívül esik", () => {
     expect(areaAt({ lat: 47.4925, lng: 19.0640 })?.id).not.toBe("belvaros-del"); // Múzeum körút keleti oldala (VIII. ker.) – 2026-12-05 óta a Palotanegyed
     expect(areaAt({ lat: 47.4955, lng: 19.0560 })?.id).toBe("belvaros-eszak"); // Kossuth Lajos utcától északra (2026-12-08 óta bent)
-    expect(isInsideArea({ lat: 47.5031, lng: 19.0565 })).toBe(false); // a Bajcsy-Zsilinszky út túloldala (VI. ker.)
-    expect(isInsideArea({ lat: 47.5125, lng: 19.0525 })).toBe(false); // a Szent István körúton túl (XIII. ker.)
+    expect(areaAt({ lat: 47.5031, lng: 19.0565 })?.id).toBe("terezvaros"); // a Bajcsy-Zsilinszky út túloldala (2026-12-08 óta bent)
+    expect(areaAt({ lat: 47.5125, lng: 19.0525 })?.id).toBe("ujlipotvaros"); // a Szent István körúton túl (2026-12-08 óta bent)
+    expect(isInsideArea({ lat: 47.5080, lng: 19.0640 })).toBe(false); // a Teréz körúton túl (külső Terézváros)
+    expect(isInsideArea({ lat: 47.5040, lng: 19.0800 })).toBe(false); // a Rottenbiller utcán túl
     expect(isInsideArea({ lat: 47.4880, lng: 19.0500 })).toBe(false); // a Duna
   });
   it("Kálvin tér – Boráros tér kb. 1 km", () => {
