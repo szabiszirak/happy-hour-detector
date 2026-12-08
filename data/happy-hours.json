@@ -10975,5 +10975,1266 @@
       "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
       "isSynthetic": true
     }
+  ],
+  "osm-way-58503209": [
+    {
+      "id": "hh-osm-way-58503209",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "17:30",
+      "end": "21:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-9268733217": [
+    {
+      "id": "hh-osm-node-9268733217",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "18:30",
+      "end": "21:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-12521236669": [
+    {
+      "id": "hh-osm-node-12521236669",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "17:30",
+      "end": "20:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-14361760102": [
+    {
+      "id": "hh-osm-node-14361760102",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "16:00",
+      "end": "18:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-735731334": [
+    {
+      "id": "hh-osm-node-735731334",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "18:00",
+      "end": "20:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-9248389818": [
+    {
+      "id": "hh-osm-node-9248389818",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "16:00",
+      "end": "18:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-891426556": [
+    {
+      "id": "hh-osm-node-891426556",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "17:00",
+      "end": "19:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-994669849": [
+    {
+      "id": "hh-osm-node-994669849",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "17:00",
+      "end": "19:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-4441589068": [
+    {
+      "id": "hh-osm-node-4441589068",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "19:00",
+      "end": "21:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-way-32790761": [
+    {
+      "id": "hh-osm-way-32790761",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "18:00",
+      "end": "21:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-4202710953": [
+    {
+      "id": "hh-osm-node-4202710953",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "17:30",
+      "end": "21:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-2331854466": [
+    {
+      "id": "hh-osm-node-2331854466",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "18:30",
+      "end": "20:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-2979673433": [
+    {
+      "id": "hh-osm-node-2979673433",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "17:30",
+      "end": "19:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-7889746932": [
+    {
+      "id": "hh-osm-node-7889746932",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "18:00",
+      "end": "20:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-2792369873": [
+    {
+      "id": "hh-osm-node-2792369873",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "17:00",
+      "end": "19:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-6800631668": [
+    {
+      "id": "hh-osm-node-6800631668",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "16:00",
+      "end": "19:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-9888577485": [
+    {
+      "id": "hh-osm-node-9888577485",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "18:30",
+      "end": "21:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-7133632899": [
+    {
+      "id": "hh-osm-node-7133632899",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "17:00",
+      "end": "18:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-7141759013": [
+    {
+      "id": "hh-osm-node-7141759013",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "16:30",
+      "end": "20:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-9122377572": [
+    {
+      "id": "hh-osm-node-9122377572",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "16:00",
+      "end": "19:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-9785618096": [
+    {
+      "id": "hh-osm-node-9785618096",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "16:00",
+      "end": "18:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-3754626525": [
+    {
+      "id": "hh-osm-node-3754626525",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "16:00",
+      "end": "19:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-5817751153": [
+    {
+      "id": "hh-osm-node-5817751153",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "16:30",
+      "end": "19:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-4451440390": [
+    {
+      "id": "hh-osm-node-4451440390",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "17:00",
+      "end": "20:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-7160300607": [
+    {
+      "id": "hh-osm-node-7160300607",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "17:30",
+      "end": "20:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-4199054411": [
+    {
+      "id": "hh-osm-node-4199054411",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "18:00",
+      "end": "19:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-5299718732": [
+    {
+      "id": "hh-osm-node-5299718732",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "16:30",
+      "end": "19:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-1746802097": [
+    {
+      "id": "hh-osm-node-1746802097",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "17:30",
+      "end": "20:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-6898386385": [
+    {
+      "id": "hh-osm-node-6898386385",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "16:30",
+      "end": "20:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-11985320509": [
+    {
+      "id": "hh-osm-node-11985320509",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "17:00",
+      "end": "20:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-3704893325": [
+    {
+      "id": "hh-osm-node-3704893325",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "18:30",
+      "end": "21:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-12125307700": [
+    {
+      "id": "hh-osm-node-12125307700",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "19:00",
+      "end": "21:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-way-249805798": [
+    {
+      "id": "hh-osm-way-249805798",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "17:00",
+      "end": "20:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-10276916360": [
+    {
+      "id": "hh-osm-node-10276916360",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "17:30",
+      "end": "20:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-2657429807": [
+    {
+      "id": "hh-osm-node-2657429807",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "16:00",
+      "end": "18:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-1327371992": [
+    {
+      "id": "hh-osm-node-1327371992",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "16:00",
+      "end": "19:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-2759547013": [
+    {
+      "id": "hh-osm-node-2759547013",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "17:30",
+      "end": "20:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-way-821632606": [
+    {
+      "id": "hh-osm-way-821632606",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "16:30",
+      "end": "19:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-2330645172": [
+    {
+      "id": "hh-osm-node-2330645172",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "18:30",
+      "end": "21:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-2342068308": [
+    {
+      "id": "hh-osm-node-2342068308",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "16:30",
+      "end": "19:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-2504326659": [
+    {
+      "id": "hh-osm-node-2504326659",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "16:00",
+      "end": "18:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-11427483524": [
+    {
+      "id": "hh-osm-node-11427483524",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "16:00",
+      "end": "19:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-13152705174": [
+    {
+      "id": "hh-osm-node-13152705174",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "18:30",
+      "end": "21:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-7141759005": [
+    {
+      "id": "hh-osm-node-7141759005",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "16:30",
+      "end": "18:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-4939280701": [
+    {
+      "id": "hh-osm-node-4939280701",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "16:30",
+      "end": "20:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-9895566817": [
+    {
+      "id": "hh-osm-node-9895566817",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "16:30",
+      "end": "19:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-2070254603": [
+    {
+      "id": "hh-osm-node-2070254603",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "17:00",
+      "end": "19:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-1357749657": [
+    {
+      "id": "hh-osm-node-1357749657",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "17:30",
+      "end": "19:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-4057255168": [
+    {
+      "id": "hh-osm-node-4057255168",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "18:00",
+      "end": "21:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-4939175965": [
+    {
+      "id": "hh-osm-node-4939175965",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "17:30",
+      "end": "19:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-6204981847": [
+    {
+      "id": "hh-osm-node-6204981847",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "16:30",
+      "end": "18:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-2070267275": [
+    {
+      "id": "hh-osm-node-2070267275",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "18:00",
+      "end": "21:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-11427483484": [
+    {
+      "id": "hh-osm-node-11427483484",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "16:30",
+      "end": "19:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-6860873196": [
+    {
+      "id": "hh-osm-node-6860873196",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "18:00",
+      "end": "21:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-9679998806": [
+    {
+      "id": "hh-osm-node-9679998806",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "16:00",
+      "end": "18:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-959412578": [
+    {
+      "id": "hh-osm-node-959412578",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "16:30",
+      "end": "20:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-490871350": [
+    {
+      "id": "hh-osm-node-490871350",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "17:00",
+      "end": "19:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-1158949390": [
+    {
+      "id": "hh-osm-node-1158949390",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "16:00",
+      "end": "18:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-3817842685": [
+    {
+      "id": "hh-osm-node-3817842685",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "17:30",
+      "end": "21:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-1867111391": [
+    {
+      "id": "hh-osm-node-1867111391",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "17:30",
+      "end": "19:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-1931457958": [
+    {
+      "id": "hh-osm-node-1931457958",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "17:00",
+      "end": "19:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-4939174113": [
+    {
+      "id": "hh-osm-node-4939174113",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "17:00",
+      "end": "19:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-891426550": [
+    {
+      "id": "hh-osm-node-891426550",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "17:00",
+      "end": "21:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-1547567931": [
+    {
+      "id": "hh-osm-node-1547567931",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "16:00",
+      "end": "18:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-4185528299": [
+    {
+      "id": "hh-osm-node-4185528299",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "18:00",
+      "end": "21:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-9122377565": [
+    {
+      "id": "hh-osm-node-9122377565",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "17:30",
+      "end": "21:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-5817735853": [
+    {
+      "id": "hh-osm-node-5817735853",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "16:30",
+      "end": "20:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-4940556470": [
+    {
+      "id": "hh-osm-node-4940556470",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "17:30",
+      "end": "20:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-6769062254": [
+    {
+      "id": "hh-osm-node-6769062254",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "17:00",
+      "end": "19:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-7141759004": [
+    {
+      "id": "hh-osm-node-7141759004",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "18:30",
+      "end": "21:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-468100867": [
+    {
+      "id": "hh-osm-node-468100867",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "18:00",
+      "end": "20:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-8142458736": [
+    {
+      "id": "hh-osm-node-8142458736",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "start": "17:30",
+      "end": "20:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-12143761900": [
+    {
+      "id": "hh-osm-node-12143761900",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "16:00",
+      "end": "18:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-6611853482": [
+    {
+      "id": "hh-osm-node-6611853482",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "16:30",
+      "end": "20:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-891426558": [
+    {
+      "id": "hh-osm-node-891426558",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start": "17:00",
+      "end": "19:30",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-5226406368": [
+    {
+      "id": "hh-osm-node-5226406368",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "17:30",
+      "end": "20:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
+  ],
+  "osm-node-9195682783": [
+    {
+      "id": "hh-osm-node-9195682783",
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "18:00",
+      "end": "20:00",
+      "note": "Becsült idősáv (nem valós adat) – normál eloszlás alapján generálva",
+      "isSynthetic": true
+    }
   ]
 }
