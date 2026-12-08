@@ -2258,5 +2258,146 @@
         "hidden": true
       }
     ]
+  },
+  {
+    "id": "bartok-negyed",
+    "name": "Bartók negyed: Gellért tér – Móricz Zsigmond körtér – Karinthy Frigyes út – Petőfi híd – Duna",
+    "postcodes": [
+      "1111",
+      "1114"
+    ],
+    "edgeToleranceM": 10,
+    "corners": [
+      {
+        "name": "Duna (Szabadság híd)",
+        "lat": 47.486,
+        "lng": 19.0552,
+        "hidden": true
+      },
+      {
+        "name": "Szent Gellért tér (budai hídfő)",
+        "lat": 47.484787,
+        "lng": 19.053176
+      },
+      {
+        "name": "Kelenhegyi út 1",
+        "lat": 47.48453,
+        "lng": 19.052628,
+        "hidden": true
+      },
+      {
+        "name": "Kelenhegyi út 2",
+        "lat": 47.484011,
+        "lng": 19.050505,
+        "hidden": true
+      },
+      {
+        "name": "Kelenhegyi út 3",
+        "lat": 47.483746,
+        "lng": 19.050139,
+        "hidden": true
+      },
+      {
+        "name": "Kelenhegyi út / Mányoki út",
+        "lat": 47.482978,
+        "lng": 19.049928
+      },
+      {
+        "name": "Mányoki út 1",
+        "lat": 47.482011,
+        "lng": 19.049625,
+        "hidden": true
+      },
+      {
+        "name": "Mányoki út 2",
+        "lat": 47.481458,
+        "lng": 19.049624,
+        "hidden": true
+      },
+      {
+        "name": "Mányoki út 3",
+        "lat": 47.481066,
+        "lng": 19.049773,
+        "hidden": true
+      },
+      {
+        "name": "Mányoki út 4",
+        "lat": 47.480178,
+        "lng": 19.049562,
+        "hidden": true
+      },
+      {
+        "name": "Mányoki út 5",
+        "lat": 47.479846,
+        "lng": 19.049319,
+        "hidden": true
+      },
+      {
+        "name": "Mányoki út / Ménesi út",
+        "lat": 47.479516,
+        "lng": 19.048751
+      },
+      {
+        "name": "Ménesi út 1",
+        "lat": 47.479726,
+        "lng": 19.047851,
+        "hidden": true
+      },
+      {
+        "name": "Ménesi út / Himfy utca",
+        "lat": 47.479675,
+        "lng": 19.046795
+      },
+      {
+        "name": "Himfy utca / Villányi út",
+        "lat": 47.477949,
+        "lng": 19.046414
+      },
+      {
+        "name": "Móricz Zsigmond körtér / Karinthy Frigyes út",
+        "lat": 47.47763,
+        "lng": 19.048241
+      },
+      {
+        "name": "Karinthy Frigyes út 1",
+        "lat": 47.477313,
+        "lng": 19.04905,
+        "hidden": true
+      },
+      {
+        "name": "Karinthy Frigyes út 2",
+        "lat": 47.475557,
+        "lng": 19.055171,
+        "hidden": true
+      },
+      {
+        "name": "Karinthy Frigyes út / Irinyi József utca",
+        "lat": 47.475332,
+        "lng": 19.055682
+      },
+      {
+        "name": "Irinyi József utca 1",
+        "lat": 47.475434,
+        "lng": 19.056371,
+        "hidden": true
+      },
+      {
+        "name": "Irinyi József utca 2",
+        "lat": 47.477413,
+        "lng": 19.060499,
+        "hidden": true
+      },
+      {
+        "name": "Petőfi híd (budai hídfő)",
+        "lat": 47.477541,
+        "lng": 19.060915
+      },
+      {
+        "name": "Duna (Petőfi híd)",
+        "lat": 47.4795,
+        "lng": 19.063,
+        "hidden": true
+      }
+    ]
   }
 ]

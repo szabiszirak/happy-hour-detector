@@ -45,7 +45,7 @@ export function LoginScreen({
       <div className="onb-card">
         <div className="logo-big">🍺</div>
         <h1>Happy Hour Detector</h1>
-        <p className="muted">Hol van most happy hour, és hol a legolcsóbb a sör – a pesti oldalon, a Dunától a Róbert Károly – Hungária – Könyves Kálmán körútig.</p>
+        <p className="muted">Hol van most happy hour, és hol a legolcsóbb a sör – a pesti oldalon a Dunától a Róbert Károly – Hungária – Könyves Kálmán körútig, Budán a Bartók negyedben.</p>
         {mode === "demo" && (
           <label className="field">
             <span>Becenév a demóhoz (nem kötelező)</span>

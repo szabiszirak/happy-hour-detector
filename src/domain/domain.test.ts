@@ -20,12 +20,12 @@ describe("geo", () => {
     expect(isInsidePolygon({ lat: 47.527, lng: 19.047 }, MVP_POLYGON)).toBe(false);
     expect(isInsideArea({ lat: 47.527, lng: 19.047 })).toBe(false);
   });
-  it("tizenegy terület: …, a Nagyvárad térig, és 2026-12-08 óta Belváros-észak, Lipótváros, Terézváros, Külső-Erzsébetváros, Újlipótváros", () => {
-    expect(AREAS.map((a) => a.id)).toEqual(["ferencvaros", "belvaros-del", "palotanegyed", "belso-erzsebetvaros", "kozepso-ferencvaros", "kozepso-jozsefvaros", "belvaros-eszak", "lipotvaros", "terezvaros", "kulso-erzsebetvaros", "ujlipotvaros", "angyalfold", "kulso-terezvaros", "zuglo-belso", "erzsebetvaros-fasor", "nepszinhaz", "kulso-jozsefvaros", "kulso-ferencvaros"]);
+  it("tizenkilenc terület: Pest a Róbert Károly – Hungária – Könyves Kálmán körútig, és 2026-12-08 óta Budán a Bartók negyed", () => {
+    expect(AREAS.map((a) => a.id)).toEqual(["ferencvaros", "belvaros-del", "palotanegyed", "belso-erzsebetvaros", "kozepso-ferencvaros", "kozepso-jozsefvaros", "belvaros-eszak", "lipotvaros", "terezvaros", "kulso-erzsebetvaros", "ujlipotvaros", "angyalfold", "kulso-terezvaros", "zuglo-belso", "erzsebetvaros-fasor", "nepszinhaz", "kulso-jozsefvaros", "kulso-ferencvaros", "bartok-negyed"]);
     expect(AREAS[1].corners.map((c) => c.name)).toEqual(["Március 15. tér", "Astoria", "Kálvin tér", "Fővám tér"]);
     // a közös sarkok egyszer szerepelnek
     expect(AREA_CORNERS.map((c) => c.name).sort()).toEqual(
-      ["Astoria", "Boráros tér", "Corvin negyed", "Fővám tér", "Kálvin tér", "Március 15. tér", "Blaha Lujza tér", "Deák Ferenc tér", "Király utca / Erzsébet körút", "Nagyvárad tér", "Haller utca / Soroksári út", "Orczy tér", "József Attila utca / Bajcsy-Zsilinszky út", "Széchenyi István tér", "Nyugati tér", "Jászai Mari tér", "Király utca / Rottenbiller utca", "Rákóczi út / Rottenbiller utca", "Váci út / Dráva utca", "Dráva utca (rakpart)", "Hősök tere", "Kacsóh Pongrác út / Hermina út", "Kacsóh Pongrác út / Hungária körút", "Róbert Károly körút / Hungária körút", "Árpád híd", "Dózsa György út / Városligeti fasor", "Dózsa György út / Thököly út", "Baross tér", "Thököly út / Hungária körút", "Dózsa György út / Kerepesi út", "Kerepesi út / Hungária körút", "Hungária körút / Kőbányai út", "Könyves Kálmán körút / Üllői út", "Könyves Kálmán körút / Soroksári út"].sort(),
+      ["Astoria", "Boráros tér", "Corvin negyed", "Fővám tér", "Kálvin tér", "Március 15. tér", "Blaha Lujza tér", "Deák Ferenc tér", "Király utca / Erzsébet körút", "Nagyvárad tér", "Haller utca / Soroksári út", "Orczy tér", "József Attila utca / Bajcsy-Zsilinszky út", "Széchenyi István tér", "Nyugati tér", "Jászai Mari tér", "Király utca / Rottenbiller utca", "Rákóczi út / Rottenbiller utca", "Váci út / Dráva utca", "Dráva utca (rakpart)", "Hősök tere", "Kacsóh Pongrác út / Hermina út", "Kacsóh Pongrác út / Hungária körút", "Róbert Károly körút / Hungária körút", "Árpád híd", "Dózsa György út / Városligeti fasor", "Dózsa György út / Thököly út", "Baross tér", "Thököly út / Hungária körút", "Dózsa György út / Kerepesi út", "Kerepesi út / Hungária körút", "Hungária körút / Kőbányai út", "Könyves Kálmán körút / Üllői út", "Könyves Kálmán körút / Soroksári út", "Szent Gellért tér (budai hídfő)", "Kelenhegyi út / Mányoki út", "Mányoki út / Ménesi út", "Ménesi út / Himfy utca", "Himfy utca / Villányi út", "Móricz Zsigmond körtér / Karinthy Frigyes út", "Karinthy Frigyes út / Irinyi József utca", "Petőfi híd (budai hídfő)"].sort(),
     );
   });
   it("bővítés (2026-12-05): Palotanegyed és Belső-Erzsébetváros a Blaha Lujza térig", () => {
@@ -48,7 +48,7 @@ describe("geo", () => {
   it("Belváros-dél nyugati határa a Duna: a Belgrád rakpart házsora bent van, a budai part nincs", () => {
     expect(areaAt({ lat: 47.487811, lng: 19.055745 })?.id).toBe("belvaros-del"); // Belgrád rakpart 3-4
     expect(areaAt({ lat: 47.4900, lng: 19.0530 })?.id).toBe("belvaros-del"); // Belgrád rakpart, Molnár utca vonala
-    expect(isInsideArea({ lat: 47.4842, lng: 19.0515 })).toBe(false); // Gellért tér (Buda)
+    expect(areaAt({ lat: 47.4842, lng: 19.0515 })?.id).toBe("bartok-negyed"); // Gellért tér (Buda) – 2026-12-08 óta a Bartók negyed
     expect(isInsideArea({ lat: 47.4895, lng: 19.0465 })).toBe(false); // budai rakpart
   });
   it("a határoló utcák túloldala kívül esik", () => {

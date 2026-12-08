@@ -49,6 +49,15 @@ export const CORNERS = {
   "Hungária körút / Kőbányai út": { lat: 47.488749, lng: 19.108644, pinned: true }, // innen Könyves Kálmán körút
   "Könyves Kálmán körút / Üllői út": { lat: 47.475535, lng: 19.098763, pinned: true },
   "Könyves Kálmán körút / Soroksári út": { lat: 47.468781, lng: 19.075936, pinned: true },
+  // Buda – Bartók negyed (2026-12-08): utcakereszteződések a térképcsempékből (scripts/download-map.sh)
+  "Szent Gellért tér (budai hídfő)": { lat: 47.484787, lng: 19.053176, pinned: true },
+  "Kelenhegyi út / Mányoki út": { lat: 47.482978, lng: 19.049928, pinned: true },
+  "Mányoki út / Ménesi út": { lat: 47.479516, lng: 19.048751, pinned: true },
+  "Ménesi út / Himfy utca": { lat: 47.479675, lng: 19.046795, pinned: true },
+  "Himfy utca / Villányi út": { lat: 47.477949, lng: 19.046414, pinned: true },
+  "Móricz Zsigmond körtér / Karinthy Frigyes út": { lat: 47.47763, lng: 19.048241, pinned: true },
+  "Karinthy Frigyes út / Irinyi József utca": { lat: 47.475332, lng: 19.055682, pinned: true },
+  "Petőfi híd (budai hídfő)": { lat: 47.477541, lng: 19.060915, pinned: true },
   // felirat nélküli határpontok
   "Népszínház utca / Fiumei út": { lat: 47.493155, lng: 19.087104, fixed: true },
   "Népszínház utca / József körút": { lat: 47.496232, lng: 19.070903, fixed: true },
@@ -75,6 +84,11 @@ export const CORNERS = {
  * így a szomszédos területek közös határa pontosan egybeesik.
  */
 export const ROUTES = {
+  "Kelenhegyi út": { from: "Szent Gellért tér (budai hídfő)", to: "Kelenhegyi út / Mányoki út", via: [{"lat": 47.48453, "lng": 19.052628}, {"lat": 47.484011, "lng": 19.050505}, {"lat": 47.483746, "lng": 19.050139}] },
+  "Mányoki út": { from: "Kelenhegyi út / Mányoki út", to: "Mányoki út / Ménesi út", via: [{"lat": 47.482011, "lng": 19.049625}, {"lat": 47.481458, "lng": 19.049624}, {"lat": 47.481066, "lng": 19.049773}, {"lat": 47.480178, "lng": 19.049562}, {"lat": 47.479846, "lng": 19.049319}] },
+  "Ménesi út": { from: "Mányoki út / Ménesi út", to: "Ménesi út / Himfy utca", via: [{"lat": 47.479726, "lng": 19.047851}] },
+  "Karinthy Frigyes út": { from: "Móricz Zsigmond körtér / Karinthy Frigyes út", to: "Karinthy Frigyes út / Irinyi József utca", via: [{"lat": 47.477313, "lng": 19.04905}, {"lat": 47.475557, "lng": 19.055171}] },
+  "Irinyi József utca": { from: "Karinthy Frigyes út / Irinyi József utca", to: "Petőfi híd (budai hídfő)", via: [{"lat": 47.475434, "lng": 19.056371}, {"lat": 47.477413, "lng": 19.060499}] },
   "József körút": { from: "Blaha Lujza tér", to: "Népszínház utca / József körút", via: [{"lat": 47.496541, "lng": 19.070677}] },
   "József körút (déli)": { from: "Népszínház utca / József körút", to: "Corvin negyed", via: [{"lat": 47.495785, "lng": 19.070842}, {"lat": 47.492889, "lng": 19.071125}, {"lat": 47.490384, "lng": 19.070775}, {"lat": 47.490213, "lng": 19.070584}, {"lat": 47.489489, "lng": 19.070656}, {"lat": 47.486629, "lng": 19.070204}, {"lat": 47.486272, "lng": 19.070134}] },
   "Ferenc körút": { from: "Corvin negyed", to: "Boráros tér", via: [{"lat": 47.485323, "lng": 19.069806}, {"lat": 47.482202, "lng": 19.068539}, {"lat": 47.481193, "lng": 19.067971}] },
@@ -268,6 +282,27 @@ export const AREAS = [
     name: "Boráros tér – Haller utca – Nagyvárad tér – Könyves Kálmán körút – Duna",
     corners: ["Boráros tér", "Haller utca / Soroksári út", "Nagyvárad tér", "Könyves Kálmán körút / Üllői út", "Könyves Kálmán körút / Soroksári út", "Duna (Rákóczi híd)", "Duna (Millenniumi)", "Duna (Petőfi híd)"],
     postcodes: ["1091", "1092", "1093", "1094", "1095", "1096", "1097", "1098"],
+    edgeToleranceM: 10,
+  },
+  // —— Buda ——
+  {
+    id: "bartok-negyed",
+    name: "Bartók negyed: Gellért tér – Móricz Zsigmond körtér – Karinthy Frigyes út – Petőfi híd – Duna",
+    // 2026-12-08: az első budai terület. A Bartók Béla út mindkét oldala bent van (a nyugati határ egy utcával
+    // feljebb: Kelenhegyi út – Mányoki út – Ménesi út – Himfy utca); a Duna felőli oldal a pesti Ferencvárossal közös.
+    corners: [
+      "Duna (Szabadság híd)",
+      "Szent Gellért tér (budai hídfő)",
+      "Kelenhegyi út / Mányoki út",
+      "Mányoki út / Ménesi út",
+      "Ménesi út / Himfy utca",
+      "Himfy utca / Villányi út",
+      "Móricz Zsigmond körtér / Karinthy Frigyes út",
+      "Karinthy Frigyes út / Irinyi József utca",
+      "Petőfi híd (budai hídfő)",
+      "Duna (Petőfi híd)",
+    ],
+    postcodes: ["1111", "1114"], // Lágymányos északi része, Szentimreváros keleti széle
     edgeToleranceM: 10,
   },
 ];

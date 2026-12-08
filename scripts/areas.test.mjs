@@ -206,3 +206,23 @@ describe("a pesti gyűrűig (2026-12-08): Angyalföld, Külső-Terézváros, Zug
     expect(at("1097 Budapest, Gubacsi út 10", 47.4660, 19.0830)).toBeNull(); // a Könyves Kálmán körúton túl
   });
 });
+
+describe("Buda, első terület (2026-12-08): Bartók negyed", () => {
+  const areas = buildAreas();
+  const at = (address, lat, lng) => areaOf({ address, location: { lat, lng } }, areas);
+  it("a Bartók Béla út mindkét oldala, a Gellért tértől a Móricz Zsigmond körtérig", () => {
+    expect(at("1111 Budapest, Bartók Béla út 9", 47.4817, 19.0531)).toBe("bartok-negyed"); // keleti oldal
+    expect(at("1114 Budapest, Bartók Béla út 36", 47.4790, 19.0498)).toBe("bartok-negyed"); // nyugati oldal
+    expect(at("1111 Budapest, Mészöly utca 4", 47.4788, 19.0503)).toBe("bartok-negyed");
+    expect(at("1111 Budapest, Budafoki út 7", 47.4824, 19.0537)).toBe("bartok-negyed");
+  });
+  it("határok: Gellért-hegy, Móricz nyugati oldala, Karinthy Frigyes út déli oldala nélkül", () => {
+    expect(at("1118 Budapest, Kelenhegyi út 30", 47.4830, 19.0460)).toBeNull(); // Gellért-hegy, a Mányoki úton túl
+    expect(at("1114 Budapest, Bartók Béla út 76", 47.4780, 19.0442)).toBeNull(); // a Móricz Zsigmond körtéren túl
+    expect(at("1117 Budapest, Irinyi József utca 30", 47.4738, 19.0550)).toBeNull(); // Lágymányos déli része
+  });
+  it("a Duna közepén a pesti Ferencvárossal érintkezik, átfedés nélkül", () => {
+    expect(at("", 47.4825, 19.0585)).toBe("bartok-negyed"); // budai oldal (Műegyetem rakpart előtt)
+    expect(at("1093 Budapest, Közraktár utca 10", 47.4840, 19.0630)).toBe("ferencvaros");
+  });
+});
