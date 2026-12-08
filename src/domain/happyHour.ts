@@ -34,11 +34,19 @@ export function slotMinutesLeft(slot: HappyHourSlot, now: Date): number | null {
   return null;
 }
 
-/** A hely mostani / mai Happy Hour állapota (a „hamarosan” = 3 órán belül indul ma). */
+/**
+ * Csak a valódi idősávok: a régi, becsült (isSynthetic) sávokat 2026-12-08 óta sehol nem mutatjuk –
+ * egy korábban elmentett helyen sem.
+ */
+export function realHappyHours(slots: readonly HappyHourSlot[]): HappyHourSlot[] {
+  return slots.filter((s) => !s.isSynthetic);
+}
+
+/** A hely mostani / mai Happy Hour állapota (a „hamarosan” = 3 órán belül indul ma). Becsült sávot nem vesz figyelembe. */
 export function happyHourStatus(place: Place, now: Date): HHStatus {
   let best: HHStatus = { kind: "none" };
   const t = now.getHours() * 60 + now.getMinutes();
-  for (const slot of place.happyHours) {
+  for (const slot of realHappyHours(place.happyHours)) {
     const left = slotMinutesLeft(slot, now);
     if (left !== null) {
       if (best.kind !== "active" || left > best.minutesLeft)

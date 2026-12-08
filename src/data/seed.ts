@@ -1,6 +1,7 @@
 // Kezdő adatok: a valódi helyek az MVP-négyszögből (OpenStreetMap + webes kiegészítés).
 // Forrás: data/places.osm.json – frissítése: .github/workflows/import-osm.yml
-// Happy hour idősávok: data/happy-hours.json (valós adatok + normál eloszlással becsült, megjelölt idősávok).
+// Happy hour idősávok: csak valódi adat – data/website-happy-hours.json (a hely honlapjáról) és data/happy-hours.json
+// (korábban kézzel rögzített, forrással ellátott sávok). Becsült sávot 2026-12-08 óta nem használunk.
 // Nyitvatartás: OpenStreetMap; ahol hiányzik, a hely saját honlapjáról (data/website-opening-hours.json).
 // Itallapok: 2026-12-05 óta csak forrással ellátott ár (a hely saját honlapja: data/website-prices.json).
 // A korábbi data/drinks.json (Google Térkép menüfotóiból kiolvasott árak, 2026-12-07-én törölve) nem használható: a projekt szabálya szerint
@@ -13,6 +14,7 @@ import websiteHH from "../../data/website-happy-hours.json";
 import websiteHours from "../../data/website-opening-hours.json";
 import { websiteDrinks, websiteHappyHours } from "../domain/priceSource";
 import { hoursInfo } from "../domain/websiteHours";
+import { realHappyHours } from "../domain/happyHour";
 
 interface RawPlace {
   id: string;
@@ -65,10 +67,10 @@ export function seedPlaces(): Place[] {
         ...(p.osm.missingSince ? { missingSince: p.osm.missingSince } : {}),
       },
       drinks: websiteDrinks((websitePrices as Record<string, unknown>)[p.id]),
-      // valódi (honlapos) idősáv, ha van; különben a jelölt becsült sáv
+      // csak valódi idősáv: a honlapos, ha van; különben a kézzel rögzített, forrással ellátott sáv
       happyHours: (() => {
-        const real = websiteHappyHours((websiteHH as Record<string, unknown>)[p.id]);
-        return real.length ? real : ((happyHoursByPlace as Record<string, HappyHourSlot[]>)[p.id] ?? []);
+        const web = websiteHappyHours((websiteHH as Record<string, unknown>)[p.id]);
+        return web.length ? web : realHappyHours((happyHoursByPlace as Record<string, HappyHourSlot[]>)[p.id] ?? []);
       })(),
     }));
 }

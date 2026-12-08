@@ -20,9 +20,14 @@ describe("mentett demó-helylista + bővült beépített lista", () => {
     expect(places[0].name).toBe("Átnevezve");
     expect(places[0].happyHours).toEqual([own]);
   });
-  it("happy hour nélküli mentett hely átveszi a beépített (becsült) sávot", () => {
-    const { places } = mergeSeedPlaces([place("a")], [place("a", { happyHours: [hh] })]);
-    expect(places[0].happyHours).toEqual([hh]);
+  it("happy hour nélküli mentett hely átveszi a beépített valódi sávot", () => {
+    const real: HappyHourSlot = { ...hh, id: "w", isSynthetic: undefined, source: { kind: "website", url: "https://pelda.hu", fetchedAt: "2026-12-08" } };
+    const { places } = mergeSeedPlaces([place("a")], [place("a", { happyHours: [real] })]);
+    expect(places[0].happyHours).toEqual([real]);
+  });
+  it("becsült sáv sem a mentett, sem a beépített oldalról nem marad meg", () => {
+    expect(mergeSeedPlaces([place("a")], [place("a", { happyHours: [hh] })]).places[0].happyHours).toEqual([]);
+    expect(mergeSeedPlaces([place("a", { happyHours: [hh] })], [place("a")]).places[0].happyHours).toEqual([]);
   });
   it("a felhasználó által felvett, seedben nem szereplő hely megmarad", () => {
     const { places, added } = mergeSeedPlaces([place("p123")], [place("a")]);

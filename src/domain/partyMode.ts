@@ -1,6 +1,6 @@
 // Party Mode (ötlettár M5): véletlenszerű közeli kocsma, meglepetésként.
 // - egyenletes véletlen: szponzoráció, kiemelés vagy értékelés nem ad nagyobb esélyt;
-// - a becsült (nem valós) happy hour nem szempont – a sorsolás a happy hourt egyáltalán nem nézi;
+// - a happy hour nem szempont – a sorsolás a happy hourt egyáltalán nem nézi;
 // - csak a meglévő adatokból dolgozik, semmit nem talál ki a helyekhez.
 import type { LatLng, Place, TasteProfile } from "./types";
 import { distanceM } from "./geo";

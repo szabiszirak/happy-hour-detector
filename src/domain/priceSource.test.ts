@@ -65,7 +65,7 @@ describe("rangsor és Happy Hour", () => {
     expect(isRankable(drink({ source: src("2025-11-01") }), day("2026-12-20"))).toBe(false);
     expect(isRankable(drink({ source: undefined }), day("2030-01-01"))).toBe(true);
   });
-  it("a honlapos HH-ár csak valódi (nem becsült) happy hour sávban él", () => {
+  it("HH-ár csak valódi happy hour sávban él – a régi becsült sáv nem aktív", () => {
     const now = day("2026-12-07");
     expect(currentPrice(drink(), place([drink()], [slot(true)]), now)).toEqual({ price: 1490, isHH: false });
     expect(currentPrice(drink(), place([drink()], [slot(false)]), now)).toEqual({ price: 990, isHH: true });
@@ -122,7 +122,7 @@ describe("valódi happy hour a honlapról", () => {
     expect(got.map((h) => h.id)).toEqual(["w-hh-1"]);
     expect(got[0].isSynthetic).toBeUndefined();
   });
-  it("a beépített honlapos HH-k érvényesek és felülírják a becsültet", () => {
+  it("a beépített honlapos HH-k érvényesek", () => {
     const entries = Object.entries(websiteHH).filter(([k]) => !k.startsWith("_") && k !== "fetchedAt");
     expect(entries.length).toBeGreaterThanOrEqual(3);
     for (const [id, list] of entries) {
@@ -131,12 +131,19 @@ describe("valódi happy hour a honlapról", () => {
       expect(p?.happyHours.every((h) => h.source?.kind === "website" && !h.isSynthetic)).toBe(true);
     }
   });
-  it("összefésülés: a saját (szerkesztett) sáv marad, különben a beépített (valódi vagy becsült) érvényes", () => {
+  it("összefésülés: a saját (szerkesztett) sáv marad, különben a beépített valódi érvényes; becsült sehol", () => {
     const synth = { id: "s", days: [1], start: "18:00", end: "20:00", note: "", isSynthetic: true };
     const own = { id: "o", days: [5], start: "20:00", end: "22:00", note: "Saját" };
     const web = websiteHappyHours([ok]);
     expect(mergeHappyHours([synth], web)).toEqual(web); // a becsült lecserélődik
     expect(mergeHappyHours([own], web)).toEqual([own]); // a szerkesztett marad
-    expect(mergeHappyHours([synth], [])).toEqual([]); // ha a becsült kikerül, a mentettből is törlődik
+    expect(mergeHappyHours([synth], [])).toEqual([]); // a mentett becsült törlődik
+    expect(mergeHappyHours([], [synth])).toEqual([]); // beépített becsült sincs
+  });
+  it("a beépített helylistában egyetlen becsült happy hour sincs, valódi pedig legalább 7 helyen", () => {
+    const withHH = realPlaces().filter((p) => p.happyHours.length > 0);
+    expect(realPlaces().some((p) => p.happyHours.some((h) => h.isSynthetic))).toBe(false);
+    expect(withHH.length).toBeGreaterThanOrEqual(7);
+    expect(withHH.every((p) => p.happyHours.every((h) => h.source || /forrás:/.test(h.note)))).toBe(true);
   });
 });

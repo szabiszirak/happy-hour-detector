@@ -131,10 +131,11 @@ describe("HH-értesítés a kedvencekre", () => {
     expect(newlyStarted(before, after)).toEqual(["a"]);
     expect(newlyStarted(after, after)).toEqual([]); // nem ismétel
   });
-  it("becsült idősávnál jelzi, hogy nem valós adat", () => {
+  it("becsült (régi, elmentett) idősávra nem szól, a valódira igen", () => {
     const t = new Date(2026, 11, 4, 19, 30);
-    expect(hhNotificationText(place("a", { name: "Csapszék", happyHours: [slot({ isSynthetic: true })] }), t)).toContain("becsült");
-    expect(hhNotificationText(place("a", { name: "Csapszék", happyHours: [slot()] }), t)).not.toContain("becsült");
+    const synth = [place("a", { name: "Csapszék", happyHours: [slot({ isSynthetic: true })] })];
+    expect([...activeFavoriteHH(synth, ["a"], t)]).toEqual([]);
+    expect(hhNotificationText(place("a", { name: "Csapszék", happyHours: [slot()] }), t)).toContain("most indult");
   });
 });
 

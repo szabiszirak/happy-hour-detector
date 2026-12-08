@@ -1,6 +1,7 @@
 // Demó módban a böngésző elmenti a helylistát (a felhasználó szerkesztéseivel együtt). Ha közben a
 // beépített helylista bővül (új terület, új OSM-hely), a mentett lista mellé be kell kerülniük az új helyeknek.
 import type { Drink, HappyHourSlot, Place } from "./types";
+import { realHappyHours } from "./happyHour";
 
 /**
  * A 2026-11-26-án a Google Térkép menüfotóiból kiolvasott (data/drinks.json) italok azonosítója:
@@ -13,12 +14,12 @@ export const isLegacyGoogleMenuDrink = (d: Drink): boolean =>
 
 /**
  * Happy hour: a felhasználó / kocsmáros által megadott sávok (se nem becsült, se nem honlapos) maradnak;
- * ha ilyen nincs, a beépített (honlapos vagy becsült) sávok érvényesek – így a becsült sáv lecserélődik,
- * amint valódi adat érkezik, és törlődik, ha a beépített adatból is kikerül.
+ * ha ilyen nincs, a beépített valódi (honlapos) sávok érvényesek. A régen elmentett becsült sávok
+ * (2026-12-08 előtt) mindkét oldalról kiesnek.
  */
 export function mergeHappyHours(stored: HappyHourSlot[], seed: HappyHourSlot[]): HappyHourSlot[] {
   const own = stored.filter((h) => !h.isSynthetic && !h.source);
-  return own.length ? own : seed;
+  return own.length ? own : realHappyHours(seed);
 }
 
 /**

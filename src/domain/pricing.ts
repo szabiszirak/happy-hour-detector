@@ -3,12 +3,11 @@ import { happyHourStatus } from "./happyHour";
 import { isRankable } from "./priceSource";
 
 /**
- * Az ital ára most: Happy Hour alatt a kedvezményes ár, ha van. A honlapról származó HH-ár csak valódi
- * (nem becsült) happy hour sávban érvényes – becsült időponthoz nem kötünk valódi árat.
+ * Az ital ára most: Happy Hour alatt a kedvezményes ár, ha van (becsült sáv nem létezik: happyHourStatus kiszűri).
  */
 export function currentPrice(drink: Drink, place: Place, now: Date): { price: number; isHH: boolean } {
   const st = happyHourStatus(place, now);
-  const hh = st.kind === "active" && !(drink.source && st.slot.isSynthetic);
+  const hh = st.kind === "active";
   if (hh && drink.hhPrice !== undefined && drink.hhPrice < drink.price) return { price: drink.hhPrice, isHH: true };
   return { price: drink.price, isHH: false };
 }

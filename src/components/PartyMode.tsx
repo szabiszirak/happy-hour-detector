@@ -175,7 +175,7 @@ export function PartyModeSheet({ pick, setPick, onClose, onShowOnMap }: {
           </button>
         )}
         <p className="fine">
-          Egyenletes véletlen: a szponzorált vagy kiemelt helyek nem kapnak nagyobb esélyt, és a becsült happy hour nem számít bele. Ma
+          Egyenletes véletlen: a szponzorált vagy kiemelt helyek nem kapnak nagyobb esélyt, és a happy hour sem számít bele. Ma
           este már kisorsolt helyet nem hoz újra.
         </p>
       </div>

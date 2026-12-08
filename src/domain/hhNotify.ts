@@ -14,10 +14,9 @@ export function newlyStarted(prev: Set<string> | null, current: Set<string>): st
   return [...current].filter((id) => !prev.has(id));
 }
 
-/** Értesítés szövege; becsült idősávnál ezt jelzi is. */
+/** Értesítés szövege. */
 export function hhNotificationText(place: Place, now: Date): string {
   const st = happyHourStatus(place, now);
   if (st.kind !== "active") return `${place.name}: happy hour`;
-  const est = st.slot.isSynthetic ? " (becsült idősáv, nem valós adat)" : "";
-  return `🍻 ${place.name}: most indult a happy hour, ${st.slot.end}-ig${est}`;
+  return `🍻 ${place.name}: most indult a happy hour, ${st.slot.end}-ig`;
 }

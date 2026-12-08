@@ -26,7 +26,7 @@
 - Felirat: „A hely honlapjáról · 2026. dec. ↗” (link a forrásoldalra).
 - 120 nap után „lehet, hogy elavult”; 365 nap után az ár kikerül a rangsorból és a keresésből.
 - Ésszerűségi szűrő: 200–20 000 Ft, 0,01–1,5 l, a HH-ár nem drágább a normál árnál.
-- A honlapos HH-ár csak **valódi** happy hour sávban él, becsült idősávban nem.
+- A honlapos HH-ár csak **valódi** happy hour sávban él (becsült idősáv 2026-12-08 óta nincs).
 - A böngészőben mentett demó-listában a honlapos árakat mindig a friss beépített lista adja; a felhasználó / kocsmáros
   saját italai megmaradnak.
 
@@ -54,7 +54,8 @@
 - Kimaradt: Why Not (hetente változó 1 = 2 akció), Zuzmó (HH-ár időpont nélkül – a HH-ár csak valódi sávban él).
 - `data/website-happy-hours.json`: ahol van valódi sáv, felülírja a becsültet („A hely honlapjáról ↗” címke).
 - Döntés (2026-12-07): ha legalább 10 valódi HH lesz a területeken, minden becsült HH törlődik, és újat sem generálunk.
-  Jelenleg 3 van, ezért a becsült sávok (jelölve) maradnak.
+  Jelenleg 3 van, ezért a becsült sávok (jelölve) maradnak. → 2026-12-08: a felhasználó kérésére („A fiktív happy
+  houroket vegyük ki mostmár”) a becsült sávok törölve, lásd lent.
 
 ## „Lehet, hogy bezárt” jelzés
 
@@ -181,3 +182,13 @@ még nem volt ár. Új árak: **Pivo and Bar** (15 ital: csapolt sörök 0,3 / 0
   a számlához 15% szervizdíj jön). Összesen 59 hely, 342 ital.
 - Kimaradt: Vagon Étterem (az itallap láthatóan nagyon régi: csapolt sör 390 Ft), Cheap-Cheap Csóka, Galéria 12, Jaromír
   (nincs ár a szövegben), Bed and Beers, Clock Pub, Maros, Serpince (a honlap nem volt elérhető).
+
+## A becsült happy hourök kivétele – 2026-12-08 este
+
+- A felhasználó kérése: „A fiktív happy houroket vegyük ki mostmár”.
+- A becsült (normál eloszlással generált, „Becsült (nem valós adat)” címkéjű) idősávok törölve a data/happy-hours.json-ból;
+  a generáló szkript (scripts/generate-happy-hours.ts, src/domain/syntheticHappyHour.ts) és az OSM-import lépése megszűnt.
+- Maradt 9 hely valódi happy hourral: a honlapról kiolvasott 7 (A Grund, Passion, Morrison's 2, Pointer ×4) és két korábban
+  kézzel, forrással rögzített sáv (BlastBeat Bar – blastbeatbar.hu, GoSip Bar – gosipbar.hu).
+- A böngészőben korábban elmentett becsült sávokat az app sem mutatja (happyHourStatus és az összefésülés kiszűri);
+  kocsmáros vagy felhasználó által felvitt happy hour továbbra is megjelenik.

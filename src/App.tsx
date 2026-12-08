@@ -631,7 +631,7 @@ function Main({
             {tab === "places" ? <PlacesTab /> : tab === "hh" ? <HappyHourTab /> : <DrinksTab filter={filter} setFilter={setFilter} />}
             {repo.mode === "demo" && (
               <p className="fine pad">
-                A helyek valódiak (© OpenStreetMap közreműködők + webes források). Árak és happy hour csak a helyek saját honlapjáról vagy a kocsmárostól; a „Becsült” happy hour nem valós adat.
+                A helyek valódiak (© OpenStreetMap közreműködők + webes források). Árak és happy hour csak a helyek saját honlapjáról vagy a kocsmárostól – kitalált idősáv nincs.
                 Demó mód: amit felviszel, csak ebben a böngészőben tárolódik.
               </p>
             )}

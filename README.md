@@ -33,7 +33,7 @@ utca középvonalát követi (töréspontok a térkép utcavonalaiból), a hely 
 - **Kedvencek:** ♡ az adatlapon, „♡ Kedvenceim” szűrő a Kocsmák listában (a böngészőben tárolva, felhasználónként).
 - **Megosztás:** 🔗 az adatlapon – a link (`…/#/hely/<id>`) megnyitja a hely adatlapját; a megosztott szövegben csak a név és a cím van.
 - **Party Mode (🎲 a térképen):** véletlenszerű közeli kocsma, meglepetésként – „Meglepetés-választás – véletlenszerű, nem ajánlás”. Lásd az ötlettár M5 pontját.
-- **„Most happy hour van” értesítés** a kedvencekre (menü): csak az induláskor szól, becsült idősávnál ezt jelzi; amíg az app nyitva van (telefonos push csak éles módban lesz).
+- **„Most happy hour van” értesítés** a kedvencekre (menü): csak az induláskor szól, csak valódi happy hourra; amíg az app nyitva van (telefonos push csak éles módban lesz).
 - **Mobilnézet:** alul Térkép / Térkép + lista / Lista váltó. **Világos téma** a menüből (a QR-rendelés képernyői sötétek maradnak).
 - **Mérési pontok:** `src/data/telemetry.ts` – egyelőre semmit nem küld és nem tárol; az adatgyűjtésről később döntünk (hozzájárulás, GDPR).
 
