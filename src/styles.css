@@ -833,3 +833,20 @@ body {
 /* „Összes” – kör nélkül az összes kocsma */
 .all-btn { margin-left: 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line, #2a3331); background: transparent; color: inherit; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
 .all-btn.on { border-color: var(--ok); color: var(--ok); box-shadow: 0 0 10px color-mix(in srgb, var(--ok) 40%, transparent); }
+
+/* Saroknevek: csak egérrel rámutatva / koppintásra (2026-12-08) – a nagy, átlátszó kör fogadja az egeret */
+.leaflet-interactive.corner-hit { cursor: help; }
+.corner-label { background: var(--card2); color: var(--text); border: 1px solid rgba(var(--primary-rgb), 0.55); }
+
+/* Utcakeresés: találat-kártya és a térképes LED-csík kiemelés */
+.street-card { display: flex; flex-direction: column; gap: 6px; background: var(--card); border: 1px solid rgba(var(--primary-rgb), 0.45);
+  border-left: 3px solid rgb(var(--primary-rgb)); border-radius: var(--radius); padding: 12px 14px; margin: 10px 0;
+  box-shadow: 0 0 14px rgba(var(--primary-rgb), 0.12); }
+.street-card.none { border-color: var(--line); border-left-color: var(--muted); box-shadow: none; }
+.street-card.none strong { color: var(--text); }
+.street-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.street-name { font-weight: 800; color: var(--text); }
+.street-nearest { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.place-row.compact { padding: 8px 10px; gap: 10px; }
+.street-others { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.street-glow { filter: drop-shadow(0 0 4px rgba(var(--primary-rgb), 0.9)); }

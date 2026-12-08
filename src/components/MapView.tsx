@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { DEFAULT_RADIUS_M, isAllRadius } from "../domain/searchArea";
 import type { LatLng } from "../domain/types";
+import { linesBounds } from "../domain/streetSearch";
 import { THEME } from "../theme";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -33,9 +34,11 @@ interface Props {
   partyTarget?: LatLng;
   /** Ha nő, a térkép a helyedet és a Party Mode célt egyszerre mutatja. */
   focusKey?: number;
+  /** Utcakeresés: a talált utca vonala – kiemelve, a térkép ráközelít (a key változásakor). */
+  streetFocus?: { name: string; lines: number[][]; include?: LatLng[]; key: number } | null;
 }
 
-export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey = 0, radiusM, openOnly, pricedOnly = false, partyTarget, focusKey = 0 }: Props) {
+export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey = 0, radiusM, openOnly, pricedOnly = false, partyTarget, focusKey = 0, streetFocus = null }: Props) {
   const { places, now, pos, openPlace } = useApp();
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
@@ -71,11 +74,32 @@ export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey 
         { color: THEME.corner, weight: 1.5, dashArray: "6 6", fillColor: THEME.mint, fillOpacity: 0.03, interactive: false },
       ).addTo(m);
     }
+    // Sarokpontok: csak a pont látszik; a név egérrel rámutatva vagy rákoppintva jelenik meg (így kizoomolva sem zsúfolt).
+    // A látható pont kicsi, ezért egy nagyobb, átlátszó kör fogadja az egeret / az ujjat.
+    // Koppintás / kattintás „rögzíti” a nevet (érintőképernyőn a koppintás után azonnal jön egy mouseout is),
+    // ami a térképre koppintásig, nagyításig vagy egy másik sarokig marad.
+    const cornerHits: L.CircleMarker[] = [];
+    let pinned: L.CircleMarker | null = null;
     for (const c of AREA_CORNERS) {
-      L.circleMarker([c.at.lat, c.at.lng], { radius: 3, color: THEME.corner, fillOpacity: 1, interactive: false })
-        .bindTooltip(c.name, { permanent: true, direction: "top", className: "corner-label", offset: [0, -4] })
+      L.circleMarker([c.at.lat, c.at.lng], { radius: 3, color: THEME.corner, fillOpacity: 1, interactive: false }).addTo(m);
+      const hit = L.circleMarker([c.at.lat, c.at.lng], {
+        radius: 12, stroke: false, fillOpacity: 0, bubblingMouseEvents: false, className: "corner-hit",
+      })
+        .bindTooltip(c.name, { direction: "top", className: "corner-label", offset: [0, -6] })
         .addTo(m);
+      hit.off("mouseout", hit.closeTooltip);
+      hit.on("mouseout", () => pinned !== hit && hit.closeTooltip());
+      hit.on("click", () => {
+        if (pinned && pinned !== hit) pinned.closeTooltip();
+        pinned = hit;
+        hit.openTooltip();
+      });
+      cornerHits.push(hit);
     }
+    m.on("click zoomstart", () => {
+      pinned = null;
+      cornerHits.forEach((h) => h.closeTooltip());
+    });
 
     markers.current = L.layerGroup().addTo(m);
     m.on("click", (e: L.LeafletMouseEvent) => {
@@ -271,6 +295,33 @@ export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey 
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusKey]);
+
+  // utcakeresés: a talált utca LED-csík jellegű kiemelése + ráközelítés
+  const streetLayer = useRef<L.LayerGroup | null>(null);
+  useEffect(() => {
+    const m = map.current;
+    if (!m) return;
+    streetLayer.current?.remove();
+    streetLayer.current = null;
+    if (!streetFocus) return;
+    const latlngs = streetFocus.lines.map((l) => {
+      const pts: [number, number][] = [];
+      for (let i = 0; i + 1 < l.length; i += 2) pts.push([l[i], l[i + 1]]);
+      return pts;
+    });
+    const g = L.layerGroup([
+      L.polyline(latlngs, { color: THEME.mint, weight: 12, opacity: 0.22, lineCap: "round", interactive: false }),
+      L.polyline(latlngs, { color: THEME.mint, weight: 4, opacity: 0.95, lineCap: "round", className: "street-glow", interactive: false }),
+    ]).addTo(m);
+    streetLayer.current = g;
+    // a keret az utcát és (ha nincs rajta kocsma) a legközelebbi kocsmát is mutatja
+    const extra = (streetFocus.include ?? []).map((p) => [p.lat, p.lng]);
+    const b = linesBounds([...streetFocus.lines, ...extra]);
+    if (b) {
+      m.invalidateSize();
+      m.fitBounds(L.latLngBounds([b[0].lat, b[0].lng], [b[1].lat, b[1].lng]), { padding: [40, 40], maxZoom: 17 });
+    }
+  }, [streetFocus?.key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="map-wrap">

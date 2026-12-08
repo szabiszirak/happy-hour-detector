@@ -1,5 +1,5 @@
 import { DemoOrderCard } from "./DemoOrderCard";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useApp } from "../context";
 import { PlaceIconTile } from "./PlaceIcon";
 import { RatingBadge } from "./Reviews";
@@ -19,6 +19,8 @@ import { openState, type OpenState } from "../domain/openingHours";
 import { distanceM } from "../domain/geo";
 import { filterForList } from "../domain/mapVisual";
 import { radiusPhrase, formatRadius, stepRadius } from "../domain/searchArea";
+import { onStreetPhrase, parseStreetQuery, streetCardKind, streetSearch, type StreetEntry, type StreetSearchResult } from "../domain/streetSearch";
+import { loadStreetIndex } from "../data/streets";
 
 function MatchBadge({ place }: { place: Place }) {
   const { profile, now } = useApp();
@@ -295,17 +297,43 @@ export function PlacesTab() {
   const [sort, setSort] = useState<PlaceSort>("distance");
   const norm = (s: string) => s.toLocaleLowerCase("hu-HU").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
+  // utcakeresés: az utcanév-index csak az első utcaszerű keresésnél töltődik be
+  const [streets, setStreets] = useState<StreetEntry[] | null>(null);
+  const streetLike = parseStreetQuery(q) !== null;
+  useEffect(() => {
+    if (streetLike && !streets) loadStreetIndex().then(setStreets).catch(() => undefined);
+  }, [streetLike, streets]);
+  const street: StreetSearchResult | null = useMemo(
+    () => (streets && streetLike ? streetSearch(streets, places, q) : null),
+    [streets, streetLike, places, q],
+  );
+  const nameMatches = useMemo(() => {
+    const nq = norm(q.trim());
+    return nq ? places.filter((p) => norm(`${p.name} ${p.address}`).includes(nq)).length : 0;
+  }, [places, q]);
+  const card = streetCardKind(street, nameMatches);
+  const { showStreet } = useApp();
+  useEffect(() => {
+    // a keresés törlésekor / más szövegnél a térképes utca-kiemelés is eltűnik
+    if (card !== "street") showStreet?.(null);
+  }, [card]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const { rows, outsideCount } = useMemo(() => {
     const nq = norm(q.trim());
     const fav = new Set(favorites);
-    const searched = places.filter((p) => (!nq || norm(`${p.name} ${p.address}`).includes(nq)) && (!favOnly || fav.has(p.id)));
+    // utca-találatnál az utca kocsmái is a listába kerülnek, a keresési körtől függetlenül
+    const onStreet = new Set(street?.kind === "street" ? street.onStreet.map((h) => h.place.id) : []);
+    const searched = places.filter(
+      (p) => (!nq || onStreet.has(p.id) || norm(`${p.name} ${p.address}`).includes(nq)) && (!favOnly || fav.has(p.id)),
+    );
     // a közös szűrők: keresési kör + „csak nyitva” a beállított időpontra
-    const { shown, outsideCount } = filterForList(searched, { center: pos, radiusM, openOnly, pricedOnly, now });
+    const r = street?.kind === "street" ? Number.POSITIVE_INFINITY : radiusM;
+    const { shown, outsideCount } = filterForList(searched, { center: pos, radiusM: r, openOnly, pricedOnly, now });
     const rows = shown
       .map((p) => ({ p, d: distanceM(pos, p.location), st: openState(p.info?.openingHours, now) }))
       .sort((a, b) => (sort === "name" ? a.p.name.localeCompare(b.p.name, "hu") : a.d - b.d));
     return { rows, outsideCount };
-  }, [places, pos, now, q, openOnly, pricedOnly, sort, radiusM, favOnly, favorites]);
+  }, [places, pos, now, q, openOnly, pricedOnly, sort, radiusM, favOnly, favorites, street]);
 
   return (
     <div className="tab-body">
@@ -324,12 +352,13 @@ export function PlacesTab() {
           </button>
         </div>
       </div>
+      {card && <StreetCard result={street!} query={q} onPickOther={setQ} />}
       <DemoOrderCard />
       <p className="muted small result-count">
-        {rows.length} hely {radiusPhrase(radiusM)}{openOnly ? ", nyitva" : ""}{pricedOnly ? ", árral" : ""}
+        {rows.length} hely {street?.kind === "street" ? "a keresésre" : radiusPhrase(radiusM)}{openOnly ? ", nyitva" : ""}{pricedOnly ? ", árral" : ""}
         <span className="coverage"> · ár {coverage.withPrice} helynél van a {coverage.total}-ból</span>
       </p>
-      {rows.length === 0 && (
+      {rows.length === 0 && !card && (
         <p className="empty">
           {favOnly && !favorites.length
             ? "Még nincs kedvenced – az adatlapon a ♡ gombbal jelölhetsz meg helyeket."
@@ -380,6 +409,72 @@ export function PlacesTab() {
         })}
       </ul>
       <OutsideHint count={outsideCount} />
+    </div>
+  );
+}
+
+/** Utca-találat a keresőben: az utca kocsmái, vagy ha nincs, a legközelebbiek; ha nincs ilyen utca, azt mondja. */
+function StreetCard({ result, query, onPickOther }: { result: StreetSearchResult; query: string; onPickOther: (q: string) => void }) {
+  const { openPlace, showStreet } = useApp();
+  if (result.kind === "no-street")
+    return (
+      <div className="street-card none" role="status">
+        <strong>Nincs ilyen utca vagy hely a térképen: „{query.trim()}”</strong>
+        <span className="muted small">
+          A térkép Pestet a Róbert Károly – Hungária – Könyves Kálmán körútig, Budán a Vízivárostól a Lágymányosig mutatja. Nézd
+          meg az utcanév írását, vagy írd be csak a nevét (pl. „Ráday”).
+        </span>
+      </div>
+    );
+  const n = result.onStreet.length;
+  return (
+    <div className="street-card" role="status">
+      <div className="street-head">
+        <span className="street-name">📍 {result.street}</span>
+        <button
+          className="mini"
+          onClick={() => showStreet?.({ name: result.street, lines: result.lines, include: result.nearest.slice(0, 1).map((h) => h.place.location) })}
+        >
+          Mutasd a térképen
+        </button>
+      </div>
+      {n > 0 ? (
+        <span className="muted small">
+          {n} kocsma {onStreetPhrase(result.street)} – lent a listában, a keresési körtől függetlenül.
+        </span>
+      ) : (
+        <>
+          <span className="muted small">
+            {onStreetPhrase(result.street).replace(/^e/, "E")} nincs kocsma. A legközelebbi{result.nearest.length > 1 ? "ek" : ""}:
+          </span>
+          <ul className="street-nearest">
+            {result.nearest.map((h) => (
+              <li key={h.place.id}>
+                <button className="place-row compact" onClick={() => openPlace(h.place.id)}>
+                  <PlaceIconTile place={h.place} size={28} />
+                  <span className="place-main">
+                    <strong>{h.place.name}</strong>
+                    <span className="muted small">
+                      {h.place.address.replace(/^\d{4} Budapest, /, "").replace(/^Budapest, /, "") || iconOf(h.place).label} ·{" "}
+                      {formatDistance(h.distanceM)}-re az utcától
+                    </span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {result.others.length > 0 && (
+        <div className="street-others">
+          <span className="muted small">Erre gondoltál?</span>
+          {result.others.map((o) => (
+            <button key={o} className="chip" onClick={() => onPickOther(o)}>
+              {o}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

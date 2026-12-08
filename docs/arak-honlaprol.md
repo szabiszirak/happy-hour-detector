@@ -192,3 +192,16 @@ még nem volt ár. Új árak: **Pivo and Bar** (15 ital: csapolt sörök 0,3 / 0
   kézzel, forrással rögzített sáv (BlastBeat Bar – blastbeatbar.hu, GoSip Bar – gosipbar.hu).
 - A böngészőben korábban elmentett becsült sávokat az app sem mutatja (happyHourStatus és az összefésülés kiszűri);
   kocsmáros vagy felhasználó által felvitt happy hour továbbra is megjelenik.
+
+## Utcakeresés és saroknevek – 2026-12-08 este
+
+- Utcakeresés (a felhasználó kérése: „Ha rákeresnek egy utcára…, ahhoz dobja fel a legközelebbi kocsmát, vagy írja ki hogy
+  nincs ilyen utca a térképen”): data/streets.json – 2399 utcanév a térkép csempéiből (scripts/build-streets.mjs,
+  `npm run streets:build`; a térképfrissítő munkafolyamat automatikusan újragenerálja). Logika: src/domain/streetSearch.ts.
+  - Rövidítések (u., krt., rkp.), házszám, irányítószám, kerület (IX.) nem számít; „Ráday” = Ráday utca; rossz jelleg
+    („Bartók Béla utca”) is megtalálja.
+  - Az utcán lévő kocsmák: a vonaltól 25 m-en belül, vagy a cím szerint (150 m-en belül) – a keresési körtől függetlenül.
+  - Ha az utcán nincs kocsma: a 3 legközelebbi, az utcától mért távolsággal. Ha nincs ilyen utca: ezt írja ki.
+  - „Mutasd a térképen”: az utca kiemelve (fénycsík), a térkép ráközelít.
+- Saroknevek (a felhasználó kérése: „kizoomolva is csak a pontok jelenjenek meg, az egeret rátéve vagy rákattintva a pontra
+  jelenjen meg a név”): a sarokpontok maradnak, a név csak rámutatásra / koppintásra jelenik meg.

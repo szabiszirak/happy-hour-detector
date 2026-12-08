@@ -23,11 +23,16 @@ jobs:
         run: bash scripts/download-map.sh public/map mvp
         env:
           GH_TOKEN: ${{ github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Utcanév-index a keresőhöz (data/streets.json)
+        run: npm ci && npm run streets:build
       - name: Eredmény commitolása
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add public/map/
+          git add public/map/ data/streets.json
           if git diff --cached --quiet; then
             echo "Nincs változás."
           else

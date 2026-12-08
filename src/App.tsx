@@ -219,6 +219,7 @@ function Main({
   const [hhNotify, setHhNotify] = useStoredPref("hhd.hhNotify", (r) => (r === "on" ? "on" : "off"));
   const [partyOpen, setPartyOpen] = useState(false);
   const [party, setParty] = useState<PartyPick | null>(null);
+  const [streetFocus, setStreetFocus] = useState<{ name: string; lines: number[][]; include?: LatLng[]; key: number } | null>(null);
   const [focusKey, setFocusKey] = useState(0);
   const hhPrev = useRef<Set<string> | null>(null);
   const followRef = useRef(true); // kézi megadás után nem írjuk felül a GPS-szel
@@ -272,6 +273,11 @@ function Main({
     repo, user, profile, places, reports, now, pos, setPos, openPlace, toast, radiusM, setRadiusM, openOnly, setOpenOnly, pricedOnly, setPricedOnly, closures, proposals, websiteUpdates, storedPlace,
     owners, promotions, livePromos, myClaims, openClaim, accountMode, ownerAccount, caps, openOwnerDashboard, reviews,
     favorites, toggleFavorite,
+    showStreet: (s) => {
+      if (!s) return setStreetFocus(null);
+      if (viewMode === "list") setViewMode("split");
+      setStreetFocus({ ...s, key: Date.now() });
+    },
   };
 
   // téma: a <html data-theme> attribútum (a QR-rendelés képernyői sötétek maradnak)
@@ -547,6 +553,7 @@ function Main({
               recenterKey={recenterKey}
               partyTarget={party ? places.find((p) => p.id === party.placeId)?.location : undefined}
               focusKey={focusKey}
+              streetFocus={streetFocus}
             />
             {party && !partyOpen && <PartyBanner pick={party} onOpen={() => setPartyOpen(true)} onClear={() => setParty(null)} />}
             <GeoChip geo={geo} onClick={locate} />
