@@ -2166,8 +2166,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "vizivaros"
+      "area": "vizivaros",
+      "checkNeeded": false
     }
   },
   {
@@ -3361,8 +3361,8 @@
       "phone": "+36 70 243 8123",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "vizivaros"
+      "area": "vizivaros",
+      "checkNeeded": false
     }
   },
   {
