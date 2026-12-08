@@ -222,12 +222,6 @@
   "url": "https://www.unitybrewing.hu/kapcsolat",
   "fetchedAt": "2026-12-08"
  },
- "osm-node-3817842685": {
-  "openingHours": "Mo-Su 11:00-23:00,11:00-01:00",
-  "text": "Hétfő–vasárnap 11:00–23:00 11:00–01:00",
-  "url": "https://pingvinpub.hu/contact.html",
-  "fetchedAt": "2026-12-08"
- },
  "osm-node-3990944430": {
   "openingHours": "Mo-Th 12:00-23:00; Fr-Su 12:00-24:00",
   "text": "Monday - Thursday: 12:00 - 23:00 Friday - Sunday: 12:00 - 00:00",
