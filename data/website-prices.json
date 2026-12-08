@@ -3218,5 +3218,143 @@
     "fetchedAt": "2026-12-08"
    }
   }
+ ],
+ "osm-node-5151606627": [
+  {
+   "id": "w-osm-node-5151606627-0",
+   "name": "Dubicz folyóbor (Irsai Olivér, Olaszrizling, Kékfrankos)",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 400,
+   "source": {
+    "kind": "website",
+    "url": "https://www.exklub.hu/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-5151606627-1",
+   "name": "Mészáros Cabernet Franc",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 500,
+   "source": {
+    "kind": "website",
+    "url": "https://www.exklub.hu/itallap/",
+    "fetchedAt": "2026-12-08"
+   }
+  }
+ ],
+ "osm-node-7001756754": [
+  {
+   "id": "w-osm-node-7001756754-0",
+   "name": "Dreher Gold (üveges)",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 590,
+   "source": {
+    "kind": "website",
+    "url": "https://feketedelfinbar.hu/itallap.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-7001756754-1",
+   "name": "Dreher Gold (üveges)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 790,
+   "source": {
+    "kind": "website",
+    "url": "https://feketedelfinbar.hu/itallap.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-7001756754-2",
+   "name": "Mészáros Pál Szekszárdi Rosé",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 650,
+   "source": {
+    "kind": "website",
+    "url": "https://feketedelfinbar.hu/itallap.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  },
+  {
+   "id": "w-osm-node-7001756754-3",
+   "name": "Varga Egri Bikavér",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 390,
+   "source": {
+    "kind": "website",
+    "url": "https://feketedelfinbar.hu/itallap.pdf",
+    "fetchedAt": "2026-12-08"
+   }
+  }
+ ],
+ "osm-node-4808419921": [
+  {
+   "id": "w-osm-node-4808419921-0",
+   "name": "Asahi Super Dry",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 1090,
+   "source": {
+    "kind": "website",
+    "url": "https://pokebowl.hu/etlap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-4808419921-1",
+   "name": "Soproni IPA",
+   "style": "ipa",
+   "volumeL": 0.33,
+   "price": 830,
+   "source": {
+    "kind": "website",
+    "url": "https://pokebowl.hu/etlap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-4808419921-2",
+   "name": "Coca-Cola / Zero",
+   "style": "nonalcoholic",
+   "volumeL": 0.2,
+   "price": 890,
+   "source": {
+    "kind": "website",
+    "url": "https://pokebowl.hu/etlap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-4808419921-3",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1530,
+   "source": {
+    "kind": "website",
+    "url": "https://pokebowl.hu/etlap/",
+    "fetchedAt": "2026-12-07"
+   }
+  },
+  {
+   "id": "w-osm-node-4808419921-4",
+   "name": "Bombay Sapphire Gin",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1870,
+   "source": {
+    "kind": "website",
+    "url": "https://pokebowl.hu/etlap/",
+    "fetchedAt": "2026-12-07"
+   }
+  }
  ]
 }

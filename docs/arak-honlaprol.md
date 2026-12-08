@@ -150,3 +150,14 @@ még nem volt ár. Új árak: **Pivo and Bar** (15 ital: csapolt sörök 0,3 / 0
   az Ellenőrző panelre kerül („Nyitvatartás: a honlapon más áll”).
 - Frissítés: a havi „Itallapok letöltése…” futás automatikusan; értelmező-javítás után a „Nyitvatartás újraolvasása”
   munkafolyamat egy korábbi letöltésből (run_id).
+
+## Buda, első terület: Bartók negyed – 2026-12-08 este
+
+- Terület: Gellért tér – Kelenhegyi út – Mányoki út – Ménesi út – Himfy utca – Móricz Zsigmond körtér – Karinthy Frigyes út
+  – Irinyi József utca – Petőfi híd – Duna (a Bartók Béla út mindkét oldala bent van). A térképkivágás nyugat felé bővült (19.015).
+- OSM-import: 37 hely. Honlap: 13 helynél; ebből 4-en volt szöveges ár.
+- Új árak: **EX Klub** (folyóbor 1 dl; a csapolt és üveges sörök kiszerelés nélkül, kimaradtak), **Fekete Delfin**
+  (Dreher Gold üveges 0,33 / 0,5 l, borok 1 dl), **ONO poké bowl bar** (a lánc közös étlapja, mint a Lipótvárosban).
+  Összesen 47 hely, 269 ital.
+- Kimaradt: Bajor Burger & Beer (itallap képként), KEG (csak napi menü), Béla., Borpatika, Édes Érzés, Guri, Palack
+  (nincs ár a szövegben), BarCraft, Rizmajer, Szatyor (a honlap nem volt elérhető).
