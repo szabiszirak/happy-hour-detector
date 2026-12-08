@@ -718,7 +718,7 @@ function GeoChip({ geo, onClick }: { geo: GeoStatus; onClick: () => void }) {
       tone = "ok";
       break;
     case "faraway":
-      text = `Messze vagy (${formatDistance(geo.distance)}) · a Kálvin térhez mérünk`;
+      text = `Messze vagy (${formatDistance(geo.distance)} a területtől) · a Kálvin térhez mérünk`;
       tone = "warn";
       break;
     case "manual":

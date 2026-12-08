@@ -224,7 +224,7 @@ describe("valódi helyek", () => {
   });
 });
 
-import { classifyError, classifyFix } from "./location";
+import { classifyError, classifyFix, distanceToAreasM } from "./location";
 
 describe("helymeghatározás", () => {
   it("a környéken (Ráday utca) követjük a valódi helyet", () => {
@@ -234,6 +234,13 @@ describe("helymeghatározás", () => {
     const r = classifyFix({ lat: 47.541, lng: 19.035 }, 30);
     expect(r.usePosition).toBe(false);
     expect(r.status.kind).toBe("faraway");
+  });
+  it("a terület széleiről (Dráva utca, Nagyvárad tér) és 1,5 km-en belül követjük; a mért távolság a legközelebbi területtől számít", () => {
+    expect(classifyFix({ lat: 47.5235, lng: 19.0600 }, 20).usePosition).toBe(true); // Újlipótváros, Dráva utca
+    expect(classifyFix({ lat: 47.4790, lng: 19.0890 }, 20).usePosition).toBe(true); // Nagyvárad tér
+    expect(classifyFix({ lat: 47.5130, lng: 19.0780 }, 20).usePosition).toBe(true); // Városliget széle, ~1 km
+    expect(distanceToAreasM({ lat: 47.4888, lng: 19.0622 })).toBe(0); // Kálvin tér
+    expect(distanceToAreasM({ lat: 47.541, lng: 19.035 })).toBeGreaterThan(1500); // Óbuda
   });
   it("letiltás vs. egyéb hiba", () => {
     expect(classifyError(1).kind).toBe("denied");

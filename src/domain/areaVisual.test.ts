@@ -39,13 +39,13 @@ describe("sugár", () => {
     expect(inRadius(far, center, r)).toBe(true);
     expect(radiusToInclude({ location: { lat: 47.6, lng: 19.2 } }, center)).toBeNull();
   });
-  it("3 km-nél messzebbről a referenciapont a Kálvin tér marad (a helyzet nem használható)", () => {
+  it("a területektől messze (Óbuda) a referenciapont a Kálvin tér marad (a helyzet nem használható)", () => {
     expect(classifyFix({ lat: 47.541, lng: 19.035 }, 20).usePosition).toBe(false);
   });
 });
 
 describe("térképes megjelenés és lista", () => {
-  const base = { center, radiusM: 3000, openOnly: false, now: fri(20) };
+  const base = { center, radiusM: 6000, openOnly: false, now: fri(20) };
 
   it("körön kívül: halvány, és nem kerül a listába", () => {
     const v = markerVisual(at("Orfeusz Söröző"), { ...base, radiusM: 250 });
