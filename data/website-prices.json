@@ -4256,5 +4256,653 @@
     "fetchedAt": "2026-12-08"
    }
   }
+ ],
+ "osm-node-11763522696": [
+  {
+   "id": "w-osm-node-11763522696-0",
+   "name": "Borsodi IPA (csapolt)",
+   "style": "ipa",
+   "volumeL": 0.3,
+   "price": 1000,
+   "source": {
+    "kind": "website",
+    "url": "https://megallopub.hu/menu.html",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-11763522696-1",
+   "name": "Borsodi IPA (csapolt)",
+   "style": "ipa",
+   "volumeL": 0.5,
+   "price": 1600,
+   "source": {
+    "kind": "website",
+    "url": "https://megallopub.hu/menu.html",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-11763522696-2",
+   "name": "Stella Artois (csapolt)",
+   "style": "lager",
+   "volumeL": 0.25,
+   "price": 900,
+   "source": {
+    "kind": "website",
+    "url": "https://megallopub.hu/menu.html",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-11763522696-3",
+   "name": "Stella Artois (csapolt)",
+   "style": "lager",
+   "volumeL": 0.4,
+   "price": 1500,
+   "source": {
+    "kind": "website",
+    "url": "https://megallopub.hu/menu.html",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-11763522696-4",
+   "name": "Staropramen (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 1000,
+   "source": {
+    "kind": "website",
+    "url": "https://megallopub.hu/menu.html",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-11763522696-5",
+   "name": "Staropramen (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1600,
+   "source": {
+    "kind": "website",
+    "url": "https://megallopub.hu/menu.html",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-11763522696-6",
+   "name": "Hoegaarden (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.25,
+   "price": 1400,
+   "source": {
+    "kind": "website",
+    "url": "https://megallopub.hu/menu.html",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-11763522696-7",
+   "name": "Hoegaarden (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 2700,
+   "source": {
+    "kind": "website",
+    "url": "https://megallopub.hu/menu.html",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-11763522696-8",
+   "name": "Heineken (üveges)",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 1200,
+   "source": {
+    "kind": "website",
+    "url": "https://megallopub.hu/menu.html",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-11763522696-9",
+   "name": "Staropramen Dark (üveges)",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 1500,
+   "source": {
+    "kind": "website",
+    "url": "https://megallopub.hu/menu.html",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-11763522696-10",
+   "name": "Somersby cider",
+   "style": "cider",
+   "volumeL": 0.33,
+   "price": 1300,
+   "source": {
+    "kind": "website",
+    "url": "https://megallopub.hu/menu.html",
+    "fetchedAt": "2026-12-09"
+   }
+  }
+ ],
+ "osm-node-4933473939": [
+  {
+   "id": "w-osm-node-4933473939-0",
+   "name": "Budweiser (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1590,
+   "source": {
+    "kind": "website",
+    "url": "https://www.otkersnooker.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-4933473939-1",
+   "name": "Budweiser (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 1150,
+   "source": {
+    "kind": "website",
+    "url": "https://www.otkersnooker.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-4933473939-2",
+   "name": "Kronenbourg 1664 Blanc (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 1690,
+   "source": {
+    "kind": "website",
+    "url": "https://www.otkersnooker.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-4933473939-3",
+   "name": "Kronenbourg 1664 Blanc (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.25,
+   "price": 950,
+   "source": {
+    "kind": "website",
+    "url": "https://www.otkersnooker.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-4933473939-4",
+   "name": "Brooklyn IPA (csapolt)",
+   "style": "ipa",
+   "volumeL": 0.4,
+   "price": 1690,
+   "source": {
+    "kind": "website",
+    "url": "https://www.otkersnooker.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-4933473939-5",
+   "name": "Carlsberg (csapolt)",
+   "style": "lager",
+   "volumeL": 0.4,
+   "price": 1090,
+   "source": {
+    "kind": "website",
+    "url": "https://www.otkersnooker.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-4933473939-6",
+   "name": "Carlsberg (csapolt)",
+   "style": "lager",
+   "volumeL": 0.25,
+   "price": 820,
+   "source": {
+    "kind": "website",
+    "url": "https://www.otkersnooker.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-4933473939-7",
+   "name": "Horizont IPA (csapolt)",
+   "style": "craft",
+   "volumeL": 0.4,
+   "price": 1450,
+   "source": {
+    "kind": "website",
+    "url": "https://www.otkersnooker.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-4933473939-8",
+   "name": "Tuborg (üveges)",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 950,
+   "source": {
+    "kind": "website",
+    "url": "https://www.otkersnooker.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-4933473939-9",
+   "name": "Holsten (üveges)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1050,
+   "source": {
+    "kind": "website",
+    "url": "https://www.otkersnooker.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-4933473939-10",
+   "name": "Szénsavas üdítő",
+   "style": "nonalcoholic",
+   "volumeL": 0.25,
+   "price": 780,
+   "source": {
+    "kind": "website",
+    "url": "https://www.otkersnooker.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  }
+ ],
+ "osm-node-5885199581": [
+  {
+   "id": "w-osm-node-5885199581-0",
+   "name": "Dreher Gold (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 990,
+   "source": {
+    "kind": "website",
+    "url": "https://www.vault51gamerbar.hu/etel-es-itallap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-5885199581-1",
+   "name": "Dreher Gold (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1590,
+   "source": {
+    "kind": "website",
+    "url": "https://www.vault51gamerbar.hu/etel-es-itallap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-5885199581-2",
+   "name": "Dreher Hidegkomlós (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1890,
+   "source": {
+    "kind": "website",
+    "url": "https://www.vault51gamerbar.hu/etel-es-itallap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-5885199581-3",
+   "name": "HB Hofbräu búzasör (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://www.vault51gamerbar.hu/etel-es-itallap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-5885199581-4",
+   "name": "Coca-Cola",
+   "style": "nonalcoholic",
+   "volumeL": 0.25,
+   "price": 890,
+   "source": {
+    "kind": "website",
+    "url": "https://www.vault51gamerbar.hu/etel-es-itallap/",
+    "fetchedAt": "2026-12-09"
+   }
+  }
+ ],
+ "osm-node-418029723": [
+  {
+   "id": "w-osm-node-418029723-0",
+   "name": "Dreher lager (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 960,
+   "source": {
+    "kind": "website",
+    "url": "https://www.illegal.co.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-418029723-1",
+   "name": "Dreher lager (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1590,
+   "source": {
+    "kind": "website",
+    "url": "https://www.illegal.co.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-418029723-2",
+   "name": "Soproni (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 890,
+   "source": {
+    "kind": "website",
+    "url": "https://www.illegal.co.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-418029723-3",
+   "name": "Soproni (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1490,
+   "source": {
+    "kind": "website",
+    "url": "https://www.illegal.co.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-418029723-4",
+   "name": "Illegal IPA (csapolt)",
+   "style": "ipa",
+   "volumeL": 0.3,
+   "price": 1000,
+   "source": {
+    "kind": "website",
+    "url": "https://www.illegal.co.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-418029723-5",
+   "name": "Illegal IPA (csapolt)",
+   "style": "ipa",
+   "volumeL": 0.5,
+   "price": 1690,
+   "source": {
+    "kind": "website",
+    "url": "https://www.illegal.co.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-418029723-6",
+   "name": "Edelweiss (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.3,
+   "price": 1290,
+   "source": {
+    "kind": "website",
+    "url": "https://www.illegal.co.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-418029723-7",
+   "name": "Edelweiss (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 2090,
+   "source": {
+    "kind": "website",
+    "url": "https://www.illegal.co.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-418029723-8",
+   "name": "Gösser Spezial (üveges)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1550,
+   "source": {
+    "kind": "website",
+    "url": "https://www.illegal.co.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-418029723-9",
+   "name": "Krušovice Světlé (üveges)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1550,
+   "source": {
+    "kind": "website",
+    "url": "https://www.illegal.co.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-418029723-10",
+   "name": "Soproni Démon (üveges)",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 1550,
+   "source": {
+    "kind": "website",
+    "url": "https://www.illegal.co.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-418029723-11",
+   "name": "Coca-Cola (üveges)",
+   "style": "nonalcoholic",
+   "volumeL": 0.25,
+   "price": 950,
+   "source": {
+    "kind": "website",
+    "url": "https://www.illegal.co.hu/",
+    "fetchedAt": "2026-12-09"
+   }
+  }
+ ],
+ "osm-node-3011493600": [
+  {
+   "id": "w-osm-node-3011493600-0",
+   "name": "Staropramen (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 1090,
+   "source": {
+    "kind": "website",
+    "url": "http://staropramenpub.hu/index.php/itallap",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-3011493600-1",
+   "name": "Staropramen (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1390,
+   "source": {
+    "kind": "website",
+    "url": "http://staropramenpub.hu/index.php/itallap",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-3011493600-2",
+   "name": "Staropramen barna (csapolt)",
+   "style": "dark",
+   "volumeL": 0.3,
+   "price": 1190,
+   "source": {
+    "kind": "website",
+    "url": "http://staropramenpub.hu/index.php/itallap",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-3011493600-3",
+   "name": "Staropramen barna (csapolt)",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 1490,
+   "source": {
+    "kind": "website",
+    "url": "http://staropramenpub.hu/index.php/itallap",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-3011493600-4",
+   "name": "Borsodi IPA (csapolt)",
+   "style": "ipa",
+   "volumeL": 0.3,
+   "price": 1290,
+   "source": {
+    "kind": "website",
+    "url": "http://staropramenpub.hu/index.php/itallap",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-3011493600-5",
+   "name": "Borsodi IPA (csapolt)",
+   "style": "ipa",
+   "volumeL": 0.5,
+   "price": 1650,
+   "source": {
+    "kind": "website",
+    "url": "http://staropramenpub.hu/index.php/itallap",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-3011493600-6",
+   "name": "Stella Artois (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1590,
+   "source": {
+    "kind": "website",
+    "url": "http://staropramenpub.hu/index.php/itallap",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-3011493600-7",
+   "name": "Hoegaarden (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.25,
+   "price": 1390,
+   "source": {
+    "kind": "website",
+    "url": "http://staropramenpub.hu/index.php/itallap",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-3011493600-8",
+   "name": "Hoegaarden (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "http://staropramenpub.hu/index.php/itallap",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-3011493600-9",
+   "name": "Guinness (csapolt)",
+   "style": "dark",
+   "volumeL": 0.25,
+   "price": 1490,
+   "source": {
+    "kind": "website",
+    "url": "http://staropramenpub.hu/index.php/itallap",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-3011493600-10",
+   "name": "Guinness (csapolt)",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "http://staropramenpub.hu/index.php/itallap",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-3011493600-11",
+   "name": "Pepsi Cola",
+   "style": "nonalcoholic",
+   "volumeL": 0.25,
+   "price": 790,
+   "source": {
+    "kind": "website",
+    "url": "http://staropramenpub.hu/index.php/itallap",
+    "fetchedAt": "2026-12-09"
+   }
+  }
+ ],
+ "osm-node-9195682783": [
+  {
+   "id": "w-osm-node-9195682783-0",
+   "name": "Coca-Cola",
+   "style": "nonalcoholic",
+   "volumeL": 0.33,
+   "price": 950,
+   "source": {
+    "kind": "website",
+    "url": "http://zsirafbuda.hu/itallap.html",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-9195682783-1",
+   "name": "Feind Irsai Olivér (a ház bora)",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 850,
+   "source": {
+    "kind": "website",
+    "url": "http://zsirafbuda.hu/itallap.html",
+    "fetchedAt": "2026-12-09"
+   }
+  }
  ]
 }

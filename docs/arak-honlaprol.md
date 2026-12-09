@@ -214,3 +214,16 @@ még nem volt ár. Új árak: **Pivo and Bar** (15 ital: csapolt sörök 0,3 / 0
 - Jelenleg 73 helyen honlapos a nyitvatartás; ebből 43-nál az OSM-ben más áll – ezek az Ellenőrző panel
   „Nyitvatartás: az OpenStreetMapben más áll” részébe kerülnek (OSM-javításhoz).
 - A böngészőben korábban elmentett helylistában is frissül (src/domain/websiteHours.ts: mergeHoursInfo).
+
+## Képként közölt itallapok – szövegfelismerés (1c), 2026-12-09
+
+- Jóváhagyás: „igen” (2026-12-09). Munkafolyamat: „Itallap-képek szövegfelismerése” (ocr-menus.yml, run_id = egy
+  „Itallapok letöltése…” futás). A képeket / beszkennelt PDF-eket újra letölti (robots.txt, 1,5 mp szünet), tesseracttal
+  (magyar + angol) kiolvassa, és a szöveget + kicsinyített képet a naplóba adja át; a naplót feldolgozás után töröljük.
+- Ellenőrzés: minden tétel ára és neve a kiolvasott szövegben (verifyEntry), ÉS kézzel a képen is (név, ár, kiszerelés);
+  ha a szövegfelismerés a kiszerelést elrontotta („0,5 l” → „0,5 |”), azt a képről ellenőriztük. Ahol a kiolvasás és a kép
+  eltért (pl. Peroni a Vault 51-ben, Heineken az Illegalban), a tétel kimaradt.
+- Első kör (42 honlap): 6 helyen 53 ital – Megálló Café & Bar, Ötker Snooker Club, Vault 51, Illegal mini, Staropramen
+  Söröző, Zsiráf Buda (üdítő, házi bor). Összesen 65 hely, 395 ital.
+- Kimaradt: 360 Bar (a honlap télen az Igloo Garden itallapját mutatja, sör nélkül), 12 honlapon nem volt itallap-kép,
+  24-en a képen nem volt olvasható ár (étlap-fotók, dekor-képek), Levante (csak koktél / bor kiszerelés nélkül).
