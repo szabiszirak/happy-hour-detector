@@ -4904,5 +4904,303 @@
     "fetchedAt": "2026-12-09"
    }
   }
+ ],
+ "osm-node-7931794667": [
+  {
+   "id": "w-osm-node-7931794667-0",
+   "name": "Staropramen (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1390,
+   "source": {
+    "kind": "website",
+    "url": "https://www.passportpub.hu/menu",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-7931794667-1",
+   "name": "Staropramen (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 1000,
+   "source": {
+    "kind": "website",
+    "url": "https://www.passportpub.hu/menu",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-7931794667-2",
+   "name": "Pilsner Urquell (csapolt)",
+   "style": "pilsner",
+   "volumeL": 0.5,
+   "price": 1490,
+   "source": {
+    "kind": "website",
+    "url": "https://www.passportpub.hu/menu",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-7931794667-3",
+   "name": "Pilsner Urquell (csapolt)",
+   "style": "pilsner",
+   "volumeL": 0.3,
+   "price": 950,
+   "source": {
+    "kind": "website",
+    "url": "https://www.passportpub.hu/menu",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-7931794667-4",
+   "name": "Bakalár (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1690,
+   "source": {
+    "kind": "website",
+    "url": "https://www.passportpub.hu/menu",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-7931794667-5",
+   "name": "Guinness (csapolt)",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 2890,
+   "source": {
+    "kind": "website",
+    "url": "https://www.passportpub.hu/menu",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-7931794667-6",
+   "name": "Hoegaarden (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 2050,
+   "source": {
+    "kind": "website",
+    "url": "https://www.passportpub.hu/menu",
+    "fetchedAt": "2026-12-09"
+   }
+  }
+ ],
+ "osm-way-237159901": [
+  {
+   "id": "w-osm-way-237159901-0",
+   "name": "Soproni (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 810,
+   "source": {
+    "kind": "website",
+    "url": "https://kobuci.hu/arlap",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-237159901-1",
+   "name": "Soproni (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1320,
+   "source": {
+    "kind": "website",
+    "url": "https://kobuci.hu/arlap",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-237159901-2",
+   "name": "Krušovice (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1520,
+   "source": {
+    "kind": "website",
+    "url": "https://kobuci.hu/arlap",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-237159901-3",
+   "name": "Edelweiss (csapolt)",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 1650,
+   "source": {
+    "kind": "website",
+    "url": "https://kobuci.hu/arlap",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-237159901-4",
+   "name": "Soproni IPA (csapolt)",
+   "style": "ipa",
+   "volumeL": 0.5,
+   "price": 1850,
+   "source": {
+    "kind": "website",
+    "url": "https://kobuci.hu/arlap",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-237159901-5",
+   "name": "Intro APA (kraft, csapolt)",
+   "style": "craft",
+   "volumeL": 0.5,
+   "price": 1790,
+   "source": {
+    "kind": "website",
+    "url": "https://kobuci.hu/arlap",
+    "fetchedAt": "2026-12-09"
+   }
+  }
+ ],
+ "osm-node-3865343468": [
+  {
+   "id": "w-osm-node-3865343468-0",
+   "name": "Staropramen (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1400,
+   "source": {
+    "kind": "website",
+    "url": "https://globroyal.com/itallap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-3865343468-1",
+   "name": "Staropramen (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 1000,
+   "source": {
+    "kind": "website",
+    "url": "https://globroyal.com/itallap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-3865343468-2",
+   "name": "Borsodi (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1200,
+   "source": {
+    "kind": "website",
+    "url": "https://globroyal.com/itallap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-3865343468-3",
+   "name": "Borsodi (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 900,
+   "source": {
+    "kind": "website",
+    "url": "https://globroyal.com/itallap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-3865343468-4",
+   "name": "Stella Artois (üveges)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1100,
+   "source": {
+    "kind": "website",
+    "url": "https://globroyal.com/itallap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-3865343468-5",
+   "name": "Staropramen Dark (üveges)",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 1100,
+   "source": {
+    "kind": "website",
+    "url": "https://globroyal.com/itallap/",
+    "fetchedAt": "2026-12-09"
+   }
+  }
+ ],
+ "osm-node-2576558239": [
+  {
+   "id": "w-osm-node-2576558239-0",
+   "name": "Staropramen (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1400,
+   "source": {
+    "kind": "website",
+    "url": "https://globroyalclub.hu/glob-royal-club-itallap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-2576558239-1",
+   "name": "Stella Artois (üveges)",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 900,
+   "source": {
+    "kind": "website",
+    "url": "https://globroyalclub.hu/glob-royal-club-itallap/",
+    "fetchedAt": "2026-12-09"
+   }
+  }
+ ],
+ "osm-node-6420583814": [
+  {
+   "id": "w-osm-node-6420583814-0",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.04,
+   "price": 1490,
+   "source": {
+    "kind": "website",
+    "url": "https://obudaikezmuvessorozo.hu/menu.pdf",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-6420583814-1",
+   "name": "Nagypécselyi Olaszrizling",
+   "style": "wine",
+   "volumeL": 0.1,
+   "price": 890,
+   "source": {
+    "kind": "website",
+    "url": "https://obudaikezmuvessorozo.hu/menu.pdf",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-6420583814-2",
+   "name": "Coca-Cola",
+   "style": "nonalcoholic",
+   "volumeL": 0.1,
+   "price": 250,
+   "source": {
+    "kind": "website",
+    "url": "https://obudaikezmuvessorozo.hu/menu.pdf",
+    "fetchedAt": "2026-12-09"
+   }
+  }
  ]
 }

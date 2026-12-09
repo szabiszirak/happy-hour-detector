@@ -301,6 +301,28 @@ export function mergeWebsiteHours(
   return { ...kept, ...found };
 }
 
+/** A honlap gazdagépe „www.” nélkül (a lánc-honlapok felismeréséhez). */
+export function siteHost(url: string): string | null {
+  try {
+    return new URL(url).hostname.toLowerCase().replace(/^www\./, "");
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Hány hely tartozik egy-egy honlap gazdagépéhez – a lánc (több egység egy honlapon) akkor is lánc, ha a helyek
+ * honlapcíme kicsit eltér (http / https, www, /pubok/ aloldal). Ilyen honlapról nem veszünk nyitvatartást.
+ */
+export function placesPerHost(results: readonly { url: string; placeIds?: readonly string[] }[]): Map<string, number> {
+  const m = new Map<string, number>();
+  for (const r of results) {
+    const h = siteHost(r.url);
+    if (h) m.set(h, (m.get(h) ?? 0) + (r.placeIds?.length ?? 0));
+  }
+  return m;
+}
+
 /** A data/website-opening-hours.json egy bejegyzése, ha érvényes. */
 export function websiteHoursEntry(raw: unknown): WebsiteHoursEntry | null {
   if (!raw || typeof raw !== "object") return null;

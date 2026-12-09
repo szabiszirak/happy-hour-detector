@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extractOpeningHours, hoursForSite, hoursInfo, mergeHoursInfo, mergeWebsiteHours, osmHoursDiffer, parseHoursBlock, resolveOpeningHours, sameWeeklyHours, toOsmHours, websiteHoursEntry, withEditedHours } from "./websiteHours";
+import { extractOpeningHours, hoursForSite, hoursInfo, mergeHoursInfo, mergeWebsiteHours, osmHoursDiffer, placesPerHost, siteHost, parseHoursBlock, resolveOpeningHours, sameWeeklyHours, toOsmHours, websiteHoursEntry, withEditedHours } from "./websiteHours";
 import { parseOpeningHours } from "./openingHours";
 
 const hours = (page: string) => extractOpeningHours(page)?.openingHours ?? null;
@@ -167,6 +167,21 @@ describe("honlapos nyitvatartás az appban (2026-12-09 óta a honlap az elsődle
     const info = { kind: "bar", ...hoursInfo("Mo-Su 16:00-02:00", WEB, NOW) };
     expect(withEditedHours(info, "Mo-Fr 18:00-24:00")).toEqual({ kind: "bar", openingHours: "Mo-Fr 18:00-24:00" });
     expect(withEditedHours(undefined, "")).toEqual({ openingHours: undefined });
+  });
+});
+
+describe("lánc-honlapok", () => {
+  it("a gazdagép www és séma nélkül; ugyanazon gazdagép helyei összeadódnak", () => {
+    expect(siteHost("https://www.Pointerpub.hu/kapcsolat/")).toBe("pointerpub.hu");
+    expect(siteHost("nem url")).toBeNull();
+    const m = placesPerHost([
+      { url: "https://pointerpub.hu/", placeIds: ["a", "b"] },
+      { url: "http://pointerpub.hu/pubok/", placeIds: ["c"] },
+      { url: "https://www.pointerpub.hu", placeIds: ["d"] },
+      { url: "https://kobuci.hu/", placeIds: ["e"] },
+    ]);
+    expect(m.get("pointerpub.hu")).toBe(4);
+    expect(m.get("kobuci.hu")).toBe(1);
   });
 });
 

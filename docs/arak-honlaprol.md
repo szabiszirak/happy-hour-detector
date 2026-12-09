@@ -227,3 +227,17 @@ még nem volt ár. Új árak: **Pivo and Bar** (15 ital: csapolt sörök 0,3 / 0
   Söröző, Zsiráf Buda (üdítő, házi bor). Összesen 65 hely, 395 ital.
 - Kimaradt: 360 Bar (a honlap télen az Igloo Garden itallapját mutatja, sör nélkül), 12 honlapon nem volt itallap-kép,
   24-en a képen nem volt olvasható ár (étlap-fotók, dekor-képek), Levante (csak koktél / bor kiszerelés nélkül).
+
+## Buda: Újlak, Óbuda, Gellérthegy–Kelenföld, Albertfalva, Városmajor – 2026-12-09
+
+- Öt új terület (57 új hely; 836 hely, 829 a területeken belül). A térképkivágás északra 47.552-ig (Óbuda), nyugatra
+  19.005-ig (Városmajor, Pasarét) és délre 47.452-ig (Albertfalva) bővült; az utcanév-index ezzel együtt frissült.
+- Új árak (honlap, szöveges itallap): Passport Pub (Pasaréti út), Kobuci Kert, Glob Royal Biliárd Club, Glob Royal Club,
+  Óbudai Kézműves Söröző – 24 ital. Összesen 70 hely, 419 ital.
+- Kimaradt: Aranyhíd (házhozszállítós étlap, hibás karakterkódolás), Budapest Garden / Beer Company (az itallap külön PDF-ben,
+  árak a szövegben nincsenek), A Majomhoz (a PDF-ben csak a pizzák szövegesek), Dürer Kert (csak bérleti díjak),
+  Veranda (csak bor / koktél kiszerelés nélkül); a honlap nem volt elérhető: Aligátor, Miniatűr, Spirit, Tik-Tak.
+- Képes itallap az új területeken nincs; a szövegfelismerés újrafutása a régi helyeknél nem talált új árat.
+- Nyitvatartás a honlapról: Glob Royal Biliárd Club, Pas/sport Pub, Dürer Kert (heti program szerint), Budapest Garden.
+  Javítás: lánc-honlapról (több hely egy gazdagépen, pl. pointerpub.hu) nem veszünk nyitvatartást – a „The Pointer Pub”
+  két bejegyzése törölve (scripts/extract-hours.ts: placesPerHost).

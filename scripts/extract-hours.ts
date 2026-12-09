@@ -4,7 +4,7 @@
 // Kimenet: data/website-opening-hours.json (helyazonosító → nyitvatartás, forrás-URL, dátum, forrásszöveg).
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { hoursForSite, mergeWebsiteHours, type WebsiteHoursEntry } from "../src/domain/websiteHours";
+import { hoursForSite, mergeWebsiteHours, placesPerHost, siteHost, type WebsiteHoursEntry } from "../src/domain/websiteHours";
 
 const args = process.argv.slice(2).filter((a) => a !== "--");
 const [rawDir = "menus-raw", dataDir = "data"] = args;
@@ -18,6 +18,7 @@ const fetchedAt = String(index.fetchedAt ?? new Date().toISOString()).slice(0, 1
 const found: Record<string, WebsiteHoursEntry> = {};
 const crawled = new Set<string>();
 let sites = 0;
+const perHost = placesPerHost(index.results ?? []);
 for (const r of index.results ?? []) {
   const pages = (r.pages ?? [])
     .filter((p: { file: string }) => existsSync(join(rawDir, p.file)))
@@ -25,7 +26,8 @@ for (const r of index.results ?? []) {
   if (!pages.length) continue;
   sites++;
   for (const id of r.placeIds ?? []) crawled.add(id);
-  const h = hoursForSite(pages, (r.placeIds ?? []).length);
+  const host = siteHost(r.url);
+  const h = hoursForSite(pages, Math.max((r.placeIds ?? []).length, host ? (perHost.get(host) ?? 0) : 0));
   if (h) for (const id of r.placeIds) found[id] = { ...h, fetchedAt };
 }
 const file = join(dataDir, "website-opening-hours.json");
@@ -35,7 +37,7 @@ const merged = mergeWebsiteHours(prevEntries, found, crawled);
 const out = {
   _info:
     _info ??
-    "Nyitvatartás a helyek SAJÁT, nyilvános honlapjáról (scripts/extract-hours.ts, szigorú értelmező: csak a hét mind a 7 napját egyértelműen megadó blokk). Az app csak ott használja, ahol az OpenStreetMapben nincs nyitvatartás; eltérés esetén az OSM marad, az eltérés az Ellenőrző panelre kerül.",
+    "Nyitvatartás a helyek SAJÁT, nyilvános honlapjáról (scripts/extract-hours.ts, szigorú értelmező: csak a hét mind a 7 napját egyértelműen megadó blokk). 2026-12-09 óta az app ezt mutatja elsődlegesen (fél évnél nem régebbi letöltésből); az OSM-eltérés az Ellenőrző panelre kerül. Lánc-honlapról (több hely egy gazdagépen) nem veszünk nyitvatartást.",
   ...Object.fromEntries(Object.entries(merged).sort(([a], [b]) => a.localeCompare(b))),
 };
 writeFileSync(file, JSON.stringify(out, null, 1) + "\n");
