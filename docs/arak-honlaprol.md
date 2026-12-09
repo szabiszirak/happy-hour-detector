@@ -260,3 +260,6 @@ még nem volt ár. Új árak: **Pivo and Bar** (15 ital: csapolt sörök 0,3 / 0
 - Saját terület („romai”): a Bogdáni úttól északra, nyugaton a Szentendrei út, északon a Czetz János köz – Czetz János
   utca – Pozsonyi utca, a Duna felől a Hajógyári-öböl és a főág közepe (a Hajógyári-sziget és a túlpart – Népsziget,
   Újpest – kimarad). A térképkivágás ehhez északra 47.595-ig bővült. Irányítószám: 1031, 1033, 1039 (Kossuth Lajos üdülőpart).
+- 18 hely (Római tér, Római part, Nánási út, Kossuth Lajos üdülőpart). Árak: Bonyai Étterem (étlap PDF, 10 ital).
+  Kimaradt: American Burger & Steak House (online rendelési oldal), Frankie's és Sörminta (nincs ár a honlapon),
+  Fellini (a honlap nem volt elérhető). Képes itallap a területen nincs. Összesen 72 hely, 451 ital.

@@ -5468,5 +5468,127 @@
     "fetchedAt": "2026-12-09"
    }
   }
+ ],
+ "osm-node-1714013085": [
+  {
+   "id": "w-osm-node-1714013085-0",
+   "name": "Dreher Gold (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1200,
+   "source": {
+    "kind": "website",
+    "url": "https://cdn.website.dish.co/media/11/1b/9585367/Etlap.pdf",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-1714013085-1",
+   "name": "Dreher Gold (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 800,
+   "source": {
+    "kind": "website",
+    "url": "https://cdn.website.dish.co/media/11/1b/9585367/Etlap.pdf",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-1714013085-2",
+   "name": "Pilsner Urquell (üveges)",
+   "style": "pilsner",
+   "volumeL": 0.5,
+   "price": 1300,
+   "source": {
+    "kind": "website",
+    "url": "https://cdn.website.dish.co/media/11/1b/9585367/Etlap.pdf",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-1714013085-3",
+   "name": "Kozel (üveges)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1300,
+   "source": {
+    "kind": "website",
+    "url": "https://cdn.website.dish.co/media/11/1b/9585367/Etlap.pdf",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-1714013085-4",
+   "name": "Dreher Bak (üveges)",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 1300,
+   "source": {
+    "kind": "website",
+    "url": "https://cdn.website.dish.co/media/11/1b/9585367/Etlap.pdf",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-1714013085-5",
+   "name": "Dreher alkoholmentes (üveges)",
+   "style": "nonalcoholic",
+   "volumeL": 0.5,
+   "price": 1100,
+   "source": {
+    "kind": "website",
+    "url": "https://cdn.website.dish.co/media/11/1b/9585367/Etlap.pdf",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-1714013085-6",
+   "name": "Kisfröccs (1:1)",
+   "style": "spritzer",
+   "volumeL": 0.2,
+   "price": 380,
+   "source": {
+    "kind": "website",
+    "url": "https://cdn.website.dish.co/media/11/1b/9585367/Etlap.pdf",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-1714013085-7",
+   "name": "Nagyfröccs (2:1)",
+   "style": "spritzer",
+   "volumeL": 0.3,
+   "price": 680,
+   "source": {
+    "kind": "website",
+    "url": "https://cdn.website.dish.co/media/11/1b/9585367/Etlap.pdf",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-1714013085-8",
+   "name": "Unicum",
+   "style": "shot",
+   "volumeL": 0.05,
+   "price": 1400,
+   "source": {
+    "kind": "website",
+    "url": "https://cdn.website.dish.co/media/11/1b/9585367/Etlap.pdf",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-node-1714013085-9",
+   "name": "Jägermeister",
+   "style": "shot",
+   "volumeL": 0.05,
+   "price": 1400,
+   "source": {
+    "kind": "website",
+    "url": "https://cdn.website.dish.co/media/11/1b/9585367/Etlap.pdf",
+    "fetchedAt": "2026-12-09"
+   }
+  }
  ]
 }
