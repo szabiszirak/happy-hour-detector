@@ -962,6 +962,32 @@
     }
   },
   {
+    "id": "osm-node-3465235519",
+    "osmId": "node/3465235519",
+    "name": "American Burger and Steak House",
+    "address": "1033 Budapest, Reményi Ede utca 1",
+    "location": {
+      "lat": 47.555804,
+      "lng": 19.045887
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Mo-Su 11:00-22:00",
+      "website": "https://burgerandsteak.hu/",
+      "phone": "+36 1 247 2085",
+      "brewery": "Guinness",
+      "inMvp": true,
+      "area": "romai",
+      "checkNeeded": true
+    }
+  },
+  {
     "id": "osm-node-4004583572",
     "osmId": "node/4004583572",
     "name": "Amigo",
@@ -1550,6 +1576,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "belso-erzsebetvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-6450819672",
+    "osmId": "node/6450819672",
+    "name": "Bagoly Pub",
+    "address": "1031 Budapest, Római tér 1",
+    "location": {
+      "lat": 47.568599,
+      "lng": 19.049322
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Th 16:00-23:00; Fr-Sa 16:00-01:00; Su 16:00-23:00",
+      "website": "",
+      "phone": "",
+      "brewery": "various",
+      "inMvp": true,
+      "area": "romai",
       "checkNeeded": false
     }
   },
@@ -3031,6 +3081,32 @@
       "inMvp": true,
       "area": "lipotvaros",
       "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-1714013085",
+    "osmId": "node/1714013085",
+    "name": "Bonyai Étterem",
+    "address": "1033 Budapest, Reményi Ede utca 3",
+    "location": {
+      "lat": 47.555757,
+      "lng": 19.047072
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Mo-Fr 11:30-22:00; Tu 11:30-17:00",
+      "website": "http://www.bonyai.hu/",
+      "phone": "+36 1 240 6102",
+      "brewery": "Dreher",
+      "inMvp": true,
+      "area": "romai",
+      "checkNeeded": true
     }
   },
   {
@@ -4879,6 +4955,32 @@
     }
   },
   {
+    "id": "osm-way-569431019",
+    "osmId": "way/569431019",
+    "name": "Csini terasz",
+    "address": "",
+    "location": {
+      "lat": 47.572067,
+      "lng": 19.064978
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "biergarten",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "romai",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-6801496686",
     "osmId": "node/6801496686",
     "name": "Csipesz",
@@ -5534,6 +5636,30 @@
     }
   },
   {
+    "id": "osm-node-11105768824",
+    "osmId": "node/11105768824",
+    "name": "E3",
+    "address": "",
+    "location": {
+      "lat": 47.567864,
+      "lng": 19.064371
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "romai",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-3485815906",
     "osmId": "node/3485815906",
     "name": "Early Specialty Coffee Bar",
@@ -5924,6 +6050,30 @@
     }
   },
   {
+    "id": "osm-node-3481222928",
+    "osmId": "node/3481222928",
+    "name": "Evezős Sörkert",
+    "address": "1031 Budapest, Római part 34",
+    "location": {
+      "lat": 47.572328,
+      "lng": 19.065122
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Mo-Th 11:00-23:00; Fr,Sa 11:00-23:45; Su 11:00-23:00; Oct-Mar off",
+      "website": "",
+      "phone": "+36 1 367 2933",
+      "brewery": "",
+      "inMvp": true,
+      "area": "romai",
+      "checkNeeded": true
+    }
+  },
+  {
     "id": "osm-node-5151606627",
     "osmId": "node/5151606627",
     "name": "EX Klub",
@@ -5992,6 +6142,32 @@
       "brewery": "",
       "inMvp": true,
       "area": "feneketlen-to",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-way-253130267",
+    "osmId": "way/253130267",
+    "name": "Faház borozó",
+    "address": "1031 Budapest, Római sétány 6",
+    "location": {
+      "lat": 47.568243,
+      "lng": 19.049702
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Th 09:00-23:00, Fr 09:00-01:00, Sa 07:00-01:00, Su 07:00-23:00",
+      "website": "",
+      "phone": "+36 1 233 8081",
+      "brewery": "",
+      "inMvp": true,
+      "area": "romai",
       "checkNeeded": false
     }
   },
@@ -6660,6 +6836,32 @@
     }
   },
   {
+    "id": "osm-node-6417645747",
+    "osmId": "node/6417645747",
+    "name": "Frankie's",
+    "address": "1031 Budapest, Szentendrei út 155",
+    "location": {
+      "lat": 47.569764,
+      "lng": 19.048617
+    },
+    "vibes": [
+      "sport"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Tu-Sa 12:00-22:00; Su 12:00-21:00",
+      "website": "https://frankiesbistro.hu/",
+      "phone": "+36304943702",
+      "brewery": "Guinness",
+      "inMvp": true,
+      "area": "romai",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-9205468273",
     "osmId": "node/9205468273",
     "name": "Frankó Sörözö-borozó",
@@ -6728,6 +6930,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "belvaros-eszak",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-6417645745",
+    "osmId": "node/6417645745",
+    "name": "Fruzsi kocsma",
+    "address": "1031 Budapest, Nánási út 11",
+    "location": {
+      "lat": 47.568153,
+      "lng": 19.061733
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "10:00-22:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "romai",
       "checkNeeded": false
     }
   },
@@ -10175,6 +10401,30 @@
     }
   },
   {
+    "id": "osm-node-4364718894",
+    "osmId": "node/4364718894",
+    "name": "Két Rombusz",
+    "address": "1031 Budapest, Római part 45",
+    "location": {
+      "lat": 47.574292,
+      "lng": 19.065366
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Th 16:00-23:00; Fr 16:00-01:00; Sa 11:00-01:00; Su 11:00-23:00; Nov-Mar off",
+      "website": "",
+      "phone": "+36 20 942 7392",
+      "brewery": "",
+      "inMvp": true,
+      "area": "romai",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-1989574647",
     "osmId": "node/1989574647",
     "name": "Kiadó",
@@ -10517,6 +10767,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "obuda",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-4911033143",
+    "osmId": "node/4911033143",
+    "name": "Kócsag Bisztró és Söröző",
+    "address": "1031 Budapest, Római part 25",
+    "location": {
+      "lat": 47.570074,
+      "lng": 19.064461
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mar-Sep 11:00-20:00",
+      "website": "",
+      "phone": "+36 30 991 0616",
+      "brewery": "",
+      "inMvp": true,
+      "area": "romai",
       "checkNeeded": false
     }
   },
@@ -10894,6 +11168,32 @@
       "inMvp": true,
       "area": "belso-erzsebetvaros",
       "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-6417645743",
+    "osmId": "node/6417645743",
+    "name": "Kupak és Dugó Bár",
+    "address": "1031 Budapest, Római part 29",
+    "location": {
+      "lat": 47.571283,
+      "lng": 19.065003
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "biergarten",
+      "source": "osm",
+      "openingHours": "Apr-Oct Mo-Su 16:00-00:00",
+      "website": "",
+      "phone": "+36 70 552 7679",
+      "brewery": "yes",
+      "inMvp": true,
+      "area": "romai",
+      "checkNeeded": false
     }
   },
   {
@@ -13049,6 +13349,30 @@
     }
   },
   {
+    "id": "osm-node-5138046215",
+    "osmId": "node/5138046215",
+    "name": "New Orleans Music Club",
+    "address": "1066 Budapest, Lovag utca 5",
+    "location": {
+      "lat": 47.506276,
+      "lng": 19.057333
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "terezvaros",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-3582738460",
     "osmId": "node/3582738460",
     "name": "New Palm",
@@ -15000,6 +15324,30 @@
     }
   },
   {
+    "id": "osm-node-3465235570",
+    "osmId": "node/3465235570",
+    "name": "Platán Étterem és Söröző",
+    "address": "1031 Budapest, Nánási út 48",
+    "location": {
+      "lat": 47.576358,
+      "lng": 19.062669
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Mo-Sa 11:30-18:00",
+      "website": "",
+      "phone": "+36 70 260 1770",
+      "brewery": "",
+      "inMvp": true,
+      "area": "romai",
+      "checkNeeded": true
+    }
+  },
+  {
     "id": "osm-node-6888296086",
     "osmId": "node/6888296086",
     "name": "Platán Grill Étterem & Söröző",
@@ -16353,6 +16701,30 @@
     }
   },
   {
+    "id": "osm-node-2850177723",
+    "osmId": "node/2850177723",
+    "name": "Rund",
+    "address": "",
+    "location": {
+      "lat": 47.566728,
+      "lng": 19.04958
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "romai",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-14298905901",
     "osmId": "node/14298905901",
     "name": "Saddle & Sky Rooftop Bar",
@@ -17084,6 +17456,32 @@
       "brewery": "",
       "inMvp": true,
       "area": "kulso-jozsefvaros",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-6302379180",
+    "osmId": "node/6302379180",
+    "name": "Sörminta",
+    "address": "1031 Budapest, Nánási út 47-49",
+    "location": {
+      "lat": 47.570799,
+      "lng": 19.062234
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Tu-Th 17:00-22:00; Fr 17:00-23:00; Sa 09:00-13:00,17:00-23:00; Su 17:00-21:00",
+      "website": "https://sorminta.hu/",
+      "phone": "+36 70 934 2076",
+      "brewery": "",
+      "inMvp": true,
+      "area": "romai",
       "checkNeeded": false
     }
   },
@@ -18892,6 +19290,30 @@
     }
   },
   {
+    "id": "osm-node-6301325541",
+    "osmId": "node/6301325541",
+    "name": "Törzsvendég",
+    "address": "1031 Budapest, Római tér 1",
+    "location": {
+      "lat": 47.569032,
+      "lng": 19.049256
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo 12:00-21:00, Tu-Th 17:00-21:00, Fr-Sa 17:00-23:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "romai",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-2387177386",
     "osmId": "node/2387177386",
     "name": "Traditional Goulash & Langosh Bar by Bonnie",
@@ -20640,6 +21062,29 @@
     }
   },
   {
+    "id": "osm-node-4287648578",
+    "osmId": "node/4287648578",
+    "name": "Fellini Római Kultúrbisztró",
+    "address": "1039 Budapest, Kossuth Lajos üdülőpart 5",
+    "location": {
+      "lat": 47.577015,
+      "lng": 19.065979
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Th 14:00-00:00; Fr 12:00-00:00; Sa-Su 10:00-00:00; Oct 01-Apr 30 off",
+      "website": "https://felliniromai.hu/",
+      "phone": "",
+      "brewery": "",
+      "inMvp": false,
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-6718245145",
     "osmId": "node/6718245145",
     "name": "Fogadó Sport Pub",
@@ -20684,6 +21129,29 @@
       "openingHours": "Tu-We 12:00-01:00; Th 12:00-02:00; Fr,Sa 12:00-03:00; Su,Mo 12:00-24:00",
       "website": "",
       "phone": "+36 70 789 8485",
+      "brewery": "",
+      "inMvp": false,
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-3716090965",
+    "osmId": "node/3716090965",
+    "name": "Nap bácsi",
+    "address": "1039 Budapest, Kossuth Lajos üdülőpart 9",
+    "location": {
+      "lat": 47.577503,
+      "lng": 19.066049
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Th 14:00-23:00; Fr 14:00-00:00; Sa,Su 10:00-00:00; Oct 01-Apr 30 off",
+      "website": "",
+      "phone": "+36 30 171 2367",
       "brewery": "",
       "inMvp": false,
       "checkNeeded": false
