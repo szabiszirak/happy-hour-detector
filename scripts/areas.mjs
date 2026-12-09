@@ -661,7 +661,7 @@ export const AREAS = [
       "Duna (Hajógyári-öböl, dél)",
       "Duna (Bogdáni út)",
     ],
-    postcodes: ["1031", "1033"],
+    postcodes: ["1031", "1033", "1039"], // a Kossuth Lajos üdülőpart (Fellini, Nap bácsi) 1039
   },
   {
     id: "margitsziget",

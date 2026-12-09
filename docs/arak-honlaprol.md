@@ -259,4 +259,4 @@ még nem volt ár. Új árak: **Pivo and Bar** (15 ital: csapolt sörök 0,3 / 0
 
 - Saját terület („romai”): a Bogdáni úttól északra, nyugaton a Szentendrei út, északon a Czetz János köz – Czetz János
   utca – Pozsonyi utca, a Duna felől a Hajógyári-öböl és a főág közepe (a Hajógyári-sziget és a túlpart – Népsziget,
-  Újpest – kimarad). A térképkivágás ehhez északra 47.595-ig bővült. Irányítószám: 1031, 1033.
+  Újpest – kimarad). A térképkivágás ehhez északra 47.595-ig bővült. Irányítószám: 1031, 1033, 1039 (Kossuth Lajos üdülőpart).
