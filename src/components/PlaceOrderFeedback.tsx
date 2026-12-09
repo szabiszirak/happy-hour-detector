@@ -1,5 +1,6 @@
 // A térképes adatlapon: a helyhez kötött QR-rendelési hely vásárlói véleményei (csak igazoltan rendelt vendégektől).
 // Ha a hely nem használja a QR-rendelést, semmi nem jelenik meg – nem találunk ki véleményt.
+import { t } from "../i18n";
 import { useEffect, useState } from "react";
 import { useOrderBackend } from "./order/OrderApp";
 import { FeedbackSummaryView } from "./order/FeedbackSummary";
@@ -19,11 +20,11 @@ export function PlaceOrderFeedback({ placeId }: { placeId: string }) {
   if (!list.length) return null;
   return (
     <section className="order-feedback">
-      <h3 className="sec">Vendégek véleménye rendelés után</h3>
+      <h3 className="sec">{t("Vendégek véleménye rendelés után")}</h3>
       {list.map((v) => (
         <div key={v.venueId}>
           {list.length > 1 && <div className="muted small">{v.venueName}</div>}
-          <FeedbackSummaryView summary={v.summary} emptyText="Itt már lehet QR-kóddal rendelni – még nincs vélemény." />
+          <FeedbackSummaryView summary={v.summary} emptyText={t("Itt már lehet QR-kóddal rendelni – még nincs vélemény.")} />
         </div>
       ))}
     </section>

@@ -1,4 +1,5 @@
 // Pult-nézet: csak a szerver által kifizetettnek igazolt rendelések jelennek meg. Elutasításkor automatikus visszatérítés.
+import { t as tr, huf, loc } from "../../i18n";
 import { useEffect, useState } from "react";
 import { useBackend } from "./OrderApp";
 import { TopBar } from "./TopBar";
@@ -6,7 +7,6 @@ import { DEMO_STAFF, DEMO_VENUE } from "../../data/order/demoSeed";
 import { backAction } from "../../domain/order/navigation";
 import { usePerformBack } from "./nav";
 import { CATEGORY_LABEL } from "../../domain/order/menu";
-import { formatHuf } from "../../domain/order/money";
 import { STAFF_STATUS_TEXT } from "../../domain/order/orderState";
 import { retryRefund, staffAct, staffSaveMenuItem, staffSetOrderingPaused, type StaffAction } from "../../domain/order/service";
 import type { Order } from "../../domain/order/types";
@@ -17,7 +17,7 @@ import { reopenBlock } from "../../domain/order/service";
 
 const STAFF = DEMO_STAFF;
 const REASONS = ["Elfogyott", "Záróra", "Nem tudjuk teljesíteni"];
-const time = (ms: number) => new Date(ms).toLocaleTimeString("hu-HU", { hour: "2-digit", minute: "2-digit" });
+const time = (ms: number) => new Date(ms).toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" });
 const startOfDay = () => {
   const d = new Date();
   d.setHours(0, 0, 0, 0);
@@ -63,12 +63,12 @@ export function BarBoard() {
   async function complete(o: Order) {
     const r = await staffAct(backend.deps, STAFF, o.id, { kind: "complete" });
     if (r.ok) setLastDone(r.order);
-    else setMsg(`Nem sikerült: ${r.message ?? r.error}`);
+    else setMsg(tr("Nem sikerült: {p0}", { p0: r.message ?? r.error }));
   }
   async function reopen(o: Order) {
     const r = await staffAct(backend.deps, STAFF, o.id, { kind: "reopen" });
     setLastDone(null);
-    setMsg(r.ok ? null : r.error === "undo_window" ? "Csak az aznapi (hajnali 6-ig tartó pultos napon) lezárást lehet visszavonni." : `Nem sikerült: ${r.message ?? r.error}`);
+    setMsg(r.ok ? null : r.error === "undo_window" ? tr("Csak az aznapi (hajnali 6-ig tartó pultos napon) lezárást lehet visszavonni.") : tr("Nem sikerült: {p0}", { p0: r.message ?? r.error }));
   }
   useEffect(() => {
     if (!lastDone) return;
@@ -78,7 +78,7 @@ export function BarBoard() {
 
   async function act(o: Order, a: StaffAction) {
     const r = await staffAct(backend.deps, STAFF, o.id, a);
-    setMsg(r.ok ? null : `Nem sikerült: ${r.message ?? r.error}`);
+    setMsg(r.ok ? null : tr("Nem sikerült: {p0}", { p0: r.message ?? r.error }));
   }
 
   const Card = ({ o }: { o: Order }) => {
@@ -93,11 +93,11 @@ export function BarBoard() {
           </div>
           <OrderTiming order={o} />
           <div className="muted small">
-            {time(o.createdAt)} · {formatHuf(o.totalHuf)}
+            {time(o.createdAt)} · {huf(o.totalHuf)}
             {o.promo && (
               <>
                 {" "}
-                · <span className="badge ok">kód: {o.promo.code} −{formatHuf(o.discountHuf)}</span>
+                · <span className="badge ok">{tr("kód:")}{" "}{o.promo.code} −{huf(o.discountHuf)}</span>
               </>
             )}
             {problem && (
@@ -122,7 +122,7 @@ export function BarBoard() {
             <div className="small muted">
               {o.refunds.map((r, i) => (
                 <div key={i}>
-                  ↩ {formatHuf(r.amountHuf)} – {r.reason} {r.completedAt ? "✓" : r.error ? `(hiba: ${r.error})` : "…"}
+                  ↩ {huf(r.amountHuf)} – {tr(r.reason)} {r.completedAt ? "✓" : r.error ? `(hiba: ${r.error})` : "…"}
                 </div>
               ))}
             </div>
@@ -130,22 +130,22 @@ export function BarBoard() {
           <div className="acts">
             {(canComplete || o.status === "attention") && (
               <button className="btn ghost small soldout-btn" onClick={() => setRejecting(o)}>
-                Elfogyott…
+                {tr("Elfogyott…")}
               </button>
             )}
             {o.status === "refund_failed" && (
               <button className="btn" onClick={() => retryRefund(backend.deps, STAFF, o.id)}>
-                Visszatérítés újra
+                {tr("Visszatérítés újra")}
               </button>
             )}
           </div>
         </div>
         {canComplete && (
-          <button className="done-btn" onClick={() => complete(o)} aria-label={`#${o.pickupCode} kész`}>
+          <button className="done-btn" onClick={() => complete(o)} aria-label={tr("#{pickupCode} kész", { pickupCode: o.pickupCode })}>
             <span className="done-check" aria-hidden>
               ✓
             </span>
-            Kész
+            {tr("Kész")}
           </button>
         )}
       </div>
@@ -155,106 +155,106 @@ export function BarBoard() {
   return (
     <>
       <TopBar
-        title="Pult"
+        title={tr("Pult")}
         sub={venue.name}
         onBack={() => performBack(backAction({ name: "bar" }, { overlayOpen: !!rejecting }), { closeOverlay: () => setRejecting(null) })}
         right={
           <label className="switch small">
             <input type="checkbox" checked={venue.orderingPaused} onChange={(e) => staffSetOrderingPaused(backend.deps, STAFF, venue.id, e.target.checked)} />
-            <span className="hide-sm">Rendelés </span>szünet
+            <span className="hide-sm">{tr("Rendelés")}{" "}</span>{tr("szünet")}
           </label>
         }
       />
       <main className="wide">
         <div className="row wrap" style={{ marginBottom: 12 }}>
           <a className="btn primary" href="#/pult/kinalat">
-            Kínálat: étlap, képek, akciók, kódok
+            {tr("Kínálat: étlap, képek, akciók, kódok")}
           </a>
           <a className="btn" href="#/pult/visszajelzesek">
-            Visszajelzések{unread > 0 ? ` (${unread} új javaslat)` : ""}
+            {tr("Visszajelzések")}{unread > 0 ? tr(" ({unread} új javaslat)", { unread }) : ""}
           </a>
           <a className="btn" href="#/pult/statisztika">
-            Statisztika
+            {tr("Statisztika")}
           </a>
           <a className="btn" href="#/qr">
-            QR-kódok
+            {tr("QR-kódok")}
           </a>
         </div>
         {msg && <div className="error">{msg}</div>}
         {problems.length > 0 && (
           <div className="card led-left warn" style={{ marginBottom: 12 }}>
-            <b>Figyelmet igényel</b>
+            <b>{tr("Figyelmet igényel")}</b>
             <p className="muted small" style={{ margin: "4px 0 8px" }}>
-              Eltérő fizetési adat vagy elakadt visszatérítés. Ezeket nem kell kihozni, amíg rendben nincsenek.
+              {tr("Eltérő fizetési adat vagy elakadt visszatérítés. Ezeket nem kell kihozni, amíg rendben nincsenek.")}
             </p>
             {problems.map((o) => (
               <Card key={o.id} o={o} />
             ))}
           </div>
         )}
-        <section className="todo" aria-label="Teendő rendelések">
+        <section className="todo" aria-label={tr("Teendő rendelések")}>
           <h3>
-            Teendő <span className="n">{todo.length}</span>
-            <span className="muted small"> · a legrégebben váró van felül</span>
+            {tr("Teendő")}{" "}<span className="n">{todo.length}</span>
+            <span className="muted small">{" "}{tr("· a legrégebben váró van felül")}</span>
           </h3>
           {todo.map((o) => (
             <Card key={o.id} o={o} />
           ))}
-          {todo.length === 0 && <div className="muted small empty-todo">Nincs teendő rendelés.</div>}
+          {todo.length === 0 && <div className="muted small empty-todo">{tr("Nincs teendő rendelés.")}</div>}
         </section>
 
         <div className="stats today-stats">
           <div className="stat">
-            <span className="muted small">Mai fizetett rendelés</span>
+            <span className="muted small">{tr("Mai fizetett rendelés")}</span>
             <b>{today.length}</b>
           </div>
           <div className="stat">
-            <span className="muted small">Bevétel (visszatérítés után)</span>
-            <b className="num">{formatHuf(gross)}</b>
+            <span className="muted small">{tr("Bevétel (visszatérítés után)")}</span>
+            <b className="num">{huf(gross)}</b>
           </div>
           <div className="stat">
-            <span className="muted small">Platform-jutalék</span>
-            <b className="num">{formatHuf(commission)}</b>
+            <span className="muted small">{tr("Platform-jutalék")}</span>
+            <b className="num">{huf(commission)}</b>
           </div>
           <div className="stat">
-            <span className="muted small">Visszatérítve</span>
-            <b className="num">{formatHuf(refunded)}</b>
+            <span className="muted small">{tr("Visszatérítve")}</span>
+            <b className="num">{huf(refunded)}</b>
           </div>
           <div className="stat">
-            <span className="muted small">Átlagos átfutás ma</span>
+            <span className="muted small">{tr("Átlagos átfutás ma")}</span>
             <b className="num">{daily.avgMs !== undefined ? formatDuration(daily.avgMs) : "–"}</b>
           </div>
           <div className="stat">
-            <span className="muted small">Medián ma</span>
+            <span className="muted small">{tr("Medián ma")}</span>
             <b className="num">{daily.medianMs !== undefined ? formatDuration(daily.medianMs) : "–"}</b>
           </div>
           <div className="stat">
-            <span className="muted small">Folyamatban</span>
+            <span className="muted small">{tr("Folyamatban")}</span>
             <b className="num">{daily.inProgress}</b>
           </div>
           <div className="stat">
-            <span className="muted small">Legrégebben vár</span>
+            <span className="muted small">{tr("Legrégebben vár")}</span>
             <b className="num">{daily.oldestWaitingMs !== undefined ? formatDuration(daily.oldestWaitingMs) : "–"}</b>
           </div>
         </div>
         <details className="card closed-list" style={{ marginTop: 16 }} open={closedToday.length > 0 && closedToday.length <= 5}>
           <summary>
-            <b>Ma lezárt rendelések</b> <span className="n">{closedToday.length}</span>
+            <b>{tr("Ma lezárt rendelések")}</b> <span className="n">{closedToday.length}</span>
           </summary>
-          {closedToday.length === 0 && <p className="muted small">Ma még nincs „Kész”-re vett rendelés.</p>}
-          <p className="muted small">A „Kész” a pultos napon (hajnali 6-ig) bármikor visszavonható.</p>
+          {closedToday.length === 0 && <p className="muted small">{tr("Ma még nincs „Kész”-re vett rendelés.")}</p>}
+          <p className="muted small">{tr("A „Kész” a pultos napon (hajnali 6-ig) bármikor visszavonható.")}</p>
           <ul className="closed">
             {closedToday.map((o) => (
               <li key={o.id}>
                 <span className="code">#{o.pickupCode}</span>
                 <span className="muted small">
                   {o.tableLabel} · {time(fulfillmentOf(o)!.startedAt)}
-                  {fulfillmentOf(o)?.outcome === "rejected" && " · elutasítva"}
+                  {fulfillmentOf(o)?.outcome === "rejected" && tr(" · elutasítva")}
                 </span>
                 <OrderTiming order={o} />
                 {!reopenBlock(o, Date.now()) && (
                   <button className="btn ghost small undo-btn" onClick={() => reopen(o)}>
-                    ↶ Visszavonás
+                    {tr("↶ Visszavonás")}
                   </button>
                 )}
               </li>
@@ -264,14 +264,14 @@ export function BarBoard() {
 
         <details className="card">
           <summary>
-            <b>Étlap – elfogyott tételek</b>
+            <b>{tr("Étlap – elfogyott tételek")}</b>
           </summary>
           {data.menu
             .filter((m) => m.venueId === venue.id)
             .map((m) => (
               <label key={m.id} className="row spread" style={{ padding: "6px 0", borderBottom: "1px solid var(--line)" }}>
                 <span>
-                  {m.name} <span className="muted small">· {CATEGORY_LABEL[m.category]} · {formatHuf(m.priceHuf)}</span>
+                  {m.name} <span className="muted small">· {tr(CATEGORY_LABEL[m.category])} · {huf(m.priceHuf)}</span>
                 </span>
                 <span className="switch small">
                   <input type="checkbox" checked={m.available} onChange={(e) => staffSaveMenuItem(backend.deps, STAFF, { ...m, available: e.target.checked })} />
@@ -282,21 +282,21 @@ export function BarBoard() {
         </details>
         <details className="card">
           <summary>
-            <b>Demó-eszközök</b>
+            <b>{tr("Demó-eszközök")}</b>
           </summary>
-          <p className="muted small">Hibatűrés kipróbálása: a következő visszatérítést a szimulált Barion visszautasítja.</p>
-          <button className="btn" onClick={() => ((backend.barion.data.failNextRefund = "Barion átmenetileg nem elérhető (szimulált)"), setMsg("A következő visszatérítés hibázni fog."))}>
-            Következő visszatérítés hibázzon
+          <p className="muted small">{tr("Hibatűrés kipróbálása: a következő visszatérítést a szimulált Barion visszautasítja.")}</p>
+          <button className="btn" onClick={() => ((backend.barion.data.failNextRefund = tr("Barion átmenetileg nem elérhető (szimulált)")), setMsg(tr("A következő visszatérítés hibázni fog.")))}>
+            {tr("Következő visszatérítés hibázzon")}
           </button>
         </details>
       </main>
       {lastDone && (
         <div className="snackbar" role="status">
           <span>
-            #{lastDone.pickupCode} kész · {lastDone.fulfillment?.durationMs !== undefined ? formatDuration(lastDone.fulfillment.durationMs) : ""}
+            #{lastDone.pickupCode}{" "}{tr("kész ·")}{" "}{lastDone.fulfillment?.durationMs !== undefined ? formatDuration(lastDone.fulfillment.durationMs) : ""}
           </span>
           <button className="btn ghost small" onClick={() => reopen(lastDone)}>
-            Visszavonás
+            {tr("Visszavonás")}
           </button>
         </div>
       )}
@@ -311,30 +311,30 @@ function RejectDialog({ order, onClose, onDone }: { order: Order; onClose: () =>
   const partial = items.length > 0 && items.length < order.lines.length;
   return (
     <div className="sheet-bg" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="sheet" role="dialog" aria-modal="true" aria-label="Elutasítás">
-        <h2>#{order.pickupCode} elutasítása</h2>
-        <p className="muted small">Ha csak egy-két tétel fogyott el, jelöld be őket – a többit kihozod, és csak azok ára jár vissza. Bejelölés nélkül a teljes rendelést elutasítod.</p>
+      <div className="sheet" role="dialog" aria-modal="true" aria-label={tr("Elutasítás")}>
+        <h2>#{order.pickupCode}{" "}{tr("elutasítása")}</h2>
+        <p className="muted small">{tr("Ha csak egy-két tétel fogyott el, jelöld be őket – a többit kihozod, és csak azok ára jár vissza. Bejelölés nélkül a teljes rendelést elutasítod.")}</p>
         {order.lines.map((l) => (
           <label className="check" key={l.itemId}>
             <input type="checkbox" checked={items.includes(l.itemId)} onChange={(e) => setItems((x) => (e.target.checked ? [...x, l.itemId] : x.filter((i) => i !== l.itemId)))} />
             <span>
-              {l.qty} × {l.name} – {formatHuf(l.lineTotalHuf)}
+              {l.qty} × {l.name} – {huf(l.lineTotalHuf)}
             </span>
           </label>
         ))}
         <div className="chips">
           {REASONS.map((r) => (
             <button key={r} className={`chip ${reason === r ? "on" : ""}`} onClick={() => setReason(r)}>
-              {r}
+              {tr(r)}
             </button>
           ))}
         </div>
         <div className="row" style={{ marginTop: 10 }}>
           <button className="btn ghost" onClick={onClose}>
-            Mégse
+            {tr("Mégse")}
           </button>
           <button className="btn danger" onClick={() => onDone({ kind: "reject", reason, ...(partial ? { itemIds: items } : {}) })}>
-            {partial ? "Kijelöltek elutasítása + visszatérítés" : "Teljes rendelés elutasítása + visszatérítés"}
+            {partial ? tr("Kijelöltek elutasítása + visszatérítés") : tr("Teljes rendelés elutasítása + visszatérítés")}
           </button>
         </div>
       </div>

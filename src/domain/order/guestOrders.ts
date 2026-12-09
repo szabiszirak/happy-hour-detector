@@ -1,4 +1,5 @@
 // A vendég saját rendelései: előző rendelés ismétlése, élő állapot-lépések, aktív rendelés.
+import { tx } from "../text";
 import type { CartNotice } from "./cartPersist";
 import { MAX_QTY } from "./cartOps";
 import type { CartLine, MenuItem, OrderLine, OrderStatus, TimelineEntry } from "./types";
@@ -47,7 +48,7 @@ export function repeatOrder(cart: readonly CartLine[], prev: readonly Pick<Order
 /** Rövid felsorolás: „2× Csapolt világos, 1× Nagyfröccs és még 2”. */
 export function summarizeLines(lines: readonly Pick<OrderLine, "name" | "qty">[], max = 2): string {
   const head = lines.slice(0, max).map((l) => `${l.qty}× ${l.name}`);
-  return head.join(", ") + (lines.length > max ? ` és még ${lines.length - max}` : "");
+  return head.join(", ") + (lines.length > max ? tx(" és még {p0}", { p0: lines.length - max }) : "");
 }
 
 export type StepState = "done" | "current" | "todo";
@@ -94,7 +95,7 @@ export function guestProgress(status: OrderStatus, timeline: readonly Pick<Timel
 /** „frissítve 12 mp-e” – a vendég lássa, hogy az oldal él. */
 export function freshnessText(lastMs: number, now: number): string {
   const s = Math.max(0, Math.round((now - lastMs) / 1000));
-  if (s < 5) return "épp most frissítve";
-  if (s < 60) return `frissítve ${s} mp-e`;
-  return `frissítve ${Math.floor(s / 60)} perce`;
+  if (s < 5) return tx("épp most frissítve");
+  if (s < 60) return tx("frissítve {s} mp-e", { s });
+  return tx("frissítve {p0} perce", { p0: Math.floor(s / 60) });
 }

@@ -1,5 +1,6 @@
 // Kocsmáros: Kínálat-szerkesztő – étlap (saját árak, képek), akciók (kép + szöveg), promóciós kódok.
 // Minden mentés a szerveroldali ellenőrzésen megy át (staffSave…), és a vendég étlapján azonnal megjelenik.
+import { t, huf, loc } from "../../i18n";
 import { useState, type ReactNode } from "react";
 import { useBackend } from "./OrderApp";
 import { type PreparedImage } from "./ImageUploader";
@@ -11,7 +12,6 @@ import { ItemImage } from "./ItemImage";
 import { TopBar } from "./TopBar";
 import { DEMO_STAFF, DEMO_VENUE } from "../../data/order/demoSeed";
 import { CATEGORY_LABEL, CATEGORY_ORDER } from "../../domain/order/menu";
-import { formatHuf } from "../../domain/order/money";
 import { backAction, type EditorTab } from "../../domain/order/navigation";
 import { describeCode, normalizeCode } from "../../domain/order/promo";
 import {
@@ -84,7 +84,7 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
   };
   const deleteFromLibrary = async (id: string) => {
     await staffDeleteImage(backend.deps, STAFF, V, id);
-    show("Kép törölve a képtárból – mindenhonnan lekerült.");
+    show(t("Kép törölve a képtárból – mindenhonnan lekerült."));
   };
   /** Kép eltávolítása / cseréje a szerkesztő ablakban. Meglévő tételnél / akciónál azonnal mentjük is. */
   const setSheetImage = async (imageId: string | undefined) => {
@@ -104,14 +104,14 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
         if (r.ok) setInitial((prev) => JSON.stringify({ ...JSON.parse(prev), imageId, ...(imageId ? {} : { active: false }) }));
       }
     }
-    if (!imageId) show(sheet.draft.id ? "Kép eltávolítva – mentve." : "Kép eltávolítva.");
+    if (!imageId) show(sheet.draft.id ? t("Kép eltávolítva – mentve.") : t("Kép eltávolítva."));
   };
 
   const uploadImage = async (img: PreparedImage, alt: string, use: (id: string) => void) => {
     const r = await staffSaveImage(backend.deps, STAFF, { ...img, venueId: V, alt });
     if (!r.ok) return r.messages;
     use(r.value.id);
-    return backend.storageFull ? ["A kép elkészült, de a böngésző tárhelye megtelt – a demó újratöltéskor nem őrzi meg. Törölj régi képeket."] : null;
+    return backend.storageFull ? [t("A kép elkészült, de a böngésző tárhelye megtelt – a demó újratöltéskor nem őrzi meg. Törölj régi képeket.")] : null;
   };
 
   // ---------- mentések ----------
@@ -127,7 +127,7 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
       available: d.available,
       ...(d.imageId ? { imageId: d.imageId } : {}),
     });
-    if (r.ok) done(`Mentve: ${r.value.name} – a vendégek már az új adatot látják.`);
+    if (r.ok) done(t("Mentve: {name} – a vendégek már az új adatot látják.", { name: r.value.name }));
     else setErrors(r.messages);
   }
   async function savePost(d: PostDraft) {
@@ -141,7 +141,7 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
       active: d.active,
       ...(fromLocalInput(d.endsAt) ? { endsAt: fromLocalInput(d.endsAt) } : {}),
     });
-    if (r.ok) done(r.value.active ? "Az akció kint van a vendégek étlapján." : "Akció mentve (rejtve).");
+    if (r.ok) done(r.value.active ? t("Az akció kint van a vendégek étlapján.") : t("Akció mentve (rejtve)."));
     else setErrors(r.messages);
   }
   async function saveCode(d: CodeDraft) {
@@ -158,7 +158,7 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
       ...(toInt(d.maxUses) !== undefined ? { maxUses: toInt(d.maxUses) } : {}),
       ...(toInt(d.minEligible) !== undefined ? { minEligibleHuf: toInt(d.minEligible) } : {}),
     });
-    if (r.ok) done(`Kód mentve: ${r.value.code}`);
+    if (r.ok) done(t("Kód mentve: {code}", { code: r.value.code }));
     else setErrors(r.messages);
   }
 
@@ -188,20 +188,20 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
 
   return (
     <>
-      <TopBar title="Kínálat" sub={DEMO_VENUE.name} onBack={onBack} />
+      <TopBar title={t("Kínálat")} sub={DEMO_VENUE.name} onBack={onBack} />
       <main className="wide editor">
-        <nav className="tabs" aria-label="Kínálat részei">
+        <nav className="tabs" aria-label={t("Kínálat részei")}>
           <a className={tab === "menu" ? "on" : ""} href="#/pult/kinalat/etlap">
-            Étlap és árak
+            {t("Étlap és árak")}
           </a>
           <a className={tab === "posts" ? "on" : ""} href="#/pult/kinalat/akciok">
-            Akciók (képek)
+            {t("Akciók (képek)")}
           </a>
           <a className={tab === "codes" ? "on" : ""} href="#/pult/kinalat/kodok">
-            Promóciós kódok
+            {t("Promóciós kódok")}
           </a>
           <a className={tab === "chips" ? "on" : ""} href="#/pult/kinalat/valasztok">
-            Gyorsválasztók
+            {t("Gyorsválasztók")}
           </a>
         </nav>
         {flash && (
@@ -213,9 +213,9 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
         {tab === "menu" && (
           <>
             <div className="row spread">
-              <p className="muted small">Az árakat te állítod be – mentés után a vendégek telefonján azonnal az új ár és kép látszik.</p>
+              <p className="muted small">{t("Az árakat te állítod be – mentés után a vendégek telefonján azonnal az új ár és kép látszik.")}</p>
               <button className="btn primary" onClick={() => open({ kind: "item", draft: itemDraft() })}>
-                + Új tétel
+                {t("+ Új tétel")}
               </button>
             </div>
             <div className="card list">
@@ -225,13 +225,13 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div className="name">{m.name}</div>
                     <div className="muted small">
-                      {CATEGORY_LABEL[m.category]} {m.volume ? `· ${m.volume} ` : ""}· <span className="num">{formatHuf(m.priceHuf)}</span>
+                      {t(CATEGORY_LABEL[m.category])} {m.volume ? `· ${m.volume} ` : ""}· <span className="num">{huf(m.priceHuf)}</span>
                       {!m.available && " · elfogyott"}
                     </div>
                   </div>
-                  <Toggle checked={m.available} on="Elérhető" off="Elfogyott" label={`${m.name}: elérhető`} onChange={(v) => staffSetItemAvailable(backend.deps, STAFF, V, m.id, v)} />
-                  <button className="btn" onClick={() => open({ kind: "item", draft: itemDraft(m) })} aria-label={`${m.name} szerkesztése`}>
-                    Szerkeszt
+                  <Toggle checked={m.available} on={t("Elérhető")} off="Elfogyott" label={t("{name}: elérhető", { name: m.name })} onChange={(v) => staffSetItemAvailable(backend.deps, STAFF, V, m.id, v)} />
+                  <button className="btn" onClick={() => open({ kind: "item", draft: itemDraft(m) })} aria-label={t("{name} szerkesztése", { name: m.name })}>
+                    {t("Szerkeszt")}
                   </button>
                 </div>
               ))}
@@ -242,12 +242,12 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
         {tab === "posts" && (
           <>
             <div className="row spread">
-              <p className="muted small">Tölts fel egy képet az akciódról – a vendégek az étlap tetején, rendelés közben látják.</p>
+              <p className="muted small">{t("Tölts fel egy képet az akciódról – a vendégek az étlap tetején, rendelés közben látják.")}</p>
               <button className="btn primary" onClick={() => open({ kind: "post", draft: postDraft() })}>
-                + Új akció
+                {t("+ Új akció")}
               </button>
             </div>
-            {!posts.length && <div className="card muted">Még nincs akció. Kezdd egy fotóval!</div>}
+            {!posts.length && <div className="card muted">{t("Még nincs akció. Kezdd egy fotóval!")}</div>}
             <div className="posts grid">
               {posts.map((p) => (
                 <article className={`post ${p.active ? "" : "off"}`} key={p.id}>
@@ -255,24 +255,24 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
                   <div className="post-body">
                     <b>{p.title}</b>
                     {p.caption && <div className="muted small">{p.caption}</div>}
-                    <div className="muted small">{!p.imageId ? "Nincs kép – rejtve" : p.active ? (p.endsAt && p.endsAt < Date.now() ? "Lejárt" : "Látható a vendégeknek") : "Rejtve"}</div>
+                    <div className="muted small">{!p.imageId ? t("Nincs kép – rejtve") : p.active ? (p.endsAt && p.endsAt < Date.now() ? t("Lejárt") : t("Látható a vendégeknek")) : "Rejtve"}</div>
                     <div className="row wrap">
                       <Toggle
                         checked={p.active}
-                        on="Látható"
+                        on={t("Látható")}
                         off="Rejtve"
-                        label={`${p.title}: látható`}
+                        label={t("{title}: látható", { title: p.title })}
                         onChange={async (v) => {
                           const r = await staffSetPostActive(backend.deps, STAFF, V, p.id, v);
                           if (!r.ok) show(r.messages.join(" "));
                         }}
                       />
                       <button className="btn" onClick={() => open({ kind: "post", draft: postDraft(p) })}>
-                        Szerkeszt
+                        {t("Szerkeszt")}
                       </button>
                       {p.imageId && (
-                        <button className="btn ghost" onClick={() => staffSetPostImage(backend.deps, STAFF, V, p.id, null).then(() => show("Kép eltávolítva – az akció rejtett lett."))}>
-                          ✕ Kép
+                        <button className="btn ghost" onClick={() => staffSetPostImage(backend.deps, STAFF, V, p.id, null).then(() => show(t("Kép eltávolítva – az akció rejtett lett.")))}>
+                          {t("✕ Kép")}
                         </button>
                       )}
                       <DeleteButton onConfirm={() => staffDeletePromoPost(backend.deps, STAFF, V, p.id)} />
@@ -281,7 +281,7 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
                 </article>
               ))}
             </div>
-            <h2 className="cat">Képtár</h2>
+            <h2 className="cat">{t("Képtár")}</h2>
             <ImageLibrary images={images} usage={usage} onDelete={deleteFromLibrary} />
           </>
         )}
@@ -295,7 +295,7 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
               const r = await staffSetNoteChips(backend.deps, STAFF, V, chips);
               if (r.ok) {
                 setChipDraft(null);
-                show("Gyorsválasztók mentve – a vendégek kosarában már ezek látszanak.");
+                show(t("Gyorsválasztók mentve – a vendégek kosarában már ezek látszanak."));
               } else setErrors(r.messages);
             }}
             errors={tab === "chips" && !sheet ? errors : []}
@@ -305,29 +305,29 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
         {tab === "codes" && (
           <>
             <div className="row spread">
-              <p className="muted small">Te döntöd el: melyik italra (vagy mindegyikre), hány százalék vagy mekkora összeg. Egy rendeléshez egy kód használható.</p>
+              <p className="muted small">{t("Te döntöd el: melyik italra (vagy mindegyikre), hány százalék vagy mekkora összeg. Egy rendeléshez egy kód használható.")}</p>
               <button className="btn primary" onClick={() => open({ kind: "code", draft: codeDraft() })}>
-                + Új kód
+                {t("+ Új kód")}
               </button>
             </div>
-            {!codes.length && <div className="card muted">Még nincs promóciós kód.</div>}
+            {!codes.length && <div className="card muted">{t("Még nincs promóciós kód.")}</div>}
             <div className="card list">
               {codes.map((c) => (
                 <div className="item" key={c.id}>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div className="name code-name">{c.code}</div>
                     <div className="muted small">
-                      {describeCode(c, menu)} · felhasználva: {c.usedCount}
+                      {describeCode(c, menu)}{" "}{t("· felhasználva:")}{" "}{c.usedCount}
                       {c.maxUses !== undefined ? `/${c.maxUses}` : ""}
-                      {c.endsAt ? ` · lejár: ${new Date(c.endsAt).toLocaleDateString("hu-HU")}` : ""}
+                      {c.endsAt ? t(" · lejár: {p0}", { p0: new Date(c.endsAt).toLocaleDateString(loc()) }) : ""}
                       {!c.active && " · kikapcsolva"}
                     </div>
                   </div>
                   <label className="switch small">
-                    <input type="checkbox" checked={c.active} onChange={(e) => staffSavePromoCode(backend.deps, STAFF, { ...c, active: e.target.checked })} aria-label={`${c.code} aktív`} />
+                    <input type="checkbox" checked={c.active} onChange={(e) => staffSavePromoCode(backend.deps, STAFF, { ...c, active: e.target.checked })} aria-label={t("{code} aktív", { code: c.code })} />
                   </label>
                   <button className="btn" onClick={() => open({ kind: "code", draft: codeDraft(c) })}>
-                    Szerkeszt
+                    {t("Szerkeszt")}
                   </button>
                   <DeleteButton onConfirm={() => staffDeletePromoCode(backend.deps, STAFF, V, c.id)} />
                 </div>
@@ -339,7 +339,7 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
 
       {sheet && (
         <div className="sheet-bg" onClick={(e) => e.target === e.currentTarget && onBack()}>
-          <div className="sheet" role="dialog" aria-modal="true" aria-label="Szerkesztés">
+          <div className="sheet" role="dialog" aria-modal="true" aria-label={t("Szerkesztés")}>
             {sheet.kind === "item" && (
               <ItemForm
                 d={sheet.draft}
@@ -385,13 +385,13 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
             )}
             <div className="row" style={{ justifyContent: "flex-end", marginTop: 12 }}>
               <button className="btn ghost" onClick={onBack}>
-                Mégse
+                {t("Mégse")}
               </button>
               <button
                 className="btn primary"
                 onClick={() => (sheet.kind === "item" ? saveItem(sheet.draft) : sheet.kind === "post" ? savePost(sheet.draft) : saveCode(sheet.draft))}
               >
-                Mentés
+                {t("Mentés")}
               </button>
             </div>
           </div>
@@ -415,24 +415,24 @@ function DeleteButton({ onConfirm }: { onConfirm: () => void }) {
   const [sure, setSure] = useState(false);
   return sure ? (
     <button className="btn danger" onClick={onConfirm} onBlur={() => setSure(false)} autoFocus>
-      Biztosan törlöd?
+      {t("Biztosan törlöd?")}
     </button>
   ) : (
     <button className="btn ghost" onClick={() => setSure(true)}>
-      Törlés
+      {t("Törlés")}
     </button>
   );
 }
 
 function ImageLibrary({ images, onDelete, usage }: { images: readonly VenueImage[]; onDelete: (id: string) => void; usage: (id: string) => { items: string[]; posts: string[] } }) {
-  if (!images.length) return <div className="card muted small">Még nincs feltöltött kép. Képet egy tételnél vagy egy új akciónál tölthetsz fel.</div>;
+  if (!images.length) return <div className="card muted small">{t("Még nincs feltöltött kép. Képet egy tételnél vagy egy új akciónál tölthetsz fel.")}</div>;
   return (
     <div className="library">
       {images.map((i) => (
         <figure key={i.id} className="card">
-          <img src={i.src} alt={i.alt || "Feltöltött kép"} />
+          <img src={i.src} alt={i.alt || t("Feltöltött kép")} />
           <figcaption className="muted small">
-            {i.alt || "leírás nélkül"} · {i.width}×{i.height}
+            {i.alt || t("leírás nélkül")} · {i.width}×{i.height}
             <br />
             {describeUsage(usage(i.id))}
           </figcaption>
@@ -446,33 +446,33 @@ function ImageLibrary({ images, onDelete, usage }: { images: readonly VenueImage
 function ItemForm({ d, set, imageField }: { d: ItemDraft; set: (d: ItemDraft) => void; imageField: ReactNode }) {
   return (
     <>
-      <h2>{d.id ? "Tétel szerkesztése" : "Új tétel"}</h2>
-      <Field label="Név">
+      <h2>{d.id ? t("Tétel szerkesztése") : t("Új tétel")}</h2>
+      <Field label={t("Név")}>
         <input className="field" value={d.name} maxLength={60} onChange={(e) => set({ ...d, name: e.target.value })} />
       </Field>
       <div className="two">
-        <Field label="Ár (Ft)" hint="Egész forint – ezt látja és fizeti a vendég.">
+        <Field label={t("Ár (Ft)")} hint={t("Egész forint – ezt látja és fizeti a vendég.")}>
           <input className="field" inputMode="numeric" value={d.price} onChange={(e) => set({ ...d, price: e.target.value.replace(/[^\d\s]/g, "") })} />
         </Field>
-        <Field label="Kiszerelés">
-          <input className="field" placeholder="0,5 l · 4 cl" value={d.volume} maxLength={20} onChange={(e) => set({ ...d, volume: e.target.value })} />
+        <Field label={t("Kiszerelés")}>
+          <input className="field" placeholder={t("0,5 l · 4 cl")} value={d.volume} maxLength={20} onChange={(e) => set({ ...d, volume: e.target.value })} />
         </Field>
       </div>
-      <Field label="Kategória">
+      <Field label={t("Kategória")}>
         <select className="field" value={d.category} onChange={(e) => set({ ...d, category: e.target.value as MenuCategory })}>
           {CATEGORY_ORDER.map((c) => (
             <option key={c} value={c}>
-              {CATEGORY_LABEL[c]}
+              {t(CATEGORY_LABEL[c])}
             </option>
           ))}
         </select>
       </Field>
       <label className="check">
         <input type="checkbox" checked={d.available} onChange={(e) => set({ ...d, available: e.target.checked })} />
-        <span>Rendelhető (ha kifogyott, vedd ki a pipát)</span>
+        <span>{t("Rendelhető (ha kifogyott, vedd ki a pipát)")}</span>
       </label>
       <div className="fieldset">
-        <span>Kép</span>
+        <span>{t("Kép")}</span>
         {imageField}
       </div>
     </>
@@ -482,19 +482,19 @@ function ItemForm({ d, set, imageField }: { d: ItemDraft; set: (d: ItemDraft) =>
 function PostForm({ d, set, images, menu, imageField }: { d: PostDraft; set: (d: PostDraft) => void; images: readonly VenueImage[]; menu: readonly MenuItem[]; imageField: ReactNode }) {
   return (
     <>
-      <h2>{d.id ? "Akció szerkesztése" : "Új akció"}</h2>
+      <h2>{d.id ? t("Akció szerkesztése") : t("Új akció")}</h2>
       <div className="fieldset">
-        <span>Kép (a megjelenéshez kötelező)</span>
+        <span>{t("Kép (a megjelenéshez kötelező)")}</span>
         {imageField}
       </div>
-      <Field label="Cím">
-        <input className="field" placeholder="pl. Happy hour 17–19" value={d.title} maxLength={40} onChange={(e) => set({ ...d, title: e.target.value })} />
+      <Field label={t("Cím")}>
+        <input className="field" placeholder={t("pl. Happy hour 17–19")} value={d.title} maxLength={40} onChange={(e) => set({ ...d, title: e.target.value })} />
       </Field>
-      <Field label="Rövid leírás (nem kötelező)">
-        <input className="field" placeholder="pl. Minden csapolt sörre" value={d.caption} maxLength={140} onChange={(e) => set({ ...d, caption: e.target.value })} />
+      <Field label={t("Rövid leírás (nem kötelező)")}>
+        <input className="field" placeholder={t("pl. Minden csapolt sörre")} value={d.caption} maxLength={140} onChange={(e) => set({ ...d, caption: e.target.value })} />
       </Field>
       <div className="fieldset">
-        <span>Italok, amiket a vendég innen egy érintéssel kosárba tehet (max. 6)</span>
+        <span>{t("Italok, amiket a vendég innen egy érintéssel kosárba tehet (max. 6)")}</span>
         <div className="checks">
           {menu.map((m) => (
             <label key={m.id} className="check small">
@@ -504,26 +504,26 @@ function PostForm({ d, set, images, menu, imageField }: { d: PostDraft; set: (d:
                 onChange={(e) => set({ ...d, itemIds: e.target.checked ? [...d.itemIds, m.id] : d.itemIds.filter((x) => x !== m.id) })}
               />
               <span>
-                {m.name} · {formatHuf(m.priceHuf)}
+                {m.name} · {huf(m.priceHuf)}
               </span>
             </label>
           ))}
         </div>
       </div>
       <div className="two">
-        <Field label="Meddig látszódjon (nem kötelező)">
+        <Field label={t("Meddig látszódjon (nem kötelező)")}>
           <input className="field" type="datetime-local" value={d.endsAt} onChange={(e) => set({ ...d, endsAt: e.target.value })} />
         </Field>
         <label className="check">
           <input type="checkbox" checked={d.active} disabled={!d.imageId} onChange={(e) => set({ ...d, active: e.target.checked })} />
-          <span>Látható a vendégeknek{!d.imageId ? " (előbb adj hozzá képet)" : ""}</span>
+          <span>{t("Látható a vendégeknek")}{!d.imageId ? t(" (előbb adj hozzá képet)") : ""}</span>
         </label>
       </div>
-      <div className="muted small">Előnézet – így látja a vendég:</div>
+      <div className="muted small">{t("Előnézet – így látja a vendég:")}</div>
       <article className="post preview">
-        <ItemImage imageId={d.imageId} images={images} name={d.title || "Akció"} category="cocktail" wide />
+        <ItemImage imageId={d.imageId} images={images} name={d.title || t("Akció")} category="cocktail" wide />
         <div className="post-body">
-          <b>{d.title || "Akció címe"}</b>
+          <b>{d.title || t("Akció címe")}</b>
           {d.caption && <div className="muted small">{d.caption}</div>}
         </div>
       </article>
@@ -536,36 +536,36 @@ function CodeForm({ d, set, menu }: { d: CodeDraft; set: (d: CodeDraft) => void;
   const preview = d.all || d.itemIds.length ? describeCode({ kind: d.kind, value, scope: d.all ? { all: true } : { all: false, itemIds: d.itemIds } }, menu) : "";
   return (
     <>
-      <h2>{d.id ? "Kód szerkesztése" : "Új promóciós kód"}</h2>
-      <Field label="Kód" hint={d.code ? `Így kell beírni: ${normalizeCode(d.code) || "–"} (kis/nagybetű, ékezet nem számít)` : "3–16 karakter: betű, szám, kötőjel"}>
-        <input className="field code-input" placeholder="pl. NYAR10" value={d.code} maxLength={20} onChange={(e) => set({ ...d, code: e.target.value })} />
+      <h2>{d.id ? t("Kód szerkesztése") : t("Új promóciós kód")}</h2>
+      <Field label={t("Kód")} hint={d.code ? t("Így kell beírni: {p0} (kis/nagybetű, ékezet nem számít)", { p0: normalizeCode(d.code) || "–" }) : t("3–16 karakter: betű, szám, kötőjel")}>
+        <input className="field code-input" placeholder={t("pl. NYAR10")} value={d.code} maxLength={20} onChange={(e) => set({ ...d, code: e.target.value })} />
       </Field>
       <div className="fieldset">
-        <span>Kedvezmény</span>
+        <span>{t("Kedvezmény")}</span>
         <div className="seg" role="radiogroup">
           <button type="button" role="radio" aria-checked={d.kind === "percent"} className={d.kind === "percent" ? "on" : ""} onClick={() => set({ ...d, kind: "percent" })}>
-            Százalék
+            {t("Százalék")}
           </button>
           <button type="button" role="radio" aria-checked={d.kind === "amount"} className={d.kind === "amount" ? "on" : ""} onClick={() => set({ ...d, kind: "amount" })}>
-            Fix összeg (Ft)
+            {t("Fix összeg (Ft)")}
           </button>
         </div>
         <input
           className="field"
           inputMode="numeric"
-          aria-label={d.kind === "percent" ? "Százalék" : "Összeg forintban"}
+          aria-label={d.kind === "percent" ? t("Százalék") : t("Összeg forintban")}
           value={d.value}
           onChange={(e) => set({ ...d, value: e.target.value.replace(/[^\d\s]/g, "") })}
         />
       </div>
       <div className="fieldset">
-        <span>Mire érvényes?</span>
+        <span>{t("Mire érvényes?")}</span>
         <div className="seg" role="radiogroup">
           <button type="button" role="radio" aria-checked={d.all} className={d.all ? "on" : ""} onClick={() => set({ ...d, all: true })}>
-            Minden italra
+            {t("Minden italra")}
           </button>
           <button type="button" role="radio" aria-checked={!d.all} className={!d.all ? "on" : ""} onClick={() => set({ ...d, all: false })}>
-            Kiválasztott italokra
+            {t("Kiválasztott italokra")}
           </button>
         </div>
         {!d.all && (
@@ -578,7 +578,7 @@ function CodeForm({ d, set, menu }: { d: CodeDraft; set: (d: CodeDraft) => void;
                   onChange={(e) => set({ ...d, itemIds: e.target.checked ? [...d.itemIds, m.id] : d.itemIds.filter((x) => x !== m.id) })}
                 />
                 <span>
-                  {m.name} · {formatHuf(m.priceHuf)}
+                  {m.name} · {huf(m.priceHuf)}
                 </span>
               </label>
             ))}
@@ -586,21 +586,21 @@ function CodeForm({ d, set, menu }: { d: CodeDraft; set: (d: CodeDraft) => void;
         )}
       </div>
       <div className="two">
-        <Field label="Lejárat (nem kötelező)">
+        <Field label={t("Lejárat (nem kötelező)")}>
           <input className="field" type="datetime-local" value={d.endsAt} onChange={(e) => set({ ...d, endsAt: e.target.value })} />
         </Field>
-        <Field label="Hányszor használható (nem kötelező)">
-          <input className="field" inputMode="numeric" placeholder="korlátlan" value={d.maxUses} onChange={(e) => set({ ...d, maxUses: e.target.value.replace(/\D/g, "") })} />
+        <Field label={t("Hányszor használható (nem kötelező)")}>
+          <input className="field" inputMode="numeric" placeholder={t("korlátlan")} value={d.maxUses} onChange={(e) => set({ ...d, maxUses: e.target.value.replace(/\D/g, "") })} />
         </Field>
       </div>
-      <Field label="Minimum rendelés a jogosult italokból (Ft, nem kötelező)">
-        <input className="field" inputMode="numeric" placeholder="nincs" value={d.minEligible} onChange={(e) => set({ ...d, minEligible: e.target.value.replace(/\D/g, "") })} />
+      <Field label={t("Minimum rendelés a jogosult italokból (Ft, nem kötelező)")}>
+        <input className="field" inputMode="numeric" placeholder={t("nincs")} value={d.minEligible} onChange={(e) => set({ ...d, minEligible: e.target.value.replace(/\D/g, "") })} />
       </Field>
       <label className="check">
         <input type="checkbox" checked={d.active} onChange={(e) => set({ ...d, active: e.target.checked })} />
-        <span>Aktív (beváltható)</span>
+        <span>{t("Aktív (beváltható)")}</span>
       </label>
-      {preview && <div className="notice">Előnézet: {preview}</div>}
+      {preview && <div className="notice">{t("Előnézet:")}{" "}{preview}</div>}
     </>
   );
 }
@@ -638,26 +638,26 @@ function ChipsEditor({
   return (
     <>
       <p className="muted small">
-        A vendég a kosárban egy érintéssel hozzáadhatja ezeket a megjegyzéshez (pl. „Jéggel”). Kategóriánként legfeljebb {CHIP_LIMITS.perCategory}, egyenként max. {CHIP_LIMITS.maxLength} karakter.
+        {t("A vendég a kosárban egy érintéssel hozzáadhatja ezeket a megjegyzéshez (pl. „Jéggel”). Kategóriánként legfeljebb")}{" "}{CHIP_LIMITS.perCategory}{t(", egyenként max.")}{" "}{CHIP_LIMITS.maxLength}{" "}{t("karakter.")}
       </p>
       <div className="chip-cats">
         {CATEGORY_ORDER.map((c) => (
-          <section className="card" key={c} aria-label={CATEGORY_LABEL[c]}>
+          <section className="card" key={c} aria-label={t(CATEGORY_LABEL[c])}>
             <div className="row spread">
-              <b>{CATEGORY_LABEL[c]}</b>
+              <b>{t(CATEGORY_LABEL[c])}</b>
               <button type="button" className="btn ghost small" onClick={() => update(c, [...DEFAULT_NOTE_CHIPS[c]])}>
-                Alapértelmezés
+                {t("Alapértelmezés")}
               </button>
             </div>
             <div className="chip-edit-list">
-              {draft[c].length === 0 && <span className="muted small">Nincs gyorsválasztó ennél a kategóriánál.</span>}
+              {draft[c].length === 0 && <span className="muted small">{t("Nincs gyorsválasztó ennél a kategóriánál.")}</span>}
               {draft[c].map((chip, i) => (
                 <span className="chip-edit" key={chip + i}>
-                  <button type="button" className="mv" aria-label={`${chip} előrébb`} onClick={() => move(c, i, -1)} disabled={i === 0}>
+                  <button type="button" className="mv" aria-label={t("{chip} előrébb", { chip })} onClick={() => move(c, i, -1)} disabled={i === 0}>
                     ‹
                   </button>
                   {chip}
-                  <button type="button" className="x" aria-label={`${chip} törlése`} onClick={() => update(c, draft[c].filter((_, j) => j !== i))}>
+                  <button type="button" className="x" aria-label={t("{chip} törlése", { chip })} onClick={() => update(c, draft[c].filter((_, j) => j !== i))}>
                     ✕
                   </button>
                 </span>
@@ -670,9 +670,9 @@ function ChipsEditor({
                 add(c);
               }}
             >
-              <input aria-label={`Új gyorsválasztó: ${CATEGORY_LABEL[c]}`} placeholder="pl. Extra citrom" maxLength={CHIP_LIMITS.maxLength} value={inputs[c] ?? ""} onChange={(e) => setInputs({ ...inputs, [c]: e.target.value })} />
+              <input aria-label={t("Új gyorsválasztó: {p0}", { p0: t(CATEGORY_LABEL[c]) })} placeholder={t("pl. Extra citrom")} maxLength={CHIP_LIMITS.maxLength} value={inputs[c] ?? ""} onChange={(e) => setInputs({ ...inputs, [c]: e.target.value })} />
               <button className="btn" type="submit" disabled={draft[c].length >= CHIP_LIMITS.perCategory}>
-                Hozzáad
+                {t("Hozzáad")}
               </button>
             </form>
           </section>
@@ -687,10 +687,10 @@ function ChipsEditor({
       )}
       <div className="savebar">
         <button className="btn ghost" disabled={!dirty} onClick={() => setDraft(null)}>
-          Elvetés
+          {t("Elvetés")}
         </button>
         <button className="btn primary" disabled={!dirty} onClick={() => onSave(draft)}>
-          Gyorsválasztók mentése
+          {t("Gyorsválasztók mentése")}
         </button>
       </div>
     </>

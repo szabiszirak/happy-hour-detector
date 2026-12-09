@@ -1,5 +1,6 @@
 // Képfeltöltés a kocsmárosnak: formátum- és méret-ellenőrzés, kicsinyítés a böngészőben (a fotó rejtett adatai,
 // pl. GPS-hely, az újrakódolással elvesznek), előnézet, majd mentés a szerveren át (staffSaveImage).
+import { t } from "../../i18n";
 import { useEffect, useRef, useState } from "react";
 import { checkImageDimensions, checkImageFile, dataUrlBytes, IMAGE_ERROR_TEXT, planResize, type ImageError } from "../../domain/order/images";
 import type { VenueImage } from "../../domain/order/types";
@@ -46,7 +47,7 @@ async function prepare(file: File): Promise<PreparedImage | ImageError> {
 }
 
 /** Fájlválasztó + előnézet + képleírás. `onSave` a szerveres mentést végzi, és hibaüzenet-listát adhat vissza. */
-export function ImageUploader({ onSave, label = "Kép feltöltése" }: { onSave: (img: PreparedImage, alt: string) => Promise<string[] | null>; label?: string }) {
+export function ImageUploader({ onSave, label = t("Kép feltöltése") }: { onSave: (img: PreparedImage, alt: string) => Promise<string[] | null>; label?: string }) {
   const [prepared, setPrepared] = useState<PreparedImage | null>(null);
   const [alt, setAlt] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -70,17 +71,17 @@ export function ImageUploader({ onSave, label = "Kép feltöltése" }: { onSave:
     <div className="uploader">
       <label className="drop" onDragOver={(e) => e.preventDefault()} onDrop={(e) => (e.preventDefault(), pick(e.dataTransfer.files[0]))}>
         <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => pick(e.target.files?.[0])} />
-        {prepared ? <img src={prepared.src} alt="Előnézet (még nincs mentve)" /> : <span>{busy ? "Kép feldolgozása…" : `${label} (JPG, PNG, WebP · max. 8 MB · min. 300×300)`}</span>}
+        {prepared ? <img src={prepared.src} alt={t("Előnézet (még nincs mentve)")} /> : <span>{busy ? t("Kép feldolgozása…") : `${label} (JPG, PNG, WebP · max. 8 MB · min. 300×300)`}</span>}
       </label>
       {prepared && (
         <>
-          <button type="button" className="btn ghost small discard" onClick={() => setPrepared(null)} aria-label="Feltöltés elvetése">
-            ✕ Elvetem ezt a képet
+          <button type="button" className="btn ghost small discard" onClick={() => setPrepared(null)} aria-label={t("Feltöltés elvetése")}>
+            {t("✕ Elvetem ezt a képet")}
           </button>
           <div className="muted small">
-            {prepared.width}×{prepared.height} px · {Math.round(prepared.bytes / 1024)} KB · {prepared.mime === "image/webp" ? "WebP" : "JPEG"}
+            {prepared.width}×{prepared.height}{" "}{t("px ·")}{" "}{Math.round(prepared.bytes / 1024)}{" "}{t("KB ·")}{" "}{prepared.mime === "image/webp" ? "WebP" : "JPEG"}
           </div>
-          <input className="field" placeholder="Rövid leírás (pl. Csapolt IPA pohárban)" maxLength={120} value={alt} onChange={(e) => setAlt(e.target.value)} />
+          <input className="field" placeholder={t("Rövid leírás (pl. Csapolt IPA pohárban)")} maxLength={120} value={alt} onChange={(e) => setAlt(e.target.value)} />
           <div className="row">
             <button
               type="button"
@@ -97,7 +98,7 @@ export function ImageUploader({ onSave, label = "Kép feltöltése" }: { onSave:
                 }
               }}
             >
-              Kép mentése
+              {t("Kép mentése")}
             </button>
           </div>
         </>

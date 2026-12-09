@@ -1,5 +1,6 @@
 // Rendelési átfutási idő: a fizetés szerveroldali igazolásától (ekkor jelenik meg a pulton)
 // a „Kész” gombig. A mezőket csak a szerver írja (az állapotgép átmeneteivel együtt); a vendég nem látja.
+import { tx } from "../text";
 import type { Order, OrderStatus, TimelineEntry } from "./types";
 
 export interface FulfillmentTiming {
@@ -79,7 +80,7 @@ export function formatDuration(ms: number): string {
   const m = Math.floor(s / 60);
   if (m < 60) return s % 60 ? `${m} p ${s % 60} mp` : `${m} p`;
   const h = Math.floor(m / 60);
-  return m % 60 ? `${h} ó ${m % 60} p` : `${h} ó`;
+  return m % 60 ? tx("{h} ó {p1} p", { h, p1: m % 60 }) : tx("{h} ó", { h });
 }
 
 /** Számláló: „4:12”, „1:04:12” */

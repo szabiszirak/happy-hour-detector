@@ -1,5 +1,6 @@
 // „Lehet, hogy bezárt” (2026-12-07): automatikus jelzések + kézi döntés. Egy hely csak akkor tűnik el az appból,
 // ha az ellenőrző (admin) a jelzések átnézése után „bezárt”-nak jelöli; addig figyelmeztetés látszik.
+import { tx } from "./text";
 import type { Place } from "./types";
 
 /** A honlap elérhetősége a havi letöltésekből (data/site-health.json). */
@@ -72,5 +73,5 @@ export function withoutClosed<T extends { id: string }>(places: T[], decisions: 
 
 /** Felirat a hely lapjára. */
 export function closureWarning(reasons: ClosureReason[]): string {
-  return `Lehet, hogy bezárt: ${reasons.map((r) => CLOSURE_REASON_LABELS[r]).join("; ")}.`;
+  return tx("Lehet, hogy bezárt: {p0}.", { p0: reasons.map((r) => CLOSURE_REASON_LABELS[r]).join("; ") });
 }

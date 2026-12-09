@@ -1,6 +1,7 @@
 // Forrással ellátott árak (2026-12-05): valódi helyhez a beépített adatokban csak a hely SAJÁT, nyilvános
 // honlapjáról kiolvasott ital-ár kerülhet (data/website-prices.json). Itt van, hogyan jelenik meg, mikor
 // számít elavultnak, és mi kerülhet be egyáltalán.
+import { tx } from "./text";
 import type { Drink, DrinkStyle, DrinkSubtype, HappyHourSlot, PriceSource } from "./types";
 
 /** Ennyi nap után „lehet, hogy elavult” jelzést kap az ár. */
@@ -40,10 +41,10 @@ export function priceFreshness(src: PriceSource, now: Date): PriceFreshness {
 /** Megjelenő felirat, pl. „A hely honlapjáról · 2026. dec.” (+ elavultság). */
 export function priceSourceLabel(src: PriceSource, now: Date): string {
   const d = dateOf(src.fetchedAt);
-  const when = d ? `${d.getFullYear()}. ${MONTHS[d.getMonth()]}` : "ismeretlen időpont";
+  const when = d ? `${d.getFullYear()}. ${MONTHS[d.getMonth()]}` : tx("ismeretlen időpont");
   const f = priceFreshness(src, now);
-  const note = f === "stale" ? " · lehet, hogy elavult" : f === "expired" ? " · több mint egy éves, nem számít a rangsorba" : "";
-  return `A hely honlapjáról · ${when}${note}`;
+  const note = f === "stale" ? " · lehet, hogy elavult" : f === "expired" ? tx(" · több mint egy éves, nem számít a rangsorba") : "";
+  return tx("A hely honlapjáról · {when}{note}", { when, note });
 }
 
 /** Ésszerű-e az ital: pozitív, határok közötti ár és kiszerelés; a HH-ár nem drágább a normál árnál. */

@@ -1,5 +1,7 @@
 // Vendég: étlap (akciókkal, képekkel) → kosár (kóddal) → fizetés. A kliens csak tételazonosítót és darabszámot
 // küld; az árat, a kód kedvezményét és a végösszeget a szerver számolja (quoteCart / createOrder).
+import { Fx } from "../Price";
+import { t as tr, huf, dn, tableName } from "../../i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { guestDeviceId } from "../../data/order/guestDevice";
 import { AmountConfirmDialog, AmountWarning, useAmountThreshold } from "./AmountWarning";
@@ -13,7 +15,7 @@ import { cartSummary, changeQty, hasChip, removeLine, restoreLine, setNote as se
 import { isActiveForGuest, isRepeatable, repeatOrder, summarizeLines } from "../../domain/order/guestOrders";
 import { GUEST_STATUS_TEXT } from "../../domain/order/orderState";
 import { BLOCK_TEXT, groupMenu } from "../../domain/order/menu";
-import { formatHuf, tipOptions } from "../../domain/order/money";
+import { tipOptions } from "../../domain/order/money";
 import { backAction } from "../../domain/order/navigation";
 import { FeedbackSummaryView } from "./FeedbackSummary";
 import type { FeedbackSummary } from "../../domain/order/feedback";
@@ -25,23 +27,23 @@ import { go } from "./route";
 function errorText(r: Extract<CreateOrderResult, { ok: false }>): string {
   switch (r.error) {
     case "bad_token":
-      return "Ez a QR-kód már nem érvényes.";
+      return tr("Ez a QR-kód már nem érvényes.");
     case "age_not_confirmed":
-      return "Alkoholt csak 18 év felett rendelhetsz – pipáld ki a jelölőnégyzetet.";
+      return tr("Alkoholt csak 18 év felett rendelhetsz – pipáld ki a jelölőnégyzetet.");
     case "blocked":
       return r.blocks.map((b) => BLOCK_TEXT[b]).join(" ");
     case "bad_cart":
-      return "A kosár megváltozott (pl. valami elfogyott) – nézd át újra.";
+      return tr("A kosár megváltozott (pl. valami elfogyott) – nézd át újra.");
     case "bad_code":
       return r.message;
     case "price_changed":
-      return `Az ár közben változott: az új végösszeg ${formatHuf(r.newTotalHuf)}. Nézd át, és ha rendben van, fizess újra.`;
+      return tr("Az ár közben változott: az új végösszeg {p0}. Nézd át, és ha rendben van, fizess újra.", { p0: huf(r.newTotalHuf) });
     case "bad_tip":
-      return r.message ?? "Hibás borravaló.";
+      return r.message ?? tr("Hibás borravaló.");
     case "too_large":
-      return "Ez a rendelés túl nagy – kérlek, oszd több részre.";
+      return tr("Ez a rendelés túl nagy – kérlek, oszd több részre.");
     case "payment_start_failed":
-      return "A fizetés most nem indult el. Semmit nem terheltünk – próbáld újra pár perc múlva.";
+      return tr("A fizetés most nem indult el. Semmit nem terheltünk – próbáld újra pár perc múlva.");
   }
 }
 
@@ -139,7 +141,7 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
       if (!alive) return;
       if (q.ok) {
         setQuote(q.quote);
-        if (code) setCodeMsg(`Kód beváltva: ${q.quote.promo?.code} (−${formatHuf(q.quote.discountHuf)})`);
+        if (code) setCodeMsg(tr("Kód beváltva: {p0} (−{p1})", { p0: q.quote.promo?.code ?? "", p1: huf(q.quote.discountHuf) }));
       } else if (q.error === "bad_code") {
         setCodeMsg(q.message);
         setCode(""); // érvénytelen kód: kódtalan árajánlat
@@ -161,15 +163,15 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
 
   const onBack = () => performBack(backAction({ name: "table", token }, { overlayOpen: open, cartCount: count }), { closeOverlay: () => setOpen(false) });
 
-  if (info === undefined) return <TopBar title="Happy Hour Detector" sub="Betöltés…" onBack={() => go("#/")} />;
+  if (info === undefined) return <TopBar title={tr("Happy Hour Detector")} sub={tr("Betöltés…")} onBack={() => go("#/")} />;
   if (info === null)
     return (
       <>
-        <TopBar title="Happy Hour Detector" onBack={() => go("#/")} />
+        <TopBar title={tr("Happy Hour Detector")} onBack={() => go("#/")} />
         <main>
           <div className="card led-left warn">
-            <b>Ez a QR-kód nem érvényes.</b>
-            <p className="muted">Lehet, hogy a hely lecserélte a kódokat. Kérj újat a személyzettől.</p>
+            <b>{tr("Ez a QR-kód nem érvényes.")}</b>
+            <p className="muted">{tr("Lehet, hogy a hely lecserélte a kódokat. Kérj újat a személyzettől.")}</p>
           </div>
         </main>
       </>
@@ -185,13 +187,13 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
     if (!r.removed) return;
     const removed: RemovedLine = r.removed;
     setCart(r.cart);
-    setUndo({ text: `${itemById(id)?.name ?? "Tétel"} kivéve a kosárból.`, restore: (c) => restoreLine(c, removed) });
+    setUndo({ text: tr("{p0} kivéve a kosárból.", { p0: itemById(id)?.name ?? "Tétel" }), restore: (c) => restoreLine(c, removed) });
   };
   const clearAll = () => {
     const before = cart;
     setCart([]);
     setConfirmClear(false);
-    setUndo({ text: "A kosár kiürítve.", restore: () => before });
+    setUndo({ text: tr("A kosár kiürítve."), restore: () => before });
   };
   const setNote = (id: string, note: string) => setCart((c) => setLineNote(c, id, note));
   const toggleChip = (id: string, chip: string) => {
@@ -255,7 +257,7 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
         {activeOrder && (
           <a className="card led-left live-order" href={`#/rendeles?order=${activeOrder.id}`}>
             <span>
-              Aktív rendelés <b>#{activeOrder.pickupCode}</b> – {GUEST_STATUS_TEXT[activeOrder.status]}
+              {tr("Aktív rendelés")}{" "}<b>#{activeOrder.pickupCode}</b> – {GUEST_STATUS_TEXT[activeOrder.status]}
             </span>
             <span aria-hidden="true">→</span>
           </a>
@@ -263,11 +265,11 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
         {lastRepeatable && !blocked && (
           <div className="card repeat-bar">
             <div style={{ minWidth: 0 }}>
-              <div className="muted small">Előző rendelésed</div>
+              <div className="muted small">{tr("Előző rendelésed")}</div>
               <div className="ellipsis">{summarizeLines(lastRepeatable.lines)}</div>
             </div>
             <button className="btn primary" onClick={() => repeat(lastRepeatable)}>
-              Újra kérem
+              {tr("Újra kérem")}
             </button>
           </div>
         )}
@@ -277,7 +279,7 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
               <div key={i}>{n}</div>
             ))}
             <button className="btn ghost small" onClick={() => setTextNotices([])}>
-              Rendben
+              {tr("Rendben")}
             </button>
           </div>
         )}
@@ -287,14 +289,14 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
               <div key={i}>{noticeText(n)}</div>
             ))}
             <button className="btn ghost small" onClick={() => setNotices([])}>
-              Rendben
+              {tr("Rendben")}
             </button>
           </div>
         )}
 
         {info.posts.length > 0 && (
-          <section aria-label="Akciók">
-            <h2 className="cat hh">Akciók most</h2>
+          <section aria-label={tr("Akciók")}>
+            <h2 className="cat hh">{tr("Akciók most")}</h2>
             <div className="posts">
               {info.posts.map((p) => (
                 <article className="post" key={p.id}>
@@ -306,9 +308,9 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
                       .map(itemById)
                       .filter((m): m is NonNullable<typeof m> => !!m && m.available)
                       .map((m) => (
-                        <button key={m.id} className="btn post-add" onClick={() => add(m.id, 1)} disabled={blocked} aria-label={`${m.name} a kosárba az akcióból`}>
-                          <span>+ {m.name}</span>
-                          <span className="num">{formatHuf(m.priceHuf)}</span>
+                        <button key={m.id} className="btn post-add" onClick={() => add(m.id, 1)} disabled={blocked} aria-label={tr("{name} a kosárba az akcióból", { name: m.name })}>
+                          <span>+ {dn(tr(m.name))}</span>
+                          <span className="num price-stack left">{huf(m.priceHuf)}<Fx huf={m.priceHuf} /></span>
                         </button>
                       ))}
                   </div>
@@ -324,26 +326,26 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
           </a>
         )}
         <div className="cat-bar">
-          <div className="chips" role="tablist" aria-label="Kategóriák">
+          <div className="chips" role="tablist" aria-label={tr("Kategóriák")}>
             {groups.map((g) => (
               <button key={g.category} className="chip" onClick={() => document.getElementById(`cat-${g.category}`)?.scrollIntoView({ behavior: "smooth", block: "start" })}>
-                {g.label}
+                {tr(g.label)}
               </button>
             ))}
           </div>
         </div>
         {groups.map((g) => (
           <section key={g.category} id={`cat-${g.category}`} style={{ scrollMarginTop: 110 }}>
-            <h2 className="cat">{g.label}</h2>
+            <h2 className="cat">{tr(g.label)}</h2>
             <div className="card list">
               {g.items.map((i) => (
                 <div key={i.id} className={`item ${i.available ? "" : "off"}`}>
                   <ItemImage imageId={i.imageId} images={info.images} name={i.name} category={i.category} />
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div className="name">{i.name}</div>
+                    <div className="name">{dn(tr(i.name))}</div>
                     <div className="muted small">
                       {i.volume ? `${i.volume} · ` : ""}
-                      <span className="num">{formatHuf(i.priceHuf)}</span>
+                      <span className="num price-stack left">{huf(i.priceHuf)}<Fx huf={i.priceHuf} /></span>
                       {!i.available && " · elfogyott"}
                     </div>
                   </div>
@@ -351,13 +353,13 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
                     <div className="qty">
                       {qty(i.id) > 0 && (
                         <>
-                          <button aria-label={`${i.name}: eggyel kevesebb`} onClick={() => add(i.id, -1)}>
+                          <button aria-label={tr("{name}: eggyel kevesebb", { name: i.name })} onClick={() => add(i.id, -1)}>
                             −
                           </button>
                           <b>{qty(i.id)}</b>
                         </>
                       )}
-                      <button className="add" aria-label={`${i.name}: kosárba`} onClick={() => add(i.id, 1)} disabled={blocked}>
+                      <button className="add" aria-label={tr("{name}: kosárba", { name: i.name })} onClick={() => add(i.id, 1)} disabled={blocked}>
                         +
                       </button>
                     </div>
@@ -367,10 +369,10 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
             </div>
           </section>
         ))}
-        <section id="velemenyek" className="feedback-block" aria-label="Vendégek véleménye">
-          <h2 className="cat">Vendégek véleménye</h2>
+        <section id="velemenyek" className="feedback-block" aria-label={tr("Vendégek véleménye")}>
+          <h2 className="cat">{tr("Vendégek véleménye")}</h2>
           <div className="card">
-            {feedback && <FeedbackSummaryView summary={feedback} emptyText="Még nincs vélemény. Az első rendelésed kihozatala után te is írhatsz." />}
+            {feedback && <FeedbackSummaryView summary={feedback} emptyText={tr("Még nincs vélemény. Az első rendelésed kihozatala után te is írhatsz.")} />}
           </div>
         </section>
       </main>
@@ -378,37 +380,37 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
       {count > 0 && !open && (
         <div className="cartbar">
           <button className="btn primary block" onClick={() => setOpen(true)}>
-            <span>Kosár ({count})</span>
-            <span className="num">{quote ? formatHuf(quote.subtotalHuf) : "…"} →</span>
+            <span>{tr("Kosár (")}{count})</span>
+            <span className="num">{quote ? huf(quote.subtotalHuf) : "…"} →</span>
           </button>
         </div>
       )}
 
       {open && (
         <div className="sheet-bg" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
-          <div className="sheet" role="dialog" aria-modal="true" aria-label="Kosár">
+          <div className="sheet" role="dialog" aria-modal="true" aria-label={tr("Kosár")}>
             <div className="row spread cart-head">
-              <h2>Rendelésed · {info.tableLabel}</h2>
+              <h2>{tr("Rendelésed · {table}", { table: tableName(info.tableLabel) })}</h2>
               {cart.length > 0 && (
                 <span className="muted small">
-                  {count} tétel · {kinds} féle
+                  {tr("{n} tétel", { n: count })} · {tr("{n} féle", { n: kinds })}
                 </span>
               )}
             </div>
             {cart.length > 1 &&
               (confirmClear ? (
                 <div className="confirm-inline row wrap" role="alert">
-                  <span className="small">Kiveszel mindent a kosárból?</span>
+                  <span className="small">{tr("Kiveszel mindent a kosárból?")}</span>
                   <button className="btn ghost small" onClick={() => setConfirmClear(false)}>
-                    Mégse
+                    {tr("Mégse")}
                   </button>
                   <button className="btn danger small" onClick={clearAll}>
-                    Kosár ürítése
+                    {tr("Kosár ürítése")}
                   </button>
                 </div>
               ) : (
                 <button className="btn ghost small clear-btn" onClick={() => setConfirmClear(true)}>
-                  Kosár ürítése
+                  {tr("Kosár ürítése")}
                 </button>
               ))}
             {notices.length > 0 && (
@@ -418,7 +420,7 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
                 ))}
               </div>
             )}
-            {!cart.length && <p className="muted">A kosarad üres.</p>}
+            {!cart.length && <p className="muted">{tr("A kosarad üres.")}</p>}
             {cart.map((l) => {
               const item = itemById(l.itemId);
               if (!item) return null;
@@ -426,41 +428,41 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
               return (
                 <div className="line" key={l.itemId}>
                   <div>
-                    <b>{item.name}</b>
+                    <b>{dn(tr(item.name))}</b>
                     <div className="qty" style={{ marginTop: 6 }}>
-                      <button onClick={() => add(l.itemId, -1)} aria-label={`${item.name}: kevesebb`}>
+                      <button onClick={() => add(l.itemId, -1)} aria-label={tr("{name}: kevesebb", { name: item.name })}>
                         −
                       </button>
                       <b>{l.qty}</b>
-                      <button className="add" onClick={() => add(l.itemId, 1)} aria-label={`${item.name}: több`}>
+                      <button className="add" onClick={() => add(l.itemId, 1)} aria-label={tr("{name}: több", { name: item.name })}>
                         +
                       </button>
-                      <button className="remove" onClick={() => remove(l.itemId)} aria-label={`${item.name} eltávolítása a kosárból`}>
-                        Eltávolít
+                      <button className="remove" onClick={() => remove(l.itemId)} aria-label={tr("{name} eltávolítása a kosárból", { name: item.name })}>
+                        {tr("Eltávolít")}
                       </button>
                     </div>
                   </div>
                   <div className="num" style={{ textAlign: "right" }}>
                     {q?.discountHuf ? (
                       <>
-                        <s className="muted small">{formatHuf(item.priceHuf * l.qty)}</s>
-                        <div style={{ color: "var(--primary-text)" }}>{formatHuf(q.lineTotalHuf)}</div>
+                        <s className="muted small">{huf(item.priceHuf * l.qty)}</s>
+                        <div style={{ color: "var(--primary-text)" }}>{huf(q.lineTotalHuf)}</div>
                       </>
                     ) : (
-                      formatHuf(item.priceHuf * l.qty)
+                      huf(item.priceHuf * l.qty)
                     )}
                   </div>
                   {info.noteChips[item.category].length > 0 && (
-                    <div className="note-chips" role="group" aria-label={`${item.name}: gyorsválasztók`}>
+                    <div className="note-chips" role="group" aria-label={tr("{name}: gyorsválasztók", { name: item.name })}>
                       {info.noteChips[item.category].map((chip) => (
                         <button key={chip} type="button" className={`chip small-chip ${hasChip(l.note, chip) ? "on" : ""}`} aria-pressed={hasChip(l.note, chip)} onClick={() => toggleChip(l.itemId, chip)}>
-                          {chip}
+                          {tr(chip)}
                         </button>
                       ))}
                     </div>
                   )}
-                  <input placeholder="Megjegyzés (pl. a pult felé)" maxLength={140} value={l.note ?? ""} onChange={(e) => setNote(l.itemId, e.target.value)} aria-label={`${item.name}: megjegyzés`} />
-                  {noteFull === l.itemId && <div className="error small">A megjegyzés megtelt (max. 140 karakter).</div>}
+                  <input placeholder={tr("Megjegyzés (pl. a pult felé)")} maxLength={140} value={l.note ?? ""} onChange={(e) => setNote(l.itemId, e.target.value)} aria-label={tr("{name}: megjegyzés", { name: item.name })} />
+                  {noteFull === l.itemId && <div className="error small">{tr("A megjegyzés megtelt (max. 140 karakter).")}</div>}
                 </div>
               );
             })}
@@ -474,9 +476,9 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
                   setCode(codeInput.trim());
                 }}
               >
-                <input aria-label="Promóciós kód" placeholder="Promóciós kód" value={codeInput} maxLength={20} autoCapitalize="characters" onChange={(e) => setCodeInput(e.target.value)} />
+                <input aria-label={tr("Promóciós kód")} placeholder={tr("Promóciós kód")} value={codeInput} maxLength={20} autoCapitalize="characters" onChange={(e) => setCodeInput(e.target.value)} />
                 <button className="btn" type="submit">
-                  Beváltom
+                  {tr("Beváltom")}
                 </button>
               </form>
             )}
@@ -489,43 +491,42 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
             {cart.length > 0 && (
               <>
                 <div style={{ marginTop: 12 }}>
-                  <div className="muted small">Borravaló a személyzetnek (nem kötelező)</div>
+                  <div className="muted small">{tr("Borravaló a személyzetnek (nem kötelező)")}</div>
                   <div className="chips">
                     {tipOptions(subtotal).map((t) => (
                       <button key={t.percent} className={`chip ${tipPct === t.percent ? "on" : ""}`} onClick={() => setTipPct(t.percent)}>
-                        {t.percent === 0 ? "Nem kérek" : `${t.percent}%`}
+                        {t.percent === 0 ? tr("Nem kérek") : `${t.percent}%`}
                       </button>
                     ))}
                   </div>
                 </div>
                 {quote && quote.discountHuf > 0 && (
                   <div className="row spread muted">
-                    <span>Kedvezmény ({quote.promo?.code})</span>
-                    <span className="num">−{formatHuf(quote.discountHuf)}</span>
+                    <span>{tr("Kedvezmény (")}{quote.promo?.code})</span>
+                    <span className="num">−{huf(quote.discountHuf)}</span>
                   </div>
                 )}
                 <div className="total">
-                  <span>Összesen</span>
-                  <span className="num">{quote ? formatHuf(total) : "…"}</span>
+                  <span>{tr("Összesen")}</span>
+                  <span className="num price-stack">{quote ? huf(total) : "…"}{quote && <Fx huf={total} />}</span>
                 </div>
                 <label className="check">
                   <input type="checkbox" checked={age} onChange={(e) => setAge(e.target.checked)} />
-                  <span>Elmúltam 18 éves. Tudomásul veszem, hogy a személyzet a kihozatalkor ellenőrizheti.</span>
+                  <span>{tr("Elmúltam 18 éves. Tudomásul veszem, hogy a személyzet a kihozatalkor ellenőrizheti.")}</span>
                 </label>
-                <div className="notice">{info.feeText} Ha valami elfogyott, a pult elutasíthatja, és az árát automatikusan visszautaljuk.</div>
+                <div className="notice">{info.feeText}{" "}{tr("Ha valami elfogyott, a pult elutasíthatja, és az árát automatikusan visszautaljuk.")}</div>
                 {err && (
                   <div className="error" role="alert">
                     {err}
                   </div>
                 )}
-                <div className="notice edit-note">✎ Fizetés előtt bármit módosíthatsz – fizetés után a rendelés már nem változtatható.</div>
+                <div className="notice edit-note">{tr("✎ Fizetés előtt bármit módosíthatsz – fizetés után a rendelés már nem változtatható.")}</div>
                 {quote && <AmountWarning totalHuf={total} threshold={threshold} setThreshold={setThreshold} topLines={topLines} />}
                 <button className="btn primary block" disabled={busy || !age || !quote || blocked} onClick={() => pay()}>
-                  {busy ? "Fizetés előkészítése…" : `Fizetés Barionnal · ${quote ? formatHuf(total) : "…"}`}
+                  {busy ? tr("Fizetés előkészítése…") : tr("Fizetés Barionnal · {p0}", { p0: quote ? huf(total) : "…" })}
                 </button>
                 <p className="muted small">
-                  A hely összesítő statisztikájához (pl. visszatérő vendégek száma) a böngésződ egy véletlen azonosítóját a hellyel
-                  együtt lenyomatolva tároljuk – név, e-mail-cím vagy pontos hely nélkül.
+                  {tr("A hely összesítő statisztikájához (pl. visszatérő vendégek száma) a böngésződ egy véletlen azonosítóját a hellyel együtt lenyomatolva tároljuk – név, e-mail-cím vagy pontos hely nélkül.")}
                 </p>
               </>
             )}
@@ -542,7 +543,7 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
               setUndo(null);
             }}
           >
-            Visszavonás
+            {tr("Visszavonás")}
           </button>
         </div>
       )}

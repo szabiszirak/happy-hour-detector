@@ -1,3 +1,5 @@
+import { PrefsSwitch } from "./components/Prefs";
+import { t as tr, loc } from "./i18n";
 import { withoutClosed, type ClosureDecision } from "./domain/closure";
 import { withOwnerPriority } from "./domain/ownerPricing";
 import { pendingWebsiteUpdate, withWebsiteReview, type PendingWebsiteUpdate } from "./domain/websiteUpdate";
@@ -76,7 +78,7 @@ export default function App() {
   useEffect(() => {
     createRepo().then(setRepo).catch((e) => {
       console.error(e);
-      setInitErr("Nem sikerült csatlakozni az adatbázishoz.");
+      setInitErr(tr("Nem sikerült csatlakozni az adatbázishoz."));
     });
     return auth.onChange(setUser);
   }, []);
@@ -94,7 +96,7 @@ export default function App() {
   }, [repo, user]);
 
   if (initErr) return <div className="center error">{initErr}</div>;
-  if (!repo || user === undefined) return <div className="center muted">Betöltés…</div>;
+  if (!repo || user === undefined) return <div className="center muted">{tr("Betöltés…")}</div>;
   if (!user)
     return (
       <LoginScreen
@@ -107,7 +109,7 @@ export default function App() {
         }}
       />
     );
-  if (profile === undefined) return <div className="center muted">Betöltés…</div>;
+  if (profile === undefined) return <div className="center muted">{tr("Betöltés…")}</div>;
   const saveProfile = async (p: TasteProfile) => {
     await repo.saveProfile(user.uid, p);
     setProfile(p);
@@ -136,7 +138,7 @@ export default function App() {
       />
       {/* módosítás: ablakként a főképernyő fölött, hogy a kör, az időpont és a szűrők megmaradjanak */}
       {editProfile && profile && (
-        <div className="onb-overlay" role="dialog" aria-label="Ízlésprofil módosítása">
+        <div className="onb-overlay" role="dialog" aria-label={tr("Ízlésprofil módosítása")}>
           <Onboarding name={user.displayName} initial={profile} onCancel={() => setEditProfile(false)} onDone={saveProfile} />
         </div>
       )}
@@ -263,7 +265,7 @@ function Main({
     setPickClaim(false);
     setOwnerOpen(m === "owner");
     setAccountMode(m);
-    toast(m === "owner" ? "Kocsmáros fiókra váltottál." : "Vendég fiókra váltottál.");
+    toast(m === "owner" ? tr("Kocsmáros fiókra váltottál.") : tr("Vendég fiókra váltottál."));
   };
   // A fizetett kiemelési időszak valós időhöz kötött (az időpont-szimuláció nem hosszabbítja / indítja el).
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -329,10 +331,10 @@ function Main({
   const toggleHhNotify = async () => {
     if (hhNotify === "on") {
       setHhNotify("off");
-      toast("Happy hour értesítés kikapcsolva.");
+      toast(tr("Happy hour értesítés kikapcsolva."));
       return;
     }
-    if (!favorites.length) toast("Előbb jelölj meg kedvenceket (♡ az adatlapon) – azokra szólunk.");
+    if (!favorites.length) toast(tr("Előbb jelölj meg kedvenceket (♡ az adatlapon) – azokra szólunk."));
     try {
       if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission();
     } catch {
@@ -340,9 +342,9 @@ function Main({
     }
     setHhNotify("on");
     const sys = "Notification" in window && Notification.permission === "granted";
-    toast(sys ? "Szólunk, ha egy kedvenc helyeden indul a happy hour." : "Szólunk az appban, ha egy kedvenceden indul a happy hour (amíg nyitva van).");
+    toast(sys ? tr("Szólunk, ha egy kedvenc helyeden indul a happy hour.") : tr("Szólunk az appban, ha egy kedvenceden indul a happy hour (amíg nyitva van)."));
   };
-  const timeLabel = sim ? `${DAY_NAMES[sim.day - 1]} ${sim.time}` : null;
+  const timeLabel = sim ? `${tr(DAY_NAMES[sim.day - 1])} ${sim.time}` : null;
 
   const highlight = useMemo(() => {
     if (tab === "places") return undefined;
@@ -391,7 +393,7 @@ function Main({
   /** 📍 gomb: követés vissza + a térkép a helyedre ugrik; letiltás esetén kézi megadás. */
   const locate = () => {
     if (geo.kind === "denied") {
-      toast("A helyhozzáférés le van tiltva. A böngésző címsorában (🔒) engedélyezheted – addig koppints a térképre, hol vagy.");
+      toast(tr("A helyhozzáférés le van tiltva. A böngésző címsorában (🔒) engedélyezheted – addig koppints a térképre, hol vagy."));
       setPick("position");
       return;
     }
@@ -411,10 +413,10 @@ function Main({
       followRef.current = false;
       setPos({ lat, lng });
       setGeo({ kind: "manual" });
-      toast("Helyed beállítva.");
+      toast(tr("Helyed beállítva."));
     } else if (pick === "newPlace") {
       if (!isInsideArea({ lat, lng })) {
-        toast("Az app egyelőre csak a jelölt területeken belüli helyeket kezeli.");
+        toast(tr("Az app egyelőre csak a jelölt területeken belüli helyeket kezeli."));
         return;
       }
       setDraft({
@@ -439,20 +441,21 @@ function Main({
           <div className="brand">
             <span className="logo">🍺</span>
             <div>
-              <strong>Happy Hour Detector</strong>
-              <span className="muted small">Pest a Róbert Károly – Hungária – Könyves Kálmán körútig · Buda: Víziváros, Vár, Krisztinaváros, Bartók negyed, Lágymányos</span>
+              <strong>{tr("Happy Hour Detector")}</strong>
+              <span className="muted small">{tr("Pest a Róbert Károly – Hungária – Könyves Kálmán körútig · Buda: Víziváros, Vár, Krisztinaváros, Bartók negyed, Lágymányos")}</span>
             </div>
           </div>
-          {repo.mode === "demo" && <span className="demo-badge">DEMÓ</span>}
+          <PrefsSwitch />
+          {repo.mode === "demo" && <span className="demo-badge">{tr("DEMÓ")}</span>}
           {accountMode === "owner" && (
-            <button className="mode-chip" onClick={() => setOwnerOpen(true)} title="Kocsmáros felület">
-              🏪 Kocsmáros<span className="mode-chip-long"> fiók</span>
+            <button className="mode-chip" onClick={() => setOwnerOpen(true)} title={tr("Kocsmáros felület")}>
+              {tr("🏪 Kocsmáros")}<span className="mode-chip-long">{" "}{tr("fiók")}</span>
             </button>
           )}
           {accountMode === "owner" && caps.managedPlaceIds.length > 0 && (
             <OwnerInbox uid={user.uid} owners={owners} places={places} reports={reports} proposals={proposals} websiteUpdates={websiteUpdates} now={now.getTime()} onOpenPlace={setOpenId} />
           )}
-          <button className="avatar" onClick={() => setMenu((m) => !m)} aria-label="Menü">
+          <button className="avatar" onClick={() => setMenu((m) => !m)} aria-label={tr("Menü")}>
             <Avatar user={user} settings={avatarSettings} size={34} />
           </button>
           {menu && (
@@ -462,26 +465,26 @@ function Main({
                 <strong>{user.displayName}</strong>
               </div>
               <p>
-                <span className={`mode-label ${accountMode}`}>{accountMode === "owner" ? "🏪 Kocsmáros fiók" : "🍺 Vendég fiók"}</span>
+                <span className={`mode-label ${accountMode}`}>{accountMode === "owner" ? tr("🏪 Kocsmáros fiók") : tr("🍺 Vendég fiók")}</span>
                 <br />
                 {accountMode === "guest" ? (
                   <span className="muted small">
-                    Ízlés: {describeProfile(profile)}
+                    {tr("Ízlés:")}{" "}{describeProfile(profile)}
                     {describeBudgets(profile) && (
                       <>
                         <br />
-                        Keret: {describeBudgets(profile)}
+                        {tr("Keret:")}{" "}{describeBudgets(profile)}
                       </>
                     )}
                   </span>
                 ) : (
-                  <span className="muted small">{ownerAccount ? ownerAccount.contactEmail : "A kocsmáros fiók még nincs létrehozva"}</span>
+                  <span className="muted small">{ownerAccount ? ownerAccount.contactEmail : tr("A kocsmáros fiók még nincs létrehozva")}</span>
                 )}
               </p>
               {accountMode === "guest" ? (
                 <>
-                  <button onClick={onEditProfile}>Ízlésprofil módosítása</button>
-                  <button onClick={() => switchMode("owner")}>🏪 Váltás kocsmáros fiókra</button>
+                  <button onClick={onEditProfile}>{tr("Ízlésprofil módosítása")}</button>
+                  <button onClick={() => switchMode("owner")}>{tr("🏪 Váltás kocsmáros fiókra")}</button>
                 </>
               ) : (
                 <>
@@ -491,9 +494,9 @@ function Main({
                       setOwnerOpen(true);
                     }}
                   >
-                    🏪 Kocsmáros felület{caps.managedPlaceIds.length ? " ✓" : myClaims.some((c) => c.status === "pending") ? " · függőben" : ""}
+                    {tr("🏪 Kocsmáros felület")}{caps.managedPlaceIds.length ? " ✓" : myClaims.some((c) => c.status === "pending") ? tr(" · függőben") : ""}
                   </button>
-                  <button onClick={() => switchMode("guest")}>🍺 Váltás vendég fiókra</button>
+                  <button onClick={() => switchMode("guest")}>{tr("🍺 Váltás vendég fiókra")}</button>
                 </>
               )}
               {reviewer && (
@@ -503,7 +506,7 @@ function Main({
                     setReviewOpen(true);
                   }}
                 >
-                  🛡️ {reviewer.label}
+                  🛡️ {tr(reviewer.label)}
                 </button>
               )}
               {repo.reset && (
@@ -511,10 +514,10 @@ function Main({
                   onClick={async () => {
                     await repo.reset!();
                     setMenu(false);
-                    toast("Demó adatok visszaállítva.");
+                    toast(tr("Demó adatok visszaállítva."));
                   }}
                 >
-                  Demó adatok visszaállítása
+                  {tr("Demó adatok visszaállítása")}
                 </button>
               )}
               <button
@@ -523,9 +526,9 @@ function Main({
                   setAvatarOpen(true);
                 }}
               >
-                📷 Profilkép
+                {tr("📷 Profilkép")}
               </button>
-              <button onClick={toggleHhNotify}>{hhNotify === "on" ? "🔔 HH-értesítés a kedvencekre: be" : "🔕 HH-értesítés a kedvencekre: ki"}</button>
+              <button onClick={toggleHhNotify}>{hhNotify === "on" ? tr("🔔 HH-értesítés a kedvencekre: be") : tr("🔕 HH-értesítés a kedvencekre: ki")}</button>
               <button
                 onClick={() => {
                   const t = theme === "light" ? "dark" : "light";
@@ -533,9 +536,9 @@ function Main({
                   track("theme_change", { theme: t });
                 }}
               >
-                {theme === "light" ? "🌙 Sötét téma" : "☀️ Világos téma"}
+                {theme === "light" ? tr("🌙 Sötét téma") : tr("☀️ Világos téma")}
               </button>
-              <button onClick={onSignOut}>Kijelentkezés</button>
+              <button onClick={onSignOut}>{tr("Kijelentkezés")}</button>
             </div>
           )}
         </header>
@@ -559,35 +562,35 @@ function Main({
             <GeoChip geo={geo} onClick={locate} />
             {pick && (
               <div className="pick-banner">
-                {pick === "position" ? "Koppints oda, ahol most vagy" : "Koppints a térképen az új hely helyére"}
+                {pick === "position" ? tr("Koppints oda, ahol most vagy") : tr("Koppints a térképen az új hely helyére")}
                 <button className="mini" onClick={() => setPick(null)}>
-                  Mégse
+                  {tr("Mégse")}
                 </button>
               </div>
             )}
             <div className="map-tools">
-              <button className="fab" onClick={locate} title="Saját hely">
+              <button className="fab" onClick={locate} title={tr("Saját hely")}>
                 📍
               </button>
-              <button className="fab" onClick={() => setPick("newPlace")} title="Új hely beküldése">
+              <button className="fab" onClick={() => setPick("newPlace")} title={tr("Új hely beküldése")}>
                 ＋
               </button>
-              <button className="fab party-fab" onClick={() => setPartyOpen(true)} title="Party Mode – meglepetés kocsma">
+              <button className="fab party-fab" onClick={() => setPartyOpen(true)} title={tr("Party Mode – meglepetés kocsma")}>
                 🎲
               </button>
             </div>
             <div className="legend">
               <span>
-                <i style={{ background: MARKER_COLORS.active }} /> HH most
+                <i style={{ background: MARKER_COLORS.active }} />{" "}{tr("HH most")}
               </span>
               <span>
-                <i style={{ background: MARKER_COLORS.open }} /> nyitva
+                <i style={{ background: MARKER_COLORS.open }} />{" "}{tr("nyitva")}
               </span>
               <span>
-                <i style={{ background: MARKER_COLORS.closed }} /> zárva / ismeretlen
+                <i style={{ background: MARKER_COLORS.closed }} />{" "}{tr("zárva / ismeretlen")}
               </span>
               <span>
-                <i className="legend-faded" /> körön kívül
+                <i className="legend-faded" />{" "}{tr("körön kívül")}
               </span>
             </div>
           </div>
@@ -602,50 +605,49 @@ function Main({
                   setSim(day === 0 ? null : { day, time: sim?.time ?? "17:30" });
                 }}
               >
-                <option value={0}>Most ({now.toLocaleTimeString("hu-HU", { hour: "2-digit", minute: "2-digit" })})</option>
+                <option value={0}>{tr("Most (")}{now.toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" })})</option>
                 {DAY_NAMES.map((n, i) => (
                   <option key={n} value={i + 1}>
-                    {n}
+                    {tr(n)}
                   </option>
                 ))}
               </select>
               {sim && <input type="time" value={sim.time} onChange={(e) => e.target.value && setSim({ ...sim, time: e.target.value })} />}
-              {sim && <span className="muted small">szimulált időpont</span>}
+              {sim && <span className="muted small">{tr("szimulált időpont")}</span>}
             </div>
             {pickClaim && accountMode === "owner" && (
               <div className="claim-pick-banner" role="status">
                 <span>
-                  🏪 <strong>Válaszd ki a helyed</strong> a térképen vagy a Kocsmák listában, majd az adatlapján koppints az{" "}
-                  <b>Ez az én helyem</b> gombra.
+                  🏪 <strong>{tr("Válaszd ki a helyed")}</strong>{" "}{tr("a térképen vagy a Kocsmák listában, majd az adatlapján koppints az")}{" "}
+                  <b>{tr("Ez az én helyem")}</b>{" "}{tr("gombra.")}
                 </span>
                 <button className="mini" onClick={() => setPickClaim(false)}>
-                  Mégse
+                  {tr("Mégse")}
                 </button>
               </div>
             )}
             <FilterBar farAway={geo.kind === "faraway"} timeLabel={timeLabel} />
             <nav className="tabs" role="tablist">
               <button role="tab" aria-selected={tab === "places"} className={tab === "places" ? "on" : ""} onClick={() => setTab("places")}>
-                📍 Kocsmák
+                {tr("📍 Kocsmák")}
               </button>
               <button role="tab" aria-selected={tab === "hh"} className={tab === "hh" ? "on" : ""} onClick={() => setTab("hh")}>
-                🍻 Happy Hour
+                {tr("🍻 Happy Hour")}
               </button>
               <button role="tab" aria-selected={tab === "drinks"} className={tab === "drinks" ? "on" : ""} onClick={() => setTab("drinks")}>
-                🍺 Piák &amp; árak
+                {tr("🍺 Piák & árak")}
               </button>
             </nav>
             {tab === "places" ? <PlacesTab /> : tab === "hh" ? <HappyHourTab /> : <DrinksTab filter={filter} setFilter={setFilter} />}
             {repo.mode === "demo" && (
               <p className="fine pad">
-                A helyek valódiak (© OpenStreetMap közreműködők + webes források). Árak és happy hour csak a helyek saját honlapjáról vagy a kocsmárostól – kitalált idősáv nincs.
-                Demó mód: amit felviszel, csak ebben a böngészőben tárolódik.
+                {tr("A helyek valódiak (© OpenStreetMap közreműködők + webes források). Árak és happy hour csak a helyek saját honlapjáról vagy a kocsmárostól – kitalált idősáv nincs. Demó mód: amit felviszel, csak ebben a böngészőben tárolódik.")}
               </p>
             )}
           </main>
         </div>
 
-        <div className="view-switch" role="group" aria-label="Nézet">
+        <div className="view-switch" role="group" aria-label={tr("Nézet")}>
           {(["map", "split", "list"] as ViewMode[]).map((v) => (
             <button
               key={v}
@@ -656,7 +658,7 @@ function Main({
                 track("view_change", { view: v });
               }}
             >
-              {v === "map" ? "🗺️" : v === "list" ? "☰" : "◧"} {VIEW_LABEL[v]}
+              {v === "map" ? "🗺️" : v === "list" ? "☰" : "◧"} {tr(VIEW_LABEL[v])}
             </button>
           ))}
         </div>
@@ -692,13 +694,13 @@ function Main({
         {reviewOpen && reviewer && <ReviewPanel api={reviewer} onClose={() => setReviewOpen(false)} />}
         {avatarOpen && (
           <div className="sheet-backdrop" onClick={() => setAvatarOpen(false)}>
-            <div className="sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Profilkép">
+            <div className="sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={tr("Profilkép")}>
               <div className="sheet-head">
                 <div className="sheet-title">
-                  <h2>Profilkép</h2>
-                  <p className="muted small">Ha nem állítasz be képet, a neved kezdőbetűje látszik.</p>
+                  <h2>{tr("Profilkép")}</h2>
+                  <p className="muted small">{tr("Ha nem állítasz be képet, a neved kezdőbetűje látszik.")}</p>
                 </div>
-                <button className="icon-btn" onClick={() => setAvatarOpen(false)} aria-label="Bezárás">
+                <button className="icon-btn" onClick={() => setAvatarOpen(false)} aria-label={tr("Bezárás")}>
                   ✕
                 </button>
               </div>
@@ -718,25 +720,25 @@ function GeoChip({ geo, onClick }: { geo: GeoStatus; onClick: () => void }) {
   let tone = "";
   switch (geo.kind) {
     case "asking":
-      text = "📍 Helyed meghatározása…";
+      text = tr("📍 Helyed meghatározása…");
       break;
     case "tracking":
-      text = `📍 Követünk · ±${geo.accuracy} m`;
+      text = tr("📍 Követünk · ±{accuracy} m", { accuracy: geo.accuracy });
       tone = "ok";
       break;
     case "faraway":
-      text = `Messze vagy (${formatDistance(geo.distance)} a területtől) · a Kálvin térhez mérünk`;
+      text = tr("Messze vagy ({p0} a területtől) · a Kálvin térhez mérünk", { p0: formatDistance(geo.distance) });
       tone = "warn";
       break;
     case "manual":
-      text = "📍 Kézzel megadott hely · követés bekapcsolása";
+      text = tr("📍 Kézzel megadott hely · követés bekapcsolása");
       break;
     case "denied":
-      text = "Helyhozzáférés letiltva – koppints ide";
+      text = tr("Helyhozzáférés letiltva – koppints ide");
       tone = "warn";
       break;
     case "unavailable":
-      text = "Nem érem el a helyed – koppints ide";
+      text = tr("Nem érem el a helyed – koppints ide");
       tone = "warn";
       break;
   }

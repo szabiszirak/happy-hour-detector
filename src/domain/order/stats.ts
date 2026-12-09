@@ -1,5 +1,6 @@
 // Kocsmárosi statisztika. Alap: a mai nap (ingyenes). Haladó: tetszőleges korábbi időszak + részletes elemzések
 // (csak előfizetéssel – a hozzáférést a szerver dönti el, lásd service.ts). Minden számítás tiszta függvény.
+import { tx } from "../text";
 import type { GuestFeedback } from "./feedback";
 import type { MenuItem, Order, Venue } from "./types";
 import { fulfillmentOf, phaseDurations } from "./fulfillment";
@@ -338,7 +339,7 @@ const csvCell = (v: string | number | undefined) => {
 };
 
 export function ordersCsv(orders: Order[], tz = STATS_TZ): string {
-  const head = ["rendelés", "nap", "idő", "asztal", "átvételi kód", "tételösszeg", "kedvezmény", "kód", "borravaló", "végösszeg", "visszatérítve", "jutalék", "átfutás (mp)", "állapot"];
+  const head = [tx("rendelés"), tx("nap"), tx("idő"), "asztal", tx("átvételi kód"), tx("tételösszeg"), tx("kedvezmény"), tx("kód"), tx("borravaló"), tx("végösszeg"), tx("visszatérítve"), tx("jutalék"), tx("átfutás (mp)"), tx("állapot")];
   const rows = orders
     .filter(isPaidOrder)
     .sort((a, b) => a.createdAt - b.createdAt)

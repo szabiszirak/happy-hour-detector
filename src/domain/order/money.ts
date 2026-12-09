@@ -1,4 +1,5 @@
 // Kosár → szerveroldali árazás, borravaló, platform-jutalék, visszatérítési összeg. Minden egész forint.
+import { tx } from "../text";
 import type { CartLine, FeeBreakdown, FeeModel, Huf, MenuItem, Order, OrderLine } from "./types";
 
 export const CART_LIMITS = {
@@ -73,8 +74,8 @@ export function tipOptions(subtotal: Huf): { percent: number; huf: Huf }[] {
 }
 
 export function validateTip(tip: number, subtotal: Huf): string | null {
-  if (!isHuf(tip)) return "A borravaló egész forint és nem negatív.";
-  if (tip > Math.floor(subtotal * CART_LIMITS.maxTipRatio)) return "A borravaló legfeljebb a rendelés fele lehet.";
+  if (!isHuf(tip)) return tx("A borravaló egész forint és nem negatív.");
+  if (tip > Math.floor(subtotal * CART_LIMITS.maxTipRatio)) return tx("A borravaló legfeljebb a rendelés fele lehet.");
   return null;
 }
 
@@ -98,10 +99,10 @@ export function describeFeeModel(m: FeeModel): string {
   const huf = formatHuf;
   const limits = (x: { minHuf?: Huf; maxHuf?: Huf }) =>
     [x.minHuf !== undefined ? `min. ${huf(x.minHuf)}` : "", x.maxHuf !== undefined ? `max. ${huf(x.maxHuf)}` : ""].filter(Boolean).join(", ");
-  if (m.kind === "subscription") return `Havidíj ${huf(m.monthlyHuf)}, rendelésenként nincs jutalék.`;
+  if (m.kind === "subscription") return tx("Havidíj {p0}, rendelésenként nincs jutalék.", { p0: huf(m.monthlyHuf) });
   const l = limits(m);
-  if (m.kind === "commission") return `Rendelésenként ${pct(m.bps)} jutalék${l ? ` (${l})` : ""}, havidíj nincs.`;
-  return `Havidíj ${huf(m.monthlyHuf)} + rendelésenként ${pct(m.bps)} jutalék${l ? ` (${l})` : ""}.`;
+  if (m.kind === "commission") return tx("Rendelésenként {p0} jutalék{p1}, havidíj nincs.", { p0: pct(m.bps), p1: l ? ` (${l})` : "" });
+  return tx("Havidíj {p0} + rendelésenként {p1} jutalék{p2}.", { p0: huf(m.monthlyHuf), p1: pct(m.bps), p2: l ? ` (${l})` : "" });
 }
 
 export interface RefundPlan {
@@ -141,9 +142,10 @@ export function planRefund(order: Pick<Order, "lines" | "subtotalHuf" | "tipHuf"
  * Forint-formázás a magyar szokás szerint, a böngésző nyelvi beállításától függetlenül:
  * 4 jegyig csoportosítás nélkül (990 Ft, 2180 Ft), 5 jegytől nem törő szóközzel (12 500 Ft).
  */
-export function formatHuf(n: Huf): string {
+export function formatHuf(n: Huf, lang: "hu" | "en" = "hu"): string {
   const sign = n < 0 ? "-" : "";
   const digits = String(Math.abs(Math.trunc(n)));
-  const grouped = digits.length <= 4 ? digits : digits.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+  const sep = lang === "en" ? "," : "\u00a0";
+  const grouped = digits.length <= 4 && lang === "hu" ? digits : digits.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
   return `${sign}${grouped}\u00a0Ft`;
 }

@@ -1,6 +1,7 @@
 // Kocsmáros profil: hely-igénylés („Ez az én helyem”), hitelesítés, jogosultságok.
 // A szabályok itt tiszta függvények; ugyanezt a firestore.rules / storage.rules a szerveren is kikényszeríti,
 // így kliensoldalról senki nem tudja magát hitelesíteni.
+import { tx } from "./text";
 import type { AppUser, Drink, Place } from "./types";
 import { validateCompanyReg, validatePhone, validateTaxNumber } from "./businessId";
 
@@ -86,10 +87,10 @@ export const UPLOAD_LIMITS = {
 export const DOC_RETENTION_DAYS = 30;
 
 export function validateUpload(file: { name: string; mime: string; size: number }, existingCount: number): string | null {
-  if (existingCount >= UPLOAD_LIMITS.maxFiles) return `Legfeljebb ${UPLOAD_LIMITS.maxFiles} fájl tölthető fel.`;
-  if (!(UPLOAD_LIMITS.mimes as readonly string[]).includes(file.mime)) return "Csak JPG, PNG, WebP kép vagy PDF tölthető fel.";
-  if (file.size > UPLOAD_LIMITS.maxBytes) return "A fájl legfeljebb 5 MB lehet.";
-  if (file.size === 0) return "Üres fájl.";
+  if (existingCount >= UPLOAD_LIMITS.maxFiles) return tx("Legfeljebb {maxFiles} fájl tölthető fel.", { maxFiles: UPLOAD_LIMITS.maxFiles });
+  if (!(UPLOAD_LIMITS.mimes as readonly string[]).includes(file.mime)) return tx("Csak JPG, PNG, WebP kép vagy PDF tölthető fel.");
+  if (file.size > UPLOAD_LIMITS.maxBytes) return tx("A fájl legfeljebb 5 MB lehet.");
+  if (file.size === 0) return tx("Üres fájl.");
   return null;
 }
 
@@ -123,27 +124,27 @@ export const EMPTY_DRAFT: ClaimDraft = {
 /** Az igazolások minimuma: legalább 1 helyszíni fotó, és legalább 1 blokk/számla vagy cégkivonat. */
 export function documentsError(docs: ClaimDocument[]): string | null {
   const has = (k: ClaimDocKind) => docs.some((d) => d.kind === k);
-  if (!has("storefront")) return "Tölts fel legalább egy helyszíni fotót (bejárat vagy cégtábla).";
-  if (!has("receipt") && !has("registry")) return "Kell egy blokk/számla a hely nevével vagy egy cégkivonat is.";
+  if (!has("storefront")) return tx("Tölts fel legalább egy helyszíni fotót (bejárat vagy cégtábla).");
+  if (!has("receipt") && !has("registry")) return tx("Kell egy blokk/számla a hely nevével vagy egy cégkivonat is.");
   return null;
 }
 
 export function validateClaimDraft(d: ClaimDraft): ClaimDraftErrors {
   const e: ClaimDraftErrors = {};
-  if (!d.role) e.role = "Válaszd ki, milyen minőségben igényled.";
-  if (d.businessName.trim().length < 2) e.businessName = "Add meg a vállalkozás nevét.";
+  if (!d.role) e.role = tx("Válaszd ki, milyen minőségben igényled.");
+  if (d.businessName.trim().length < 2) e.businessName = tx("Add meg a vállalkozás nevét.");
   const tax = validateTaxNumber(d.taxNumber);
   if (!tax.ok) e.taxNumber = tax.error;
   if (d.companyReg.trim()) {
     const reg = validateCompanyReg(d.companyReg);
     if (!reg.ok) e.companyReg = reg.error;
   }
-  if (d.contactName.trim().length < 3) e.contactName = "Add meg a kapcsolattartó nevét.";
+  if (d.contactName.trim().length < 3) e.contactName = tx("Add meg a kapcsolattartó nevét.");
   const phone = validatePhone(d.phone);
   if (!phone.ok) e.phone = phone.error;
   const docErr = documentsError(d.documents);
   if (docErr) e.documents = docErr;
-  if (!d.consent) e.consent = "A nyilatkozat elfogadása kötelező.";
+  if (!d.consent) e.consent = tx("A nyilatkozat elfogadása kötelező.");
   return e;
 }
 
@@ -152,10 +153,10 @@ export type Check = { ok: true } | { ok: false; reason: string };
 /** Igényelheti-e a felhasználó ezt a helyet most. */
 export function canSubmitClaim(uid: string, placeId: string, claims: OwnerClaim[], owners: OwnerIndex): Check {
   const owner = owners[placeId];
-  if (owner?.uid === uid) return { ok: false, reason: "Ez már a te ellenőrzött helyed." };
-  if (owner) return { ok: false, reason: "Ennek a helynek már van ellenőrzött kocsmárosa. Ha vitatod, írj nekünk." };
+  if (owner?.uid === uid) return { ok: false, reason: tx("Ez már a te ellenőrzött helyed.") };
+  if (owner) return { ok: false, reason: tx("Ennek a helynek már van ellenőrzött kocsmárosa. Ha vitatod, írj nekünk.") };
   if (claims.some((c) => c.uid === uid && c.placeId === placeId && c.status === "pending"))
-    return { ok: false, reason: "Erre a helyre már van függőben lévő igénylésed." };
+    return { ok: false, reason: tx("Erre a helyre már van függőben lévő igénylésed.") };
   return { ok: true };
 }
 
@@ -188,8 +189,8 @@ export function buildClaim(draft: ClaimDraft, user: AppUser, place: Place, id: s
 
 /** A felhasználó visszavonhatja a saját, még függő igénylését. */
 export function withdrawClaim(claim: OwnerClaim, uid: string, now: number): OwnerClaim {
-  if (claim.uid !== uid) throw new Error("Csak a saját igénylésed vonhatod vissza.");
-  if (claim.status !== "pending") throw new Error("Csak függő igénylés vonható vissza.");
+  if (claim.uid !== uid) throw new Error(tx("Csak a saját igénylésed vonhatod vissza."));
+  if (claim.status !== "pending") throw new Error(tx("Csak függő igénylés vonható vissza."));
   return { ...claim, status: "withdrawn", reviewedAt: now };
 }
 
@@ -206,16 +207,16 @@ export function reviewClaim(
   owners: OwnerIndex,
   now: number,
 ): { claim: OwnerClaim; owner?: PlaceOwner } {
-  if (!reviewer.isAdmin) throw new Error("Igénylést csak admin bírálhat el.");
-  if (reviewer.uid === claim.uid) throw new Error("A saját igénylésedet nem bírálhatod el.");
-  if (claim.status !== "pending") throw new Error("Ez az igénylés már el van bírálva.");
+  if (!reviewer.isAdmin) throw new Error(tx("Igénylést csak admin bírálhat el."));
+  if (reviewer.uid === claim.uid) throw new Error(tx("A saját igénylésedet nem bírálhatod el."));
+  if (claim.status !== "pending") throw new Error(tx("Ez az igénylés már el van bírálva."));
   const base = { ...claim, reviewedAt: now, reviewedBy: reviewer.uid };
   if (decision.action === "reject") {
-    if (!decision.note.trim()) throw new Error("Elutasításnál add meg az okát.");
+    if (!decision.note.trim()) throw new Error(tx("Elutasításnál add meg az okát."));
     return { claim: { ...base, status: "rejected", reviewNote: decision.note.trim() } };
   }
   const existing = owners[claim.placeId];
-  if (existing && existing.uid !== claim.uid) throw new Error("Ennek a helynek már van ellenőrzött kocsmárosa.");
+  if (existing && existing.uid !== claim.uid) throw new Error(tx("Ennek a helynek már van ellenőrzött kocsmárosa."));
   return {
     claim: { ...base, status: "verified" },
     owner: { placeId: claim.placeId, uid: claim.uid, claimId: claim.id, businessName: claim.businessName, verifiedAt: now },
@@ -253,11 +254,11 @@ export function canEditPlaceDetails(uid: string, placeId: string, owners: OwnerI
 /** Elmenthető-e a módosítás ennek a felhasználónak (a LocalRepo és a firestore.rules ugyanezt nézi). */
 export function checkPlaceEdit(uid: string, before: Place | undefined, after: Place, owners: OwnerIndex): Check {
   if (!before || canEditPlaceDetails(uid, after.id, owners)) {
-    if (before && !same(before.sponsored, after.sponsored)) return { ok: false, reason: "A kiemelést csak admin állíthatja." };
+    if (before && !same(before.sponsored, after.sponsored)) return { ok: false, reason: tx("A kiemelést csak admin állíthatja.") };
     return { ok: true };
   }
   const touched = ownerOnlyChanges(before, after);
-  if (touched.length) return { ok: false, reason: "Ezt a helyet ellenőrzött kocsmáros kezeli – jelezz bejelentéssel." };
+  if (touched.length) return { ok: false, reason: tx("Ezt a helyet ellenőrzött kocsmáros kezeli – jelezz bejelentéssel.") };
   return { ok: true };
 }
 

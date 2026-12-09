@@ -1,3 +1,4 @@
+import { tx as ttx } from "../domain/text";
 import {
   addDoc,
   deleteDoc,
@@ -139,7 +140,7 @@ export class FirebaseRepo implements Repo {
   }
 
   async saveReview(review: Review, by: AppUser) {
-    if (review.uid !== by.uid || review.id !== reviewId(review.placeId, by.uid)) throw new Error("Csak a saját értékelésedet mentheted.");
+    if (review.uid !== by.uid || review.id !== reviewId(review.placeId, by.uid)) throw new Error(ttx("Csak a saját értékelésedet mentheted."));
     const check = canReview(by.uid, review.placeId, this.owners);
     if (!check.ok) throw new Error(check.reason);
     const { id, ...rest } = review;
@@ -162,9 +163,9 @@ export class FirebaseRepo implements Repo {
     const err = validateAvatarFile({ mime: file.type, size: file.size });
     if (err) throw new Error(err);
     const dataUrl = await squareAvatar(file, AVATAR_LIMITS.sizePx, 0.82);
-    if (!dataUrl) throw new Error("Nem sikerült beolvasni a képet.");
+    if (!dataUrl) throw new Error(ttx("Nem sikerült beolvasni a képet."));
     const blob = dataUrlToBlob(dataUrl);
-    if (blob.size > AVATAR_LIMITS.maxStoredBytes) throw new Error("A kép túl nagy.");
+    if (blob.size > AVATAR_LIMITS.maxStoredBytes) throw new Error(ttx("A kép túl nagy."));
     const { st, storage } = await this.storage();
     const path = `avatars/${uid}.jpg`;
     const r = st.ref(storage, path);
@@ -245,10 +246,10 @@ export class FirebaseRepo implements Repo {
   }
 
   async uploadPlaceIcon(placeId: string, file: File, by: AppUser): Promise<string> {
-    if (this.owners[placeId]?.uid !== by.uid) throw new Error("Ikont csak a hely ellenőrzött kocsmárosa tölthet fel.");
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("Csak JPG, PNG vagy WebP kép.");
+    if (this.owners[placeId]?.uid !== by.uid) throw new Error(ttx("Ikont csak a hely ellenőrzött kocsmárosa tölthet fel."));
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error(ttx("Csak JPG, PNG vagy WebP kép."));
     const dataUrl = await squareAvatar(file, 128, 0.85, "#FFFFFF");
-    if (!dataUrl) throw new Error("Nem sikerült beolvasni a képet.");
+    if (!dataUrl) throw new Error(ttx("Nem sikerült beolvasni a képet."));
     const { st, storage } = await this.storage();
     const r = st.ref(storage, `places/${placeId}/photos/icon.jpg`);
     await st.uploadBytes(r, dataUrlToBlob(dataUrl), { contentType: "image/jpeg" });
@@ -256,7 +257,7 @@ export class FirebaseRepo implements Repo {
   }
 
   async uploadPlacePhoto(placeId: string, file: File, by: AppUser): Promise<PlacePhoto> {
-    if (this.owners[placeId]?.uid !== by.uid) throw new Error("Fotót csak a hely ellenőrzött kocsmárosa tölthet fel.");
+    if (this.owners[placeId]?.uid !== by.uid) throw new Error(ttx("Fotót csak a hely ellenőrzött kocsmárosa tölthet fel."));
     const { st, storage } = await this.storage();
     const id = doc(collection(this.db, "places")).id;
     const path = `places/${placeId}/photos/${id}`;
@@ -332,7 +333,7 @@ export class FirebaseRepo implements Repo {
     if (!user.isAdmin) return undefined;
     const me = { uid: user.uid, isAdmin: true };
     return {
-      label: "Admin – ellenőrzés",
+      label: ttx("Admin – ellenőrzés"),
       subscribePendingClaims: (cb) =>
         onSnapshot(query(collection(this.db, "claims"), where("status", "==", "pending")), (snap) =>
           cb(snap.docs.map((d) => ({ ...(d.data() as OwnerClaim), id: d.id }))),
@@ -345,7 +346,7 @@ export class FirebaseRepo implements Repo {
       reviewClaim: async (claimId, decision) => {
         const ref = doc(this.db, "claims", claimId);
         const snap = await getDoc(ref);
-        if (!snap.exists()) throw new Error("Nincs ilyen igénylés.");
+        if (!snap.exists()) throw new Error(ttx("Nincs ilyen igénylés."));
         const r = reviewClaim({ ...(snap.data() as OwnerClaim), id: claimId }, decision, me, this.owners, Date.now());
         const batch = writeBatch(this.db);
         batch.update(ref, clean({ status: r.claim.status, reviewedAt: r.claim.reviewedAt, reviewedBy: r.claim.reviewedBy, reviewNote: r.claim.reviewNote }));
@@ -358,7 +359,7 @@ export class FirebaseRepo implements Repo {
       decidePromotion: async (promoId, decision, note) => {
         const ref = doc(this.db, "promotions", promoId);
         const snap = await getDoc(ref);
-        if (!snap.exists()) throw new Error("Nincs ilyen kérés.");
+        if (!snap.exists()) throw new Error(ttx("Nincs ilyen kérés."));
         const next = decidePromotion({ ...(snap.data() as DrinkPromotion), id: promoId }, decision, me, Date.now(), note);
         await updateDoc(ref, clean({ status: next.status, activatedAt: next.activatedAt, activatedBy: next.activatedBy, reviewNote: next.reviewNote }));
       },

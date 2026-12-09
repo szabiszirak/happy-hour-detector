@@ -1,5 +1,6 @@
 // Vásárlói véleményezés – a vendégek írják, nem mi. A rendszer semmilyen véleményt, címkét vagy értékelést
 // nem tölt fel előre; csak az jelenik meg, amit igazoltan rendelt (kifizetett és kihozott) vendégek írtak.
+import { tx } from "../text";
 import type { OrderStatus, TimelineEntry } from "./types";
 
 export type Stars = 1 | 2 | 3 | 4 | 5;
@@ -106,17 +107,17 @@ export function validateFeedbackDraft(d: FeedbackDraft): DraftResult {
     if (typeof r !== "string") continue;
     const t = normalizeTag(r);
     if (!t) {
-      if (r.trim()) errors.push(`„${r.trim().slice(0, 30)}”: a címke 2–24 karakter, betű, szám, szóköz vagy kötőjel.`);
+      if (r.trim()) errors.push(tx("„{p0}”: a címke 2–24 karakter, betű, szám, szóköz vagy kötőjel.", { p0: r.trim().slice(0, 30) }));
       continue;
     }
     if (!tags.includes(t)) tags.push(t);
   }
-  if (tags.length > FEEDBACK_RULES.maxTags) errors.push(`Legfeljebb ${FEEDBACK_RULES.maxTags} címkét adhatsz.`);
+  if (tags.length > FEEDBACK_RULES.maxTags) errors.push(tx("Legfeljebb {maxTags} címkét adhatsz.", { maxTags: FEEDBACK_RULES.maxTags }));
   const comment = (d.comment ?? "").replace(/\s+/g, " ").trim();
   const suggestion = (d.suggestion ?? "").replace(/[ \t]+/g, " ").trim();
-  if (comment.length > FEEDBACK_RULES.commentMax) errors.push(`A vélemény legfeljebb ${FEEDBACK_RULES.commentMax} karakter.`);
+  if (comment.length > FEEDBACK_RULES.commentMax) errors.push(tx("A vélemény legfeljebb {commentMax} karakter.", { commentMax: FEEDBACK_RULES.commentMax }));
   if (suggestion.length > FEEDBACK_RULES.suggestionMax) errors.push(`A javaslat legfeljebb ${FEEDBACK_RULES.suggestionMax} karakter.`);
-  if ([comment, suggestion, ...tags].some(containsContact)) errors.push("Linket, e-mail-címet vagy telefonszámot nem írhatsz bele.");
+  if ([comment, suggestion, ...tags].some(containsContact)) errors.push(tx("Linket, e-mail-címet vagy telefonszámot nem írhatsz bele."));
   if (errors.length) return { ok: false, errors: [...new Set(errors)] };
   return { ok: true, rating: d.rating as Stars, tags, ...(comment ? { comment } : {}), ...(suggestion ? { suggestion } : {}) };
 }

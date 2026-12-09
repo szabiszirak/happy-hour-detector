@@ -850,3 +850,14 @@ body {
 .place-row.compact { padding: 8px 10px; gap: 10px; }
 .street-others { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .street-glow { filter: drop-shadow(0 0 4px rgba(var(--primary-rgb), 0.9)); }
+
+/* Nyelv / deviza a fejlécben; átszámított árak a forintár alatt (2026-12-09) */
+.prefs-switch { display: flex; gap: 4px; align-items: center; }
+.prefs-switch select { background: var(--card2); color: var(--text); border: 1px solid var(--line); border-radius: 8px;
+  font: inherit; font-size: 12px; font-weight: 700; padding: 4px 6px; cursor: pointer; }
+.prefs-switch select:focus-visible { outline: 2px solid rgb(var(--primary-rgb)); outline-offset: 1px; }
+.price-stack { display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
+.fx { font-size: 0.72em; font-weight: 500; color: var(--muted); white-space: nowrap; letter-spacing: 0.01em; }
+.price-stack .fx { margin-top: 1px; }
+.rates-note { margin-top: 6px; }
+.price-stack.left { align-items: flex-start; vertical-align: top; }

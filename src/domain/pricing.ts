@@ -1,3 +1,4 @@
+import { tx } from "./text";
 import type { Drink, Place } from "./types";
 import { happyHourStatus } from "./happyHour";
 import { isRankable } from "./priceSource";
@@ -17,13 +18,14 @@ export function pricePerLiter(price: number, volumeL: number): number {
   return Math.round(price / volumeL);
 }
 
-export function formatFt(n: number): string {
+export function formatFt(n: number, lang: "hu" | "en" = "hu"): string {
+  if (lang === "en") return `${n.toLocaleString("en-GB")} Ft`;
   return `${n.toLocaleString("hu-HU").replace(/ /g, " ")} Ft`;
 }
 
-export function formatVolume(l: number): string {
+export function formatVolume(l: number, lang: "hu" | "en" = "hu"): string {
   if (l < 0.1) return `${Math.round(l * 100)} cl`;
-  return `${String(l).replace(".", ",")} l`;
+  return lang === "en" ? `${l} l` : `${String(l).replace(".", ",")} l`;
 }
 
 /** A hely legolcsóbb söre most (korsó-egyenértékben, Ft/l alapján). */
@@ -95,8 +97,8 @@ export function promotionEnded(p: DrinkPromotion, now: number): boolean {
 /** Felhasználónak szóló állapot: kért / aktív / lejárt / elutasítva. */
 export function promotionStateLabel(p: DrinkPromotion, now: number): string {
   if (p.status === "rejected") return PROMOTION_STATUS_LABELS.rejected;
-  if (promotionEnded(p, now)) return "Lejárt";
-  if (p.status === "active" && now < p.startsAt) return "Ütemezve";
+  if (promotionEnded(p, now)) return tx("Lejárt");
+  if (p.status === "active" && now < p.startsAt) return tx("Ütemezve");
   return PROMOTION_STATUS_LABELS[p.status];
 }
 
@@ -121,18 +123,18 @@ export function buildPromotionRequest(
   id: string,
   now: number,
 ): DrinkPromotion {
-  if (!isOwner) throw new Error("Kiemelést csak a hely ellenőrzött kocsmárosa kérhet.");
-  if (input.placeId !== place.id) throw new Error("Rossz hely.");
+  if (!isOwner) throw new Error(tx("Kiemelést csak a hely ellenőrzött kocsmárosa kérhet."));
+  if (input.placeId !== place.id) throw new Error(tx("Rossz hely."));
   const drink = place.drinks.find((d) => d.id === input.drinkId);
-  if (!drink) throw new Error("Ez az ital nincs a hely itallapján.");
+  if (!drink) throw new Error(tx("Ez az ital nincs a hely itallapján."));
   if (!Number.isInteger(input.days) || input.days < PROMO_LIMITS.minDays || input.days > PROMO_LIMITS.maxDays)
-    throw new Error(`A futamidő ${PROMO_LIMITS.minDays}–${PROMO_LIMITS.maxDays} nap lehet.`);
+    throw new Error(tx("A futamidő {minDays}–{maxDays} nap lehet.", { minDays: PROMO_LIMITS.minDays, maxDays: PROMO_LIMITS.maxDays }));
   const tagline = input.tagline.trim();
-  if (tagline.length > PROMO_LIMITS.taglineMax) throw new Error(`Az ajánlószöveg legfeljebb ${PROMO_LIMITS.taglineMax} karakter.`);
-  if (input.startsAt < now - 60000) throw new Error("A kezdés nem lehet a múltban.");
+  if (tagline.length > PROMO_LIMITS.taglineMax) throw new Error(tx("Az ajánlószöveg legfeljebb {taglineMax} karakter.", { taglineMax: PROMO_LIMITS.taglineMax }));
+  if (input.startsAt < now - 60000) throw new Error(tx("A kezdés nem lehet a múltban."));
   const open = existing.filter((p) => p.placeId === place.id && p.status !== "rejected" && !promotionEnded(p, now));
-  if (open.some((p) => p.drinkId === drink.id)) throw new Error("Erre az italra már van kért vagy futó kiemelés.");
-  if (open.length >= PROMO_LIMITS.maxOpenPerPlace) throw new Error(`Egyszerre legfeljebb ${PROMO_LIMITS.maxOpenPerPlace} kiemelés lehet.`);
+  if (open.some((p) => p.drinkId === drink.id)) throw new Error(tx("Erre az italra már van kért vagy futó kiemelés."));
+  if (open.length >= PROMO_LIMITS.maxOpenPerPlace) throw new Error(tx("Egyszerre legfeljebb {maxOpenPerPlace} kiemelés lehet.", { maxOpenPerPlace: PROMO_LIMITS.maxOpenPerPlace }));
   return {
     id,
     placeId: place.id,
@@ -155,10 +157,10 @@ export function decidePromotion(
   now: number,
   note = "",
 ): DrinkPromotion {
-  if (!reviewer.isAdmin) throw new Error("Kiemelést csak admin aktiválhat.");
-  if (p.status !== "requested") throw new Error("Ez a kérés már el van bírálva.");
+  if (!reviewer.isAdmin) throw new Error(tx("Kiemelést csak admin aktiválhat."));
+  if (p.status !== "requested") throw new Error(tx("Ez a kérés már el van bírálva."));
   if (decision === "reject") return { ...p, status: "rejected", reviewNote: note.trim() || undefined };
-  if (promotionEnded(p, now)) throw new Error("A kért időszak már lejárt.");
+  if (promotionEnded(p, now)) throw new Error(tx("A kért időszak már lejárt."));
   return { ...p, status: "active", activatedAt: now, activatedBy: reviewer.uid };
 }
 

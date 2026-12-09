@@ -1,4 +1,5 @@
 // „Most happy hour van” értesítés a kedvenc helyekre: csak az induláskor szól (nem ismétel).
+import { tx } from "./text";
 import type { Place } from "./types";
 import { happyHourStatus } from "./happyHour";
 
@@ -18,5 +19,5 @@ export function newlyStarted(prev: Set<string> | null, current: Set<string>): st
 export function hhNotificationText(place: Place, now: Date): string {
   const st = happyHourStatus(place, now);
   if (st.kind !== "active") return `${place.name}: happy hour`;
-  return `🍻 ${place.name}: most indult a happy hour, ${st.slot.end}-ig`;
+  return tx("🍻 {name}: most indult a happy hour, {end}-ig", { name: place.name, end: st.slot.end });
 }

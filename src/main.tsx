@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 import { OrderApp, OrderBackendProvider } from "./components/order/OrderApp";
 import { isOrderHash } from "./domain/order/navigation";
+import { getCurrency, getLang, onPrefsChange } from "./i18n";
 import "./styles.css";
 
 /**
@@ -17,7 +18,12 @@ function Root() {
     window.addEventListener("hashchange", on);
     return () => window.removeEventListener("hashchange", on);
   }, []);
-  return <OrderBackendProvider>{orderView ? <OrderApp /> : <App />}</OrderBackendProvider>;
+  // nyelv- / devizaváltáskor az egész felület újrarajzolódik az új beállítással
+  const [prefs, setPrefs] = useState(() => `${getLang()}-${getCurrency()}`);
+  useEffect(() => onPrefsChange(() => setPrefs(`${getLang()}-${getCurrency()}`)), []);
+  return (
+    <OrderBackendProvider>{orderView ? <OrderApp key={prefs} /> : <App key={prefs} />}</OrderBackendProvider>
+  );
 }
 
 ReactDOM.createRoot(document.getElementById("root")!).render(

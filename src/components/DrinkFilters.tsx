@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { useMemo, useState } from "react";
 import { buildCatalog, OTHER_BRAND, splitBrandList, type BrandBadge, type BrandEntry, type CategoryNode, type DrinkCategory } from "../domain/drinkCatalog";
 import type { DrinkFilter } from "../domain/search";
@@ -54,8 +55,8 @@ export function CategoryFilter({
               <span className="cat-icon" aria-hidden="true">
                 {node.icon}
               </span>
-              <span className="cat-label">{node.label}</span>
-              <span className={`cat-count ${node.count ? "" : "zero"}`}>{node.count ? `${node.count} ár` : "még nincs ár"}</span>
+              <span className="cat-label">{t(node.label)}</span>
+              <span className={`cat-count ${node.count ? "" : "zero"}`}>{node.count ? t("{count} ár", { count: node.count }) : t("még nincs ár")}</span>
               <span className="cat-chevron" aria-hidden="true">
                 ▾
               </span>
@@ -93,7 +94,7 @@ function CategoryPanel({
       >
         <BrandIcon badge={b.badge} />
         <span className="brand-name">{b.label}</span>
-        <span className="brand-count">{b.count ? b.count : "még nincs ár"}</span>
+        <span className="brand-count">{b.count ? b.count : t("még nincs ár")}</span>
       </button>
     </li>
   );
@@ -102,7 +103,7 @@ function CategoryPanel({
     <div className="cat-panel" id={`cat-panel-${node.category}`}>
       {node.styles.length > 1 && (
         <>
-          <div className="cat-sub">Fajta</div>
+          <div className="cat-sub">{t("Fajta")}</div>
           <div className="chips">
             {node.styles.map((s) => (
               <button
@@ -111,7 +112,7 @@ function CategoryPanel({
                 aria-pressed={filter.styles.includes(s.style)}
                 onClick={() => toggleStyle(s.style)}
               >
-                {s.label}
+                {t(s.label)}
                 {s.count > 0 && <span className="chip-count">{s.count}</span>}
               </button>
             ))}
@@ -119,14 +120,14 @@ function CategoryPanel({
         </>
       )}
 
-      <div className="cat-sub">Márka</div>
+      <div className="cat-sub">{t("Márka")}</div>
       <ul className="brand-list">
         <li>
           <button className={`brand-row ${filter.brand === null ? "on" : ""}`} aria-pressed={filter.brand === null} onClick={() => pick(null)}>
             <span className="brand-icon all" aria-hidden="true">
               ★
             </span>
-            <span className="brand-name">Összes márka</span>
+            <span className="brand-name">{t("Összes márka")}</span>
             <span className="brand-count">{node.count || ""}</span>
           </button>
         </li>
@@ -140,20 +141,20 @@ function CategoryPanel({
             <span className="brand-icon other" aria-hidden="true">
               …
             </span>
-            <span className="brand-name">Egyéb (márka nélkül)</span>
-            <span className="brand-count">{node.otherCount || "még nincs ár"}</span>
+            <span className="brand-name">{t("Egyéb (márka nélkül)")}</span>
+            <span className="brand-count">{node.otherCount || t("még nincs ár")}</span>
           </button>
         </li>
       </ul>
       {moreTotal > 0 && (
         <div className="brand-more">
           <button className="mini" aria-expanded={showMore} onClick={() => setShowMore(!showMore)}>
-            {showMore ? "▲ Kevesebb" : `▼ További ismert márkák (${moreTotal})`}
+            {showMore ? "▲ Kevesebb" : t("▼ További ismert márkák ({moreTotal})", { moreTotal })}
           </button>
           {showMore && (
             <>
-              <input className="brand-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Márka keresése…" aria-label="Márka keresése" />
-              <ul className="brand-list">{more.length ? more.map(row) : <li className="muted small">Nincs ilyen márka.</li>}</ul>
+              <input className="brand-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Márka keresése…")} aria-label={t("Márka keresése")} />
+              <ul className="brand-list">{more.length ? more.map(row) : <li className="muted small">{t("Nincs ilyen márka.")}</li>}</ul>
             </>
           )}
         </div>
@@ -167,6 +168,6 @@ export function selectionLabel(filter: DrinkFilter, places: Place[]): string | n
   if (!filter.category) return null;
   const node = buildCatalog(places).find((c) => c.category === filter.category)!;
   const brand =
-    filter.brand === OTHER_BRAND ? "márka nélkül" : filter.brand ? node.brands.find((b) => b.key === filter.brand)?.label : null;
+    filter.brand === OTHER_BRAND ? t("márka nélkül") : filter.brand ? node.brands.find((b) => b.key === filter.brand)?.label : null;
   return [node.label, brand].filter(Boolean).join(" · ");
 }

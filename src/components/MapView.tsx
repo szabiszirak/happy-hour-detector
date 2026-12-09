@@ -1,3 +1,4 @@
+import { t, ft } from "../i18n";
 import { useEffect, useRef, useState } from "react";
 import { DEFAULT_RADIUS_M, isAllRadius } from "../domain/searchArea";
 import type { LatLng } from "../domain/types";
@@ -7,7 +8,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useApp } from "../context";
 import { AREA_BOUNDS, AREA_CORNERS, AREAS, centroid, groupNearby } from "../domain/geo";
-import { cheapestBeer, formatFt } from "../domain/pricing";
+import { cheapestBeer } from "../domain/pricing";
 import { groupLook, markerVisual, type MarkerLook } from "../domain/mapVisual";
 import { addBaseLayer, type BaseKind } from "./baseLayer";
 
@@ -137,7 +138,7 @@ export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey 
         const cls = `look-${v.look}`;
         // Ár csak akkor kerül a jelölőre, ha van adat; különben kis pötty a hely állapotának színével.
         const html = beer
-          ? `<div class="pin pin-${v.state} ${cls}">${v.state === "active" ? "<span class='pin-dot'></span>" : ""}${formatFt(beer.price).replace(" Ft", "")}</div>`
+          ? `<div class="pin pin-${v.state} ${cls}">${v.state === "active" ? "<span class='pin-dot'></span>" : ""}${ft(beer.price).replace(" Ft", "")}</div>`
           : `<div class="dot dot-${v.state} ${cls}"><span class="dot-name">${escapeHtml(p.name)}</span></div>`;
         const icon = L.divIcon({ className: "", html, iconSize: [0, 0] });
         L.marker([p.location.lat, p.location.lng], { icon, title: p.name, zIndexOffset: z(v.look, v.state) })
@@ -153,7 +154,7 @@ export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey 
       const items = group
         .map((p, i) => {
           const beer = cheapestBeer(p, now);
-          const price = beer ? ` · ${formatFt(beer.price)}` : "";
+          const price = beer ? ` · ${ft(beer.price)}` : "";
           return `<span class="dot-name-item look-${visuals[i].look}" data-id="${escapeHtml(p.id)}"><i class="mini-dot mini-${visuals[i].state}"></i>${escapeHtml(p.name)}${price}</span>`;
         })
         .join("");
@@ -326,8 +327,8 @@ export function MapView({ highlightIds, pickMode, onPick, accuracy, recenterKey 
   return (
     <div className="map-wrap">
       <div ref={el} className="map" />
-      {base === "sketch" && <div className="map-note">Vázlatos alaptérkép (demó)</div>}
-      {base === "mvp" && <div className="map-note">Térkép: csak a négyszög környéke</div>}
+      {base === "sketch" && <div className="map-note">{t("Vázlatos alaptérkép (demó)")}</div>}
+      {base === "mvp" && <div className="map-note">{t("Térkép: csak a négyszög környéke")}</div>}
     </div>
   );
 }

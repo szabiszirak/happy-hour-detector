@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n";
 import { useState } from "react";
 import { useApp } from "../context";
 import type { Place } from "../domain/types";
@@ -32,7 +33,7 @@ export function RatingBadge({ placeId }: { placeId: string }) {
   const s = summarizeReviews(reviews.filter((r) => r.placeId === placeId));
   if (!s.count) return null;
   return (
-    <span className="rating-badge" title={`${s.count} értékelés az appban`}>
+    <span className="rating-badge" title={tr("{count} értékelés az appban", { count: s.count })}>
       ★ {formatRating(s.average)} <span className="muted">({s.count})</span>
     </span>
   );
@@ -63,21 +64,21 @@ export function ReviewsSection({ place }: { place: Place }) {
     try {
       await repo.saveReview(buildReview({ rating, text }, user, place.id, Date.now(), mine), user);
       setEditing(false);
-      toast(mine ? "Értékelés módosítva." : "Köszi az értékelést!");
+      toast(mine ? tr("Értékelés módosítva.") : tr("Köszi az értékelést!"));
     } catch (x) {
-      setErr(x instanceof Error ? x.message : "Nem sikerült menteni.");
+      setErr(x instanceof Error ? x.message : tr("Nem sikerült menteni."));
     }
   };
 
   return (
     <section className="reviews">
-      <h3 className="sec">Értékelések</h3>
+      <h3 className="sec">{tr("Értékelések")}</h3>
       {summary.count > 0 ? (
         <div className="review-summary">
           <div className="review-avg">
             <strong>{formatRating(summary.average)}</strong>
             <Stars value={summary.average} size={16} />
-            <span className="muted small">{summary.count} értékelés az appban</span>
+            <span className="muted small">{summary.count}{" "}{tr("értékelés az appban")}</span>
           </div>
           <div className="review-bars" aria-hidden="true">
             {[5, 4, 3, 2, 1].map((s) => (
@@ -89,14 +90,14 @@ export function ReviewsSection({ place }: { place: Place }) {
           </div>
         </div>
       ) : (
-        <p className="empty">Még nincs értékelés az appban. Légy az első!</p>
+        <p className="empty">{tr("Még nincs értékelés az appban. Légy az első!")}</p>
       )}
 
       {!allowed.ok ? (
-        <p className="muted small">{allowed.reason}</p>
+        <p className="muted small">{tr(allowed.reason)}</p>
       ) : editing ? (
         <div className="review-form">
-          <div className="star-input" role="radiogroup" aria-label="Csillagok">
+          <div className="star-input" role="radiogroup" aria-label={tr("Csillagok")}>
             {[1, 2, 3, 4, 5].map((i) => (
               <button key={i} role="radio" aria-checked={rating === i} aria-label={`${i} csillag`} className={i <= rating ? "on" : ""} onClick={() => setRating(i)}>
                 ★
@@ -108,12 +109,12 @@ export function ReviewsSection({ place }: { place: Place }) {
             maxLength={REVIEW_TEXT_MAX}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder="Milyen volt? (nem kötelező – sörválaszték, hangulat, kiszolgálás)"
-            aria-label="Értékelés szövege"
+            placeholder={tr("Milyen volt? (nem kötelező – sörválaszték, hangulat, kiszolgálás)")}
+            aria-label={tr("Értékelés szövege")}
           />
           <div className="review-form-foot">
             <span className="fine">
-              {text.length}/{REVIEW_TEXT_MAX} · a neved rövidítve jelenik meg
+              {text.length}/{REVIEW_TEXT_MAX}{" "}{tr("· a neved rövidítve jelenik meg")}
             </span>
             <div className="review-actions">
               {mine && (
@@ -122,17 +123,17 @@ export function ReviewsSection({ place }: { place: Place }) {
                   onClick={async () => {
                     await repo.deleteReview(mine.id, user.uid);
                     setEditing(false);
-                    toast("Értékelés törölve.");
+                    toast(tr("Értékelés törölve."));
                   }}
                 >
-                  Törlés
+                  {tr("Törlés")}
                 </button>
               )}
               <button className="mini" onClick={() => setEditing(false)}>
-                Mégse
+                {tr("Mégse")}
               </button>
               <button className="btn primary" onClick={save}>
-                Mentés
+                {tr("Mentés")}
               </button>
             </div>
           </div>
@@ -140,7 +141,7 @@ export function ReviewsSection({ place }: { place: Place }) {
         </div>
       ) : (
         <button className="btn ghost" onClick={open}>
-          {mine ? "✏️ Értékelésem módosítása" : "★ Értékelem"}
+          {mine ? tr("✏️ Értékelésem módosítása") : tr("★ Értékelem")}
         </button>
       )}
 
@@ -153,7 +154,7 @@ export function ReviewsSection({ place }: { place: Place }) {
                 <Stars value={r.rating} />
                 <span className="muted small">
                   {timeAgo(r.updatedAt ?? r.createdAt, t)}
-                  {r.updatedAt ? " · módosítva" : ""}
+                  {r.updatedAt ? tr(" · módosítva") : ""}
                 </span>
               </div>
               {r.text && <p>{r.text}</p>}
@@ -163,7 +164,7 @@ export function ReviewsSection({ place }: { place: Place }) {
       )}
 
       <a className="google-reviews" href={googleMapsUrl(place)} target="_blank" rel="noreferrer">
-        Google-értékelések megnyitása a Google Térképen ↗
+        {tr("Google-értékelések megnyitása a Google Térképen ↗")}
       </a>
     </section>
   );

@@ -2,6 +2,7 @@
 // A hálózati hívás a functions/ adapterben van. Forrás: docs.barion.com (Payment/Start v2, PaymentStatus,
 // Payment/Refund v2, Callback mechanism, Payee transactions). A jelölt mezőneveket élesítés előtt a
 // Barion tesztkörnyezetében ellenőrizni kell.
+import { tx as ttx } from "../text";
 import type { Huf, Order, OrderStatus, Venue } from "./types";
 
 /** A Barion PaymentStatus értékei (docs.barion.com/PaymentStatus). */
@@ -99,12 +100,12 @@ export const commissionTransactionId = (orderId: string) => `${orderId}-C1`;
  * a platform jutaléka a kocsma tranzakciójához kapcsolt payee transaction.
  */
 export function buildPaymentStart(order: Order, venue: Venue, cfg: BarionConfig): PaymentStartRequest {
-  if (!venue.barionPayee || !venue.payeeVerified) throw new Error("A helynek nincs ellenőrzött Barion-kedvezményezettje.");
-  if (order.status !== "pending_payment") throw new Error("Csak fizetésre váró rendeléshez indítható fizetés.");
+  if (!venue.barionPayee || !venue.payeeVerified) throw new Error(ttx("A helynek nincs ellenőrzött Barion-kedvezményezettje."));
+  if (order.status !== "pending_payment") throw new Error(ttx("Csak fizetésre váró rendeléshez indítható fizetés."));
   const items: BarionItem[] = order.lines.map((l) => ({
     Name: l.name.slice(0, 250),
     Description:
-      [l.volume, l.note, l.discountHuf ? `kedvezmény (${order.promo?.code ?? "kód"}): −${l.discountHuf} Ft` : ""].filter(Boolean).join(" – ").slice(0, 500) || l.name.slice(0, 500),
+      [l.volume, l.note, l.discountHuf ? ttx("kedvezmény ({p0}): −{discountHuf} Ft", { p0: order.promo?.code ?? "kód", discountHuf: l.discountHuf }) : ""].filter(Boolean).join(" – ").slice(0, 500) || l.name.slice(0, 500),
     Quantity: l.qty,
     Unit: "db",
     // kedvezményes sornál a tényleges egységár (2 tizedesre); a tételösszeg mindig egész forint
@@ -113,7 +114,7 @@ export function buildPaymentStart(order: Order, venue: Venue, cfg: BarionConfig)
     SKU: l.itemId.slice(0, 100),
   }));
   if (order.tipHuf > 0)
-    items.push({ Name: "Borravaló", Description: "Borravaló a személyzetnek", Quantity: 1, Unit: "db", UnitPrice: order.tipHuf, ItemTotal: order.tipHuf });
+    items.push({ Name: ttx("Borravaló"), Description: ttx("Borravaló a személyzetnek"), Quantity: 1, Unit: "db", UnitPrice: order.tipHuf, ItemTotal: order.tipHuf });
   const commission = order.fee.platformCommissionHuf;
   return {
     PaymentType: "Immediate",
@@ -135,7 +136,7 @@ export function buildPaymentStart(order: Order, venue: Venue, cfg: BarionConfig)
         Items: items,
         PayeeTransactions:
           commission > 0
-            ? [{ POSTransactionId: commissionTransactionId(order.id), Payee: cfg.platformPayee, Total: commission, Comment: "Scan & Sip jutalék" }]
+            ? [{ POSTransactionId: commissionTransactionId(order.id), Payee: cfg.platformPayee, Total: commission, Comment: ttx("Scan & Sip jutalék") }]
             : [],
       },
     ],
@@ -159,17 +160,17 @@ export type StateCheck = { ok: true; outcome: PaymentOutcome; transactionId?: st
  * fizetés-azonosító, rendelés-azonosító, pénznem, végösszeg, kedvezményezett és tranzakció-összeg.
  */
 export function checkPaymentState(order: Order, venue: Pick<Venue, "barionPayee">, state: PaymentState): StateCheck {
-  if (!order.payment || normalizePaymentId(state.PaymentId ?? "") !== normalizePaymentId(order.payment.barionPaymentId)) return { ok: false, reason: "Más fizetés-azonosító." };
-  if (state.PaymentRequestId !== order.id) return { ok: false, reason: "Más rendelés-azonosító." };
-  if (!isBarionStatus(state.Status)) return { ok: false, reason: `Ismeretlen Barion-állapot: ${state.Status}` };
+  if (!order.payment || normalizePaymentId(state.PaymentId ?? "") !== normalizePaymentId(order.payment.barionPaymentId)) return { ok: false, reason: ttx("Más fizetés-azonosító.") };
+  if (state.PaymentRequestId !== order.id) return { ok: false, reason: ttx("Más rendelés-azonosító.") };
+  if (!isBarionStatus(state.Status)) return { ok: false, reason: ttx("Ismeretlen Barion-állapot: {Status}", { Status: state.Status }) };
   const outcome = outcomeOf(state.Status);
   if (outcome !== "succeeded") return { ok: true, outcome };
-  if (state.Currency !== "HUF") return { ok: false, reason: "Nem forintos fizetés." };
-  if (state.Total !== order.totalHuf) return { ok: false, reason: `Eltérő összeg: ${state.Total} ≠ ${order.totalHuf}` };
+  if (state.Currency !== "HUF") return { ok: false, reason: ttx("Nem forintos fizetés.") };
+  if (state.Total !== order.totalHuf) return { ok: false, reason: ttx("Eltérő összeg: {Total} ≠ {totalHuf}", { Total: state.Total, totalHuf: order.totalHuf }) };
   const tx = state.Transactions?.find((t) => t.POSTransactionId === posTransactionId(order.id));
-  if (!tx) return { ok: false, reason: "Hiányzik a kocsma tranzakciója." };
-  if (!venue.barionPayee || (tx.Payee ?? "").toLowerCase() !== venue.barionPayee.toLowerCase()) return { ok: false, reason: "Eltérő kedvezményezett." };
-  if (tx.Total !== undefined && tx.Total !== order.totalHuf) return { ok: false, reason: "Eltérő tranzakció-összeg." };
+  if (!tx) return { ok: false, reason: ttx("Hiányzik a kocsma tranzakciója.") };
+  if (!venue.barionPayee || (tx.Payee ?? "").toLowerCase() !== venue.barionPayee.toLowerCase()) return { ok: false, reason: ttx("Eltérő kedvezményezett.") };
+  if (tx.Total !== undefined && tx.Total !== order.totalHuf) return { ok: false, reason: ttx("Eltérő tranzakció-összeg.") };
   return { ok: true, outcome, ...(tx.TransactionId ? { transactionId: tx.TransactionId } : {}) };
 }
 
@@ -215,8 +216,8 @@ export interface RefundRequest {
 
 /** Payment/Refund v2 kérés (csak Succeeded fizetésre). Az AmountToRefund mezőnevet élesítés előtt ellenőrizni. */
 export function buildRefund(order: Order, amount: Huf, comment: string): RefundRequest {
-  if (!order.payment?.barionTransactionId) throw new Error("Nincs Barion-tranzakció a visszatérítéshez.");
-  if (!Number.isSafeInteger(amount) || amount <= 0 || amount > order.totalHuf) throw new Error("Érvénytelen visszatérítési összeg.");
+  if (!order.payment?.barionTransactionId) throw new Error(ttx("Nincs Barion-tranzakció a visszatérítéshez."));
+  if (!Number.isSafeInteger(amount) || amount <= 0 || amount > order.totalHuf) throw new Error(ttx("Érvénytelen visszatérítési összeg."));
   return {
     PaymentId: order.payment.barionPaymentId,
     TransactionsToRefund: [

@@ -1,5 +1,6 @@
 // Barion-szimulátor a tesztekhez és a demóhoz. NEM valódi fizetés: semmilyen pénz nem mozog.
 // Ugyanazt a portot valósítja meg, mint az éles HTTP-adapter, így a szerveroldali logika változatlanul fut.
+import { tx } from "../../domain/text";
 import type { PaymentStartRequest, PaymentState, RefundRequest } from "../../domain/order/barion";
 import type { BarionPort } from "../../domain/order/service";
 
@@ -39,13 +40,13 @@ export function fakeBarion(data: FakeBarionData, gatewayBase = "#/barion-szimula
 } {
   const find = (id: string) => {
     const p = data.payments.find((x) => x.id === id);
-    if (!p) throw new Error("Ismeretlen fizetés.");
+    if (!p) throw new Error(tx("Ismeretlen fizetés."));
     return p;
   };
   return {
     data,
     async startPayment(request) {
-      if (request.Transactions.some((t) => t.Total <= 0)) throw new Error("Érvénytelen összeg.");
+      if (request.Transactions.some((t) => t.Total <= 0)) throw new Error(tx("Érvénytelen összeg."));
       data.seq++;
       const id = hex32(data.seq, request.PaymentRequestId);
       data.payments.push({ id, request: JSON.parse(JSON.stringify(request)), status: "Prepared", transactionId: hex32(data.seq + 1000, "tx" + id), refunded: 0 });
@@ -72,9 +73,9 @@ export function fakeBarion(data: FakeBarionData, gatewayBase = "#/barion-szimula
         return { ok: false as const, error };
       }
       const p = find(req.PaymentId);
-      if (p.status !== "Succeeded") return { ok: false as const, error: "Csak sikeres fizetés téríthető vissza." };
+      if (p.status !== "Succeeded") return { ok: false as const, error: tx("Csak sikeres fizetés téríthető vissza.") };
       const amount = req.TransactionsToRefund.reduce((s, t) => s + t.AmountToRefund, 0);
-      if (p.refunded + amount > p.request.Transactions[0].Total) return { ok: false as const, error: "A visszatérítés több lenne, mint a befizetett összeg." };
+      if (p.refunded + amount > p.request.Transactions[0].Total) return { ok: false as const, error: tx("A visszatérítés több lenne, mint a befizetett összeg.") };
       p.refunded += amount;
       onChange?.();
       return { ok: true as const };

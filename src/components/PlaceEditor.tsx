@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { useRef, useState } from "react";
 import { drinksForSave, editableDrinks } from "../domain/ownerPricing";
 import { PLACE_ICON_IDS, PLACE_ICON_LABELS } from "../domain/placeIcon";
@@ -15,20 +16,20 @@ const uid = (p: string) => `${p}${Date.now().toString(36)}${Math.random().toStri
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 function validate(p: Place): string | null {
-  if (!p.name.trim()) return "Add meg a hely nevét.";
+  if (!p.name.trim()) return t("Add meg a hely nevét.");
   if (p.info?.openingHours && parseOpeningHours(p.info.openingHours) === null)
-    return "A nyitvatartás formátuma nem érthető (pl. Mo-Th 16:00-24:00; Fr-Sa 16:00-02:00).";
-  if ((p.description ?? "").length > 500) return "A bemutatkozás legfeljebb 500 karakter.";
+    return t("A nyitvatartás formátuma nem érthető (pl. Mo-Th 16:00-24:00; Fr-Sa 16:00-02:00).");
+  if ((p.description ?? "").length > 500) return t("A bemutatkozás legfeljebb 500 karakter.");
   for (const d of p.drinks) {
     if (!d.name.trim()) return "Minden italnak legyen neve.";
-    if (!(d.price > 0)) return `${d.name}: az ár legyen pozitív szám.`;
-    if (!(d.volumeL > 0 && d.volumeL <= 3)) return `${d.name}: a kiszerelés literben 0 és 3 között legyen.`;
-    if (d.hhPrice !== undefined && !(d.hhPrice > 0)) return `${d.name}: a HH ár legyen pozitív, vagy hagyd üresen.`;
+    if (!(d.price > 0)) return t("{name}: az ár legyen pozitív szám.", { name: d.name });
+    if (!(d.volumeL > 0 && d.volumeL <= 3)) return t("{name}: a kiszerelés literben 0 és 3 között legyen.", { name: d.name });
+    if (d.hhPrice !== undefined && !(d.hhPrice > 0)) return t("{name}: a HH ár legyen pozitív, vagy hagyd üresen.", { name: d.name });
   }
   for (const h of p.happyHours) {
-    if (!h.days.length) return "Minden happy hour sávhoz jelölj ki legalább egy napot.";
-    if (!TIME_RE.test(h.start) || !TIME_RE.test(h.end)) return "Az időpontok formátuma ÓÓ:PP legyen.";
-    if (h.start === h.end) return "A happy hour kezdete és vége nem lehet azonos.";
+    if (!h.days.length) return t("Minden happy hour sávhoz jelölj ki legalább egy napot.");
+    if (!TIME_RE.test(h.start) || !TIME_RE.test(h.end)) return t("Az időpontok formátuma ÓÓ:PP legyen.");
+    if (h.start === h.end) return t("A happy hour kezdete és vége nem lehet azonos.");
   }
   return null;
 }
@@ -58,7 +59,7 @@ export function PlaceEditor({ place: shown, onClose, ownerMode = false }: { plac
       const url = await repo.uploadPlaceIcon(p.id, file, user);
       setP((cur) => ({ ...cur, info: { ...(cur.info ?? {}), iconUrl: url } }));
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "A feltöltés nem sikerült.");
+      setErr(e instanceof Error ? e.message : t("A feltöltés nem sikerült."));
     } finally {
       setUploading(false);
     }
@@ -73,7 +74,7 @@ export function PlaceEditor({ place: shown, onClose, ownerMode = false }: { plac
       for (const f of Array.from(files).slice(0, 6 - (p.photos?.length ?? 0))) added.push(await repo.uploadPlacePhoto(p.id, f, user));
       setP((cur) => ({ ...cur, photos: [...(cur.photos ?? []), ...added] }));
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "A feltöltés nem sikerült.");
+      setErr(e instanceof Error ? e.message : t("A feltöltés nem sikerült."));
     } finally {
       setUploading(false);
       if (photoRef.current) photoRef.current.value = "";
@@ -97,55 +98,55 @@ export function PlaceEditor({ place: shown, onClose, ownerMode = false }: { plac
     try {
       await repo.savePlace(JSON.parse(JSON.stringify({ ...p, name: p.name.trim(), drinks, ...(hiddenDrinkIds.length ? { hiddenDrinkIds } : {}) })), user);
     } catch (x) {
-      setErr(x instanceof Error ? x.message : "A mentés nem sikerült.");
+      setErr(x instanceof Error ? x.message : t("A mentés nem sikerült."));
       return;
     }
-    toast(ownerMode ? "Mentve – a helyed adatai frissültek." : "Mentve. Köszi, hogy frissítetted!");
+    toast(ownerMode ? t("Mentve – a helyed adatai frissültek.") : t("Mentve. Köszi, hogy frissítetted!"));
     onClose();
   };
 
   return (
     <div className="sheet-backdrop" onClick={onClose}>
-      <div className="sheet editor" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Hely szerkesztése">
+      <div className="sheet editor" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t("Hely szerkesztése")}>
         <div className="sheet-head">
           <div>
-            {ownerMode && <span className="verified-badge">✓ Kocsmáros</span>}
-            <h2>{ownerMode ? p.name || "Szerkesztés" : "Szerkesztés"}</h2>
+            {ownerMode && <span className="verified-badge">{t("✓ Kocsmáros")}</span>}
+            <h2>{ownerMode ? p.name || t("Szerkesztés") : t("Szerkesztés")}</h2>
           </div>
-          <button className="icon-btn" onClick={onClose} aria-label="Bezárás">
+          <button className="icon-btn" onClick={onClose} aria-label={t("Bezárás")}>
             ✕
           </button>
         </div>
 
         <label className="field">
-          <span>Hely neve</span>
+          <span>{t("Hely neve")}</span>
           <input value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} />
         </label>
         <label className="field">
-          <span>Típus</span>
+          <span>{t("Típus")}</span>
           <select
-            aria-label="Típus"
+            aria-label={t("Típus")}
             value={p.info?.icon ?? ""}
             onChange={(e) => setP({ ...p, info: { ...(p.info ?? {}), icon: (e.target.value || undefined) as PlaceIconId | undefined } })}
           >
-            <option value="">Automatikus ({iconOf({ ...p, info: { ...(p.info ?? {}), icon: undefined } }).label})</option>
+            <option value="">{t("Automatikus (")}{iconOf({ ...p, info: { ...(p.info ?? {}), icon: undefined } }).label})</option>
             {PLACE_ICON_IDS.map((id) => (
               <option key={id} value={id}>
-                {PLACE_ICON_LABELS[id]}
+                {t(PLACE_ICON_LABELS[id])}
               </option>
             ))}
           </select>
         </label>
         <label className="field">
-          <span>Cím</span>
+          <span>{t("Cím")}</span>
           <input value={p.address} onChange={(e) => setP({ ...p, address: e.target.value })} />
         </label>
         <div className="field">
-          <span>Hangulat</span>
+          <span>{t("Hangulat")}</span>
           <div className="chips">
             {(Object.keys(VIBE_LABELS) as Vibe[]).map((v) => (
               <button key={v} className={`chip ${p.vibes.includes(v) ? "on" : ""}`} onClick={() => toggleVibe(v)}>
-                {VIBE_LABELS[v]}
+                {t(VIBE_LABELS[v])}
               </button>
             ))}
           </div>
@@ -154,61 +155,61 @@ export function PlaceEditor({ place: shown, onClose, ownerMode = false }: { plac
         {ownerMode && (
           <>
             <div className="field">
-              <span>A hely saját ikonja</span>
+              <span>{t("A hely saját ikonja")}</span>
               <div className="icon-row">
                 <PlaceIconTile place={p} size={52} />
                 <button className="mini" disabled={uploading} onClick={() => iconRef.current?.click()}>
-                  {uploading ? "Feltöltés…" : "Ikon feltöltése"}
+                  {uploading ? t("Feltöltés…") : t("Ikon feltöltése")}
                 </button>
                 {p.info?.iconUrl && (
                   <button className="mini" onClick={() => setP({ ...p, info: { ...(p.info ?? {}), iconUrl: undefined } })}>
-                    Visszaállítás
+                    {t("Visszaállítás")}
                   </button>
                 )}
               </div>
-              <span className="fine">Négyzetesre vágjuk (128 px). Ha nincs saját ikon, a honlapod ikonja vagy a csillag látszik.</span>
-              <input ref={iconRef} type="file" accept="image/jpeg,image/png,image/webp" hidden aria-label="Ikon feltöltése" onChange={(e) => addIcon(e.target.files?.[0])} />
+              <span className="fine">{t("Négyzetesre vágjuk (128 px). Ha nincs saját ikon, a honlapod ikonja vagy a csillag látszik.")}</span>
+              <input ref={iconRef} type="file" accept="image/jpeg,image/png,image/webp" hidden aria-label={t("Ikon feltöltése")} onChange={(e) => addIcon(e.target.files?.[0])} />
             </div>
             <label className="field">
-              <span>Nyitvatartás (OSM formátum)</span>
+              <span>{t("Nyitvatartás (OSM formátum)")}</span>
               <input
                 value={p.info?.openingHours ?? ""}
                 onChange={(e) => setP({ ...p, info: withEditedHours(p.info, e.target.value) })}
-                placeholder="Mo-Th 16:00-24:00; Fr-Sa 16:00-02:00; Su off"
+                placeholder={t("Mo-Th 16:00-24:00; Fr-Sa 16:00-02:00; Su off")}
               />
               {p.info?.openingHours && (
                 <em className={parseOpeningHours(p.info.openingHours) ? "field-ok" : "field-err"}>
-                  {parseOpeningHours(p.info.openingHours) ? formatOpeningHours(p.info.openingHours) : "Nem értelmezhető formátum"}
+                  {parseOpeningHours(p.info.openingHours) ? formatOpeningHours(p.info.openingHours) : t("Nem értelmezhető formátum")}
                 </em>
               )}
             </label>
             <label className="field">
-              <span>Bemutatkozás (max. 500 karakter)</span>
+              <span>{t("Bemutatkozás (max. 500 karakter)")}</span>
               <textarea rows={3} maxLength={500} value={p.description ?? ""} onChange={(e) => setP({ ...p, description: e.target.value || undefined })} />
             </label>
             <div className="field">
-              <span>Fotók ({p.photos?.length ?? 0}/6)</span>
+              <span>{t("Fotók (")}{p.photos?.length ?? 0}/6)</span>
               <div className="photo-grid">
                 {(p.photos ?? []).map((ph) => (
                   <figure key={ph.id}>
                     <img src={ph.url} alt="" />
-                    <button className="icon-btn" aria-label="Fotó törlése" onClick={() => setP({ ...p, photos: (p.photos ?? []).filter((x) => x.id !== ph.id) })}>
+                    <button className="icon-btn" aria-label={t("Fotó törlése")} onClick={() => setP({ ...p, photos: (p.photos ?? []).filter((x) => x.id !== ph.id) })}>
                       ✕
                     </button>
                   </figure>
                 ))}
                 {(p.photos?.length ?? 0) < 6 && (
                   <button className="photo-add" disabled={uploading} onClick={() => photoRef.current?.click()}>
-                    {uploading ? "Feltöltés…" : "+ Fotó"}
+                    {uploading ? t("Feltöltés…") : t("+ Fotó")}
                   </button>
                 )}
               </div>
-              <input ref={photoRef} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={(e) => addPhotos(e.target.files)} aria-label="Fotó feltöltése" />
+              <input ref={photoRef} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={(e) => addPhotos(e.target.files)} aria-label={t("Fotó feltöltése")} />
             </div>
           </>
         )}
 
-        <h3 className="sec">Happy Hour sávok</h3>
+        <h3 className="sec">{t("Happy Hour sávok")}</h3>
         {p.happyHours.map((h) => (
           <div key={h.id} className="edit-box">
             <div className="days">
@@ -227,14 +228,14 @@ export function PlaceEditor({ place: shown, onClose, ownerMode = false }: { plac
               })}
             </div>
             <div className="row">
-              <input type="time" value={h.start} onChange={(e) => setSlot(h.id, { start: e.target.value })} aria-label="Kezdés" />
+              <input type="time" value={h.start} onChange={(e) => setSlot(h.id, { start: e.target.value })} aria-label={t("Kezdés")} />
               <span>–</span>
-              <input type="time" value={h.end} onChange={(e) => setSlot(h.id, { end: e.target.value })} aria-label="Vége" />
+              <input type="time" value={h.end} onChange={(e) => setSlot(h.id, { end: e.target.value })} aria-label={t("Vége")} />
               <button className="mini danger" onClick={() => setP({ ...p, happyHours: p.happyHours.filter((x) => x.id !== h.id) })}>
-                Törlés
+                {t("Törlés")}
               </button>
             </div>
-            <input value={h.note} placeholder="Mi az akció? pl. Minden csapolt sör -200 Ft" onChange={(e) => setSlot(h.id, { note: e.target.value })} />
+            <input value={h.note} placeholder={t("Mi az akció? pl. Minden csapolt sör -200 Ft")} onChange={(e) => setSlot(h.id, { note: e.target.value })} />
           </div>
         ))}
         <button
@@ -243,20 +244,20 @@ export function PlaceEditor({ place: shown, onClose, ownerMode = false }: { plac
             setP({ ...p, happyHours: [...p.happyHours, { id: uid("h"), days: [1, 2, 3, 4, 5], start: "16:00", end: "18:00", note: "" }] })
           }
         >
-          + Happy Hour sáv
+          {t("+ Happy Hour sáv")}
         </button>
 
-        <h3 className="sec">Italok és árak</h3>
+        <h3 className="sec">{t("Italok és árak")}</h3>
         {menuCount > 0 && (
-          <p className="muted small">{menuCount} ital a QR-rendelés étlapjáról jön – azokat a rendelési felületen (Pult → Étlap) módosíthatod, itt nem jelennek meg.</p>
+          <p className="muted small">{menuCount}{" "}{t("ital a QR-rendelés étlapjáról jön – azokat a rendelési felületen (Pult → Étlap) módosíthatod, itt nem jelennek meg.")}</p>
         )}
         {ownerMode && (
-          <p className="muted small">Az általad megadott ár „Kocsmáros” jelzést kap, és elsőbbséget élvez a honlapról vagy vendégtől származó árral szemben.</p>
+          <p className="muted small">{t("Az általad megadott ár „Kocsmáros” jelzést kap, és elsőbbséget élvez a honlapról vagy vendégtől származó árral szemben.")}</p>
         )}
         {p.drinks.map((d) => (
           <div key={d.id} className="edit-box">
             <div className="row">
-              <input value={d.name} placeholder="Ital neve (pl. Arany Ászok korsó)" onChange={(e) => setDrink(d.id, { name: e.target.value })} />
+              <input value={d.name} placeholder={t("Ital neve (pl. Arany Ászok korsó)")} onChange={(e) => setDrink(d.id, { name: e.target.value })} />
               <select
                 value={d.style}
                 onChange={(e) => {
@@ -267,7 +268,7 @@ export function PlaceEditor({ place: shown, onClose, ownerMode = false }: { plac
               >
                 {(Object.keys(STYLE_LABELS) as DrinkStyle[]).map((s) => (
                   <option key={s} value={s}>
-                    {STYLE_LABELS[s]}
+                    {t(STYLE_LABELS[s])}
                   </option>
                 ))}
               </select>
@@ -278,9 +279,9 @@ export function PlaceEditor({ place: shown, onClose, ownerMode = false }: { plac
               const patch = hintPatch(d, hint);
               if (!hint || !patch) return null;
               const parts = [
-                CATEGORY_LABELS[hint.category],
-                STYLE_LABELS[patch.style ?? d.style],
-                hint.subtype && hint.category !== "beer" ? SUBTYPE_LABELS[hint.subtype] : null,
+                t(CATEGORY_LABELS[hint.category]),
+                t(STYLE_LABELS[patch.style ?? d.style]),
+                hint.subtype && hint.category !== "beer" ? t(SUBTYPE_LABELS[hint.subtype]) : null,
                 hint.brand ?? null,
                 patch.volumeL ? `${String(patch.volumeL).replace(".", ",")} l` : null,
               ].filter(Boolean);
@@ -288,7 +289,7 @@ export function PlaceEditor({ place: shown, onClose, ownerMode = false }: { plac
                 <div className="hint-row">
                   <span>💡 {parts.join(" · ")}</span>
                   <button className="mini" onClick={() => setDrink(d.id, patch)}>
-                    Alkalmaz
+                    {t("Alkalmaz")}
                   </button>
                 </div>
               );
@@ -297,26 +298,26 @@ export function PlaceEditor({ place: shown, onClose, ownerMode = false }: { plac
               <input
                 className="brand-input"
                 value={d.brand ?? ""}
-                placeholder="Márka (pl. Dreher) – nem kötelező"
+                placeholder={t("Márka (pl. Dreher) – nem kötelező")}
                 list={`brands-${CATEGORY_OF[d.style]}`}
-                aria-label="Márka"
+                aria-label={t("Márka")}
                 onChange={(e) => setDrink(d.id, { brand: e.target.value === "" ? undefined : e.target.value })}
               />
               {CATEGORY_OF[d.style] !== "beer" && (
                 <select
-                  aria-label="Fajta"
+                  aria-label={t("Fajta")}
                   value={d.subtype ?? ""}
                   onChange={(e) => setDrink(d.id, { subtype: (e.target.value || undefined) as DrinkSubtype | undefined })}
                 >
                   <option value="">
-                    Fajta: {(() => {
+                    {t("Fajta:")}{" "}{(() => {
                       const guess = inferSubtype({ ...d, subtype: undefined });
-                      return guess ? `${SUBTYPE_LABELS[guess]} (a névből)` : "nem tudni";
+                      return guess ? t("{p0} (a névből)", { p0: t(SUBTYPE_LABELS[guess]) }) : "nem tudni";
                     })()}
                   </option>
                   {SUBTYPE_OPTIONS[CATEGORY_OF[d.style] as SubtypeCategory].map((o) => (
                     <option key={o.value} value={o.value}>
-                      {o.label}
+                      {t(o.label)}
                     </option>
                   ))}
                 </select>
@@ -324,15 +325,15 @@ export function PlaceEditor({ place: shown, onClose, ownerMode = false }: { plac
             </div>
             <div className="row">
               <label className="inline">
-                Liter
+                {t("Liter")}
                 <input type="number" step="0.01" min="0.01" value={d.volumeL} onChange={(e) => setDrink(d.id, { volumeL: Number(e.target.value) })} />
               </label>
               <label className="inline">
-                Ár (Ft)
+                {t("Ár (Ft)")}
                 <input type="number" step="10" min="0" value={d.price} onChange={(e) => setDrink(d.id, { price: Number(e.target.value) })} />
               </label>
               <label className="inline">
-                HH ár
+                {t("HH ár")}
                 <input
                   type="number"
                   step="10"
@@ -343,7 +344,7 @@ export function PlaceEditor({ place: shown, onClose, ownerMode = false }: { plac
                 />
               </label>
               <button className="mini danger" onClick={() => setP({ ...p, drinks: p.drinks.filter((x) => x.id !== d.id) })}>
-                Törlés
+                {t("Törlés")}
               </button>
             </div>
           </div>
@@ -352,7 +353,7 @@ export function PlaceEditor({ place: shown, onClose, ownerMode = false }: { plac
           className="btn ghost"
           onClick={() => setP({ ...p, drinks: [...p.drinks, { id: uid("d"), name: "", style: "lager", volumeL: 0.5, price: 0 }] })}
         >
-          + Ital
+          {t("+ Ital")}
         </button>
 
         {CATEGORY_ORDER.map((c) => (
@@ -365,10 +366,10 @@ export function PlaceEditor({ place: shown, onClose, ownerMode = false }: { plac
         {err && <p className="error">{err}</p>}
         <div className="sheet-actions sticky">
           <button className="btn ghost" onClick={onClose}>
-            Mégse
+            {t("Mégse")}
           </button>
           <button className="btn primary" onClick={save}>
-            Mentés
+            {t("Mentés")}
           </button>
         </div>
       </div>

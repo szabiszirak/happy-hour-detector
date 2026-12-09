@@ -9,6 +9,7 @@
 //  - szavazás: legalább 10 👍 és legalább 80% 👍 → az ár cserélődik; ugyanez 👎-ra → elutasítva;
 //  - 14 nap után a nyitott jelzés lejár;
 //  - minden árváltozás bekerül az ártörténetbe.
+import { tx } from "./text";
 import { isPlausibleDrink } from "./priceSource";
 import { drinkKey } from "./ownerPricing";
 import type { Drink, DrinkStyle, Place } from "./types";
@@ -91,20 +92,20 @@ export function createProposal(
   ctx: { place: Place; uid: string; userName: string; ownerUid?: string; open: PriceProposal[]; id: string; now: number },
 ): Result<PriceProposal> | { ok: false; error: string; duplicateOf: string } {
   const { place, uid, ownerUid, now } = ctx;
-  if (ownerUid === uid) return fail("A saját helyed árát a Szerkesztés gombbal módosíthatod.");
+  if (ownerUid === uid) return fail(tx("A saját helyed árát a Szerkesztés gombbal módosíthatod."));
   const existing = input.drinkId ? place.drinks.find((d) => d.id === input.drinkId) : undefined;
-  if (input.drinkId && !existing) return fail("Ez az ital már nincs az itallapon.");
-  if (existing?.menuOf) return fail("Ez az ár a hely QR-rendelési étlapjáról jön, mindig friss.");
+  if (input.drinkId && !existing) return fail(tx("Ez az ital már nincs az itallapon."));
+  if (existing?.menuOf) return fail(tx("Ez az ár a hely QR-rendelési étlapjáról jön, mindig friss."));
   const drinkName = (existing?.name ?? input.drinkName ?? "").trim();
   const volumeL = existing?.volumeL ?? input.volumeL ?? 0;
   const style = existing?.style ?? input.style ?? "lager";
-  if (!drinkName) return fail("Add meg az ital nevét.");
+  if (!drinkName) return fail(tx("Add meg az ital nevét."));
   const price = Math.round(input.newPrice);
-  if (!isPlausibleDrink({ price, volumeL })) return fail("Az ár (200–20 000 Ft) vagy a kiszerelés nem tűnik valósnak.");
-  if (existing && existing.price === price) return fail("Ez megegyezik a jelenlegi árral – nyomd meg inkább a „Stimmel” gombot.");
+  if (!isPlausibleDrink({ price, volumeL })) return fail(tx("Az ár (200–20 000 Ft) vagy a kiszerelés nem tűnik valósnak."));
+  if (existing && existing.price === price) return fail(tx("Ez megegyezik a jelenlegi árral – nyomd meg inkább a „Stimmel” gombot."));
   const key = drinkKey({ name: drinkName, volumeL });
   const dup = ctx.open.find((p) => p.placeId === place.id && p.status === "open" && drinkKey({ name: p.drinkName, volumeL: p.volumeL }) === key);
-  if (dup) return { ok: false, error: "Erre az italra már van nyitott jelzés – szavazz rá!", duplicateOf: dup.id };
+  if (dup) return { ok: false, error: tx("Erre az italra már van nyitott jelzés – szavazz rá!"), duplicateOf: dup.id };
   const note = input.note?.trim().slice(0, 200);
   return {
     ok: true,
@@ -129,9 +130,9 @@ export function createProposal(
 
 /** Szavazás (fiókonként egy; módosítható). A bejelentő 👍-ja rögzített; a kocsmáros nem szavaz. */
 export function castVote(p: PriceProposal, uid: string, vote: "up" | "down", ownerUid: string | undefined, now: number): Result<PriceProposal> {
-  if (p.status !== "open" || now >= expiresAt(p)) return fail("Ez a jelzés már lezárult.");
-  if (ownerUid === uid) return fail("A hely kocsmárosa nem szavaz – ő elfogadhatja vagy elutasíthatja a jelzést.");
-  if (p.createdBy === uid) return fail("A saját jelzésed automatikusan 👍-nak számít.");
+  if (p.status !== "open" || now >= expiresAt(p)) return fail(tx("Ez a jelzés már lezárult."));
+  if (ownerUid === uid) return fail(tx("A hely kocsmárosa nem szavaz – ő elfogadhatja vagy elutasíthatja a jelzést."));
+  if (p.createdBy === uid) return fail(tx("A saját jelzésed automatikusan 👍-nak számít."));
   const up = p.up.filter((x) => x !== uid);
   const down = p.down.filter((x) => x !== uid);
   (vote === "up" ? up : down).push(uid);
@@ -160,9 +161,9 @@ export function evaluateProposal(p: PriceProposal, hasOwner: boolean, now: numbe
 
 /** A kocsmáros (vagy admin) dönt – nyitott jelzésnél bármikor, a 7 nap után is. */
 export function decideProposal(p: PriceProposal, uid: string, ctx: { ownerUid?: string; isAdmin?: boolean; accept: boolean; now: number }): Result<PriceProposal> {
-  if (p.status !== "open" || ctx.now >= expiresAt(p)) return fail("Ez a jelzés már lezárult.");
+  if (p.status !== "open" || ctx.now >= expiresAt(p)) return fail(tx("Ez a jelzés már lezárult."));
   const by: DecidedBy | null = ctx.ownerUid === uid ? "owner" : ctx.isAdmin ? "admin" : null;
-  if (!by) return fail("Ezt a jelzést csak a hely kocsmárosa bírálhatja el.");
+  if (!by) return fail(tx("Ezt a jelzést csak a hely kocsmárosa bírálhatja el."));
   return { ok: true, value: { ...p, status: ctx.accept ? "applied" : "rejected", decidedAt: ctx.now, decidedBy: by } };
 }
 
@@ -173,7 +174,7 @@ export function decideProposal(p: PriceProposal, uid: string, ctx: { ownerUid?: 
  */
 export function applyProposal(place: Place, p: PriceProposal, ctx: { now: number; drinkId: string; historyId: string }): { drinks: Drink[]; history: PriceHistoryEntry } {
   const by = p.decidedBy ?? "votes";
-  const who = by === "owner" ? "Kocsmáros" : by === "admin" ? "Ellenőrző" : `Vendégek (${p.up.length} 👍)`;
+  const who = by === "owner" ? tx("Kocsmáros") : by === "admin" ? tx("Ellenőrző") : tx("Vendégek ({length} 👍)", { length: p.up.length });
   const target = (p.drinkId && place.drinks.find((d) => d.id === p.drinkId && !d.menuOf)) || undefined;
   const base: Drink = target ?? { id: ctx.drinkId, name: p.drinkName, style: p.style, volumeL: p.volumeL, price: p.newPrice };
   const { source: _s, byOwner: _b, ...rest } = base;
@@ -208,12 +209,12 @@ export function applyProposal(place: Place, p: PriceProposal, ctx: { now: number
 
 /** Vendégnek megjelenő állapot-szöveg. */
 export function proposalStatusText(p: PriceProposal, hasOwner: boolean, now: number): string {
-  if (p.status === "applied") return p.decidedBy === "owner" ? "A kocsmáros elfogadta – az ár frissült." : "A szavazatok alapján az ár frissült.";
-  if (p.status === "rejected") return p.decidedBy === "owner" ? "A kocsmáros elutasította." : "A szavazatok alapján elutasítva.";
-  if (p.status === "expired") return "Lejárt – nem gyűlt össze elég szavazat.";
+  if (p.status === "applied") return p.decidedBy === "owner" ? tx("A kocsmáros elfogadta – az ár frissült.") : tx("A szavazatok alapján az ár frissült.");
+  if (p.status === "rejected") return p.decidedBy === "owner" ? tx("A kocsmáros elutasította.") : tx("A szavazatok alapján elutasítva.");
+  if (p.status === "expired") return tx("Lejárt – nem gyűlt össze elég szavazat.");
   const left = Math.max(0, VOTE_MIN - p.up.length);
   const votes = `${p.up.length} 👍 · ${p.down.length} 👎`;
-  if (proposalMode(p, hasOwner, now) === "owner") return `${votes} · a kocsmáros dönt (${Math.min(OWNER_WINDOW_DAYS, Math.max(1, Math.ceil((ownerDeadline(p) - now) / DAY_MS)))} napon belül)`;
-  const silent = ownerSilent(p, hasOwner, now) ? "A kocsmáros 7 napja nem reagált – most a szavazatok döntenek. " : "";
-  return `${silent}${votes} · ${left ? `még ${left} 👍 kell (és legalább 80%)` : "a 80%-os aránynál cserélődik"}`;
+  if (proposalMode(p, hasOwner, now) === "owner") return tx("{votes} · a kocsmáros dönt ({p1} napon belül)", { votes, p1: Math.min(OWNER_WINDOW_DAYS, Math.max(1, Math.ceil((ownerDeadline(p) - now) / DAY_MS))) });
+  const silent = ownerSilent(p, hasOwner, now) ? tx("A kocsmáros 7 napja nem reagált – most a szavazatok döntenek. ") : "";
+  return `${silent}${votes} · ${left ? tx("még {left} 👍 kell (és legalább 80%)", { left }) : tx("a 80%-os aránynál cserélődik")}`;
 }

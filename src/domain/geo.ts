@@ -1,3 +1,4 @@
+import { textLang } from "./text";
 import type { LatLng } from "./types";
 import areasJson from "../../data/areas.json";
 
@@ -121,7 +122,8 @@ export function isInsidePolygon(p: LatLng, poly: LatLng[]): boolean {
 
 export function formatDistance(m: number): string {
   if (m < 1000) return `${Math.round(m / 10) * 10} m`;
-  return `${(m / 1000).toFixed(1).replace(".", ",")} km`;
+  const km = (m / 1000).toFixed(1);
+  return `${textLang() === "en" ? km : km.replace(".", ",")} km`;
 }
 
 /** Gyalogos idő percben (~80 m/perc). */

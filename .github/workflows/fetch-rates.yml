@@ -1,0 +1,34 @@
+name: Napi árfolyam (MNB)
+
+# Hétköznap délben lekéri az MNB hivatalos középárfolyamát (EUR, USD), és ha változott, commitolja
+# (data/exchange-rates.json), majd újra közzéteszi az oldalt – az app ebből írja ki az átszámított árakat.
+on:
+  schedule:
+    - cron: "17 11 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  rates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: MNB-árfolyam lekérése
+        run: node scripts/fetch-rates.mjs data
+      - name: Commit és közzététel, ha változott
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet data/exchange-rates.json; then echo "Nincs új árfolyam."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/exchange-rates.json
+          git commit -m "Árfolyam: MNB középárfolyam $(node -p 'require("./data/exchange-rates.json").date')"
+          git pull --rebase -q origin main && git push -q origin HEAD:main
+          gh workflow run deploy-pages.yml --ref main

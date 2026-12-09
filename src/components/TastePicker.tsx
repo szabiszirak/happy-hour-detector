@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { useState } from "react";
 import { CATEGORY_ICONS, CATEGORY_LABELS, CATEGORY_ORDER, brandBadge, brandKey, canonicalBrand, searchCatalog } from "../domain/drinkCatalog";
 import { popularBeerBrands, prefLabels, SUBTYPE_OPTIONS, type SubtypeCategory } from "../domain/tasteProfile";
@@ -41,7 +42,7 @@ export function TastePicker({ value, onChange }: { value: TasteValue; onChange: 
                 className={`taste-check ${selected ? "on" : ""}`}
                 role="checkbox"
                 aria-checked={selected}
-                aria-label={`${CATEGORY_LABELS[c]} ${selected ? "kijelölve" : "kijelölése"}`}
+                aria-label={selected ? t("{cat} kijelölve", { cat: t(CATEGORY_LABELS[c]) }) : t("{cat} kijelölése", { cat: t(CATEGORY_LABELS[c]) })}
                 onClick={() => toggleCategory(c)}
               >
                 {selected ? "✓" : ""}
@@ -51,9 +52,9 @@ export function TastePicker({ value, onChange }: { value: TasteValue; onChange: 
                   {CATEGORY_ICONS[c]}
                 </span>
                 <span className="taste-text">
-                  <span className="taste-label">{CATEGORY_LABELS[c]}</span>
+                  <span className="taste-label">{t(CATEGORY_LABELS[c])}</span>
                   {selected && (
-                    <span className="taste-summary">{chosen.length ? chosen.join(", ") : "Pontosítanád? (nem kötelező)"}</span>
+                    <span className="taste-summary">{chosen.length ? chosen.join(", ") : t("Pontosítanád? (nem kötelező)")}</span>
                   )}
                 </span>
                 {selected && (
@@ -92,7 +93,7 @@ function BeerPrefs({ value, onChange }: { value: TasteValue; onChange: (v: Taste
 
   return (
     <div className="taste-panel">
-      <div className="cat-sub">Kedvenc márkák (több is lehet)</div>
+      <div className="cat-sub">{t("Kedvenc márkák (több is lehet)")}</div>
       <div className="brand-chips">
         {[...popular, ...extra].map((b) => (
           <button key={b} className={`brand-chip ${has(b) ? "on" : ""}`} aria-pressed={has(b)} onClick={() => toggle(b)}>
@@ -104,18 +105,18 @@ function BeerPrefs({ value, onChange }: { value: TasteValue; onChange: (v: Taste
       <div className="custom-brand">
         <input
           value={custom}
-          placeholder="Keress még márkát, vagy írd be a sajátod"
+          placeholder={t("Keress még márkát, vagy írd be a sajátod")}
           onChange={(e) => setCustom(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && addCustom()}
           maxLength={40}
-          aria-label="Sörmárka keresése"
+          aria-label={t("Sörmárka keresése")}
         />
         <button className="mini" disabled={!brandKey(custom) || exact} onClick={addCustom}>
-          + Saját
+          {t("+ Saját")}
         </button>
       </div>
       {matches.length > 0 && (
-        <div className="brand-chips suggest" aria-label="Találatok">
+        <div className="brand-chips suggest" aria-label={t("Találatok")}>
           {matches.map((m) => (
             <button
               key={m.name}
@@ -144,11 +145,11 @@ function SubtypePrefs({ cat, value, onChange }: { cat: Exclude<DrinkCategory, "b
   };
   return (
     <div className="taste-panel">
-      <div className="cat-sub">Mit szeretsz leginkább? (több is lehet)</div>
+      <div className="cat-sub">{t("Mit szeretsz leginkább? (több is lehet)")}</div>
       <div className="chips">
         {SUBTYPE_OPTIONS[cat as SubtypeCategory].map((o) => (
           <button key={o.value} className={`chip ${current.includes(o.value) ? "on" : ""}`} aria-pressed={current.includes(o.value)} onClick={() => toggle(o.value)}>
-            {o.label}
+            {t(o.label)}
           </button>
         ))}
       </div>

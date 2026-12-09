@@ -1,9 +1,9 @@
 // Vevői figyelmeztetés összeg felett: a küszöböt a vendég maga állítja (a böngészőjében marad meg).
 // Ha a végösszeg eléri vagy meghaladja, a kosárban figyelmeztetés látszik, a „Fizetés” gomb után pedig
 // felugró ablakban kell megerősítenie („Mégsem” / „Átnéztem, fizetek”).
+import { t, huf } from "../../i18n";
 import { useState } from "react";
 import { AMOUNT_WARNING, normalizeThreshold, parseStoredThreshold, THRESHOLD_ERROR_TEXT } from "../../domain/order/amountWarning";
-import { formatHuf } from "../../domain/order/money";
 
 const KEY = "sas.amountWarnHuf";
 
@@ -41,7 +41,7 @@ function ThresholdEditor({ value, onChange, onDone }: { value: number; onChange:
       <div className="chips">
         {AMOUNT_WARNING.presets.map((p) => (
           <button key={p} type="button" className={`chip ${value === p ? "on" : ""}`} onClick={() => save(p)}>
-            {formatHuf(p)}
+            {huf(p)}
           </button>
         ))}
       </div>
@@ -55,13 +55,13 @@ function ThresholdEditor({ value, onChange, onDone }: { value: number; onChange:
         <input
           className="field"
           inputMode="numeric"
-          aria-label="Figyelmeztetési határ forintban"
+          aria-label={t("Figyelmeztetési határ forintban")}
           value={text}
           onChange={(e) => setText(e.target.value)}
         />
-        <span className="muted">Ft</span>
+        <span className="muted">{t("Ft")}</span>
         <button className="btn small" type="submit">
-          Mentés
+          {t("Mentés")}
         </button>
       </form>
       {err && <div className="error small">{err}</div>}
@@ -77,7 +77,7 @@ function TopLines({ lines }: { lines: Line[] }) {
     <ul className="small">
       {lines.map((l) => (
         <li key={l.name}>
-          {l.qty} × {l.name} – <span className="num">{formatHuf(l.totalHuf)}</span>
+          {l.qty} × {l.name} – <span className="num">{huf(l.totalHuf)}</span>
         </li>
       ))}
     </ul>
@@ -96,22 +96,22 @@ export function AmountWarning({ totalHuf, threshold, setThreshold, topLines }: {
   if (!over)
     return (
       <div className="threshold-line muted small">
-        Figyelmeztetés {formatHuf(threshold)} felett{" "}
+        {t("Figyelmeztetés {amount} felett", { amount: huf(threshold) })}{" "}
         <button className="link-btn" onClick={() => setEditing(!editing)} aria-expanded={editing}>
-          ✎ módosítás
+          {t("✎ módosítás")}
         </button>
         {editing && <ThresholdEditor value={threshold} onChange={setThreshold} onDone={() => setEditing(false)} />}
       </div>
     );
   return (
     <div className="amount-warn" role="status">
-      <b>⚠ A rendelésed {formatHuf(totalHuf)} – eléri a beállított {formatHuf(threshold)}-os határt.</b>
-      <p className="small">Fizetés előtt nézd át a tételeket és a mennyiségeket. Fizetés után a rendelés már nem módosítható.</p>
+      <b>{t("⚠ A rendelésed")}{" "}{huf(totalHuf)}{" "}{t("– eléri a beállított")}{" "}{huf(threshold)}{t("-os határt.")}</b>
+      <p className="small">{t("Fizetés előtt nézd át a tételeket és a mennyiségeket. Fizetés után a rendelés már nem módosítható.")}</p>
       <TopLines lines={topLines} />
       <div className="small">
-        Határ: <b className="num">{formatHuf(threshold)}</b>{" "}
+        {t("Határ:")}{" "}<b className="num">{huf(threshold)}</b>{" "}
         <button className="link-btn" onClick={() => setEditing(!editing)} aria-expanded={editing}>
-          ✎ módosítás
+          {t("✎ módosítás")}
         </button>
       </div>
       {editing && <ThresholdEditor value={threshold} onChange={setThreshold} onDone={() => setEditing(false)} />}
@@ -130,17 +130,17 @@ export function AmountConfirmDialog({ totalHuf, threshold, topLines, onCancel, o
   return (
     <div className="sheet-bg center amount-confirm-bg" onClick={(e) => e.target === e.currentTarget && onCancel()}>
       <div className="dialog amount-confirm" role="alertdialog" aria-modal="true" aria-labelledby="amount-confirm-title" aria-describedby="amount-confirm-desc">
-        <p id="amount-confirm-title">⚠ {formatHuf(totalHuf)} – eléri a beállított {formatHuf(threshold)}-os határt</p>
+        <p id="amount-confirm-title">⚠ {huf(totalHuf)}{" "}{t("– eléri a beállított")}{" "}{huf(threshold)}{t("-os határt")}</p>
         <div id="amount-confirm-desc" className="small">
-          Nézd át a tételeket és a mennyiségeket. Fizetés után a rendelés már nem módosítható.
+          {t("Nézd át a tételeket és a mennyiségeket. Fizetés után a rendelés már nem módosítható.")}
         </div>
         <TopLines lines={topLines} />
         <div className="row" style={{ justifyContent: "flex-end" }}>
           <button className="btn ghost" autoFocus onClick={onCancel}>
-            Mégsem
+            {t("Mégsem")}
           </button>
           <button className="btn primary" onClick={onConfirm}>
-            Átnéztem, fizetek
+            {t("Átnéztem, fizetek")}
           </button>
         </div>
       </div>

@@ -1,5 +1,6 @@
 // Kiválasztott kép kezelése egy italnál / akciónál: előnézet, „Kép eltávolítása” (a képtárban marad),
 // „Törlés a képtárból” (végleges, a használat felsorolásával), másik kép választása vagy új feltöltése.
+import { t } from "../../i18n";
 import { useState } from "react";
 import { describeUsage } from "../../domain/order/images";
 import type { VenueImage } from "../../domain/order/types";
@@ -28,23 +29,23 @@ export function ImageField({
     <div className="image-field">
       {selected ? (
         <div className="selected-image">
-          <img src={selected.src} alt={selected.alt || "Kiválasztott kép"} />
+          <img src={selected.src} alt={selected.alt || t("Kiválasztott kép")} />
           <div className="selected-actions">
             <button type="button" className="btn" onClick={() => onChange(undefined)}>
-              ✕ Kép eltávolítása
+              {t("✕ Kép eltávolítása")}
             </button>
             {!confirmDelete ? (
               <button type="button" className="btn ghost danger-text" onClick={() => setConfirmDelete(true)}>
-                Törlés a képtárból…
+                {t("Törlés a képtárból…")}
               </button>
             ) : (
               <div className="confirm-inline" role="alert">
                 <div className="small">
-                  Véglegesen törlöd? {describeUsage(usage(selected.id))} Mindenhonnan lekerül{required ? ", az akció rejtett lesz" : ""}.
+                  {t("Véglegesen törlöd?")}{" "}{describeUsage(usage(selected.id))}{" "}{t("Mindenhonnan lekerül")}{required ? t(", az akció rejtett lesz") : ""}.
                 </div>
                 <div className="row">
                   <button type="button" className="btn ghost" onClick={() => setConfirmDelete(false)}>
-                    Mégse
+                    {t("Mégse")}
                   </button>
                   <button
                     type="button"
@@ -55,7 +56,7 @@ export function ImageField({
                       onChange(undefined);
                     }}
                   >
-                    Végleges törlés
+                    {t("Végleges törlés")}
                   </button>
                 </div>
               </div>
@@ -63,18 +64,18 @@ export function ImageField({
           </div>
         </div>
       ) : (
-        <div className="muted small">{required ? "Nincs kép – kép nélkül az akció csak rejtett lehet." : "Nincs kép – a vendég kezdőbetűs csempét lát."}</div>
+        <div className="muted small">{required ? t("Nincs kép – kép nélkül az akció csak rejtett lehet.") : t("Nincs kép – a vendég kezdőbetűs csempét lát.")}</div>
       )}
       {images.length > 0 && (
-        <div className="picker" role="radiogroup" aria-label="Kép kiválasztása a képtárból">
+        <div className="picker" role="radiogroup" aria-label={t("Kép kiválasztása a képtárból")}>
           {images.map((i) => (
             <button type="button" role="radio" aria-checked={value === i.id} key={i.id} className={`pick ${value === i.id ? "on" : ""}`} onClick={() => onChange(i.id)} title={i.alt}>
-              <img src={i.src} alt={i.alt || "Feltöltött kép"} />
+              <img src={i.src} alt={i.alt || t("Feltöltött kép")} />
             </button>
           ))}
         </div>
       )}
-      <ImageUploader onSave={upload} label={selected ? "Másik kép feltöltése" : "Kép feltöltése"} />
+      <ImageUploader onSave={upload} label={selected ? t("Másik kép feltöltése") : t("Kép feltöltése")} />
     </div>
   );
 }

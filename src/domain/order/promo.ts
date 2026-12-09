@@ -1,4 +1,5 @@
 // Akció-posztok (kép + szöveg) és promóciós kódok. A kocsmáros állítja be; az árat mindig a szerver számolja.
+import { tx } from "../text";
 import { formatHuf } from "./money";
 import type { Huf, MenuItem, OrderLine, PromoCode, PromoPost } from "./types";
 
@@ -18,20 +19,20 @@ export function normalizeCode(raw: string): string {
 
 export function validatePromoCode(c: Partial<PromoCode>, menu: readonly Pick<MenuItem, "id" | "venueId">[], venueId: string): string[] {
   const e: string[] = [];
-  if (!c.code || !CODE_RE.test(c.code)) e.push("A kód 3–16 karakter: betű, szám, kötőjel.");
+  if (!c.code || !CODE_RE.test(c.code)) e.push(tx("A kód 3–16 karakter: betű, szám, kötőjel."));
   if (c.kind === "percent") {
-    if (!Number.isInteger(c.value) || (c.value ?? 0) < 1 || (c.value ?? 0) > 90) e.push("A százalék 1 és 90 közötti egész szám.");
+    if (!Number.isInteger(c.value) || (c.value ?? 0) < 1 || (c.value ?? 0) > 90) e.push(tx("A százalék 1 és 90 közötti egész szám."));
   } else if (c.kind === "amount") {
-    if (!Number.isSafeInteger(c.value) || (c.value ?? 0) < 1 || (c.value ?? 0) > 100_000) e.push("Az összeg 1 és 100 000 Ft közötti egész szám.");
-  } else e.push("Válaszd ki: százalék vagy fix összeg.");
-  if (!c.scope) e.push("Add meg, mire érvényes.");
+    if (!Number.isSafeInteger(c.value) || (c.value ?? 0) < 1 || (c.value ?? 0) > 100_000) e.push(tx("Az összeg 1 és 100 000 Ft közötti egész szám."));
+  } else e.push(tx("Válaszd ki: százalék vagy fix összeg."));
+  if (!c.scope) e.push(tx("Add meg, mire érvényes."));
   else if (!c.scope.all) {
-    if (!c.scope.itemIds.length) e.push("Válassz legalább egy italt, vagy legyen érvényes mindenre.");
-    if (c.scope.itemIds.some((id) => !menu.some((m) => m.id === id && m.venueId === venueId))) e.push("Ismeretlen ital a kiválasztottak között.");
+    if (!c.scope.itemIds.length) e.push(tx("Válassz legalább egy italt, vagy legyen érvényes mindenre."));
+    if (c.scope.itemIds.some((id) => !menu.some((m) => m.id === id && m.venueId === venueId))) e.push(tx("Ismeretlen ital a kiválasztottak között."));
   }
-  if (c.maxUses !== undefined && (!Number.isInteger(c.maxUses) || c.maxUses < 1)) e.push("A felhasználási korlát pozitív egész szám.");
-  if (c.minEligibleHuf !== undefined && (!Number.isSafeInteger(c.minEligibleHuf) || c.minEligibleHuf < 0)) e.push("A minimum összeg nem negatív egész.");
-  if (c.startsAt !== undefined && c.endsAt !== undefined && c.endsAt <= c.startsAt) e.push("A lejárat a kezdés utáni legyen.");
+  if (c.maxUses !== undefined && (!Number.isInteger(c.maxUses) || c.maxUses < 1)) e.push(tx("A felhasználási korlát pozitív egész szám."));
+  if (c.minEligibleHuf !== undefined && (!Number.isSafeInteger(c.minEligibleHuf) || c.minEligibleHuf < 0)) e.push(tx("A minimum összeg nem negatív egész."));
+  if (c.startsAt !== undefined && c.endsAt !== undefined && c.endsAt <= c.startsAt) e.push(tx("A lejárat a kezdés utáni legyen."));
   return e;
 }
 
@@ -101,7 +102,7 @@ export function describeCode(c: Pick<PromoCode, "kind" | "value" | "scope">, men
   if (c.scope.all) return `${amount} minden italra`;
   const ids = c.scope.itemIds;
   const names = ids.map((id) => menu.find((m) => m.id === id)?.name ?? "?");
-  return `${amount}: ${names.slice(0, 3).join(", ")}${names.length > 3 ? ` és még ${names.length - 3}` : ""}`;
+  return `${amount}: ${names.slice(0, 3).join(", ")}${names.length > 3 ? tx(" és még {p0}", { p0: names.length - 3 }) : ""}`;
 }
 
 // ---------- akció-poszt ----------
@@ -109,12 +110,12 @@ export function describeCode(c: Pick<PromoCode, "kind" | "value" | "scope">, men
 export function validatePromoPost(p: Partial<PromoPost>, menu: readonly Pick<MenuItem, "id" | "venueId">[], venueId: string, imageIds: readonly string[]): string[] {
   const e: string[] = [];
   // kép nélkül csak rejtett akció menthető (pl. a kép eltávolítása után)
-  if (p.imageId ? !imageIds.includes(p.imageId) : p.active) e.push("Tölts fel vagy válassz egy képet – kép nélkül az akció csak rejtett lehet.");
+  if (p.imageId ? !imageIds.includes(p.imageId) : p.active) e.push(tx("Tölts fel vagy válassz egy képet – kép nélkül az akció csak rejtett lehet."));
   const title = (p.title ?? "").trim();
-  if (title.length < 2 || title.length > 40) e.push("A cím 2–40 karakter.");
-  if ((p.caption ?? "").length > 140) e.push("A leírás legfeljebb 140 karakter.");
-  if ((p.itemIds ?? []).length > 6) e.push("Legfeljebb 6 ital köthető egy akcióhoz.");
-  if ((p.itemIds ?? []).some((id) => !menu.some((m) => m.id === id && m.venueId === venueId))) e.push("Ismeretlen ital az akcióban.");
+  if (title.length < 2 || title.length > 40) e.push(tx("A cím 2–40 karakter."));
+  if ((p.caption ?? "").length > 140) e.push(tx("A leírás legfeljebb 140 karakter."));
+  if ((p.itemIds ?? []).length > 6) e.push(tx("Legfeljebb 6 ital köthető egy akcióhoz."));
+  if ((p.itemIds ?? []).some((id) => !menu.some((m) => m.id === id && m.venueId === venueId))) e.push(tx("Ismeretlen ital az akcióban."));
   return e;
 }
 
@@ -125,7 +126,7 @@ export function visiblePosts(posts: readonly PromoPost[], now: number): PromoPos
 
 /** Bekapcsolható-e az akció. null = igen; különben az ok. */
 export function canActivatePost(p: Pick<PromoPost, "imageId" | "endsAt">, imageIds: readonly string[], now: number): string | null {
-  if (!p.imageId || !imageIds.includes(p.imageId)) return "Kép nélkül az akció nem kapcsolható be – előbb adj hozzá képet.";
-  if (p.endsAt !== undefined && now >= p.endsAt) return "Ez az akció lejárt – állíts be új lejáratot, vagy töröld.";
+  if (!p.imageId || !imageIds.includes(p.imageId)) return tx("Kép nélkül az akció nem kapcsolható be – előbb adj hozzá képet.");
+  if (p.endsAt !== undefined && now >= p.endsAt) return tx("Ez az akció lejárt – állíts be új lejáratot, vagy töröld.");
   return null;
 }

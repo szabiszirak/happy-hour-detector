@@ -1,12 +1,13 @@
 // Vendég állapotoldala: a szerver adja az állapotot (a Barionra is ő kérdez rá) – a böngésző semmit nem igazol.
 // Élő lépések időpontokkal, „frissítve X mp-e” jelzés, elutasításnál az ok és a visszatérítés, ismétlés gomb.
+import { Fx } from "../Price";
+import { t as tr, huf, loc } from "../../i18n";
 import { useEffect, useState } from "react";
 import { useBackend } from "./OrderApp";
 import { TopBar } from "./TopBar";
 import { guestSession } from "../../data/order/guestSession";
 import { noticeText, parseCart, serializeCart } from "../../domain/order/cartPersist";
 import { freshnessText, guestProgress, isRepeatable, repeatOrder } from "../../domain/order/guestOrders";
-import { formatHuf } from "../../domain/order/money";
 import { backAction } from "../../domain/order/navigation";
 import { getGuestOrder, resolveTable, type GuestOrderView } from "../../domain/order/service";
 import { usePerformBack } from "./nav";
@@ -22,7 +23,7 @@ const PROBLEM_TONE: Record<string, "bad" | "warn" | "ok"> = {
   attention: "warn",
   refunded: "ok",
 };
-const time = (ms?: number) => (ms ? new Date(ms).toLocaleTimeString("hu-HU", { hour: "2-digit", minute: "2-digit" }) : "");
+const time = (ms?: number) => (ms ? new Date(ms).toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" }) : "");
 
 export function OrderStatusScreen({ orderId }: { orderId: string }) {
   const { backend, version } = useBackend();
@@ -67,13 +68,13 @@ export function OrderStatusScreen({ orderId }: { orderId: string }) {
     go(`#/t/${token}${r.added > 0 ? "?kosar" : ""}`);
   }
 
-  if (view === undefined) return <TopBar title="Rendelésed" sub="Betöltés…" onBack={onBack} />;
+  if (view === undefined) return <TopBar title={tr("Rendelésed")} sub={tr("Betöltés…")} onBack={onBack} />;
   if (view === null)
     return (
       <>
-        <TopBar title="Rendelésed" onBack={onBack} />
+        <TopBar title={tr("Rendelésed")} onBack={onBack} />
         <main>
-          <div className="card led-left warn">Ezt a rendelést ezen az eszközön nem találjuk.</div>
+          <div className="card led-left warn">{tr("Ezt a rendelést ezen az eszközön nem találjuk.")}</div>
         </main>
       </>
     );
@@ -81,19 +82,19 @@ export function OrderStatusScreen({ orderId }: { orderId: string }) {
   const tone = p.problem ? PROBLEM_TONE[p.problem.status] ?? "warn" : null;
   return (
     <>
-      <TopBar title="Rendelésed" sub={view.tableLabel} onBack={onBack} />
+      <TopBar title={tr("Rendelésed")} sub={view.tableLabel} onBack={onBack} />
       <main>
         <div className={`card pickup ${tone === "bad" ? "bad" : ""}`}>
-          <div className="muted small">Átvételi kód</div>
+          <div className="muted small">{tr("Átvételi kód")}</div>
           <div className="code">{view.pickupCode}</div>
           <div className={`${view.status === "pending_payment" ? "pulse" : ""}`} style={{ fontSize: 18, fontWeight: 700, marginTop: 6 }} role="status" aria-live="polite">
             {view.statusText}
           </div>
-          <ol className="progress" aria-label="A rendelés lépései">
+          <ol className="progress" aria-label={tr("A rendelés lépései")}>
             {p.steps.map((s) => (
               <li key={s.key} className={s.state}>
                 <span className="dot" aria-hidden="true" />
-                <span className="lbl">{s.label}</span>
+                <span className="lbl">{tr(s.label)}</span>
                 <span className="tm">{s.state === "current" ? "…" : time(s.at)}</span>
               </li>
             ))}
@@ -102,8 +103,8 @@ export function OrderStatusScreen({ orderId }: { orderId: string }) {
             <div className={`problem ${tone}`}>
               <b>{view.statusText}</b>
               {p.problem.at ? <span className="muted small"> · {time(p.problem.at)}</span> : null}
-              {p.problem.note && <div className="small">A pult üzenete: „{p.problem.note}”</div>}
-              {view.refundedHuf > 0 && <div className="small">Visszatérítve: {formatHuf(view.refundedHuf)}</div>}
+              {p.problem.note && <div className="small">{tr("A pult üzenete: „")}{p.problem.note}”</div>}
+              {view.refundedHuf > 0 && <div className="small">{tr("Visszatérítve:")}{" "}{huf(view.refundedHuf)}</div>}
             </div>
           )}
           <div className="muted small fresh" aria-live="off">
@@ -118,31 +119,31 @@ export function OrderStatusScreen({ orderId }: { orderId: string }) {
                 {l.note && <span className="muted small"> – {l.note}</span>}
               </span>
               <span className="num">
-                {l.discountHuf ? <s className="muted small">{formatHuf(l.unitPriceHuf * l.qty)} </s> : null}
-                {formatHuf(l.lineTotalHuf)}
+                {l.discountHuf ? <s className="muted small">{huf(l.unitPriceHuf * l.qty)} </s> : null}
+                {huf(l.lineTotalHuf)}
               </span>
             </div>
           ))}
           {view.discountHuf > 0 && (
             <div className="row spread muted" style={{ padding: "4px 0" }}>
-              <span>Kedvezmény ({view.promoCode})</span>
-              <span className="num">−{formatHuf(view.discountHuf)}</span>
+              <span>{tr("Kedvezmény (")}{view.promoCode})</span>
+              <span className="num">−{huf(view.discountHuf)}</span>
             </div>
           )}
           {view.tipHuf > 0 && (
             <div className="row spread muted" style={{ padding: "4px 0" }}>
-              <span>Borravaló</span>
-              <span className="num">{formatHuf(view.tipHuf)}</span>
+              <span>{tr("Borravaló")}</span>
+              <span className="num">{huf(view.tipHuf)}</span>
             </div>
           )}
           <div className="total">
-            <span>Fizetve</span>
-            <span className="num">{view.status === "pending_payment" || view.status === "payment_failed" || view.status === "expired" ? "–" : formatHuf(view.totalHuf)}</span>
+            <span>{tr("Fizetve")}</span>
+            <span className="num price-stack">{view.status === "pending_payment" || view.status === "payment_failed" || view.status === "expired" ? "–" : huf(view.totalHuf)}{view.status !== "pending_payment" && view.status !== "payment_failed" && view.status !== "expired" && <Fx huf={view.totalHuf} />}</span>
           </div>
           {view.refundedHuf > 0 && !p.problem && (
             <div className="row spread" style={{ color: "var(--primary-text)" }}>
-              <span>Visszatérítve</span>
-              <span className="num">{formatHuf(view.refundedHuf)}</span>
+              <span>{tr("Visszatérítve")}</span>
+              <span className="num">{huf(view.refundedHuf)}</span>
             </div>
           )}
         </div>
@@ -151,15 +152,15 @@ export function OrderStatusScreen({ orderId }: { orderId: string }) {
           <div className="row wrap" style={{ marginBottom: 10 }}>
             {isRepeatable(view.status) && (
               <button className="btn primary" style={{ flex: 1 }} onClick={() => orderAgain(view)}>
-                Ugyanezt még egyszer
+                {tr("Ugyanezt még egyszer")}
               </button>
             )}
             <a className="btn" href={`#/t/${token}`} style={{ flex: 1, textAlign: "center", textDecoration: "none" }}>
-              Rendelnék mást
+              {tr("Rendelnék mást")}
             </a>
           </div>
         )}
-        <p className="muted small">A fizetés eredményét a szerver a Barionnál ellenőrzi; ez az oldal magától frissül.</p>
+        <p className="muted small">{tr("A fizetés eredményét a szerver a Barionnál ellenőrzi; ez az oldal magától frissül.")}</p>
       </main>
     </>
   );

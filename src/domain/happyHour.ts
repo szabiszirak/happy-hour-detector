@@ -1,3 +1,4 @@
+import { textLang, tx } from "./text";
 import type { HappyHourSlot, Place } from "./types";
 
 const toMin = (hhmm: string) => {
@@ -64,19 +65,21 @@ export function happyHourStatus(place: Place, now: Date): HHStatus {
 }
 
 export function formatMinutes(min: number): string {
-  if (min < 60) return `${min} perc`;
+  if (min < 60) return tx("{min} perc", { min });
   const h = Math.floor(min / 60);
   const m = min % 60;
-  return m === 0 ? `${h} óra` : `${h} ó ${m} p`;
+  return m === 0 ? tx("{h} óra", { h }) : tx("{h} ó {m} p", { h, m });
 }
 
-const DAY_SHORT = ["", "H", "K", "Sze", "Cs", "P", "Szo", "V"];
+const DAY_SHORT_HU = ["", "H", "K", "Sze", "Cs", "P", "Szo", "V"];
+const DAY_SHORT_EN = ["", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 /** „H–P 16:00–18:00” jellegű rövid leírás. */
 export function describeDays(days: number[]): string {
   const sorted = [...days].sort((a, b) => a - b);
-  if (sorted.length === 7) return "Minden nap";
+  if (sorted.length === 7) return tx("Minden nap");
   const isRun = sorted.every((d, i) => i === 0 || d === sorted[i - 1] + 1);
+  const DAY_SHORT = textLang() === "en" ? DAY_SHORT_EN : DAY_SHORT_HU;
   if (isRun && sorted.length >= 3) return `${DAY_SHORT[sorted[0]]}–${DAY_SHORT[sorted[sorted.length - 1]]}`;
   return sorted.map((d) => DAY_SHORT[d]).join(", ");
 }

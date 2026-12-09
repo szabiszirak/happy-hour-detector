@@ -1,5 +1,6 @@
 // A bal felső „Vissza” gomb végrehajtása: a döntést a domain/navigation.backAction hozza, itt csak lefuttatjuk
 // (megerősítő ablak a lapon belül – a böngésző saját confirm()-ja a megosztott nézetben tiltott).
+import { t as tr } from "../../i18n";
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 import { CONFIRM_TEXT, type BackAction } from "../../domain/order/navigation";
 import { go } from "./route";
@@ -38,10 +39,10 @@ export function NavProvider({ children }: { children: ReactNode }) {
       {ask && (
         <div className="sheet-bg center" onClick={(e) => e.target === e.currentTarget && setAsk(null)}>
           <div className="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
-            <p id="confirm-title">{ask.title}</p>
+            <p id="confirm-title">{tr(ask.title)}</p>
             <div className="row" style={{ justifyContent: "flex-end" }}>
               <button className="btn ghost" autoFocus onClick={() => setAsk(null)}>
-                Mégse
+                {tr("Mégse")}
               </button>
               <button
                 className="btn primary"

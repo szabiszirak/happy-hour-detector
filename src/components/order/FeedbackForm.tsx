@@ -1,5 +1,6 @@
 // A vendég véleménye a kihozott rendeléséről: csillag, saját hangulatcímkék (ajánlás csak más vendégek
 // címkéiből), rövid vélemény és – csak a személyzetnek – javaslat. 24 óráig módosítható.
+import { t as tr } from "../../i18n";
 import { useEffect, useState } from "react";
 import { useBackend } from "./OrderApp";
 import { FEEDBACK_RULES, normalizeTag, type TagCount } from "../../domain/order/feedback";
@@ -41,13 +42,13 @@ export function FeedbackForm({ orderId, guestKey }: { orderId: string; guestKey:
 
   if (!mine) return null;
   const hasFeedback = !!mine.feedback;
-  if (mine.block && !hasFeedback) return mine.block.includes("kihozatala után") ? null : <p className="muted small">{mine.block}</p>;
+  if (mine.block && !hasFeedback) return mine.block.includes(tr("kihozatala után")) ? null : <p className="muted small">{mine.block}</p>;
 
   const addTag = (raw: string) => {
     const t = normalizeTag(raw);
-    if (!t) return setErrors([`A címke 2–${FEEDBACK_RULES.tagMax} karakter: betű, szám, szóköz vagy kötőjel.`]);
+    if (!t) return setErrors([tr("A címke 2–{tagMax} karakter: betű, szám, szóköz vagy kötőjel.", { tagMax: FEEDBACK_RULES.tagMax })]);
     if (tags.includes(t)) return setTagInput("");
-    if (tags.length >= FEEDBACK_RULES.maxTags) return setErrors([`Legfeljebb ${FEEDBACK_RULES.maxTags} címkét adhatsz.`]);
+    if (tags.length >= FEEDBACK_RULES.maxTags) return setErrors([tr("Legfeljebb {maxTags} címkét adhatsz.", { maxTags: FEEDBACK_RULES.maxTags })]);
     setErrors([]);
     setTags([...tags, t]);
     setTagInput("");
@@ -67,7 +68,7 @@ export function FeedbackForm({ orderId, guestKey }: { orderId: string; guestKey:
     const hours = mine.editableForMs ? Math.ceil(mine.editableForMs / 3600_000) : 0;
     return (
       <div className="card led-left feedback-card">
-        <b>{saved ? "Köszönjük a véleményed!" : "A véleményed"}</b>
+        <b>{saved ? tr("Köszönjük a véleményed!") : tr("A véleményed")}</b>
         <div className="fb-stars-static" aria-label={`${f.rating} csillag`}>
           {"★".repeat(f.rating)}
           <span className="muted">{"★".repeat(5 - f.rating)}</span>
@@ -82,11 +83,11 @@ export function FeedbackForm({ orderId, guestKey }: { orderId: string; guestKey:
           </div>
         )}
         {f.comment && <div>„{f.comment}”</div>}
-        {mine.suggestion && <div className="muted small">Javaslatod a helynek (csak a személyzet látja): „{mine.suggestion}”</div>}
-        <div className="muted small">A címkéid akkor jelennek meg nyilvánosan, ha legalább még egy vendég ugyanezt írja.</div>
+        {mine.suggestion && <div className="muted small">{tr("Javaslatod a helynek (csak a személyzet látja): „")}{mine.suggestion}”</div>}
+        <div className="muted small">{tr("A címkéid akkor jelennek meg nyilvánosan, ha legalább még egy vendég ugyanezt írja.")}</div>
         {!mine.block && (
           <button className="btn" onClick={() => setEditing(true)}>
-            Módosítom (még kb. {hours} óráig)
+            {tr("Módosítom (még kb.")}{" "}{hours}{" "}{tr("óráig)")}
           </button>
         )}
       </div>
@@ -101,9 +102,9 @@ export function FeedbackForm({ orderId, guestKey }: { orderId: string; guestKey:
         void send();
       }}
     >
-      <b>Milyen volt?</b>
-      <div className="muted small">A véleményed a többi vendéget segíti. Csak rendelés után, a saját rendelésedhez írhatsz.</div>
-      <div className="star-pick" role="radiogroup" aria-label="Értékelés 1–5 csillag">
+      <b>{tr("Milyen volt?")}</b>
+      <div className="muted small">{tr("A véleményed a többi vendéget segíti. Csak rendelés után, a saját rendelésedhez írhatsz.")}</div>
+      <div className="star-pick" role="radiogroup" aria-label={tr("Értékelés 1–5 csillag")}>
         {[1, 2, 3, 4, 5].map((n) => (
           <button type="button" key={n} role="radio" aria-checked={rating === n} aria-label={`${n} csillag`} className={n <= rating ? "on" : ""} onClick={() => setRating(n)}>
             ★
@@ -111,11 +112,11 @@ export function FeedbackForm({ orderId, guestKey }: { orderId: string; guestKey:
         ))}
       </div>
       <div className="fieldset">
-        <span>Hangulat – a te szavaiddal (max. {FEEDBACK_RULES.maxTags} címke)</span>
+        <span>{tr("Hangulat – a te szavaiddal (max.")}{" "}{FEEDBACK_RULES.maxTags}{" "}{tr("címke)")}</span>
         {tags.length > 0 && (
           <div className="fb-tags">
             {tags.map((t) => (
-              <button type="button" key={t} className="fb-tag own" onClick={() => setTags(tags.filter((x) => x !== t))} aria-label={`${t} címke törlése`}>
+              <button type="button" key={t} className="fb-tag own" onClick={() => setTags(tags.filter((x) => x !== t))} aria-label={tr("{t} címke törlése", { t })}>
                 {t} ✕
               </button>
             ))}
@@ -123,8 +124,8 @@ export function FeedbackForm({ orderId, guestKey }: { orderId: string; guestKey:
         )}
         <div className="code-row" style={{ marginTop: 0 }}>
           <input
-            aria-label="Új hangulatcímke"
-            placeholder="pl. élő zene, csendes, jó terasz"
+            aria-label={tr("Új hangulatcímke")}
+            placeholder={tr("pl. élő zene, csendes, jó terasz")}
             value={tagInput}
             maxLength={FEEDBACK_RULES.tagMax + 1}
             onChange={(e) => setTagInput(e.target.value)}
@@ -136,12 +137,12 @@ export function FeedbackForm({ orderId, guestKey }: { orderId: string; guestKey:
             }}
           />
           <button type="button" className="btn" onClick={() => addTag(tagInput)} disabled={!tagInput.trim()}>
-            Hozzáad
+            {tr("Hozzáad")}
           </button>
         </div>
         {hints.length > 0 && (
           <div className="fb-hints">
-            <span className="muted small">Mások itt ezt írták:</span>
+            <span className="muted small">{tr("Mások itt ezt írták:")}</span>
             {hints.map((h) => (
               <button type="button" key={h.tag} className="chip small-chip" onClick={() => addTag(h.tag)}>
                 {h.tag} · {h.count}
@@ -151,15 +152,15 @@ export function FeedbackForm({ orderId, guestKey }: { orderId: string; guestKey:
         )}
       </div>
       <label className="fieldset">
-        <span>Vélemény (nyilvános, nem kötelező)</span>
-        <textarea className="field" rows={3} maxLength={FEEDBACK_RULES.commentMax} value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Mi tetszett, mi nem?" />
+        <span>{tr("Vélemény (nyilvános, nem kötelező)")}</span>
+        <textarea className="field" rows={3} maxLength={FEEDBACK_RULES.commentMax} value={comment} onChange={(e) => setComment(e.target.value)} placeholder={tr("Mi tetszett, mi nem?")} />
         <small className="muted">
           {comment.length}/{FEEDBACK_RULES.commentMax}
         </small>
       </label>
       <label className="fieldset">
-        <span>Javaslat a helynek – csak a személyzet látja (nem kötelező)</span>
-        <textarea className="field" rows={2} maxLength={FEEDBACK_RULES.suggestionMax} value={suggestion} onChange={(e) => setSuggestion(e.target.value)} placeholder="pl. legyen alkoholmentes csapolt sör" />
+        <span>{tr("Javaslat a helynek – csak a személyzet látja (nem kötelező)")}</span>
+        <textarea className="field" rows={2} maxLength={FEEDBACK_RULES.suggestionMax} value={suggestion} onChange={(e) => setSuggestion(e.target.value)} placeholder={tr("pl. legyen alkoholmentes csapolt sör")} />
       </label>
       {errors.length > 0 && (
         <div className="error" role="alert">
@@ -171,11 +172,11 @@ export function FeedbackForm({ orderId, guestKey }: { orderId: string; guestKey:
       <div className="row" style={{ justifyContent: "flex-end" }}>
         {hasFeedback && (
           <button type="button" className="btn ghost" onClick={() => setEditing(false)}>
-            Mégse
+            {tr("Mégse")}
           </button>
         )}
         <button className="btn primary" type="submit" disabled={rating === 0}>
-          {hasFeedback ? "Módosítás mentése" : "Vélemény beküldése"}
+          {hasFeedback ? tr("Módosítás mentése") : tr("Vélemény beküldése")}
         </button>
       </div>
     </form>

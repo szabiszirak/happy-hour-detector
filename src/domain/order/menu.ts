@@ -1,4 +1,5 @@
 // Étlap-tételek ellenőrzése és csoportosítása. Árat csak a kocsmáros ad meg (demó helynél kitalált demóár).
+import { tx } from "../text";
 import type { MenuCategory, MenuItem, Table, Venue } from "./types";
 
 export const CATEGORY_LABEL: Record<MenuCategory, string> = {
@@ -15,10 +16,10 @@ export const MAX_ITEM_PRICE_HUF = 100_000;
 export function validateMenuItem(i: Partial<MenuItem>): string[] {
   const e: string[] = [];
   const name = (i.name ?? "").trim();
-  if (name.length < 1 || name.length > 60) e.push("A név 1–60 karakter.");
-  if (!i.category || !(i.category in CATEGORY_LABEL)) e.push("Ismeretlen kategória.");
-  if (!Number.isSafeInteger(i.priceHuf) || (i.priceHuf ?? 0) < 1 || (i.priceHuf ?? 0) > MAX_ITEM_PRICE_HUF) e.push("Az ár 1 és 100\u00a0000 Ft közötti egész szám.");
-  if ((i.volume ?? "").length > 20) e.push("A kiszerelés legfeljebb 20 karakter.");
+  if (name.length < 1 || name.length > 60) e.push(tx("A név 1–60 karakter."));
+  if (!i.category || !(i.category in CATEGORY_LABEL)) e.push(tx("Ismeretlen kategória."));
+  if (!Number.isSafeInteger(i.priceHuf) || (i.priceHuf ?? 0) < 1 || (i.priceHuf ?? 0) > MAX_ITEM_PRICE_HUF) e.push(tx("Az ár 1 és 100 000 Ft közötti egész szám."));
+  if ((i.volume ?? "").length > 20) e.push(tx("A kiszerelés legfeljebb 20 karakter."));
   return e;
 }
 

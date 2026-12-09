@@ -1,4 +1,5 @@
 // Party Mode (ötlettár M5): meglepetés közeli kocsma sorsolása – véletlenszerű, nem ajánlás.
+import { t } from "../i18n";
 import { useState } from "react";
 import { useApp } from "../context";
 import { distanceM, formatDistance, walkMinutes } from "../domain/geo";
@@ -43,7 +44,7 @@ export function PartyDirection({ place }: { place: Place }) {
         ↑
       </span>
       <span>
-        <strong>{compassHu(b)}</strong> felé · {formatDistance(d)} · kb. {walkMinutes(d)} perc séta
+        <strong>{t(compassHu(b))}</strong>{" "}{t("felé ·")}{" "}{formatDistance(d)}{" "}{t("· kb.")}{" "}{walkMinutes(d)}{" "}{t("perc séta")}
       </span>
     </div>
   );
@@ -84,33 +85,33 @@ export function PartyModeSheet({ pick, setPick, onClose, onShowOnMap }: {
 
   return (
     <div className="sheet-backdrop" onClick={onClose}>
-      <div className="sheet party-sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Party Mode">
+      <div className="sheet party-sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t("Party Mode")}>
         <div className="sheet-head">
           <div className="sheet-title">
-            <h2>🎲 Party Mode</h2>
-            <p className="muted small">Kisorsolunk egy kocsmát {isAllRadius(radiusM) ? "a teljes területről" : `a ${formatRadius(radiusM)}-es körödön belül`} – meglepetés, hova lyukadtok ki.</p>
+            <h2>{t("🎲 Party Mode")}</h2>
+            <p className="muted small">{t("Kisorsolunk egy kocsmát")}{" "}{isAllRadius(radiusM) ? t("a teljes területről") : t("a {p0}-es körödön belül", { p0: formatRadius(radiusM) })}{" "}{t("– meglepetés, hova lyukadtok ki.")}</p>
           </div>
-          <button className="icon-btn" onClick={onClose} aria-label="Bezárás">
+          <button className="icon-btn" onClick={onClose} aria-label={t("Bezárás")}>
             ✕
           </button>
         </div>
 
         <div className="party-opts">
           <label className="check">
-            <input type="checkbox" checked={openOnly} onChange={(e) => setOpenOnly(e.target.checked)} /> Csak a most nyitva lévő helyek
+            <input type="checkbox" checked={openOnly} onChange={(e) => setOpenOnly(e.target.checked)} />{" "}{t("Csak a most nyitva lévő helyek")}
           </label>
           {openOnly && (
             <label className="check sub">
-              <input type="checkbox" checked={unknownToo} onChange={(e) => setUnknownToo(e.target.checked)} /> Az ismeretlen nyitvatartásúak is
+              <input type="checkbox" checked={unknownToo} onChange={(e) => setUnknownToo(e.target.checked)} />{" "}{t("Az ismeretlen nyitvatartásúak is")}
             </label>
           )}
           {canTaste && (
             <label className="check">
-              <input type="checkbox" checked={useTaste} onChange={(e) => setUseTaste(e.target.checked)} /> Az ízlésprofilom szerint
+              <input type="checkbox" checked={useTaste} onChange={(e) => setUseTaste(e.target.checked)} />{" "}{t("Az ízlésprofilom szerint")}
             </label>
           )}
           <label className="check">
-            <input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} /> Rejtett mód – a név csak érkezéskor derül ki
+            <input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} />{" "}{t("Rejtett mód – a név csak érkezéskor derül ki")}
           </label>
         </div>
 
@@ -125,7 +126,7 @@ export function PartyModeSheet({ pick, setPick, onClose, onShowOnMap }: {
                   setEmpty(null);
                 }}
               >
-                Kezdjük elölről
+                {t("Kezdjük elölről")}
               </button>
             )}
           </div>
@@ -133,16 +134,16 @@ export function PartyModeSheet({ pick, setPick, onClose, onShowOnMap }: {
 
         {place && pick ? (
           <div className="party-result" aria-live="polite">
-            <span className="party-label">🎲 Meglepetés-választás – véletlenszerű, nem ajánlás</span>
-            <h3>{shown ? place.name : "Titkos hely 🤫"}</h3>
+            <span className="party-label">{t("🎲 Meglepetés-választás – véletlenszerű, nem ajánlás")}</span>
+            <h3>{shown ? place.name : t("Titkos hely 🤫")}</h3>
             {shown && <p className="muted small">{place.address}</p>}
             <PartyDirection place={place} />
             <div className="party-actions">
               <button className="btn primary" onClick={onShowOnMap}>
-                Mutasd a térképen
+                {t("Mutasd a térképen")}
               </button>
               <a className="btn" href={walkingRouteUrl(pos, place.location)} target="_blank" rel="noreferrer">
-                Gyalogos útvonal ↗
+                {t("Gyalogos útvonal ↗")}
               </a>
               {!shown && (
                 <button
@@ -152,7 +153,7 @@ export function PartyModeSheet({ pick, setPick, onClose, onShowOnMap }: {
                     track("party_reveal");
                   }}
                 >
-                  Felfedem
+                  {t("Felfedem")}
                 </button>
               )}
               {shown && (
@@ -163,20 +164,19 @@ export function PartyModeSheet({ pick, setPick, onClose, onShowOnMap }: {
                     openPlace(place.id);
                   }}
                 >
-                  Adatlap
+                  {t("Adatlap")}
                 </button>
               )}
-              <button className="btn" onClick={() => draw(true)}>🔁 Újra sorsolás</button>
+              <button className="btn" onClick={() => draw(true)}>{t("🔁 Újra sorsolás")}</button>
             </div>
           </div>
         ) : (
           <button className="btn primary party-go" onClick={() => draw(false)}>
-            🎲 Sorsolás
+            {t("🎲 Sorsolás")}
           </button>
         )}
         <p className="fine">
-          Egyenletes véletlen: a szponzorált vagy kiemelt helyek nem kapnak nagyobb esélyt, és a happy hour sem számít bele. Ma
-          este már kisorsolt helyet nem hoz újra.
+          {t("Egyenletes véletlen: a szponzorált vagy kiemelt helyek nem kapnak nagyobb esélyt, és a happy hour sem számít bele. Ma este már kisorsolt helyet nem hoz újra.")}
         </p>
       </div>
     </div>
@@ -192,10 +192,10 @@ export function PartyBanner({ pick, onOpen, onClear }: { pick: PartyPick; onOpen
   return (
     <div className="party-banner" role="status">
       <button className="party-banner-main" onClick={onOpen}>
-        🎲 <strong>{shown ? place.name : "Titkos hely"}</strong>
+        🎲 <strong>{shown ? place.name : t("Titkos hely")}</strong>
         <PartyDirection place={place} />
       </button>
-      <button className="icon-btn" onClick={onClear} aria-label="Party Mode bezárása">
+      <button className="icon-btn" onClick={onClear} aria-label={t("Party Mode bezárása")}>
         ✕
       </button>
     </div>

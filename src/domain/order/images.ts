@@ -1,4 +1,5 @@
 // Kocsmáros által feltöltött képek: ellenőrzés, átméretezés-terv, biztonságos forrás, tartalék csempe.
+import { tx } from "../text";
 import type { MenuCategory, MenuItem, PromoPost, VenueImage } from "./types";
 
 export const IMAGE_RULES = {
@@ -82,11 +83,11 @@ export function resolveImage(
 
 export function validateImageMeta(i: Partial<VenueImage>): string[] {
   const e: string[] = [];
-  if (!isSafeImageSrc(i.src)) e.push("Érvénytelen képforrás.");
-  if (i.mime !== "image/webp" && i.mime !== "image/jpeg") e.push("A tárolt kép WebP vagy JPEG.");
-  if (!Number.isInteger(i.width) || !Number.isInteger(i.height) || Math.max(i.width ?? 0, i.height ?? 0) > IMAGE_RULES.maxSide) e.push("Hibás képméret.");
+  if (!isSafeImageSrc(i.src)) e.push(tx("Érvénytelen képforrás."));
+  if (i.mime !== "image/webp" && i.mime !== "image/jpeg") e.push(tx("A tárolt kép WebP vagy JPEG."));
+  if (!Number.isInteger(i.width) || !Number.isInteger(i.height) || Math.max(i.width ?? 0, i.height ?? 0) > IMAGE_RULES.maxSide) e.push(tx("Hibás képméret."));
   if (!Number.isInteger(i.bytes) || (i.bytes ?? 0) <= 0 || (i.bytes ?? 0) > IMAGE_RULES.maxStoredBytes) e.push(IMAGE_ERROR_TEXT.stored_too_large);
-  if ((i.alt ?? "").length > IMAGE_RULES.maxAlt) e.push("A képleírás legfeljebb 120 karakter.");
+  if ((i.alt ?? "").length > IMAGE_RULES.maxAlt) e.push(tx("A képleírás legfeljebb 120 karakter."));
   return e;
 }
 
@@ -96,6 +97,6 @@ export function imageUsage(imageId: string, menu: readonly Pick<MenuItem, "name"
 }
 
 export function describeUsage(u: { items: string[]; posts: string[] }): string {
-  const parts = [u.items.length ? `${u.items.length} italnál` : "", u.posts.length ? `${u.posts.length} akciónál` : ""].filter(Boolean);
-  return parts.length ? `Használatban: ${parts.join(" és ")}.` : "Nincs használatban.";
+  const parts = [u.items.length ? tx("{length} italnál", { length: u.items.length }) : "", u.posts.length ? tx("{length} akciónál", { length: u.posts.length }) : ""].filter(Boolean);
+  return parts.length ? tx("Használatban: {p0}.", { p0: parts.join(" és ") }) : tx("Nincs használatban.");
 }

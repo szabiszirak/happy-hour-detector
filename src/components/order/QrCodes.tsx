@@ -1,5 +1,6 @@
 // Asztali QR-kódok nyomtatáshoz. Élesben a tokeneket a szerver generálja, és csak a lenyomatukat tárolja;
 // újragenerálásnál a régi kódok azonnal érvénytelenek lesznek.
+import { t as tr } from "../../i18n";
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { TopBar } from "./TopBar";
@@ -19,16 +20,16 @@ export function QrCodes() {
   }, [base]);
   return (
     <>
-      <TopBar title="QR-kódok" sub={DEMO_VENUE.name} onBack={() => performBack(backAction({ name: "qr" }))} right={<button className="btn no-print" onClick={() => window.print()}>Nyomtatás</button>} />
+      <TopBar title={tr("QR-kódok")} sub={DEMO_VENUE.name} onBack={() => performBack(backAction({ name: "qr" }))} right={<button className="btn no-print" onClick={() => window.print()}>{tr("Nyomtatás")}</button>} />
       <main>
         <div className="qr-grid">
           {DEMO_TABLES.map((t) => (
             <div className="card qr" key={t.id}>
-              {imgs[t.id] ? <img src={imgs[t.id]} alt={`QR-kód: ${t.label}`} /> : <div className="muted">…</div>}
+              {imgs[t.id] ? <img src={imgs[t.id]} alt={tr("QR-kód: {label}", { label: t.label })} /> : <div className="muted">…</div>}
               <div style={{ fontWeight: 700, marginTop: 6 }}>{t.label}</div>
-              <div className="muted small">Olvasd be, rendelj és fizess a telefonodról</div>
+              <div className="muted small">{tr("Olvasd be, rendelj és fizess a telefonodról")}</div>
               <a className="small no-print" href={`#/t/${t.token}`}>
-                megnyitás
+                {tr("megnyitás")}
               </a>
             </div>
           ))}

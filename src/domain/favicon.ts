@@ -1,6 +1,7 @@
 // Honlap-ikonok (favicon) felderítése – tiszta függvények. A hálózatot a scripts/fetch-favicons.ts kezeli;
 // itt csak a HTML-ből kinyerés, a jelöltek rangsora, a fájltípus felismerése és a fájlnév van.
 
+import { tx } from "./text";
 export interface IconCandidate {
   url: string;
   rel: "apple-touch-icon" | "manifest" | "icon" | "mask-icon" | "fallback";
@@ -124,7 +125,7 @@ export const FAVICON_MAX_BYTES = 200 * 1024;
 
 /** Biztonságos fájlnév a hely azonosítójából: icons/places/osm-node-123.png */
 export function faviconFileName(placeId: string, kind: ImageKind): string {
-  const safe = placeId.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "hely";
+  const safe = placeId.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || tx("hely");
   return `${FAVICON_DIR}/${safe}.${kind}`;
 }
 

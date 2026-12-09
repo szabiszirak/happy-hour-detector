@@ -1,5 +1,6 @@
 // Ár-jelzések szerveroldali folyamata (Cloud Function és a demó LocalRepo közösen használja).
 // A tároló egy kis port: a Firestore-os változat tranzakcióban futtatja a módosítást.
+import { tx } from "./text";
 import type { OwnerIndex } from "./ownership";
 import {
   applyProposal,
@@ -48,7 +49,7 @@ async function finish(port: ProposalPort, p: PriceProposal): Promise<PricePropos
 
 export async function submitPriceProposal(port: ProposalPort, who: Caller, input: ProposalInput) {
   const place = await port.getPlace(input.placeId);
-  if (!place) return { ok: false as const, error: "Nincs ilyen hely." };
+  if (!place) return { ok: false as const, error: tx("Nincs ilyen hely.") };
   const owners = await port.getOwners();
   const r = createProposal(input, { place, uid: who.uid, userName: who.name, ownerUid: owners[place.id]?.uid, open: await port.listOpen(place.id), id: port.newId("proposal"), now: port.now() });
   if (!r.ok) return r;
@@ -58,7 +59,7 @@ export async function submitPriceProposal(port: ProposalPort, who: Caller, input
 
 export async function votePriceProposal(port: ProposalPort, who: Caller, id: string, vote: "up" | "down"): Promise<Result<PriceProposal>> {
   const p = await port.getProposal(id);
-  if (!p) return { ok: false, error: "Nincs ilyen jelzés." };
+  if (!p) return { ok: false, error: tx("Nincs ilyen jelzés.") };
   const owners = await port.getOwners();
   const now = port.now();
   const r = castVote(p, who.uid, vote, owners[p.placeId]?.uid, now);
@@ -70,7 +71,7 @@ export async function votePriceProposal(port: ProposalPort, who: Caller, id: str
 
 export async function decidePriceProposal(port: ProposalPort, who: Caller, id: string, accept: boolean): Promise<Result<PriceProposal>> {
   const p = await port.getProposal(id);
-  if (!p) return { ok: false, error: "Nincs ilyen jelzés." };
+  if (!p) return { ok: false, error: tx("Nincs ilyen jelzés.") };
   const owners = await port.getOwners();
   const r = decideProposal(p, who.uid, { ownerUid: owners[p.placeId]?.uid, isAdmin: who.isAdmin, accept, now: port.now() });
   if (!r.ok) return r;

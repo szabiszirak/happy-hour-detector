@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n";
 import { useMemo, useRef, useState } from "react";
 import { useApp } from "../context";
 import type { Place } from "../domain/types";
@@ -66,7 +67,7 @@ export function ClaimFlow({ place, myClaims, onClose }: { place: Place; myClaims
       }
       setD((cur) => ({ ...cur, documents: docs }));
     } catch (e) {
-      setUploadErr(e instanceof Error ? e.message : "A feltöltés nem sikerült.");
+      setUploadErr(e instanceof Error ? e.message : tr("A feltöltés nem sikerült."));
     } finally {
       setUploading(null);
       if (fileRef.current) fileRef.current.value = "";
@@ -79,10 +80,10 @@ export function ClaimFlow({ place, myClaims, onClose }: { place: Place; myClaims
     setBusy(true);
     try {
       await repo.submitClaim(buildClaim(d, user, place, claimId, Date.now()));
-      toast("Igénylés beküldve – az ellenőrzés állapotát a Kocsmáros felületen látod.");
+      toast(tr("Igénylés beküldve – az ellenőrzés állapotát a Kocsmáros felületen látod."));
       onClose();
     } catch (e) {
-      toast(e instanceof Error ? e.message : "A beküldés nem sikerült.");
+      toast(e instanceof Error ? e.message : tr("A beküldés nem sikerült."));
       setBusy(false);
     }
   };
@@ -91,28 +92,28 @@ export function ClaimFlow({ place, myClaims, onClose }: { place: Place; myClaims
 
   return (
     <div className="sheet-backdrop" onClick={onClose}>
-      <div className="sheet claim" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Ez az én helyem">
+      <div className="sheet claim" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={tr("Ez az én helyem")}>
         <div className="sheet-head">
           <div>
-            <span className="muted small">Kocsmáros profil · {place.name}</span>
-            <h2>Ez az én helyem</h2>
+            <span className="muted small">{tr("Kocsmáros profil ·")}{" "}{place.name}</span>
+            <h2>{tr("Ez az én helyem")}</h2>
           </div>
-          <button className="icon-btn" onClick={onClose} aria-label="Bezárás">
+          <button className="icon-btn" onClick={onClose} aria-label={tr("Bezárás")}>
             ✕
           </button>
         </div>
 
         {!caps.canClaim ? (
-          <p className="check-note">Helyet igényelni kocsmáros fiókkal lehet – válts kocsmáros fiókra a menüben.</p>
+          <p className="check-note">{tr("Helyet igényelni kocsmáros fiókkal lehet – válts kocsmáros fiókra a menüben.")}</p>
         ) : !can.ok ? (
-          <p className="check-note">{can.reason}</p>
+          <p className="check-note">{tr(can.reason)}</p>
         ) : (
           <>
             <ol className="claim-steps">
-              {STEP_TITLES.map((t, i) => (
-                <li key={t} className={i === step ? "on" : i < step ? "done" : ""}>
+              {STEP_TITLES.map((title, i) => (
+                <li key={title} className={i === step ? "on" : i < step ? "done" : ""}>
                   <span>{i + 1}</span>
-                  {t}
+                  {tr(title)}
                 </li>
               ))}
             </ol>
@@ -120,21 +121,21 @@ export function ClaimFlow({ place, myClaims, onClose }: { place: Place; myClaims
             {step === 0 && (
               <div className="claim-body">
                 <div className="field">
-                  <span>Milyen minőségben igényled?</span>
+                  <span>{tr("Milyen minőségben igényled?")}</span>
                   <div className="chips" role="radiogroup">
                     {(Object.keys(CLAIM_ROLE_LABELS) as ClaimRole[]).map((r) => (
                       <button key={r} role="radio" aria-checked={d.role === r} className={`chip ${d.role === r ? "on" : ""}`} onClick={() => set({ role: r })}>
-                        {CLAIM_ROLE_LABELS[r]}
+                        {tr(CLAIM_ROLE_LABELS[r])}
                       </button>
                     ))}
                   </div>
                   {err("role") && <em className="field-err">{errors.role}</em>}
                 </div>
-                <Field label="Vállalkozás neve (ahogy a cégkivonatban / számlán szerepel)" error={err("businessName")}>
-                  <input value={d.businessName} onChange={(e) => set({ businessName: e.target.value })} onBlur={() => blur("businessName")} placeholder="pl. Kocsma Kft." />
+                <Field label={tr("Vállalkozás neve (ahogy a cégkivonatban / számlán szerepel)")} error={err("businessName")}>
+                  <input value={d.businessName} onChange={(e) => set({ businessName: e.target.value })} onBlur={() => blur("businessName")} placeholder={tr("pl. Kocsma Kft.")} />
                 </Field>
                 <Field
-                  label="Adószám"
+                  label={tr("Adószám")}
                   error={err("taxNumber")}
                   ok={tax?.ok ? `Formailag rendben: ${tax.normalized}` : undefined}
                 >
@@ -147,21 +148,21 @@ export function ClaimFlow({ place, myClaims, onClose }: { place: Place; myClaims
                   />
                 </Field>
                 <Field
-                  label="Cégjegyzékszám (egyéni vállalkozónál hagyd üresen)"
+                  label={tr("Cégjegyzékszám (egyéni vállalkozónál hagyd üresen)")}
                   error={err("companyReg")}
                   ok={d.companyReg && validateCompanyReg(d.companyReg).ok ? "Formailag rendben" : undefined}
                 >
                   <input value={d.companyReg} onChange={(e) => set({ companyReg: e.target.value })} onBlur={() => blur("companyReg")} placeholder="01-09-123456" />
                 </Field>
-                <Field label="Kapcsolattartó neve" error={err("contactName")}>
+                <Field label={tr("Kapcsolattartó neve")} error={err("contactName")}>
                   <input value={d.contactName} onChange={(e) => set({ contactName: e.target.value })} onBlur={() => blur("contactName")} />
                 </Field>
-                <Field label="Telefonszám (csak az ellenőrzéshez)" error={err("phone")} ok={d.phone && validatePhone(d.phone).ok ? "Rendben" : undefined}>
+                <Field label={tr("Telefonszám (csak az ellenőrzéshez)")} error={err("phone")} ok={d.phone && validatePhone(d.phone).ok ? "Rendben" : undefined}>
                   <input value={d.phone} type="tel" onChange={(e) => set({ phone: e.target.value })} onBlur={() => blur("phone")} placeholder="+36 30 123 4567" />
                 </Field>
                 <div className="sheet-actions">
                   <button className="btn ghost" onClick={onClose}>
-                    Mégse
+                    {tr("Mégse")}
                   </button>
                   <button
                     className="btn primary"
@@ -170,7 +171,7 @@ export function ClaimFlow({ place, myClaims, onClose }: { place: Place; myClaims
                       if (step1Ok) setStep(1);
                     }}
                   >
-                    Tovább
+                    {tr("Tovább")}
                   </button>
                 </div>
               </div>
@@ -179,8 +180,7 @@ export function ClaimFlow({ place, myClaims, onClose }: { place: Place; myClaims
             {step === 1 && (
               <div className="claim-body">
                 <p className="muted small">
-                  Ebből látjuk, hogy a hely valóban a te kezedben van. Kell legalább egy helyszíni fotó, és egy blokk/számla a hely nevével vagy
-                  egy cégkivonat. JPG, PNG, WebP vagy PDF, fájlonként max. 5 MB, összesen {UPLOAD_LIMITS.maxFiles} fájl.
+                  {tr("Ebből látjuk, hogy a hely valóban a te kezedben van. Kell legalább egy helyszíni fotó, és egy blokk/számla a hely nevével vagy egy cégkivonat. JPG, PNG, WebP vagy PDF, fájlonként max. 5 MB, összesen")}{" "}{UPLOAD_LIMITS.maxFiles}{" "}{tr("fájl.")}
                 </p>
                 <input
                   ref={fileRef}
@@ -189,26 +189,26 @@ export function ClaimFlow({ place, myClaims, onClose }: { place: Place; myClaims
                   multiple
                   accept={UPLOAD_LIMITS.mimes.join(",")}
                   onChange={(e) => onFiles(e.target.files)}
-                  aria-label="Igazolás feltöltése"
+                  aria-label={tr("Igazolás feltöltése")}
                 />
                 {UPLOAD_KINDS.map((k) => {
                   const docs = d.documents.filter((x) => x.kind === k);
                   return (
                     <div key={k} className="upload-row">
                       <div className="upload-head">
-                        <strong>{DOC_KIND_LABELS[k]}</strong>
+                        <strong>{tr(DOC_KIND_LABELS[k])}</strong>
                         <button className="mini" disabled={uploading !== null || d.documents.length >= UPLOAD_LIMITS.maxFiles} onClick={() => pickFile(k)}>
-                          {uploading === k ? "Feltöltés…" : "+ Feltöltés"}
+                          {uploading === k ? tr("Feltöltés…") : tr("+ Feltöltés")}
                         </button>
                       </div>
                       {docs.length > 0 && (
                         <ul className="doc-list">
                           {docs.map((x) => (
                             <li key={x.id}>
-                              {x.previewUrl ? <img src={x.previewUrl} alt="" /> : <span className="doc-icon">PDF</span>}
+                              {x.previewUrl ? <img src={x.previewUrl} alt="" /> : <span className="doc-icon">{tr("PDF")}</span>}
                               <span className="doc-name">{x.name}</span>
-                              <span className="claim-status uploaded">Feltöltve</span>
-                              <button className="icon-btn" aria-label={`${x.name} törlése`} onClick={() => set({ documents: d.documents.filter((y) => y.id !== x.id) })}>
+                              <span className="claim-status uploaded">{tr("Feltöltve")}</span>
+                              <button className="icon-btn" aria-label={tr("{name} törlése", { name: x.name })} onClick={() => set({ documents: d.documents.filter((y) => y.id !== x.id) })}>
                                 ✕
                               </button>
                             </li>
@@ -221,11 +221,11 @@ export function ClaimFlow({ place, myClaims, onClose }: { place: Place; myClaims
                 {uploadErr && <p className="field-err">{uploadErr}</p>}
                 {!step2Ok && touched.documents && <p className="field-err">{documentsError(d.documents)}</p>}
                 <p className="fine">
-                  🔒 Az igazolásokat csak a Happy Hour Detector ellenőrzője látja, a döntés után {DOC_RETENTION_DAYS} nappal töröljük őket.
+                  {tr("🔒 Az igazolásokat csak a Happy Hour Detector ellenőrzője látja, a döntés után")}{" "}{DOC_RETENTION_DAYS}{" "}{tr("nappal töröljük őket.")}
                 </p>
                 <div className="sheet-actions">
                   <button className="btn ghost" onClick={() => setStep(0)}>
-                    Vissza
+                    {tr("Vissza")}
                   </button>
                   <button
                     className="btn primary"
@@ -234,7 +234,7 @@ export function ClaimFlow({ place, myClaims, onClose }: { place: Place; myClaims
                       if (step2Ok) setStep(2);
                     }}
                   >
-                    Tovább
+                    {tr("Tovább")}
                   </button>
                 </div>
               </div>
@@ -243,43 +243,42 @@ export function ClaimFlow({ place, myClaims, onClose }: { place: Place; myClaims
             {step === 2 && (
               <div className="claim-body">
                 <dl className="facts">
-                  <dt>Hely</dt>
+                  <dt>{tr("Hely")}</dt>
                   <dd>
                     {place.name} · {place.address}
                   </dd>
-                  <dt>Szerep</dt>
-                  <dd>{d.role ? CLAIM_ROLE_LABELS[d.role] : "–"}</dd>
-                  <dt>Vállalkozás</dt>
+                  <dt>{tr("Szerep")}</dt>
+                  <dd>{d.role ? tr(CLAIM_ROLE_LABELS[d.role]) : "–"}</dd>
+                  <dt>{tr("Vállalkozás")}</dt>
                   <dd>{d.businessName}</dd>
-                  <dt>Adószám</dt>
+                  <dt>{tr("Adószám")}</dt>
                   <dd>{tax?.ok ? tax.normalized : d.taxNumber}</dd>
                   {d.companyReg && (
                     <>
-                      <dt>Cégjegyzékszám</dt>
+                      <dt>{tr("Cégjegyzékszám")}</dt>
                       <dd>{d.companyReg}</dd>
                     </>
                   )}
-                  <dt>Kapcsolattartó</dt>
+                  <dt>{tr("Kapcsolattartó")}</dt>
                   <dd>
                     {d.contactName} · {d.phone}
                   </dd>
-                  <dt>Igazolások</dt>
-                  <dd>{d.documents.length} fájl</dd>
+                  <dt>{tr("Igazolások")}</dt>
+                  <dd>{d.documents.length}{" "}{tr("fájl")}</dd>
                 </dl>
                 <label className="consent">
                   <input type="checkbox" checked={d.consent} onChange={(e) => set({ consent: e.target.checked })} />
                   <span>
-                    Kijelentem, hogy jogosult vagyok a hely képviseletére, és a megadott adatok valósak. Tudomásul veszem, hogy a profilt csak
-                    ellenőrzés után kapom meg.
+                    {tr("Kijelentem, hogy jogosult vagyok a hely képviseletére, és a megadott adatok valósak. Tudomásul veszem, hogy a profilt csak ellenőrzés után kapom meg.")}
                   </span>
                 </label>
                 {touched.consent && errors.consent && <p className="field-err">{errors.consent}</p>}
                 <div className="sheet-actions">
                   <button className="btn ghost" onClick={() => setStep(1)}>
-                    Vissza
+                    {tr("Vissza")}
                   </button>
                   <button className="btn primary" disabled={busy} onClick={submit}>
-                    {busy ? "Beküldés…" : "Igénylés beküldése"}
+                    {busy ? tr("Beküldés…") : tr("Igénylés beküldése")}
                   </button>
                 </div>
               </div>

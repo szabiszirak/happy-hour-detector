@@ -1,6 +1,7 @@
 // Profilkép: saját feltöltés → Google-fiók képe → kezdőbetű (mindig van megjeleníthető avatar).
 // Külső, tetszőleges kép-URL-t nem fogadunk el (adatvédelem: a kép betöltése az idegen oldalnak IP-t árul el).
 
+import { tx } from "./text";
 export type AvatarPref = "auto" | "initials";
 
 /** Saját, kicsinyített profilkép (demóban data URL, élesben Firebase Storage). */
@@ -30,9 +31,9 @@ export const AVATAR_LIMITS = {
 } as const;
 
 export function validateAvatarFile(file: { mime: string; size: number }): string | null {
-  if (!(AVATAR_LIMITS.mimes as readonly string[]).includes(file.mime)) return "Csak JPG, PNG vagy WebP kép választható.";
-  if (file.size <= 0) return "Üres fájl.";
-  if (file.size > AVATAR_LIMITS.maxInputBytes) return "A kép legfeljebb 5 MB lehet.";
+  if (!(AVATAR_LIMITS.mimes as readonly string[]).includes(file.mime)) return tx("Csak JPG, PNG vagy WebP kép választható.");
+  if (file.size <= 0) return tx("Üres fájl.");
+  if (file.size > AVATAR_LIMITS.maxInputBytes) return tx("A kép legfeljebb 5 MB lehet.");
   return null;
 }
 

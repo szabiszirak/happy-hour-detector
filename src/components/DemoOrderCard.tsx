@@ -1,5 +1,6 @@
 // A Kocsmák lista tetején (csak a bemutatóban): a kitalált „Demó Kocsma”, ahol a QR-rendelés és a vásárlói
 // vélemények kipróbálhatók. Nem valódi hely, és nem kerül a térképre.
+import { t } from "../i18n";
 import { useEffect, useState } from "react";
 import { useOrderBackend } from "./order/OrderApp";
 import { FeedbackSummaryView } from "./order/FeedbackSummary";
@@ -24,21 +25,21 @@ export function DemoOrderCard() {
   return (
     <div className="demo-order-card">
       <div className="demo-order-head">
-        <span className="demo-order-badge">DEMÓ · kitalált hely</span>
+        <span className="demo-order-badge">{t("DEMÓ · kitalált hely")}</span>
         <b>{venue.name}</b>
-        <span className="muted small">QR-rendelés az asztaltól + vásárlói vélemények</span>
+        <span className="muted small">{t("QR-rendelés az asztaltól + vásárlói vélemények")}</span>
       </div>
-      {summary && <FeedbackSummaryView summary={summary} emptyText="Még nincs vélemény – rendelj egyet a demóban, és írd meg te az elsőt." compact={!open} />}
+      {summary && <FeedbackSummaryView summary={summary} emptyText={t("Még nincs vélemény – rendelj egyet a demóban, és írd meg te az elsőt.")} compact={!open} />}
       <div className="demo-order-actions">
         <a className="btn primary" href={`#/t/${DEMO_TABLES[0].token}`}>
-          Rendelés (1-es asztal)
+          {t("Rendelés (1-es asztal)")}
         </a>
         <a className="btn" href="#/scan">
-          Pult és kínálat
+          {t("Pult és kínálat")}
         </a>
         {summary && summary.count > 0 && (
           <button className="btn ghost" onClick={() => setOpen(!open)}>
-            {open ? "Kevesebb" : "Minden vélemény"}
+            {open ? "Kevesebb" : t("Minden vélemény")}
           </button>
         )}
       </div>

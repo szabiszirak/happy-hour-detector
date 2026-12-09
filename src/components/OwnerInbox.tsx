@@ -1,4 +1,5 @@
 // Kocsmáros értesítési központ: csengő a fejlécben (olvasatlan számmal) + lista. Csak az appon belül.
+import { t as tr } from "../i18n";
 import { useMemo, useState } from "react";
 import { ownerNotices, unreadNotices, type OwnerNoticeKind } from "../domain/ownerInbox";
 import { timeAgo } from "../domain/reports";
@@ -44,19 +45,19 @@ export function OwnerInbox(props: { uid: string; owners: OwnerIndex; places: Pla
 
   return (
     <>
-      <button className="inbox-btn" onClick={toggle} aria-label={`Értesítések${unread ? ` (${unread} új)` : ""}`} title="Kocsmáros értesítések">
+      <button className="inbox-btn" onClick={toggle} aria-label={unread ? tr("Értesítések ({unread} új)", { unread }) : tr("Értesítések")} title={tr("Kocsmáros értesítések")}>
         🔔{unread > 0 && <span className="inbox-count">{unread > 9 ? "9+" : unread}</span>}
       </button>
       {open && (
         <div className="sheet-backdrop" onClick={() => setOpen(false)}>
-          <div className="sheet inbox" role="dialog" aria-label="Kocsmáros értesítések" onClick={(e) => e.stopPropagation()}>
+          <div className="sheet inbox" role="dialog" aria-label={tr("Kocsmáros értesítések")} onClick={(e) => e.stopPropagation()}>
             <div className="sheet-head">
-              <h2>Értesítések</h2>
-              <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Bezárás">
+              <h2>{tr("Értesítések")}</h2>
+              <button className="icon-btn" onClick={() => setOpen(false)} aria-label={tr("Bezárás")}>
                 ✕
               </button>
             </div>
-            {notices.length === 0 && <p className="empty">Nincs teendő – minden rendben a helyeidnél.</p>}
+            {notices.length === 0 && <p className="empty">{tr("Nincs teendő – minden rendben a helyeidnél.")}</p>}
             <ul className="inbox-list">
               {notices.map((n) => (
                 <li key={n.id} className={n.at > seenAt ? "new" : ""}>
@@ -68,7 +69,7 @@ export function OwnerInbox(props: { uid: string; owners: OwnerIndex; places: Pla
                   >
                     <span className="inbox-icon">{ICON[n.kind]}</span>
                     <span>
-                      <strong>{n.title}</strong>
+                      <strong>{tr(n.title)}</strong>
                       <span className="muted small block">
                         {n.placeName} · {n.at ? timeAgo(n.at, now) : ""}
                       </span>

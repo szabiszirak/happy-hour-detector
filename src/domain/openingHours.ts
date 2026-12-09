@@ -5,6 +5,7 @@
 // Az éjfélen átnyúló sávot (16:00-02:00) a következő napra is átvezeti.
 // Ismeretlen formánál "unknown" állapotot ad, nem találgat.
 
+import { textLang, tx } from "./text";
 const DAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"] as const;
 type Range = [number, number]; // percben, end > start (lehet > 1440)
 
@@ -112,15 +113,16 @@ export function openState(src: string | undefined, now: Date): OpenState {
 }
 
 const HU_DAYS: Record<string, string> = { Mo: "H", Tu: "K", We: "Sze", Th: "Cs", Fr: "P", Sa: "Szo", Su: "V", PH: "ünnep" };
+const EN_DAYS: Record<string, string> = { Mo: "Mon", Tu: "Tue", We: "Wed", Th: "Thu", Fr: "Fri", Sa: "Sat", Su: "Sun", PH: "holiday" };
 
 /** Olvasható magyar forma: "H–P 16:00–24:00 · Szo 00:00–02:00, 16:00–24:00". */
 export function formatOpeningHours(src: string | undefined): string {
   if (!src) return "";
-  if (src.trim() === "24/7") return "Éjjel-nappal";
+  if (src.trim() === "24/7") return tx("Éjjel-nappal");
   return src
-    .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g, (d) => HU_DAYS[d])
+    .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g, (d) => (textLang() === "en" ? EN_DAYS : HU_DAYS)[d])
     .replace(/(\d)-(\d)/g, "$1–$2")
     .replace(/([A-Za-zé]+)-([A-Za-zé]+)/g, "$1–$2")
-    .replace(/\boff\b/g, "zárva")
+    .replace(/\boff\b/g, tx("zárva"))
     .replace(/;\s*/g, " · ");
 }

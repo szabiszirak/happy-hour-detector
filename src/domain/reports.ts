@@ -1,3 +1,4 @@
+import { tx } from "./text";
 import type { Report } from "./types";
 
 /** Egy bejelentés ennyi ideig él („ma csak 700” holnapra már nem igaz). */
@@ -31,11 +32,11 @@ export function applyVote(r: Report, uid: string, vote: "confirm" | "deny"): Rep
 
 export function timeAgo(ts: number, now: number): string {
   const min = Math.max(0, Math.round((now - ts) / 60000));
-  if (min < 1) return "most";
-  if (min < 60) return `${min} perce`;
+  if (min < 1) return tx("most");
+  if (min < 60) return tx("{min} perce", { min });
   const h = Math.round(min / 60);
-  if (h < 24) return `${h} órája`;
-  return `${Math.round(h / 24)} napja`;
+  if (h < 24) return tx("{h} órája", { h });
+  return tx("{d} napja", { d: Math.round(h / 24) });
 }
 
 /** Ár kiszedése a szövegből: „ma csak 700 forint az arany ászok” → 700. */

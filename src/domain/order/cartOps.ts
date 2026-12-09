@@ -1,4 +1,5 @@
 // Kosárműveletek (tiszta függvények) és a megjegyzés gyorsválasztói.
+import { tx } from "../text";
 import type { CartLine, MenuCategory, NoteChips } from "./types";
 
 export const MAX_QTY = 20;
@@ -78,20 +79,20 @@ export function validateNoteChips(chips: NoteChips): string[] {
   const e: string[] = [];
   for (const [cat, list] of Object.entries(chips)) {
     if (!(cat in DEFAULT_NOTE_CHIPS)) {
-      e.push(`Ismeretlen kategória: ${cat}`);
+      e.push(tx("Ismeretlen kategória: {cat}", { cat }));
       continue;
     }
     if (!Array.isArray(list)) {
-      e.push("Hibás lista.");
+      e.push(tx("Hibás lista."));
       continue;
     }
-    if (list.length > CHIP_LIMITS.perCategory) e.push(`Kategóriánként legfeljebb ${CHIP_LIMITS.perCategory} gyorsválasztó lehet.`);
+    if (list.length > CHIP_LIMITS.perCategory) e.push(tx("Kategóriánként legfeljebb {perCategory} gyorsválasztó lehet.", { perCategory: CHIP_LIMITS.perCategory }));
     for (const c of list) {
-      if (typeof c !== "string" || !c.trim()) e.push("Üres gyorsválasztó nem lehet.");
-      else if (c.length > CHIP_LIMITS.maxLength) e.push(`„${c.slice(0, 30)}” túl hosszú (max. ${CHIP_LIMITS.maxLength} karakter).`);
-      else if (c.includes(",")) e.push(`„${c}”: a vessző nem megengedett.`);
+      if (typeof c !== "string" || !c.trim()) e.push(tx("Üres gyorsválasztó nem lehet."));
+      else if (c.length > CHIP_LIMITS.maxLength) e.push(tx("„{p0}” túl hosszú (max. {maxLength} karakter).", { p0: c.slice(0, 30), maxLength: CHIP_LIMITS.maxLength }));
+      else if (c.includes(",")) e.push(tx("„{c}”: a vessző nem megengedett.", { c }));
     }
-    if (normalizeChipList(list).length !== list.length) e.push("Ugyanaz a gyorsválasztó kétszer szerepel.");
+    if (normalizeChipList(list).length !== list.length) e.push(tx("Ugyanaz a gyorsválasztó kétszer szerepel."));
   }
   return [...new Set(e)];
 }

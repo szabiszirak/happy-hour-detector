@@ -1,3 +1,4 @@
+import { tx } from "../domain/text";
 import type { AppUser, Place, PlacePhoto, Report, TasteProfile } from "../domain/types";
 import { applyVote } from "../domain/reports";
 import { migrateProfile } from "../domain/tasteProfile";
@@ -162,7 +163,7 @@ export class LocalRepo implements Repo {
   }
 
   async saveReview(review: Review, by: AppUser) {
-    if (review.uid !== by.uid || review.id !== reviewId(review.placeId, by.uid)) throw new Error("Csak a saját értékelésedet mentheted.");
+    if (review.uid !== by.uid || review.id !== reviewId(review.placeId, by.uid)) throw new Error(tx("Csak a saját értékelésedet mentheted."));
     const check = canReview(by.uid, review.placeId, this.state.owners);
     if (!check.ok) throw new Error(check.reason);
     const errs = validateReviewDraft(review);
@@ -172,7 +173,7 @@ export class LocalRepo implements Repo {
 
   async deleteReview(id: string, uid: string) {
     const r = this.state.reviews.find((x) => x.id === id);
-    if (!r || r.uid !== uid) throw new Error("Csak a saját értékelésedet törölheted.");
+    if (!r || r.uid !== uid) throw new Error(tx("Csak a saját értékelésedet törölheted."));
     this.set({ reviews: this.state.reviews.filter((x) => x.id !== id) });
   }
 
@@ -188,9 +189,9 @@ export class LocalRepo implements Repo {
     const err = validateAvatarFile({ mime: file.type, size: file.size });
     if (err) throw new Error(err);
     const url = await squareAvatar(file, AVATAR_LIMITS.sizePx, 0.8);
-    if (!url) throw new Error("Nem sikerült beolvasni a képet.");
+    if (!url) throw new Error(tx("Nem sikerült beolvasni a képet."));
     const next = parseAvatarSettings({ pref: "auto", custom: { url, updatedAt: Date.now() } });
-    if (!next.custom) throw new Error("A kép túl nagy a demó tárolójához.");
+    if (!next.custom) throw new Error(tx("A kép túl nagy a demó tárolójához."));
     this.setAvatarSettings(uid, next);
   }
 
@@ -207,7 +208,7 @@ export class LocalRepo implements Repo {
   }
 
   async createOwnerAccount(account: OwnerAccount) {
-    if (!parseOwnerAccount(account, account.uid)) throw new Error("Hiányos kocsmáros fiók.");
+    if (!parseOwnerAccount(account, account.uid)) throw new Error(tx("Hiányos kocsmáros fiók."));
     this.set({ ownerAccounts: { ...this.state.ownerAccounts, [account.uid]: account } });
   }
 
@@ -244,9 +245,9 @@ export class LocalRepo implements Repo {
   }
 
   async submitClaim(claim: OwnerClaim) {
-    if (claim.status !== "pending" || claim.reviewedBy) throw new Error("Csak függő igénylés küldhető be.");
-    if (!this.state.ownerAccounts[claim.uid]) throw new Error("Helyet igényelni kocsmáros fiókkal lehet.");
-    if (this.state.owners[claim.placeId]) throw new Error("Ennek a helynek már van ellenőrzött kocsmárosa.");
+    if (claim.status !== "pending" || claim.reviewedBy) throw new Error(tx("Csak függő igénylés küldhető be."));
+    if (!this.state.ownerAccounts[claim.uid]) throw new Error(tx("Helyet igényelni kocsmáros fiókkal lehet."));
+    if (this.state.owners[claim.placeId]) throw new Error(tx("Ennek a helynek már van ellenőrzött kocsmárosa."));
     this.set({ claims: [claim, ...this.state.claims.filter((c) => c.id !== claim.id)] });
   }
 
@@ -256,18 +257,18 @@ export class LocalRepo implements Repo {
   }
 
   async uploadPlaceIcon(placeId: string, file: File, by: AppUser): Promise<string> {
-    if (!isVerifiedOwner(by.uid, placeId, this.state.owners)) throw new Error("Ikont csak a hely ellenőrzött kocsmárosa tölthet fel.");
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("Csak JPG, PNG vagy WebP kép.");
+    if (!isVerifiedOwner(by.uid, placeId, this.state.owners)) throw new Error(tx("Ikont csak a hely ellenőrzött kocsmárosa tölthet fel."));
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error(tx("Csak JPG, PNG vagy WebP kép."));
     const url = await squareAvatar(file, 128, 0.85, "#FFFFFF");
-    if (!url) throw new Error("Nem sikerült beolvasni a képet.");
+    if (!url) throw new Error(tx("Nem sikerült beolvasni a képet."));
     return url;
   }
 
   async uploadPlacePhoto(placeId: string, file: File, by: AppUser): Promise<PlacePhoto> {
-    if (!isVerifiedOwner(by.uid, placeId, this.state.owners)) throw new Error("Fotót csak a hely ellenőrzött kocsmárosa tölthet fel.");
-    if (!file.type.startsWith("image/")) throw new Error("Csak kép tölthető fel.");
+    if (!isVerifiedOwner(by.uid, placeId, this.state.owners)) throw new Error(tx("Fotót csak a hely ellenőrzött kocsmárosa tölthet fel."));
+    if (!file.type.startsWith("image/")) throw new Error(tx("Csak kép tölthető fel."));
     const url = await imagePreview(file, 800, 0.7);
-    if (!url) throw new Error("Nem sikerült beolvasni a képet.");
+    if (!url) throw new Error(tx("Nem sikerült beolvasni a képet."));
     return { id: randomId("ph"), url, addedAt: Date.now() };
   }
 
@@ -322,25 +323,25 @@ export class LocalRepo implements Repo {
   }
 
   async requestPromotion(promo: DrinkPromotion) {
-    if (promo.status !== "requested" || promo.activatedBy) throw new Error("Kiemelést csak kérni lehet – aktiválni az elbíráló tud.");
-    if (!isVerifiedOwner(promo.requestedBy, promo.placeId, this.state.owners)) throw new Error("Kiemelést csak a hely ellenőrzött kocsmárosa kérhet.");
+    if (promo.status !== "requested" || promo.activatedBy) throw new Error(tx("Kiemelést csak kérni lehet – aktiválni az elbíráló tud."));
+    if (!isVerifiedOwner(promo.requestedBy, promo.placeId, this.state.owners)) throw new Error(tx("Kiemelést csak a hely ellenőrzött kocsmárosa kérhet."));
     this.set({ promotions: [promo, ...this.state.promotions] });
   }
 
   async cancelPromotionRequest(promoId: string, uid: string) {
     const p = this.state.promotions.find((x) => x.id === promoId);
-    if (!p || p.requestedBy !== uid || p.status !== "requested") throw new Error("Csak a saját, még el nem bírált kérésed vonhatod vissza.");
+    if (!p || p.requestedBy !== uid || p.status !== "requested") throw new Error(tx("Csak a saját, még el nem bírált kérésed vonhatod vissza."));
     this.set({ promotions: this.state.promotions.filter((x) => x.id !== promoId) });
   }
 
   reviewer(_user: AppUser): ReviewApi {
     return {
-      label: "Ellenőrző (csak demó)",
+      label: tx("Ellenőrző (csak demó)"),
       subscribePendingClaims: (cb) => this.watch(() => this.state.claims, (all) => cb(all.filter((c) => c.status === "pending"))),
       documentUrl: async (doc) => doc.previewUrl,
       reviewClaim: async (claimId, decision) => {
         const claim = this.state.claims.find((c) => c.id === claimId);
-        if (!claim) throw new Error("Nincs ilyen igénylés.");
+        if (!claim) throw new Error(tx("Nincs ilyen igénylés."));
         const r = reviewClaim(claim, decision, DEMO_REVIEWER, this.state.owners, Date.now());
         this.set({
           claims: this.state.claims.map((c) => (c.id === claimId ? r.claim : c)),

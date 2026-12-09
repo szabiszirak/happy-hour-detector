@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import "./order.css";
 import { createDemoBackend, type DemoBackend } from "../../data/order/demoBackend";
@@ -51,7 +52,7 @@ export function OrderApp() {
   if (!ctx)
     return (
       <div className="sas">
-        <TopBar title="Happy Hour Detector" sub="Betöltés…" />
+        <TopBar title={t("Happy Hour Detector")} sub={t("Betöltés…")} />
       </div>
     );
   return (
@@ -68,12 +69,12 @@ export function OrderApp() {
       {route.name === "stats" && <StatsPage />}
       {route.name === "notfound" && (
         <>
-          <TopBar title="Happy Hour Detector" onBack={() => go("#/")} />
+          <TopBar title={t("Happy Hour Detector")} onBack={() => go("#/")} />
           <main>
             <div className="card led-left warn">
-              <b>Ez a QR-kód vagy cím nem érvényes.</b>
-              <p className="muted">Kérj új kódot a személyzettől, vagy olvasd be újra az asztalon lévőt.</p>
-              <a href="#/">Vissza a térképre</a>
+              <b>{t("Ez a QR-kód vagy cím nem érvényes.")}</b>
+              <p className="muted">{t("Kérj új kódot a személyzettől, vagy olvasd be újra az asztalon lévőt.")}</p>
+              <a href="#/">{t("Vissza a térképre")}</a>
             </div>
           </main>
         </>

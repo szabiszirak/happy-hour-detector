@@ -1,3 +1,5 @@
+import { Price, RatesNote } from "./Price";
+import { t, ft, getLang, loc, dn } from "../i18n";
 import { DemoOrderCard } from "./DemoOrderCard";
 import { useEffect, useMemo, useState } from "react";
 import { useApp } from "../context";
@@ -6,7 +8,7 @@ import { RatingBadge } from "./Reviews";
 import { iconOf } from "../data/placeIcons";
 import { formatDistance, walkMinutes } from "../domain/geo";
 import { describeDays, formatMinutes, happyHourStatus } from "../domain/happyHour";
-import { cheapestBeer, formatFt, formatVolume, rankDrinkOffers } from "../domain/pricing";
+import { cheapestBeer, formatVolume, rankDrinkOffers } from "../domain/pricing";
 import { withinBudget } from "../domain/priceBudget";
 import { priceCoverage, priceSourceLabel } from "../domain/priceSource";
 import { reportStatus, timeAgo } from "../domain/reports";
@@ -25,7 +27,7 @@ import { loadStreetIndex } from "../data/streets";
 function MatchBadge({ place }: { place: Place }) {
   const { profile, now } = useApp();
   const m = matchScore(place, profile, now);
-  return <span className={`match ${m >= 80 ? "hi" : m >= 50 ? "mid" : "lo"}`}>{m}% ízlés</span>;
+  return <span className={`match ${m >= 80 ? "hi" : m >= 50 ? "mid" : "lo"}`}>{m}{t("% ízlés")}</span>;
 }
 
 export function HappyHourTab() {
@@ -44,16 +46,15 @@ export function HappyHourTab() {
     <div className="tab-body">
       {!anyHH && (
         <div className="empty-card">
-          <strong>Még egyetlen helynél sincs megadott happy hour.</strong>
+          <strong>{t("Még egyetlen helynél sincs megadott happy hour.")}</strong>
           <span>
-            Tudsz egyet? Nyisd meg a helyet a <b>Kocsmák</b> fülön vagy a térképen, és a <b>Szerkesztés</b> gombbal add meg. Ahogy
-            bekerülnek az időpontok, itt látszik, hol zajlik most.
+            {t("Tudsz egyet? Nyisd meg a helyet a")}{" "}<b>{t("Kocsmák")}</b>{" "}{t("fülön vagy a térképen, és a")}{" "}<b>{t("Szerkesztés")}</b>{" "}{t("gombbal add meg. Ahogy bekerülnek az időpontok, itt látszik, hol zajlik most.")}
           </span>
         </div>
       )}
       {live.length > 0 && (
         <section>
-          <h3 className="sec">📣 Friss a közösségtől</h3>
+          <h3 className="sec">{t("📣 Friss a közösségtől")}</h3>
           {live.map((r) => {
             const p = places.find((x) => x.id === r.placeId);
             return (
@@ -71,22 +72,22 @@ export function HappyHourTab() {
         </section>
       )}
       <section>
-        <h3 className="sec">🍻 Most zajlik ({active.length})</h3>
-        {anyHH && active.length === 0 && <p className="empty">Épp sehol nincs happy hour a környéken.</p>}
+        <h3 className="sec">{t("🍻 Most zajlik (")}{active.length})</h3>
+        {anyHH && active.length === 0 && <p className="empty">{t("Épp sehol nincs happy hour a környéken.")}</p>}
         {active.map((e) => (
           <HHCard key={e.place.id} place={e.place} distance={e.distance} status={e.status} />
         ))}
       </section>
       {upcoming.length > 0 && (
         <section>
-          <h3 className="sec">⏳ Hamarosan indul</h3>
+          <h3 className="sec">{t("⏳ Hamarosan indul")}</h3>
           {upcoming.map((e) => (
             <HHCard key={e.place.id} place={e.place} distance={e.distance} status={e.status} />
           ))}
         </section>
       )}
       {anyHH && <section>
-        <h3 className="sec">📅 Összes happy hour a környéken</h3>
+        <h3 className="sec">{t("📅 Összes happy hour a környéken")}</h3>
         <div className="schedule">
           {places
             .flatMap((p) => p.happyHours.map((h) => ({ p, h })))
@@ -98,7 +99,7 @@ export function HappyHourTab() {
                 </span>
                 <span className="where">
                   {p.name}
-                  {h.source && <span className="tag-source">Honlap szerint</span>}
+                  {h.source && <span className="tag-source">{t("Honlap szerint")}</span>}
                 </span>
               </button>
             ))}
@@ -132,17 +133,17 @@ function HHCard({
       </div>
       <div className="card-meta">
         {status.kind === "active" ? (
-          <span className="countdown">⏱ még {formatMinutes(status.minutesLeft)}</span>
+          <span className="countdown">{t("⏱ még")}{" "}{formatMinutes(status.minutesLeft)}</span>
         ) : (
-          <span className="soon">{formatMinutes(status.minutesUntil)} múlva indul</span>
+          <span className="soon">{formatMinutes(status.minutesUntil)}{" "}{t("múlva indul")}</span>
         )}
         {beer && (
           <span>
-            🍺 {formatFt(beer.price)} <span className="muted">({beer.drink.name})</span>
+            🍺 {ft(beer.price)} <span className="muted">({dn(beer.drink.name)})</span>
           </span>
         )}
         <span className="muted">
-          {formatDistance(distance)} · {walkMinutes(distance)} perc séta
+          {formatDistance(distance)} · {walkMinutes(distance)}{" "}{t("perc séta")}
         </span>
       </div>
     </button>
@@ -175,79 +176,78 @@ export function DrinksTab({ filter, setFilter }: { filter: DrinkFilter; setFilte
       <div className="filters">
         <input
           className="search"
-          placeholder="Márka vagy ital (pl. Arany Ászok, IPA…)"
+          placeholder={t("Márka vagy ital (pl. Arany Ászok, IPA…)")}
           value={filter.brandQuery}
           onChange={(e) => setFilter({ ...filter, brandQuery: e.target.value })}
         />
         <CategoryFilter places={eligible} filter={filter} setFilter={setFilter} />
         <div className="filter-row">
           <label>
-            Max. ár
+            {t("Max. ár")}
             <select
               value={filter.maxPrice ?? ""}
               onChange={(e) => setFilter({ ...filter, maxPrice: e.target.value ? Number(e.target.value) : undefined })}
             >
-              <option value="">mindegy</option>
+              <option value="">{t("mindegy")}</option>
               {[600, 800, 1000, 1200, 1500, 2000].map((v) => (
                 <option key={v} value={v}>
-                  {formatFt(v)}
+                  {ft(v)}
                 </option>
               ))}
             </select>
           </label>
           <label>
-            Rendezés
+            {t("Rendezés")}
             <select value={filter.sort} onChange={(e) => setFilter({ ...filter, sort: e.target.value as SortKey })}>
               {SORTS.map((s) => (
                 <option key={s.v} value={s.v}>
-                  {s.l}
+                  {t(s.l)}
                 </option>
               ))}
             </select>
           </label>
           <label className="check">
             <input type="checkbox" checked={filter.hhOnly} onChange={(e) => setFilter({ ...filter, hhOnly: e.target.checked })} />
-            Csak happy hour
+            {t("Csak happy hour")}
           </label>
         </div>
       </div>
       {sponsored.length > 0 && (
-        <section className="sponsored-offers" aria-label="Szponzorált ajánlatok">
+        <section className="sponsored-offers" aria-label={t("Szponzorált ajánlatok")}>
           {sponsored.map((o) => (
             <button key={o.promo.id} className="offer sponsored" onClick={() => openPlace(o.place.id)}>
-              <span className="tag-sponsored">Szponzorált</span>
+              <span className="tag-sponsored">{t("Szponzorált")}</span>
               <span className="offer-main">
-                <strong>{o.drink.name}</strong>
+                <strong>{dn(o.drink.name)}</strong>
                 <span className="muted small">
                   {o.place.name} · {formatDistance(o.distance)}
                   {o.promo.tagline ? ` · ${o.promo.tagline}` : ""}
                 </span>
               </span>
               <span className="offer-price">
-                <strong className={o.isHH ? "hh-price" : ""}>{formatFt(o.price)}</strong>
-                <span className="muted small">{formatVolume(o.drink.volumeL)}</span>
+                <Price huf={o.price} className={o.isHH ? "hh-price" : ""} />
+                <span className="muted small">{formatVolume(o.drink.volumeL, getLang())}</span>
               </span>
             </button>
           ))}
         </section>
       )}
       <p className="muted small result-count">
-        {res.length} találat · organikus sorrend, fizetéssel nem befolyásolható
-        <span className="coverage"> · ár {coverage.withPrice} helynél van a {coverage.total}-ból (a helyek honlapjáról és a kocsmárosoktól)</span>
+        {t("{n} találat · organikus sorrend, fizetéssel nem befolyásolható", { n: res.length })}
+        <span className="coverage">{" "}{t("· ár {withPrice} helynél van a {total}-ból (a helyek honlapjáról és a kocsmárosoktól)", { withPrice: coverage.withPrice, total: coverage.total })}</span>
       </p>
       {res.length === 0 && !anyPrice && (
         <div className="empty-card">
-          <strong>Még nincsenek árak.</strong>
+          <strong>{t("Még nincsenek árak.")}</strong>
           <span>
-            A helyek valódiak, az itallapjuk még üres. Ha tudod, mennyi egy korsó valahol, nyisd meg a helyet, és a{" "}
-            <b>Szerkesztés</b> gombbal vidd fel – ettől kezdve itt kereshető.
+            {t("A helyek valódiak, az itallapjuk még üres. Ha tudod, mennyi egy korsó valahol, nyisd meg a helyet, és a")}{" "}
+            <b>{t("Szerkesztés")}</b>{" "}{t("gombbal vidd fel – ettől kezdve itt kereshető.")}
           </span>
         </div>
       )}
       {res.length === 0 && anyPrice && (
         <p className="empty">
-          {sel ? `Ebben a választásban (${sel}) még nincs ár, vagy a többi szűrő kizárja.` : "Nincs találat ezekkel a szűrőkkel."} Lazíts
-          egy kicsit a feltételeken!
+          {sel ? t("Ebben a választásban ({sel}) még nincs ár, vagy a többi szűrő kizárja.", { sel }) : t("Nincs találat ezekkel a szűrőkkel.")}{" "}{t("Lazíts egy kicsit a feltételeken!")}
         </p>
       )}
       <ol className="offers">
@@ -257,32 +257,33 @@ export function DrinksTab({ filter, setFilter }: { filter: DrinkFilter; setFilte
               <span className="rank">{i + 1}</span>
               {o.drink.brand && <BrandIcon badge={brandBadge(canonicalBrand(o.drink.brand))} size={28} />}
               <span className="offer-main">
-                <strong>{o.drink.name}</strong>
+                <strong>{dn(o.drink.name)}</strong>
                 <span className="muted small">
-                  {o.place.name} · {formatDistance(o.distance)} · {formatVolume(o.drink.volumeL)}
-                  {o.drink.source && <> · <span title={priceSourceLabel(o.drink.source, now)}>honlapról</span></>}
+                  {o.place.name} · {formatDistance(o.distance)} · {formatVolume(o.drink.volumeL, getLang())}
+                  {o.drink.source && <> · <span title={priceSourceLabel(o.drink.source, now)}>{t("honlapról")}</span></>}
                 </span>
-                {withinBudget(o.drink, o.price, profile) && <span className="budget-ok">keretben</span>}
+                {withinBudget(o.drink, o.price, profile) && <span className="budget-ok">{t("keretben")}</span>}
               </span>
               <span className="offer-price">
-                <strong className={o.isHH ? "hh-price" : ""}>{formatFt(o.price)}</strong>
-                <span className="muted small">{formatFt(o.perL)}/l</span>
-                {o.isHH && <span className="tag-hh">HH</span>}
+                <Price huf={o.price} className={o.isHH ? "hh-price" : ""} />
+                <span className="muted small">{ft(o.perL)}/l</span>
+                {o.isHH && <span className="tag-hh">{t("HH")}</span>}
               </span>
             </button>
           </li>
         ))}
       </ol>
+      <RatesNote />
     </div>
   );
 }
 
 export function OpenBadge({ state }: { state: OpenState }) {
   if (state.kind === "open")
-    return <span className="open-badge open">Nyitva {state.closesAt}-ig</span>;
+    return <span className="open-badge open">{t("Nyitva {closesAt}-ig", { closesAt: state.closesAt })}</span>;
   if (state.kind === "closed")
-    return <span className="open-badge closed">{state.opensToday && state.opensAt ? `Zárva · nyit ${state.opensAt}` : "Ma már zárva"}</span>;
-  return <span className="open-badge unknown">Nyitvatartás ismeretlen</span>;
+    return <span className="open-badge closed">{state.opensToday && state.opensAt ? t("Zárva · nyit {opensAt}", { opensAt: state.opensAt }) : t("Ma már zárva")}</span>;
+  return <span className="open-badge unknown">{t("Nyitvatartás ismeretlen")}</span>;
 }
 
 
@@ -295,7 +296,7 @@ export function PlacesTab() {
   const [q, setQ] = useState("");
   const [favOnly, setFavOnly] = useState(false);
   const [sort, setSort] = useState<PlaceSort>("distance");
-  const norm = (s: string) => s.toLocaleLowerCase("hu-HU").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const norm = (s: string) => s.toLocaleLowerCase(loc()).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   // utcakeresés: az utcanév-index csak az első utcaszerű keresésnél töltődik be
   const [streets, setStreets] = useState<StreetEntry[] | null>(null);
@@ -338,37 +339,37 @@ export function PlacesTab() {
   return (
     <div className="tab-body">
       <div className="filters">
-        <input className="search" placeholder="Hely vagy utca keresése…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="search" placeholder={t("Hely vagy utca keresése…")} value={q} onChange={(e) => setQ(e.target.value)} />
         <div className="filter-row">
           <label>
-            Rendezés
+            {t("Rendezés")}
             <select value={sort} onChange={(e) => setSort(e.target.value as PlaceSort)}>
-              <option value="distance">Távolság</option>
-              <option value="name">Név</option>
+              <option value="distance">{t("Távolság")}</option>
+              <option value="name">{t("Név")}</option>
             </select>
           </label>
           <button className={`chip fav-chip ${favOnly ? "on" : ""}`} aria-pressed={favOnly} onClick={() => setFavOnly(!favOnly)}>
-            {favOnly ? "♥" : "♡"} Kedvenceim{favorites.length ? ` (${favorites.length})` : ""}
+            {favOnly ? "♥" : "♡"}{" "}{t("Kedvenceim")}{favorites.length ? ` (${favorites.length})` : ""}
           </button>
         </div>
       </div>
       {card && <StreetCard result={street!} query={q} onPickOther={setQ} />}
       <DemoOrderCard />
       <p className="muted small result-count">
-        {rows.length} hely {street?.kind === "street" ? "a keresésre" : radiusPhrase(radiusM)}{openOnly ? ", nyitva" : ""}{pricedOnly ? ", árral" : ""}
-        <span className="coverage"> · ár {coverage.withPrice} helynél van a {coverage.total}-ból</span>
+        {t("{n} hely", { n: rows.length })}{" "}{street?.kind === "street" ? t("a keresésre") : radiusPhrase(radiusM)}{openOnly ? t(", nyitva") : ""}{pricedOnly ? t(", árral") : ""}
+        <span className="coverage">{" "}{t("· ár {withPrice} helynél van a {total}-ból", { withPrice: coverage.withPrice, total: coverage.total })}</span>
       </p>
       {rows.length === 0 && !card && (
         <p className="empty">
           {favOnly && !favorites.length
-            ? "Még nincs kedvenced – az adatlapon a ♡ gombbal jelölhetsz meg helyeket."
+            ? t("Még nincs kedvenced – az adatlapon a ♡ gombbal jelölhetsz meg helyeket.")
             : favOnly
-              ? "A kedvenceid közül egy sincs a körön belül."
+              ? t("A kedvenceid közül egy sincs a körön belül.")
               : pricedOnly
-                ? "A körön belül nincs olyan hely, amelynél ár van – kapcsold ki a „Csak árral” szűrőt, vagy növeld a kört."
+                ? t("A körön belül nincs olyan hely, amelynél ár van – kapcsold ki a „Csak árral” szűrőt, vagy növeld a kört.")
                 : openOnly
-                ? "A körön belül ilyenkor semmi sincs nyitva."
-                : "A körön belül nincs hely."}
+                ? t("A körön belül ilyenkor semmi sincs nyitva.")
+                : t("A körön belül nincs hely.")}
         </p>
       )}
       <ul className="place-list">
@@ -382,25 +383,25 @@ export function PlacesTab() {
                 <span className="place-main">
                   <strong>{p.name}</strong>
                   <span className="muted small">
-                    {iconOf(p).label} · {p.address.replace(/^\d{4} Budapest, /, "").replace(/^Budapest, /, "")} · {formatDistance(d)}
+                    {t(iconOf(p).label)} · {p.address.replace(/^\d{4} Budapest, /, "").replace(/^Budapest, /, "")} · {formatDistance(d)}
                   </span>
                   <span className="place-tags">
                     <OpenBadge state={st} />
-                    {favorites.includes(p.id) && <span className="tag-fav" aria-label="kedvenc">♥</span>}
-                    {hh.kind === "active" && <span className="tag-hh">HH most</span>}
+                    {favorites.includes(p.id) && <span className="tag-fav" aria-label={t("kedvenc")}>♥</span>}
+                    {hh.kind === "active" && <span className="tag-hh">{t("HH most")}</span>}
                     <RatingBadge placeId={p.id} />
-                    {owners[p.id] && <span className="tag-verified">✓ kocsmáros</span>}
-                    {p.info?.checkNeeded && !owners[p.id] && <span className="tag-check">ellenőrizendő</span>}
+                    {owners[p.id] && <span className="tag-verified">{t("✓ kocsmáros")}</span>}
+                    {p.info?.checkNeeded && !owners[p.id] && <span className="tag-check">{t("ellenőrizendő")}</span>}
                   </span>
                 </span>
                 <span className="place-side">
                   {beer ? (
                     <>
-                      <strong>{formatFt(beer.price)}</strong>
-                      <span className="muted small">{beer.drink.name}</span>
+                      <Price huf={beer.price} />
+                      <span className="muted small">{dn(beer.drink.name)}</span>
                     </>
                   ) : (
-                    <span className="no-data">nincs még ár</span>
+                    <span className="no-data">{t("nincs még ár")}</span>
                   )}
                 </span>
               </button>
@@ -419,10 +420,9 @@ function StreetCard({ result, query, onPickOther }: { result: StreetSearchResult
   if (result.kind === "no-street")
     return (
       <div className="street-card none" role="status">
-        <strong>Nincs ilyen utca vagy hely a térképen: „{query.trim()}”</strong>
+        <strong>{t("Nincs ilyen utca vagy hely a térképen: „")}{query.trim()}”</strong>
         <span className="muted small">
-          A térkép Pestet a Róbert Károly – Hungária – Könyves Kálmán körútig, Budán a Vízivárostól a Lágymányosig mutatja. Nézd
-          meg az utcanév írását, vagy írd be csak a nevét (pl. „Ráday”).
+          {t("A térkép Pestet a Róbert Károly – Hungária – Könyves Kálmán körútig, Budán a Vízivárostól a Lágymányosig mutatja. Nézd meg az utcanév írását, vagy írd be csak a nevét (pl. „Ráday”).")}
         </span>
       </div>
     );
@@ -435,17 +435,17 @@ function StreetCard({ result, query, onPickOther }: { result: StreetSearchResult
           className="mini"
           onClick={() => showStreet?.({ name: result.street, lines: result.lines, include: result.nearest.slice(0, 1).map((h) => h.place.location) })}
         >
-          Mutasd a térképen
+          {t("Mutasd a térképen")}
         </button>
       </div>
       {n > 0 ? (
         <span className="muted small">
-          {n} kocsma {onStreetPhrase(result.street)} – lent a listában, a keresési körtől függetlenül.
+          {n}{" "}{t("kocsma")}{" "}{onStreetPhrase(result.street)}{" "}{t("– lent a listában, a keresési körtől függetlenül.")}
         </span>
       ) : (
         <>
           <span className="muted small">
-            {onStreetPhrase(result.street).replace(/^e/, "E")} nincs kocsma. A legközelebbi{result.nearest.length > 1 ? "ek" : ""}:
+            {onStreetPhrase(result.street).replace(/^e/, "E")}{" "}{t("nincs kocsma. A legközelebbi")}{result.nearest.length > 1 ? "ek" : ""}:
           </span>
           <ul className="street-nearest">
             {result.nearest.map((h) => (
@@ -455,8 +455,8 @@ function StreetCard({ result, query, onPickOther }: { result: StreetSearchResult
                   <span className="place-main">
                     <strong>{h.place.name}</strong>
                     <span className="muted small">
-                      {h.place.address.replace(/^\d{4} Budapest, /, "").replace(/^Budapest, /, "") || iconOf(h.place).label} ·{" "}
-                      {formatDistance(h.distanceM)}-re az utcától
+                      {h.place.address.replace(/^\d{4} Budapest, /, "").replace(/^Budapest, /, "") || t(iconOf(h.place).label)} ·{" "}
+                      {formatDistance(h.distanceM)}{t("-re az utcától")}
                     </span>
                   </span>
                 </button>
@@ -467,7 +467,7 @@ function StreetCard({ result, query, onPickOther }: { result: StreetSearchResult
       )}
       {result.others.length > 0 && (
         <div className="street-others">
-          <span className="muted small">Erre gondoltál?</span>
+          <span className="muted small">{t("Erre gondoltál?")}</span>
           {result.others.map((o) => (
             <button key={o} className="chip" onClick={() => onPickOther(o)}>
               {o}
@@ -486,10 +486,10 @@ function OutsideHint({ count }: { count: number }) {
   const next = stepRadius(radiusM, 1);
   return (
     <div className="outside-hint">
-      <span>+{count} hely a körön kívül</span>
+      <span>+{count}{" "}{t("hely a körön kívül")}</span>
       {next !== radiusM && (
         <button className="mini" onClick={() => setRadiusM(next)}>
-          {next === Number.POSITIVE_INFINITY ? "Összes mutatása" : `Kör növelése: ${formatRadius(next)}`}
+          {next === Number.POSITIVE_INFINITY ? t("Összes mutatása") : t("Kör növelése: {p0}", { p0: formatRadius(next) })}
         </button>
       )}
     </div>

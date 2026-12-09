@@ -2,6 +2,7 @@
 // Egy személy (egy Google-fiók) mindkettőt használhatja, fiókváltással. A kocsmáros fiók önmagában
 // semmilyen jogot nem ad a helyekhez: szerkeszteni és kiemelést kérni csak az admin által ellenőrzött
 // igénylés után lehet (owners/{placeId}), és csak kocsmáros fiókban.
+import { tx } from "./text";
 import { validateEmail } from "./businessId";
 import type { OwnerClaim, OwnerIndex } from "./ownership";
 
@@ -31,7 +32,7 @@ export function validateOwnerAccountDraft(d: OwnerAccountDraft): OwnerAccountErr
   const e: OwnerAccountErrors = {};
   const email = validateEmail(d.contactEmail);
   if (!email.ok) e.contactEmail = email.error;
-  if (!d.acceptTerms) e.acceptTerms = "A kocsmárosi feltételek elfogadása kötelező.";
+  if (!d.acceptTerms) e.acceptTerms = tx("A kocsmárosi feltételek elfogadása kötelező.");
   return e;
 }
 

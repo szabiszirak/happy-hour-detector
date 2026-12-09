@@ -1,5 +1,6 @@
 // A hely ikoncsempéje: kocsmáros által feltöltött ikon → honlap-ikon (saját mappából) → a hely nevének kezdőbetűje.
 // A döntés a domainben van (siteIcon.resolvePlaceBadge); itt csak a megjelenítés és a betöltési hiba kezelése.
+import { t } from "../i18n";
 import { useState } from "react";
 import type { Place } from "../domain/types";
 import { resolvePlaceBadge } from "../domain/siteIcon";
@@ -13,10 +14,10 @@ export function PlaceIconTile({ place, size = 40, hh = false }: { place: Pick<Pl
   const title =
     (badge.kind === "image"
       ? badge.source === "owner"
-        ? "A hely saját ikonja"
-        : `Ikon: ${badge.credit ?? "a hely honlapja"}`
+        ? t("A hely saját ikonja")
+        : (badge.credit ? t("Ikon: {credit}", { credit: badge.credit }) : t("Ikon: a hely honlapja"))
       : type.label) +
-    (type.uncertain ? " – típus ellenőrizendő" : "");
+    (type.uncertain ? t(" – típus ellenőrizendő") : "");
   return (
     <span
       className={`place-icon ${badge.kind === "image" ? "has-img" : "has-initial"} ${badge.kind === "image" && badge.pixelated ? "pixelated" : ""} ${type.uncertain ? "uncertain" : ""} ${hh ? "hh" : ""}`}

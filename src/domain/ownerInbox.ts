@@ -2,6 +2,7 @@
 // Tiszta függvény – az értesítések a meglévő adatokból (bejelentések, itallap) állnak elő, így nem kell külön
 // szerveroldali értesítés-írás; az olvasottságot a kocsmáros eszköze tárolja („utoljára megnézve” időpont).
 // A vendégek ár-változás jelzései és a havi automatikus frissítés javaslatai (D, C) ide érkeznek majd.
+import { tx } from "./text";
 import { PRICE_STALE_DAYS } from "./priceSource";
 import { reportStatus } from "./reports";
 import type { Drink, Place, Report } from "./types";
@@ -55,8 +56,8 @@ export function ownerNotices(input: { uid: string; owners: OwnerIndex; places: P
         placeId: p.id,
         placeName: p.name,
         kind: "website_update",
-        title: `A honlapod szerint ${wu.changes.length} ár változott`,
-        body: "Az adatlapon átveheted az új árakat, vagy megtarthatod a mostaniakat. Addig a vendégek a korábbi árat látják.",
+        title: tx("A honlapod szerint {length} ár változott", { length: wu.changes.length }),
+        body: tx("Az adatlapon átveheted az új árakat, vagy megtarthatod a mostaniakat. Addig a vendégek a korábbi árat látják."),
         at: Number.isFinite(t) ? t : now,
       });
     }
@@ -69,8 +70,8 @@ export function ownerNotices(input: { uid: string; owners: OwnerIndex; places: P
         placeId: p.id,
         placeName: p.name,
         kind: "price_proposal",
-        title: `Ár-jelzés: ${pr.drinkName} ${change}`,
-        body: `${pr.up.length} 👍 · ${pr.down.length} 👎 – az adatlapon elfogadhatod vagy elutasíthatod.`,
+        title: tx("Ár-jelzés: {drinkName} {change}", { drinkName: pr.drinkName, change }),
+        body: tx("{length} 👍 · {length1} 👎 – az adatlapon elfogadhatod vagy elutasíthatod.", { length: pr.up.length, length1: pr.down.length }),
         at: pr.createdAt,
       });
       if (ownerSilent(pr, true, now))
@@ -79,8 +80,8 @@ export function ownerNotices(input: { uid: string; owners: OwnerIndex; places: P
           placeId: p.id,
           placeName: p.name,
           kind: "proposal_reminder",
-          title: `Emlékeztető: 7 napja vár egy ár-jelzés (${pr.drinkName})`,
-          body: "Mivel nem reagáltál, most a vendégek szavazata dönt. Az adatlapon még elfogadhatod vagy elutasíthatod.",
+          title: tx("Emlékeztető: 7 napja vár egy ár-jelzés ({drinkName})", { drinkName: pr.drinkName }),
+          body: tx("Mivel nem reagáltál, most a vendégek szavazata dönt. Az adatlapon még elfogadhatod vagy elutasíthatod."),
           at: ownerDeadline(pr),
         });
     }
@@ -93,7 +94,7 @@ export function ownerNotices(input: { uid: string; owners: OwnerIndex; places: P
         placeId: p.id,
         placeName: p.name,
         kind: "guest_report",
-        title: priced ? `Vendég szerint ${r.drinkName ? `${r.drinkName}: ` : ""}${r.price} Ft` : "Új vendég-bejelentés",
+        title: priced ? tx("Vendég szerint {p0}{price} Ft", { p0: r.drinkName ? `${r.drinkName}: ` : "", price: r.price ?? "" }) : tx("Új vendég-bejelentés"),
         body: r.text,
         at: r.createdAt,
       });
@@ -106,8 +107,8 @@ export function ownerNotices(input: { uid: string; owners: OwnerIndex; places: P
         placeId: p.id,
         placeName: p.name,
         kind: "no_prices",
-        title: "Még nincs ár a helyednél",
-        body: "Add meg a fő italok árát – ár nélkül a hely nem jelenik meg az ár szerinti keresésben.",
+        title: tx("Még nincs ár a helyednél"),
+        body: tx("Add meg a fő italok árát – ár nélkül a hely nem jelenik meg az ár szerinti keresésben."),
         at: owners[p.id]?.verifiedAt ?? 0,
       });
       continue;
@@ -123,8 +124,8 @@ export function ownerNotices(input: { uid: string; owners: OwnerIndex; places: P
         placeId: p.id,
         placeName: p.name,
         kind: "stale_prices",
-        title: `${stale.length} ár ${PRICE_STALE_DAYS} napnál régebbi`,
-        body: "Nézd át az itallapot: a mentett vagy megerősített ár frissnek számít.",
+        title: tx("{length} ár {PRICE_STALE_DAYS} napnál régebbi", { length: stale.length, PRICE_STALE_DAYS }),
+        body: tx("Nézd át az itallapot: a mentett vagy megerősített ár frissnek számít."),
         at: oldest + PRICE_STALE_DAYS * DAY_MS,
       });
     }

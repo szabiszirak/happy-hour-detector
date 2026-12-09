@@ -1,6 +1,7 @@
 // A rendelés-folyamat szerveroldali logikája, portokon keresztül (adatbázis, Barion, kriptó, óra).
 // Élesben Cloud Functions hívja (functions/), a demóban a böngészőbeli szimulátor – ugyanaz a kód fut.
 // Alapelv: a kliens sosem igazolhat fizetést és sosem adhat árat; minden pénzügyi lépés itt történik.
+import { tx } from "../text";
 import { advancedStats, basicDailyStats, businessDay, hasProStats, ordersCsv, startOfLocalDay, type AdvancedStats, type BasicDailyStats } from "./stats";
 import { menuItemsToDrinks } from "../ownerPricing";
 import type { Drink } from "../types";
@@ -131,7 +132,7 @@ export async function resolveTable(d: Deps, token: string): Promise<TableInfo | 
     posts: visiblePosts(await d.store.getPromoPosts(venue.id), d.now()),
     hasCodes: (await d.store.getPromoCodes(venue.id)).some((c) => c.active),
     noteChips: Object.fromEntries(CATEGORY_ORDER.map((c) => [c, chipsFor(c, venue.noteChips)])) as Record<MenuCategory, string[]>,
-    feeText: "A teljes összeg a hely Barion-fiókjába érkezik; a vendégre nem terhelünk külön díjat.",
+    feeText: tx("A teljes összeg a hely Barion-fiókjába érkezik; a vendégre nem terhelünk külön díjat."),
   };
 }
 
@@ -178,7 +179,7 @@ async function quoteFor(d: Deps, venueId: string, cart: readonly CartLine[], raw
     const found = (await d.store.getPromoCodes(venueId)).find((c) => c.code === code);
     const r = applyPromoCode(lines, found, d.now());
     if (!r.ok) {
-      const message = r.error === "below_minimum" && r.minEligibleHuf ? `A kód ${formatHuf(r.minEligibleHuf)} feletti jogosult rendelésre érvényes.` : CODE_ERROR_TEXT[r.error];
+      const message = r.error === "below_minimum" && r.minEligibleHuf ? tx("A kód {p0} feletti jogosult rendelésre érvényes.", { p0: formatHuf(r.minEligibleHuf) }) : CODE_ERROR_TEXT[r.error];
       return { ok: false, error: "bad_code", codeError: r.error, message };
     }
     lines = r.lines;
@@ -250,7 +251,7 @@ export async function createOrder(d: Deps, input: CreateOrderInput): Promise<Cre
     order = (await d.store.mutateOrder(order.id, (o) => ({ ...o, payment: { barionPaymentId: normalizePaymentId(res.PaymentId) }, updatedAt: d.now() }))) ?? order;
     return { ok: true, orderId: order.id, guestKey, redirectUrl: res.GatewayUrl, totalHuf: total };
   } catch (e) {
-    await d.store.mutateOrder(order.id, (o) => transition(o, "payment_failed", "server", d.now(), "A fizetés indítása nem sikerült."));
+    await d.store.mutateOrder(order.id, (o) => transition(o, "payment_failed", "server", d.now(), tx("A fizetés indítása nem sikerült.")));
     return { ok: false, error: "payment_start_failed", message: e instanceof Error ? e.message : String(e) };
   }
 }
@@ -265,7 +266,7 @@ export async function syncPayment(d: Deps, order: Order): Promise<{ order: Order
   const updated = await d.store.mutateOrder(order.id, (o) => {
     const check = checkPaymentState(o, venue, state);
     const next = nextStatusFromPayment(o.status, check);
-    result = check.ok ? `${state.Status}${next ? ` → ${next}` : " (nincs változás)"}` : `eltérés: ${check.reason}`;
+    result = check.ok ? `${state.Status}${next ? ` → ${next}` : tx(" (nincs változás)")}` : tx("eltérés: {reason}", { reason: check.reason });
     if (!next) return null;
     const withPay: Order = {
       ...o,
@@ -287,7 +288,7 @@ export async function cancelPayment(d: Deps, orderId: string, guestKey: string):
   if (order.status !== "pending_payment") return order.status;
   const synced = order.payment ? (await syncPayment(d, order)).order : order;
   if (synced.status !== "pending_payment") return synced.status;
-  const o = await d.store.mutateOrder(orderId, (x) => (x.status === "pending_payment" ? transition(x, "payment_failed", "server", d.now(), "A vendég visszalépett a fizetésből.") : null));
+  const o = await d.store.mutateOrder(orderId, (x) => (x.status === "pending_payment" ? transition(x, "payment_failed", "server", d.now(), tx("A vendég visszalépett a fizetésből.")) : null));
   return o?.status ?? synced.status;
 }
 
@@ -297,7 +298,7 @@ export async function handleBarionCallback(d: Deps, body: unknown, query?: Recor
   if (!paymentId) return { status: "bad_request" };
   const order = await d.store.findOrderByPaymentId(paymentId);
   if (!order) {
-    await d.store.logPaymentEvent({ paymentId, at: d.now(), result: "ismeretlen fizetés" });
+    await d.store.logPaymentEvent({ paymentId, at: d.now(), result: tx("ismeretlen fizetés") });
     return { status: "unknown" };
   }
   const r = await syncPayment(d, order);
@@ -384,7 +385,7 @@ export async function staffAct(d: Deps, user: StaffUser, orderId: string, action
     if (action.kind === "reopen") {
       const block = reopenBlock(order, d.now());
       if (block) return { ok: false, error: block === "other_day" ? "undo_window" : "bad_transition" };
-      const o = await d.store.mutateOrder(orderId, (x) => (reopenBlock(x, d.now()) ? null : transition(x, "paid", "staff", d.now(), "A pult visszavonta a „Kész”-t")));
+      const o = await d.store.mutateOrder(orderId, (x) => (reopenBlock(x, d.now()) ? null : transition(x, "paid", "staff", d.now(), tx("A pult visszavonta a „Kész”-t"))));
       return o ? { ok: true, order: o } : { ok: false, error: "bad_transition" };
     }
     if (action.kind !== "reject") {
@@ -398,10 +399,10 @@ export async function staffAct(d: Deps, user: StaffUser, orderId: string, action
     if (!plan.full) {
       // részleges: a rendelés megy tovább, csak a kiesett tételek árát térítjük vissza
       if (!BAR_ACTIVE_STATUSES.includes(order.status)) return { ok: false, error: "bad_transition" };
-      return { ok: true, order: await refund(d, orderId, plan.amountHuf, `Részben elutasítva: ${reason}`, plan.lineItemIds, plan.commissionReversalHuf) };
+      return { ok: true, order: await refund(d, orderId, plan.amountHuf, tx("Részben elutasítva: {reason}", { reason }), plan.lineItemIds, plan.commissionReversalHuf) };
     }
     await d.store.mutateOrder(orderId, (x) => transition(transition(x, "rejected", "staff", d.now(), reason), "refund_pending", "system", d.now()));
-    return { ok: true, order: await refund(d, orderId, plan.amountHuf, `Elutasítva: ${reason}`, [], reversalLeft(order, plan.commissionReversalHuf)) };
+    return { ok: true, order: await refund(d, orderId, plan.amountHuf, tx("Elutasítva: {reason}", { reason }), [], reversalLeft(order, plan.commissionReversalHuf)) };
   } catch (e) {
     return { ok: false, error: "bad_transition", message: e instanceof Error ? e.message : String(e) };
   }
@@ -443,7 +444,7 @@ export async function retryRefund(d: Deps, user: StaffUser | "system", orderId: 
   if (order.status !== "refund_failed") return { ok: false, error: "bad_transition" };
   const plan = planRefund(order);
   await d.store.mutateOrder(orderId, (x) => transition(x, "refund_pending", user === "system" ? "system" : "staff", d.now()));
-  return { ok: true, order: await refund(d, orderId, plan.amountHuf, "Újrapróbált visszatérítés", [], reversalLeft(order, plan.commissionReversalHuf)) };
+  return { ok: true, order: await refund(d, orderId, plan.amountHuf, tx("Újrapróbált visszatérítés"), [], reversalLeft(order, plan.commissionReversalHuf)) };
 }
 
 /** Ütemezett takarítás: a fizetési ablakon túl is függő rendeléseket a Barion alapján lezárja. */
@@ -473,7 +474,7 @@ const newId = (d: Deps, prefix: string) => `${prefix}_${randomId(d.crypto).slice
 export async function staffSaveMenuItem(d: Deps, user: StaffUser, item: Omit<MenuItem, "id"> & { id?: string }): Promise<ContentResult<MenuItem>> {
   if (!user.venueIds.includes(item.venueId)) return forbidden;
   const e = validateMenuItem(item);
-  if (item.imageId && !(await d.store.getImages(item.venueId)).some((i) => i.id === item.imageId)) e.push("Ismeretlen kép.");
+  if (item.imageId && !(await d.store.getImages(item.venueId)).some((i) => i.id === item.imageId)) e.push(tx("Ismeretlen kép."));
   if (e.length) return invalid(e);
   const saved: MenuItem = {
     id: item.id ?? newId(d, "i"),
@@ -552,7 +553,7 @@ export async function staffSavePromoCode(
   const normalized = { ...code, code: normalizeCode(code.code) };
   const [menu, existing] = await Promise.all([d.store.getMenu(code.venueId), d.store.getPromoCodes(code.venueId)]);
   const e = validatePromoCode(normalized, menu, code.venueId);
-  if (existing.some((c) => c.code === normalized.code && c.id !== code.id)) e.push("Ilyen kód már van ennél a helynél.");
+  if (existing.some((c) => c.code === normalized.code && c.id !== code.id)) e.push(tx("Ilyen kód már van ennél a helynél."));
   if (e.length) return invalid(e);
   const prev = existing.find((c) => c.id === code.id);
   const saved: PromoCode = {
@@ -591,7 +592,7 @@ async function findPost(d: Deps, venueId: string, postId: string) {
 export async function staffSetItemAvailable(d: Deps, user: StaffUser, venueId: string, itemId: string, available: boolean): Promise<ContentResult<MenuItem>> {
   if (!user.venueIds.includes(venueId)) return forbidden;
   const item = await findItem(d, venueId, itemId);
-  if (!item) return invalid(["Nincs ilyen tétel."]);
+  if (!item) return invalid([tx("Nincs ilyen tétel.")]);
   const saved = { ...item, available };
   await d.store.putMenuItem(saved);
   return { ok: true, value: saved };
@@ -601,8 +602,8 @@ export async function staffSetItemAvailable(d: Deps, user: StaffUser, venueId: s
 export async function staffSetItemImage(d: Deps, user: StaffUser, venueId: string, itemId: string, imageId: string | null): Promise<ContentResult<MenuItem>> {
   if (!user.venueIds.includes(venueId)) return forbidden;
   const item = await findItem(d, venueId, itemId);
-  if (!item) return invalid(["Nincs ilyen tétel."]);
-  if (imageId && !(await d.store.getImages(venueId)).some((i) => i.id === imageId)) return invalid(["Ismeretlen kép."]);
+  if (!item) return invalid([tx("Nincs ilyen tétel.")]);
+  if (imageId && !(await d.store.getImages(venueId)).some((i) => i.id === imageId)) return invalid([tx("Ismeretlen kép.")]);
   const { imageId: _old, ...rest } = item;
   void _old;
   const saved: MenuItem = imageId ? { ...rest, imageId } : rest;
@@ -614,7 +615,7 @@ export async function staffSetItemImage(d: Deps, user: StaffUser, venueId: strin
 export async function staffSetPostActive(d: Deps, user: StaffUser, venueId: string, postId: string, active: boolean): Promise<ContentResult<PromoPost>> {
   if (!user.venueIds.includes(venueId)) return forbidden;
   const post = await findPost(d, venueId, postId);
-  if (!post) return invalid(["Nincs ilyen akció."]);
+  if (!post) return invalid([tx("Nincs ilyen akció.")]);
   if (active) {
     const why = canActivatePost(post, (await d.store.getImages(venueId)).map((i) => i.id), d.now());
     if (why) return invalid([why]);
@@ -628,8 +629,8 @@ export async function staffSetPostActive(d: Deps, user: StaffUser, venueId: stri
 export async function staffSetPostImage(d: Deps, user: StaffUser, venueId: string, postId: string, imageId: string | null): Promise<ContentResult<PromoPost>> {
   if (!user.venueIds.includes(venueId)) return forbidden;
   const post = await findPost(d, venueId, postId);
-  if (!post) return invalid(["Nincs ilyen akció."]);
-  if (imageId && !(await d.store.getImages(venueId)).some((i) => i.id === imageId)) return invalid(["Ismeretlen kép."]);
+  if (!post) return invalid([tx("Nincs ilyen akció.")]);
+  if (imageId && !(await d.store.getImages(venueId)).some((i) => i.id === imageId)) return invalid([tx("Ismeretlen kép.")]);
   const { imageId: _old, ...rest } = post;
   void _old;
   const saved: PromoPost = imageId ? { ...rest, imageId } : { ...rest, active: false };
@@ -662,7 +663,7 @@ async function guestOrder(d: Deps, orderId: string, guestKey: string): Promise<O
 /** Vélemény beküldése vagy (24 órán belül) módosítása. Rendelésenként egy; a javaslat külön, privát helyre kerül. */
 export async function submitFeedback(d: Deps, orderId: string, guestKey: string, draft: FeedbackDraft): Promise<FeedbackResult> {
   const order = await guestOrder(d, orderId, guestKey);
-  if (!order) return { ok: false, error: "not_found", messages: ["Ezt a rendelést nem találjuk."] };
+  if (!order) return { ok: false, error: "not_found", messages: [tx("Ezt a rendelést nem találjuk.")] };
   const existing = (await d.store.getFeedback(order.venueId)).find((f) => f.id === order.id);
   const block = feedbackBlock(order, d.now(), existing);
   if (block) return { ok: false, error: "blocked", messages: [FEEDBACK_BLOCK_TEXT[block]] };

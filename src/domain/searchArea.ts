@@ -1,4 +1,5 @@
 // Keresési kör: a referenciapont (a helyed, vagy messziről a Kálvin tér) körüli sugár.
+import { tx } from "./text";
 import type { LatLng, Place } from "./types";
 import { distanceM, formatDistance } from "./geo";
 
@@ -29,10 +30,10 @@ export function stepRadius(current: number, dir: -1 | 1): number {
 
 export const radiusIndex = (m: number) => RADIUS_OPTIONS.indexOf(snapRadius(m));
 
-export const formatRadius = (m: number) => (isAllRadius(m) ? "Összes" : formatDistance(m));
+export const formatRadius = (m: number) => (isAllRadius(m) ? tx("Összes") : formatDistance(m));
 
 /** Mondatba illő leírás: „a 1,0 km-es körben” / „a teljes területen”. */
-export const radiusPhrase = (m: number) => (isAllRadius(m) ? "a teljes területen" : `a ${formatDistance(m)}-es körben`);
+export const radiusPhrase = (m: number) => (isAllRadius(m) ? tx("a teljes területen") : tx("a {p0}-es körben", { p0: formatDistance(m) }));
 
 /** A kör szélén lévő helyet még belülinek tekintjük (≤). */
 export function inRadius(place: Pick<Place, "location">, center: LatLng, radiusM: number): boolean {

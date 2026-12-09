@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { useState, type ReactNode } from "react";
 import type { CategoryBudgets, TasteProfile } from "../domain/types";
 import { normalizePrefs } from "../domain/tasteProfile";
@@ -33,7 +34,7 @@ export function LoginScreen({
     try {
       await onLogin(name, account);
     } catch (e) {
-      setErr("A belépés nem sikerült. Próbáld újra.");
+      setErr(t("A belépés nem sikerült. Próbáld újra."));
       console.error(e);
     } finally {
       setBusy(null);
@@ -44,30 +45,30 @@ export function LoginScreen({
     <div className="onb">
       <div className="onb-card">
         <div className="logo-big">🍺</div>
-        <h1>Happy Hour Detector</h1>
-        <p className="muted">Hol van most happy hour, és hol a legolcsóbb a sör – a pesti oldalon a Dunától a Róbert Károly – Hungária – Könyves Kálmán körútig, Budán a Vízivárosban, a Várban, Krisztinavárosban, a Bartók negyedben, Lágymányoson és a Feneketlen-tó környékén.</p>
+        <h1>{t("Happy Hour Detector")}</h1>
+        <p className="muted">{t("Hol van most happy hour, és hol a legolcsóbb a sör – a pesti oldalon a Dunától a Róbert Károly – Hungária – Könyves Kálmán körútig, Budán a Vízivárosban, a Várban, Krisztinavárosban, a Bartók negyedben, Lágymányoson és a Feneketlen-tó környékén.")}</p>
         {mode === "demo" && (
           <label className="field">
-            <span>Becenév a demóhoz (nem kötelező)</span>
-            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="pl. Szabi" maxLength={24} />
+            <span>{t("Becenév a demóhoz (nem kötelező)")}</span>
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("pl. Szabi")} maxLength={24} />
           </label>
         )}
         <button className="btn google" onClick={() => go("guest")} disabled={busy !== null}>
           <GoogleIcon />
-          {busy === "guest" ? "Belépés…" : mode === "demo" ? "Belépés Google-fiókkal (demó)" : "Belépés Google-fiókkal"}
+          {busy === "guest" ? t("Belépés…") : mode === "demo" ? t("Belépés Google-fiókkal (demó)") : t("Belépés Google-fiókkal")}
         </button>
         <div className="login-owner">
-          <span className="muted small">Kocsmát vezetsz?</span>
+          <span className="muted small">{t("Kocsmát vezetsz?")}</span>
           <button className="btn owner-login" onClick={() => go("owner")} disabled={busy !== null}>
-            🏪 {busy === "owner" ? "Belépés…" : "Belépés kocsmáros fiókkal"}
+            🏪 {busy === "owner" ? t("Belépés…") : t("Belépés kocsmáros fiókkal")}
           </button>
-          <span className="fine">Google-fiókkal; a helyedet igazolás után kezelheted.</span>
+          <span className="fine">{t("Google-fiókkal; a helyedet igazolás után kezelheted.")}</span>
         </div>
         {err && <p className="error">{err}</p>}
         <p className="fine">
           {mode === "demo"
-            ? "Demó mód: nincs valódi Google-belépés, az adatok csak ebben a böngészőben tárolódnak."
-            : "Csak a neved és az e-mail-címed kerül hozzánk. 18 éven felülieknek."}
+            ? t("Demó mód: nincs valódi Google-belépés, az adatok csak ebben a böngészőben tárolódnak.")
+            : t("Csak a neved és az e-mail-címed kerül hozzánk. 18 éven felülieknek.")}
         </p>
       </div>
     </div>
@@ -114,30 +115,30 @@ export function Onboarding({
         </div>
         {step === 1 ? (
           <>
-            <p className="muted">{initial ? "Ízlésprofil módosítása" : `Szia, ${name.split(" ")[0]}! Két gyors kérdés, és kész.`}</p>
+            <p className="muted">{initial ? t("Ízlésprofil módosítása") : t("Szia, {p0}! Két gyors kérdés, és kész.", { p0: name.split(" ")[0] })}</p>
             {avatarSlot}
-            <h2>Mit iszol legszívesebben?</h2>
-            <p className="muted small">Több is választható. A kijelölt italnál pontosíthatod is, mit szeretsz – ez nem kötelező.</p>
+            <h2>{t("Mit iszol legszívesebben?")}</h2>
+            <p className="muted small">{t("Több is választható. A kijelölt italnál pontosíthatod is, mit szeretsz – ez nem kötelező.")}</p>
             <TastePicker value={taste} onChange={setTaste} />
             <button className="btn primary" disabled={taste.categories.length === 0} onClick={() => setStep(2)}>
-              Tovább
+              {t("Tovább")}
             </button>
             {onCancel && (
               <button className="btn ghost" onClick={onCancel}>
-                Mégse
+                {t("Mégse")}
               </button>
             )}
           </>
         ) : (
           <>
-            <h2>Mennyit fizetnél szívesen?</h2>
-            <p className="muted small">Csak a kiválasztott italaidra. Ehhez mérjük, mennyire passzol hozzád egy hely és egy ajánlat.</p>
+            <h2>{t("Mennyit fizetnél szívesen?")}</h2>
+            <p className="muted small">{t("Csak a kiválasztott italaidra. Ehhez mérjük, mennyire passzol hozzád egy hely és egy ajánlat.")}</p>
             <BudgetPicker categories={taste.categories} value={budgets} onChange={setBudgets} />
             <button className="btn primary" disabled={busy} onClick={finish}>
-              {busy ? "Mentés…" : "Kész"}
+              {busy ? t("Mentés…") : t("Kész")}
             </button>
             <button className="btn ghost" onClick={() => setStep(1)}>
-              Vissza
+              {t("Vissza")}
             </button>
           </>
         )}

@@ -1,4 +1,5 @@
 // Kosár megőrzése asztalonként (a vendég böngészőfülében), és egyeztetése az aktuális étlappal / árakkal.
+import { tx } from "../text";
 import { formatHuf } from "./money";
 import type { CartLine, Huf, MenuItem } from "./types";
 
@@ -50,7 +51,7 @@ export function reconcileCart(saved: SavedCart, menu: readonly MenuItem[], known
   for (const l of saved.lines) {
     const m = menu.find((x) => x.id === l.itemId);
     if (!m) {
-      notices.push({ kind: "removed", name: knownNames[l.itemId] ?? "Egy tétel", reason: "gone" });
+      notices.push({ kind: "removed", name: knownNames[l.itemId] ?? tx("Egy tétel"), reason: "gone" });
       continue;
     }
     if (!m.available) {
@@ -66,6 +67,6 @@ export function reconcileCart(saved: SavedCart, menu: readonly MenuItem[], known
 
 export function noticeText(n: CartNotice): string {
   const ft = formatHuf;
-  if (n.kind === "price") return `${n.name}: az ára ${ft(n.from)} helyett most ${ft(n.to)}.`;
-  return n.reason === "unavailable" ? `${n.name} elfogyott – kivettük a kosárból.` : `${n.name} már nincs az étlapon – kivettük a kosárból.`;
+  if (n.kind === "price") return tx("{name}: az ára {p1} helyett most {p2}.", { name: n.name, p1: ft(n.from), p2: ft(n.to) });
+  return n.reason === "unavailable" ? tx("{name} elfogyott – kivettük a kosárból.", { name: n.name }) : tx("{name} már nincs az étlapon – kivettük a kosárból.", { name: n.name });
 }

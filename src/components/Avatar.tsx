@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { useEffect, useRef, useState } from "react";
 import type { Repo } from "../data/repo";
 import type { AppUser } from "../domain/types";
@@ -42,11 +43,11 @@ export function AvatarPicker({ repo, user, onMessage }: { repo: Repo; user: AppU
   const now =
     view.kind === "initials"
       ? settings.pref === "initials"
-        ? "Csak kezdőbetű"
-        : "Kezdőbetű (nincs kép)"
+        ? t("Csak kezdőbetű")
+        : t("Kezdőbetű (nincs kép)")
       : view.source === "custom"
-        ? "Saját kép"
-        : "Google-fiók képe";
+        ? t("Saját kép")
+        : t("Google-fiók képe");
 
   const run = async (f: () => Promise<void>, ok: string) => {
     setErr(null);
@@ -55,7 +56,7 @@ export function AvatarPicker({ repo, user, onMessage }: { repo: Repo; user: AppU
       await f();
       onMessage?.(ok);
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "Nem sikerült.");
+      setErr(e instanceof Error ? e.message : t("Nem sikerült."));
     } finally {
       setBusy(false);
     }
@@ -66,7 +67,7 @@ export function AvatarPicker({ repo, user, onMessage }: { repo: Repo; user: AppU
     if (!file) return;
     const e = validateAvatarFile({ mime: file.type, size: file.size });
     if (e) return setErr(e);
-    void run(() => repo.setAvatar(user.uid, file), "Profilkép beállítva.");
+    void run(() => repo.setAvatar(user.uid, file), t("Profilkép beállítva."));
   };
 
   return (
@@ -74,11 +75,11 @@ export function AvatarPicker({ repo, user, onMessage }: { repo: Repo; user: AppU
       <Avatar user={user} settings={settings} size={64} />
       <div className="avatar-info">
         <span>
-          <strong>Profilkép</strong> <span className="muted small">· {now}</span>
+          <strong>{t("Profilkép")}</strong> <span className="muted small">· {now}</span>
         </span>
         <div className="avatar-actions">
           <button className="mini" disabled={busy} onClick={() => fileRef.current?.click()}>
-            {busy ? "Mentés…" : "📷 Kép feltöltése"}
+            {busy ? t("Mentés…") : t("📷 Kép feltöltése")}
           </button>
           {user.photoURL && (settings.custom || settings.pref === "initials") && (
             <button
@@ -88,31 +89,31 @@ export function AvatarPicker({ repo, user, onMessage }: { repo: Repo; user: AppU
                 run(async () => {
                   if (settings.custom) await repo.clearAvatar(user.uid);
                   await repo.setAvatarPref(user.uid, "auto");
-                }, "A Google-fiók képe látszik.")
+                }, t("A Google-fiók képe látszik."))
               }
             >
-              Google-fiók képe
+              {t("Google-fiók képe")}
             </button>
           )}
           {settings.pref !== "initials" && (
-            <button className="mini" disabled={busy} onClick={() => run(() => repo.setAvatarPref(user.uid, "initials"), "Kezdőbetű látszik.")}>
-              Csak kezdőbetű
+            <button className="mini" disabled={busy} onClick={() => run(() => repo.setAvatarPref(user.uid, "initials"), t("Kezdőbetű látszik."))}>
+              {t("Csak kezdőbetű")}
             </button>
           )}
           {settings.pref === "initials" && settings.custom && (
-            <button className="mini" disabled={busy} onClick={() => run(() => repo.setAvatarPref(user.uid, "auto"), "A saját képed látszik.")}>
-              Saját kép mutatása
+            <button className="mini" disabled={busy} onClick={() => run(() => repo.setAvatarPref(user.uid, "auto"), t("A saját képed látszik."))}>
+              {t("Saját kép mutatása")}
             </button>
           )}
           {settings.custom && (
-            <button className="mini" disabled={busy} onClick={() => run(() => repo.clearAvatar(user.uid), "Kép törölve.")}>
-              Kép törlése
+            <button className="mini" disabled={busy} onClick={() => run(() => repo.clearAvatar(user.uid), t("Kép törölve."))}>
+              {t("Kép törlése")}
             </button>
           )}
         </div>
-        <span className="fine">JPG, PNG vagy WebP, max. 5 MB – 256×256-ra kicsinyítve tároljuk.</span>
+        <span className="fine">{t("JPG, PNG vagy WebP, max. 5 MB – 256×256-ra kicsinyítve tároljuk.")}</span>
         {err && <span className="field-err">{err}</span>}
-        <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden aria-label="Profilkép feltöltése" onChange={(e) => onFile(e.target.files?.[0])} />
+        <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden aria-label={t("Profilkép feltöltése")} onChange={(e) => onFile(e.target.files?.[0])} />
       </div>
     </div>
   );
