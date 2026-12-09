@@ -246,6 +246,12 @@
   "url": "https://extrabudapest.com/hu/kapcsolat",
   "fetchedAt": "2026-12-09"
  },
+ "osm-node-4031161890": {
+  "openingHours": "Mo 15:00-01:00; Tu-We 15:00-02:00; Th-Sa 15:00-03:00; Su 15:00-01:00",
+  "text": "unk V, H: 15:00-01:00 K, Sze: 15:00-02:00 cs, p, szo: 15:00-03:00",
+  "url": "https://elesztohaz.hu/reszeink/masikszoba/",
+  "fetchedAt": "2026-12-09"
+ },
  "osm-node-4034556208": {
   "openingHours": "Mo-Su 12:00-24:00",
   "text": "Hétfő–vasárnap 12:00–24:00",
