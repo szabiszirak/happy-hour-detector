@@ -325,19 +325,23 @@ export function placesPerHost(results: readonly { url: string; placeIds?: readon
 
 /**
  * Hány helyhez tartozik egy honlap a nyitvatartás szempontjából. A gyökér vagy egyszintű cím (pointerpub.hu,
- * pointerpub.hu/pubok/) a gazdagép összes helyét számolja (lánc); a legalább kétszintű aloldal
- * (elesztohaz.hu/reszeink/masikszoba/) a hely saját oldala – ott csak a saját helyei számítanak.
+ * pointerpub.hu/pubok/) a gazdagép összes helyét számolja (lánc). A hely saját aloldala csak a saját helyeit:
+ * ha legalább kétszintű (elesztohaz.hu/reszeink/masikszoba/), vagy ha az utolsó része a hely nevében
+ * szerepel (bestgoulashbudapest.com/bonnie/ – „… by Bonnie”).
  */
-export function placeCountForSite(url: string, ownCount: number, perHost: ReadonlyMap<string, number>): number {
+export function placeCountForSite(url: string, ownCount: number, perHost: ReadonlyMap<string, number>, names: readonly string[] = []): number {
   const host = siteHost(url);
   if (!host) return ownCount;
-  let depth = 0;
+  let parts: string[] = [];
   try {
-    depth = new URL(url).pathname.split("/").filter(Boolean).length;
+    parts = new URL(url).pathname.split("/").filter(Boolean);
   } catch {
     /* siteHost már ellenőrizte */
   }
-  return depth >= 2 ? ownCount : Math.max(ownCount, perHost.get(host) ?? 0);
+  const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+  const slug = norm(parts[parts.length - 1] ?? "");
+  const ownPage = parts.length >= 2 || (slug.length >= 3 && names.some((n) => norm(n).includes(slug)));
+  return ownPage ? ownCount : Math.max(ownCount, perHost.get(host) ?? 0);
 }
 
 /** A data/website-opening-hours.json egy bejegyzése, ha érvényes. */

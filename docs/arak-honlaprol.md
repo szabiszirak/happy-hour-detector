@@ -249,7 +249,8 @@ még nem volt ár. Új árak: **Pivo and Bar** (15 ital: csapolt sörök 0,3 / 0
 - Bővítési felmérés: „Bővítési felmérés (OpenStreetMap)” munkafolyamat (scripts/survey-osm.mjs) – Budapest kocsmái
   kerületenként, és hol van sok a mostani területeken kívül. Csak naplóba ír.
 - Javítás: a lánc-felismerés csak a gyökér vagy egyszintű címre vonatkozik (pointerpub.hu, pointerpub.hu/pubok/); a
-  legalább kétszintű aloldal (elesztohaz.hu/reszeink/masikszoba/) a hely saját oldala, onnan a nyitvatartás átvehető.
+  legalább kétszintű aloldal (elesztohaz.hu/reszeink/masikszoba/), vagy amelynek utolsó része a hely nevében szerepel
+  (bestgoulashbudapest.com/bonnie/), a hely saját oldala, onnan a nyitvatartás átvehető.
 - Nyitvatartás a honlapról a szigeten: Champs Sziget, Hippie Island, Paulaner Sörkert.
 - Árak a szigeten: Champs Sziget (képes itallap, szövegfelismerés + kézi ellenőrzés a képen; 22 ital; a helyen +13%
   szervizdíj, az app a kiírt árat mutatja). Kimaradt: Paulaner Sörkert (a honlapon a 2025-ös étlap – régi), Hippie Island

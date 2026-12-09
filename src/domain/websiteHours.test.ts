@@ -190,6 +190,10 @@ describe("lánc-honlapok", () => {
     expect(placeCountForSite("https://elesztohaz.hu/reszeink/masikszoba/", 1, m)).toBe(1);
     expect(placeCountForSite("http://www.elesztohaz.hu/", 1, m)).toBe(2);
     expect(placeCountForSite("https://kobuci.hu/", 1, new Map())).toBe(1);
+    const g = new Map([["bestgoulashbudapest.com", 2]]);
+    expect(placeCountForSite("https://bestgoulashbudapest.com/bonnie/", 1, g, ["Traditional Goulash & Langosh Bar by Bonnie"])).toBe(1);
+    expect(placeCountForSite("https://bestgoulashbudapest.com/bazilika/", 1, g, ["Bazilika - Goulash & Langosh Bar"])).toBe(1);
+    expect(placeCountForSite("http://pointerpub.hu/pubok/", 1, m, ["The Pointer Pub"])).toBe(8); // a „pubok” nem a hely neve
   });
 });
 

@@ -26,7 +26,7 @@ for (const r of index.results ?? []) {
   if (!pages.length) continue;
   sites++;
   for (const id of r.placeIds ?? []) crawled.add(id);
-  const h = hoursForSite(pages, placeCountForSite(r.url, (r.placeIds ?? []).length, perHost));
+  const h = hoursForSite(pages, placeCountForSite(r.url, (r.placeIds ?? []).length, perHost, r.names ?? []));
   if (h) for (const id of r.placeIds) found[id] = { ...h, fetchedAt };
 }
 const file = join(dataDir, "website-opening-hours.json");
