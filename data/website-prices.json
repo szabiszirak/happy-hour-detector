@@ -5202,5 +5202,271 @@
     "fetchedAt": "2026-12-09"
    }
   }
+ ],
+ "osm-way-222572073": [
+  {
+   "id": "w-osm-way-222572073-0",
+   "name": "Dreher Classic (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 950,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-1",
+   "name": "Dreher Classic (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1550,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-2",
+   "name": "Peroni (csapolt)",
+   "style": "lager",
+   "volumeL": 0.3,
+   "price": 990,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-3",
+   "name": "Peroni (csapolt)",
+   "style": "lager",
+   "volumeL": 0.5,
+   "price": 1690,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-4",
+   "name": "Pilsner Urquell (csapolt)",
+   "style": "pilsner",
+   "volumeL": 0.3,
+   "price": 990,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-5",
+   "name": "Pilsner Urquell (csapolt)",
+   "style": "pilsner",
+   "volumeL": 0.5,
+   "price": 1650,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-6",
+   "name": "Champs IPA (csapolt)",
+   "style": "ipa",
+   "volumeL": 0.3,
+   "price": 990,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-7",
+   "name": "Champs IPA (csapolt)",
+   "style": "ipa",
+   "volumeL": 0.5,
+   "price": 1690,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-8",
+   "name": "Carlsberg (csapolt)",
+   "style": "lager",
+   "volumeL": 0.25,
+   "price": 850,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-9",
+   "name": "Carlsberg (csapolt)",
+   "style": "lager",
+   "volumeL": 0.4,
+   "price": 1690,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-10",
+   "name": "Guinness (csapolt)",
+   "style": "dark",
+   "volumeL": 0.25,
+   "price": 1350,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-11",
+   "name": "Guinness (csapolt)",
+   "style": "dark",
+   "volumeL": 0.5,
+   "price": 2690,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-12",
+   "name": "Primator „Anyós” IPL (csapolt)",
+   "style": "craft",
+   "volumeL": 0.3,
+   "price": 1290,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-13",
+   "name": "Primator „Anyós” IPL (csapolt)",
+   "style": "craft",
+   "volumeL": 0.5,
+   "price": 1890,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-14",
+   "name": "Floris Kriek (csapolt)",
+   "style": "craft",
+   "volumeL": 0.4,
+   "price": 1990,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-15",
+   "name": "Floris Kriek (csapolt)",
+   "style": "craft",
+   "volumeL": 0.25,
+   "price": 1250,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-16",
+   "name": "Hoegaarden Rosée (csapolt)",
+   "style": "craft",
+   "volumeL": 0.3,
+   "price": 1390,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-17",
+   "name": "Hoegaarden Rosée (csapolt)",
+   "style": "craft",
+   "volumeL": 0.5,
+   "price": 2190,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-18",
+   "name": "Corona (üveges)",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 1390,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-19",
+   "name": "Paulaner Hefe-Weißbier Dunkel (üveges)",
+   "style": "wheat",
+   "volumeL": 0.5,
+   "price": 1690,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-20",
+   "name": "Primator English Pale Ale (üveges)",
+   "style": "craft",
+   "volumeL": 0.5,
+   "price": 1690,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  },
+  {
+   "id": "w-osm-way-222572073-21",
+   "name": "Miller Genuine Draft (üveges)",
+   "style": "lager",
+   "volumeL": 0.33,
+   "price": 1090,
+   "source": {
+    "kind": "website",
+    "url": "https://champssziget.hu/etlap/",
+    "fetchedAt": "2026-12-09"
+   }
+  }
  ]
 }
