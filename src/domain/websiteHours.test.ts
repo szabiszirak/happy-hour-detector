@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extractOpeningHours, hoursForSite, hoursInfo, mergeHoursInfo, mergeWebsiteHours, osmHoursDiffer, placesPerHost, siteHost, parseHoursBlock, resolveOpeningHours, sameWeeklyHours, toOsmHours, websiteHoursEntry, withEditedHours } from "./websiteHours";
+import { extractOpeningHours, hoursForSite, hoursInfo, mergeHoursInfo, mergeWebsiteHours, osmHoursDiffer, placeCountForSite, placesPerHost, siteHost, parseHoursBlock, resolveOpeningHours, sameWeeklyHours, toOsmHours, websiteHoursEntry, withEditedHours } from "./websiteHours";
 import { parseOpeningHours } from "./openingHours";
 
 const hours = (page: string) => extractOpeningHours(page)?.openingHours ?? null;
@@ -182,6 +182,14 @@ describe("lánc-honlapok", () => {
     ]);
     expect(m.get("pointerpub.hu")).toBe(4);
     expect(m.get("kobuci.hu")).toBe(1);
+  });
+  it("a gyökér és az egyszintű cím lánc; a kétszintű aloldal a hely saját oldala", () => {
+    const m = new Map([["pointerpub.hu", 8], ["elesztohaz.hu", 2]]);
+    expect(placeCountForSite("https://www.pointerpub.hu/", 1, m)).toBe(8);
+    expect(placeCountForSite("http://pointerpub.hu/pubok/", 1, m)).toBe(8);
+    expect(placeCountForSite("https://elesztohaz.hu/reszeink/masikszoba/", 1, m)).toBe(1);
+    expect(placeCountForSite("http://www.elesztohaz.hu/", 1, m)).toBe(2);
+    expect(placeCountForSite("https://kobuci.hu/", 1, new Map())).toBe(1);
   });
 });
 

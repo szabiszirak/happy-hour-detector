@@ -3,3 +3,8 @@ dist
 dist-single
 .env.local
 menus-raw/
+
+# tsc -b kimenete (véletlen fordítás ellen)
+*.tsbuildinfo
+src/**/*.js
+vite.config.js

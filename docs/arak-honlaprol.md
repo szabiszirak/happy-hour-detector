@@ -248,3 +248,6 @@ még nem volt ár. Új árak: **Pivo and Bar** (15 ital: csapolt sörök 0,3 / 0
   szomszédos területekkel közös él (átfedés: 0). Irányítószám: 1007 (az OSM-ben néha 1138).
 - Bővítési felmérés: „Bővítési felmérés (OpenStreetMap)” munkafolyamat (scripts/survey-osm.mjs) – Budapest kocsmái
   kerületenként, és hol van sok a mostani területeken kívül. Csak naplóba ír.
+- Javítás: a lánc-felismerés csak a gyökér vagy egyszintű címre vonatkozik (pointerpub.hu, pointerpub.hu/pubok/); a
+  legalább kétszintű aloldal (elesztohaz.hu/reszeink/masikszoba/) a hely saját oldala, onnan a nyitvatartás átvehető.
+- Nyitvatartás a honlapról a szigeten: Champs Sziget, Hippie Island, Paulaner Sörkert.

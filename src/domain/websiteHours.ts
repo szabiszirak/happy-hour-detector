@@ -323,6 +323,23 @@ export function placesPerHost(results: readonly { url: string; placeIds?: readon
   return m;
 }
 
+/**
+ * Hány helyhez tartozik egy honlap a nyitvatartás szempontjából. A gyökér vagy egyszintű cím (pointerpub.hu,
+ * pointerpub.hu/pubok/) a gazdagép összes helyét számolja (lánc); a legalább kétszintű aloldal
+ * (elesztohaz.hu/reszeink/masikszoba/) a hely saját oldala – ott csak a saját helyei számítanak.
+ */
+export function placeCountForSite(url: string, ownCount: number, perHost: ReadonlyMap<string, number>): number {
+  const host = siteHost(url);
+  if (!host) return ownCount;
+  let depth = 0;
+  try {
+    depth = new URL(url).pathname.split("/").filter(Boolean).length;
+  } catch {
+    /* siteHost már ellenőrizte */
+  }
+  return depth >= 2 ? ownCount : Math.max(ownCount, perHost.get(host) ?? 0);
+}
+
 /** A data/website-opening-hours.json egy bejegyzése, ha érvényes. */
 export function websiteHoursEntry(raw: unknown): WebsiteHoursEntry | null {
   if (!raw || typeof raw !== "object") return null;

@@ -4,7 +4,7 @@
 // Kimenet: data/website-opening-hours.json (helyazonosító → nyitvatartás, forrás-URL, dátum, forrásszöveg).
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { hoursForSite, mergeWebsiteHours, placesPerHost, siteHost, type WebsiteHoursEntry } from "../src/domain/websiteHours";
+import { hoursForSite, mergeWebsiteHours, placeCountForSite, placesPerHost, type WebsiteHoursEntry } from "../src/domain/websiteHours";
 
 const args = process.argv.slice(2).filter((a) => a !== "--");
 const [rawDir = "menus-raw", dataDir = "data"] = args;
@@ -26,8 +26,7 @@ for (const r of index.results ?? []) {
   if (!pages.length) continue;
   sites++;
   for (const id of r.placeIds ?? []) crawled.add(id);
-  const host = siteHost(r.url);
-  const h = hoursForSite(pages, Math.max((r.placeIds ?? []).length, host ? (perHost.get(host) ?? 0) : 0));
+  const h = hoursForSite(pages, placeCountForSite(r.url, (r.placeIds ?? []).length, perHost));
   if (h) for (const id of r.placeIds) found[id] = { ...h, fetchedAt };
 }
 const file = join(dataDir, "website-opening-hours.json");
