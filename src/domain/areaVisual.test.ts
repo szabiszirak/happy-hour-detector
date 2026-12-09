@@ -54,7 +54,7 @@ describe("sugár", () => {
     expect(radiusToInclude({ location: { lat: 47.6, lng: 19.2 } }, center)).toBeNull();
   });
   it("a területektől messze (Békásmegyer) a referenciapont a Kálvin tér marad (a helyzet nem használható)", () => {
-    expect(classifyFix({ lat: 47.575, lng: 19.035 }, 20).usePosition).toBe(false);
+    expect(classifyFix({ lat: 47.600, lng: 19.045 }, 20).usePosition).toBe(false);
   });
 });
 

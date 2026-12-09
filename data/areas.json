@@ -4120,6 +4120,281 @@
     ]
   },
   {
+    "id": "romai",
+    "name": "Római part és Aquincum: Bogdáni út – Szentendrei út – Czetz János utca – Pozsonyi utca – Duna",
+    "postcodes": [
+      "1031",
+      "1033"
+    ],
+    "corners": [
+      {
+        "name": "Bogdáni út / Szentendrei út",
+        "lat": 47.549757,
+        "lng": 19.043526
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 26",
+        "lat": 47.550105,
+        "lng": 19.043723,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 25",
+        "lat": 47.552236,
+        "lng": 19.044224,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 24",
+        "lat": 47.552415,
+        "lng": 19.044239,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 23",
+        "lat": 47.552607,
+        "lng": 19.044116,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 22",
+        "lat": 47.552772,
+        "lng": 19.044306,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 21",
+        "lat": 47.553657,
+        "lng": 19.044548,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 20",
+        "lat": 47.554172,
+        "lng": 19.044872,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 19",
+        "lat": 47.555059,
+        "lng": 19.045082,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 18",
+        "lat": 47.555222,
+        "lng": 19.045296,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 17",
+        "lat": 47.555397,
+        "lng": 19.045367,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 16",
+        "lat": 47.556102,
+        "lng": 19.045593,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 15",
+        "lat": 47.556478,
+        "lng": 19.045435,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 14",
+        "lat": 47.556655,
+        "lng": 19.045481,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 13",
+        "lat": 47.556989,
+        "lng": 19.045812,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 12",
+        "lat": 47.557509,
+        "lng": 19.046085,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 11",
+        "lat": 47.559616,
+        "lng": 19.046846,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 10",
+        "lat": 47.559803,
+        "lng": 19.04678,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 9",
+        "lat": 47.560853,
+        "lng": 19.047213,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 8",
+        "lat": 47.568337,
+        "lng": 19.048633,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 7",
+        "lat": 47.570914,
+        "lng": 19.048157,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 6",
+        "lat": 47.57111,
+        "lng": 19.047988,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 5",
+        "lat": 47.571291,
+        "lng": 19.047989,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 4",
+        "lat": 47.574863,
+        "lng": 19.048573,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 3",
+        "lat": 47.575029,
+        "lng": 19.04874,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 2",
+        "lat": 47.576282,
+        "lng": 19.048919,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út (Aquincum) 1",
+        "lat": 47.57808,
+        "lng": 19.049074,
+        "hidden": true
+      },
+      {
+        "name": "Szentendrei út / Czetz János köz",
+        "lat": 47.57872,
+        "lng": 19.049
+      },
+      {
+        "name": "Czetz János köz / Czetz János utca",
+        "lat": 47.57862,
+        "lng": 19.05233
+      },
+      {
+        "name": "Czetz János utca 1",
+        "lat": 47.579388,
+        "lng": 19.052733,
+        "hidden": true
+      },
+      {
+        "name": "Czetz János utca 2",
+        "lat": 47.58044,
+        "lng": 19.05378,
+        "hidden": true
+      },
+      {
+        "name": "Czetz János utca / Pozsonyi utca",
+        "lat": 47.58179,
+        "lng": 19.05469
+      },
+      {
+        "name": "Pozsonyi utca (Római part) 1",
+        "lat": 47.581165,
+        "lng": 19.05616,
+        "hidden": true
+      },
+      {
+        "name": "Pozsonyi utca / Királyok útja",
+        "lat": 47.57876,
+        "lng": 19.06373
+      },
+      {
+        "name": "Duna (Pozsonyi utca)",
+        "lat": 47.5793,
+        "lng": 19.07,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Kossuth Lajos üdülőpart)",
+        "lat": 47.576,
+        "lng": 19.0691,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Római part)",
+        "lat": 47.572,
+        "lng": 19.0686,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Rómaifürdő)",
+        "lat": 47.5655,
+        "lng": 19.0675,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Hajógyári-sziget északi csúcsa előtt)",
+        "lat": 47.5612,
+        "lng": 19.0588,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Hajógyári-öböl, észak)",
+        "lat": 47.56,
+        "lng": 19.057,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Hajógyári-öböl, Graphisoft park)",
+        "lat": 47.558,
+        "lng": 19.0547,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Hajógyári-öböl, közép)",
+        "lat": 47.556,
+        "lng": 19.0525,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Hajógyári-öböl, Mozaik utca)",
+        "lat": 47.554,
+        "lng": 19.0503,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Hajógyári-öböl, dél)",
+        "lat": 47.552,
+        "lng": 19.0488,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Bogdáni út)",
+        "lat": 47.5497,
+        "lng": 19.0486,
+        "hidden": true
+      }
+    ]
+  },
+  {
     "id": "margitsziget",
     "name": "Margitsziget: Margit híd – a budai Duna-ág – Árpád híd – a pesti Duna-ág",
     "postcodes": [

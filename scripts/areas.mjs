@@ -138,6 +138,22 @@ export const CORNERS = {
   "Duna (Hajógyári-sziget)": { lat: 47.543, lng: 19.0475, fixed: true },
   "Duna (Hajógyári-öböl)": { lat: 47.546, lng: 19.0478, fixed: true },
   "Duna (Bogdáni út)": { lat: 47.5497, lng: 19.0486, fixed: true },
+  // 2026-12-09: Római part és Aquincum
+  "Szentendrei út / Czetz János köz": { lat: 47.57872, lng: 19.049, pinned: true },
+  "Czetz János köz / Czetz János utca": { lat: 47.57862, lng: 19.05233, pinned: true },
+  "Czetz János utca / Pozsonyi utca": { lat: 47.58179, lng: 19.05469, pinned: true },
+  "Pozsonyi utca / Királyok útja": { lat: 47.57876, lng: 19.06373, pinned: true },
+  // a Duna közepe a Római part előtt, délen a Hajógyári-öbölben (a Hajógyári-sziget kimarad) – a térkép vízfelületéből
+  "Duna (Pozsonyi utca)": { lat: 47.5793, lng: 19.07, fixed: true },
+  "Duna (Kossuth Lajos üdülőpart)": { lat: 47.576, lng: 19.0691, fixed: true },
+  "Duna (Római part)": { lat: 47.572, lng: 19.0686, fixed: true },
+  "Duna (Rómaifürdő)": { lat: 47.5655, lng: 19.0675, fixed: true },
+  "Duna (Hajógyári-sziget északi csúcsa előtt)": { lat: 47.5612, lng: 19.0588, fixed: true },
+  "Duna (Hajógyári-öböl, észak)": { lat: 47.56, lng: 19.057, fixed: true },
+  "Duna (Hajógyári-öböl, Graphisoft park)": { lat: 47.558, lng: 19.0547, fixed: true },
+  "Duna (Hajógyári-öböl, közép)": { lat: 47.556, lng: 19.0525, fixed: true },
+  "Duna (Hajógyári-öböl, Mozaik utca)": { lat: 47.554, lng: 19.0503, fixed: true },
+  "Duna (Hajógyári-öböl, dél)": { lat: 47.552, lng: 19.0488, fixed: true },
   // a Margitsziget északi csúcsa előtt (az Árpád híd felett, a két ág összefolyásánál)
   "Duna (Margitsziget északi csúcs)": { lat: 47.5392, lng: 19.0545, fixed: true },
   "Duna (Kopaszi-gát)": { lat: 47.464, lng: 19.0655, fixed: true },
@@ -153,6 +169,9 @@ export const CORNERS = {
  * így a szomszédos területek közös határa pontosan egybeesik.
  */
 export const ROUTES = {
+  "Szentendrei út (Aquincum)": { from: "Szentendrei út / Czetz János köz", to: "Bogdáni út / Szentendrei út", via: [{"lat": 47.57808, "lng": 19.049074}, {"lat": 47.576282, "lng": 19.048919}, {"lat": 47.575029, "lng": 19.04874}, {"lat": 47.574863, "lng": 19.048573}, {"lat": 47.571291, "lng": 19.047989}, {"lat": 47.57111, "lng": 19.047988}, {"lat": 47.570914, "lng": 19.048157}, {"lat": 47.568337, "lng": 19.048633}, {"lat": 47.560853, "lng": 19.047213}, {"lat": 47.559803, "lng": 19.04678}, {"lat": 47.559616, "lng": 19.046846}, {"lat": 47.557509, "lng": 19.046085}, {"lat": 47.556989, "lng": 19.045812}, {"lat": 47.556655, "lng": 19.045481}, {"lat": 47.556478, "lng": 19.045435}, {"lat": 47.556102, "lng": 19.045593}, {"lat": 47.555397, "lng": 19.045367}, {"lat": 47.555222, "lng": 19.045296}, {"lat": 47.555059, "lng": 19.045082}, {"lat": 47.554172, "lng": 19.044872}, {"lat": 47.553657, "lng": 19.044548}, {"lat": 47.552772, "lng": 19.044306}, {"lat": 47.552607, "lng": 19.044116}, {"lat": 47.552415, "lng": 19.044239}, {"lat": 47.552236, "lng": 19.044224}, {"lat": 47.550105, "lng": 19.043723}] },
+  "Czetz János utca": { from: "Czetz János köz / Czetz János utca", to: "Czetz János utca / Pozsonyi utca", via: [{"lat": 47.579388, "lng": 19.052733}, {"lat": 47.58044, "lng": 19.05378}] },
+  "Pozsonyi utca (Római part)": { from: "Czetz János utca / Pozsonyi utca", to: "Pozsonyi utca / Királyok útja", via: [{"lat": 47.581165, "lng": 19.05616}] },
   "Attila út (észak)": { from: "Attila út / Krisztina körút (észak)", to: "Krisztina tér", via: [{"lat": 47.502198, "lng": 19.026924}] },
   "Attila út (Tabán)": { from: "Krisztina tér", to: "Attila út / Döbrentei tér", via: [{"lat": 47.493595, "lng": 19.039272}, {"lat": 47.492206, "lng": 19.043064}, {"lat": 47.492182, "lng": 19.043712}, {"lat": 47.491829, "lng": 19.04364}, {"lat": 47.491138, "lng": 19.044866}] },
   "Hegyalja út": { from: "Hegyalja út / Jagelló út", to: "Hegyalja út / Döbrentei tér", via: [{"lat": 47.487486, "lng": 19.02439}, {"lat": 47.488174, "lng": 19.026347}, {"lat": 47.488311, "lng": 19.030382}, {"lat": 47.488791, "lng": 19.033494}, {"lat": 47.489979, "lng": 19.036925}, {"lat": 47.490559, "lng": 19.04082}, {"lat": 47.490174, "lng": 19.044205}] },
@@ -618,6 +637,31 @@ export const AREAS = [
     postcodes: ["1012", "1013", "1016", "1021", "1022", "1025", "1026", "1122", "1123", "1124", "1125", "1126"],
     edgeToleranceM: 40, // a Krisztina körút XII. kerületi házsora (pl. Bux Index) a középvonaltól ~30 m-re
 
+  },
+  {
+    id: "romai",
+    name: "Római part és Aquincum: Bogdáni út – Szentendrei út – Czetz János utca – Pozsonyi utca – Duna",
+    // 2026-12-09. A Római part (a Pozsonyi utcáig), a Római tér, a Rómaifürdő és az Aquincumi romváros környéke;
+    // nyugaton a Szentendrei út, a Duna felől a Hajógyári-öböl és a főág közepe (a Hajógyári-sziget kimarad).
+    corners: [
+      "Bogdáni út / Szentendrei út",
+      "Szentendrei út / Czetz János köz",
+      "Czetz János köz / Czetz János utca",
+      "Czetz János utca / Pozsonyi utca",
+      "Pozsonyi utca / Királyok útja",
+      "Duna (Pozsonyi utca)",
+      "Duna (Kossuth Lajos üdülőpart)",
+      "Duna (Római part)",
+      "Duna (Rómaifürdő)",
+      "Duna (Hajógyári-sziget északi csúcsa előtt)",
+      "Duna (Hajógyári-öböl, észak)",
+      "Duna (Hajógyári-öböl, Graphisoft park)",
+      "Duna (Hajógyári-öböl, közép)",
+      "Duna (Hajógyári-öböl, Mozaik utca)",
+      "Duna (Hajógyári-öböl, dél)",
+      "Duna (Bogdáni út)",
+    ],
+    postcodes: ["1031", "1033"],
   },
   {
     id: "margitsziget",

@@ -304,7 +304,8 @@ describe("Buda (2026-12-09): Újlak, Óbuda, Gellérthegy–Kelenföld, Albertfa
   it("határok: a Hajógyári-sziget és a Bogdáni úton túl kívül; a Margitsziget saját terület", () => {
     expect(at("", 47.5210, 19.0470)).toBe("margitsziget");
     expect(at("", 47.5450, 19.0540)).toBeNull(); // Hajógyári-sziget
-    expect(at("1031 Budapest, Szentendrei út 120", 47.5530, 19.0440)).toBeNull(); // a Bogdáni úton túl
+    expect(at("1031 Budapest, Szentendrei út 120", 47.5530, 19.0440)).toBe("romai"); // a Bogdáni úton túl 2026-12-09 óta a Római part és Aquincum
+    expect(at("1039 Budapest, Királyok útja 100", 47.5900, 19.0700)).toBeNull(); // a Pozsonyi utcán túl
   });
 });
 
@@ -321,5 +322,23 @@ describe("Margitsziget (2026-12-09)", () => {
     expect(at("1023 Budapest, Frankel Leó út 25", 47.5195, 19.0385)).toBe("ujlak");
     expect(at("1138 Budapest, Népfürdő utca 20", 47.5300, 19.0580)).toBe("angyalfold");
     expect(at("", 47.5450, 19.0540)).toBeNull(); // Hajógyári-sziget
+  });
+});
+
+describe("Római part és Aquincum (2026-12-09)", () => {
+  const areas = buildAreas();
+  const at = (address, lat, lng) => areaOf({ address, location: { lat, lng } }, areas);
+  it("a Római part a Pozsonyi utcáig, a Római tér, Aquincum", () => {
+    expect(at("1031 Budapest, Római part 40", 47.5708, 19.0622)).toBe("romai");
+    expect(at("1031 Budapest, Kossuth Lajos üdülőpart 1", 47.5770, 19.0660)).toBe("romai"); // Fellini
+    expect(at("1031 Budapest, Római tér 2", 47.5690, 19.0493)).toBe("romai");
+    expect(at("1031 Budapest, Szentendrei út 139", 47.5640, 19.0490)).toBe("romai"); // Aquincumi Múzeum
+  });
+  it("határok: a Szentendrei úttól nyugatra, a Pozsonyi utcától északra, a Hajógyári-sziget és Újpest kívül", () => {
+    expect(at("1039 Budapest, Mátyás király út 21", 47.5852, 19.0561)).toBeNull(); // Csillaghegy
+    expect(at("1031 Budapest, Huszti út 30", 47.5580, 19.0410)).toBeNull(); // a Szentendrei úttól nyugatra
+    expect(at("", 47.5550, 19.0570)).toBeNull(); // Hajógyári-sziget
+    expect(at("1044 Budapest, Népsziget", 47.5618, 19.0729)).toBeNull(); // a Duna túlpartja
+    expect(at("1033 Budapest, Fő tér 1", 47.5408, 19.0462)).toBe("obuda"); // a Bogdáni úttól délre marad Óbuda
   });
 });

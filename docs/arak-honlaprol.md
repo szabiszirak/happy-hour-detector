@@ -254,3 +254,9 @@ még nem volt ár. Új árak: **Pivo and Bar** (15 ital: csapolt sörök 0,3 / 0
 - Árak a szigeten: Champs Sziget (képes itallap, szövegfelismerés + kézi ellenőrzés a képen; 22 ital; a helyen +13%
   szervizdíj, az app a kiírt árat mutatja). Kimaradt: Paulaner Sörkert (a honlapon a 2025-ös étlap – régi), Hippie Island
   (a képeken nincs olvasható ár). Összesen 71 hely, 441 ital.
+
+## Római part és Aquincum – 2026-12-09
+
+- Saját terület („romai”): a Bogdáni úttól északra, nyugaton a Szentendrei út, északon a Czetz János köz – Czetz János
+  utca – Pozsonyi utca, a Duna felől a Hajógyári-öböl és a főág közepe (a Hajógyári-sziget és a túlpart – Népsziget,
+  Újpest – kimarad). A térképkivágás ehhez északra 47.595-ig bővült. Irányítószám: 1031, 1033.
