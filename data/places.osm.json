@@ -4067,6 +4067,32 @@
     }
   },
   {
+    "id": "osm-way-222572073",
+    "osmId": "way/222572073",
+    "name": "Champs Sziget",
+    "address": "",
+    "location": {
+      "lat": 47.519943,
+      "lng": 19.046576
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "biergarten",
+      "source": "osm",
+      "openingHours": "",
+      "website": "https://champssziget.hu/",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "margitsziget",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-way-496977925",
     "osmId": "way/496977925",
     "name": "Cheap-Cheap Csóka",
@@ -8459,6 +8485,32 @@
     }
   },
   {
+    "id": "osm-way-515321337",
+    "osmId": "way/515321337",
+    "name": "Hippie Island",
+    "address": "",
+    "location": {
+      "lat": 47.520463,
+      "lng": 19.046947
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "biergarten",
+      "source": "osm",
+      "openingHours": "",
+      "website": "https://hippisziget.com/",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "margitsziget",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-5501874381",
     "osmId": "node/5501874381",
     "name": "Hivatal kávézó",
@@ -9558,6 +9610,30 @@
       "inMvp": true,
       "area": "belso-erzsebetvaros",
       "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-5644001730",
+    "osmId": "node/5644001730",
+    "name": "Kadarka bárka",
+    "address": "",
+    "location": {
+      "lat": 47.51668,
+      "lng": 19.043105
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Sa 16:00-00:00; Su 16:00-22:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "margitsziget",
+      "checkNeeded": false
     }
   },
   {
@@ -11773,6 +11849,56 @@
     }
   },
   {
+    "id": "osm-node-11229901355",
+    "osmId": "node/11229901355",
+    "name": "Margitka",
+    "address": "",
+    "location": {
+      "lat": 47.516581,
+      "lng": 19.043328
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "margitsziget",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-way-515321334",
+    "osmId": "way/515321334",
+    "name": "Margitszigeti Paulaner Sörkert és Kertmozi",
+    "address": "",
+    "location": {
+      "lat": 47.521271,
+      "lng": 19.047544
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "biergarten",
+      "source": "osm",
+      "openingHours": "",
+      "website": "https://paulanersorkert.hu/",
+      "phone": "+36705267190",
+      "brewery": "",
+      "inMvp": true,
+      "area": "margitsziget",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-9162342319",
     "osmId": "node/9162342319",
     "name": "Marischka",
@@ -13212,6 +13338,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "angyalfold",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-10596511678",
+    "osmId": "node/10596511678",
+    "name": "Nyulam Presszó",
+    "address": "",
+    "location": {
+      "lat": 47.521387,
+      "lng": 19.044036
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Su 11:30-22:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "margitsziget",
       "checkNeeded": false
     }
   },
@@ -17232,6 +17382,30 @@
       "brewery": "",
       "inMvp": true,
       "area": "belvaros-eszak",
+      "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-3566818081",
+    "osmId": "node/3566818081",
+    "name": "Stég pub",
+    "address": "",
+    "location": {
+      "lat": 47.520346,
+      "lng": 19.046637
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Su-We 11:00-23:00; Th-Sa 11:00-24:00",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "margitsziget",
       "checkNeeded": false
     }
   },
