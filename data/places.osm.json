@@ -6372,6 +6372,30 @@
     }
   },
   {
+    "id": "osm-node-4287648578",
+    "osmId": "node/4287648578",
+    "name": "Fellini Római Kultúrbisztró",
+    "address": "1039 Budapest, Kossuth Lajos üdülőpart 5",
+    "location": {
+      "lat": 47.577015,
+      "lng": 19.065979
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Th 14:00-00:00; Fr 12:00-00:00; Sa-Su 10:00-00:00; Oct 01-Apr 30 off",
+      "website": "https://felliniromai.hu/",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "area": "romai",
+      "checkNeeded": false
+    }
+  },
+  {
     "id": "osm-node-7141759013",
     "osmId": "node/7141759013",
     "name": "Félpénzes Soproni Söröző, Borozó, Kávéző",
@@ -13272,6 +13296,30 @@
       "inMvp": true,
       "area": "belso-erzsebetvaros",
       "checkNeeded": true
+    }
+  },
+  {
+    "id": "osm-node-3716090965",
+    "osmId": "node/3716090965",
+    "name": "Nap bácsi",
+    "address": "1039 Budapest, Kossuth Lajos üdülőpart 9",
+    "location": {
+      "lat": 47.577503,
+      "lng": 19.066049
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "bar",
+      "source": "osm",
+      "openingHours": "Mo-Th 14:00-23:00; Fr 14:00-00:00; Sa,Su 10:00-00:00; Oct 01-Apr 30 off",
+      "website": "",
+      "phone": "+36 30 171 2367",
+      "brewery": "",
+      "inMvp": true,
+      "area": "romai",
+      "checkNeeded": false
     }
   },
   {
@@ -21062,29 +21110,6 @@
     }
   },
   {
-    "id": "osm-node-4287648578",
-    "osmId": "node/4287648578",
-    "name": "Fellini Római Kultúrbisztró",
-    "address": "1039 Budapest, Kossuth Lajos üdülőpart 5",
-    "location": {
-      "lat": 47.577015,
-      "lng": 19.065979
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "bar",
-      "source": "osm",
-      "openingHours": "Mo-Th 14:00-00:00; Fr 12:00-00:00; Sa-Su 10:00-00:00; Oct 01-Apr 30 off",
-      "website": "https://felliniromai.hu/",
-      "phone": "",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
     "id": "osm-node-6718245145",
     "osmId": "node/6718245145",
     "name": "Fogadó Sport Pub",
@@ -21129,29 +21154,6 @@
       "openingHours": "Tu-We 12:00-01:00; Th 12:00-02:00; Fr,Sa 12:00-03:00; Su,Mo 12:00-24:00",
       "website": "",
       "phone": "+36 70 789 8485",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-3716090965",
-    "osmId": "node/3716090965",
-    "name": "Nap bácsi",
-    "address": "1039 Budapest, Kossuth Lajos üdülőpart 9",
-    "location": {
-      "lat": 47.577503,
-      "lng": 19.066049
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "bar",
-      "source": "osm",
-      "openingHours": "Mo-Th 14:00-23:00; Fr 14:00-00:00; Sa,Su 10:00-00:00; Oct 01-Apr 30 off",
-      "website": "",
-      "phone": "+36 30 171 2367",
       "brewery": "",
       "inMvp": false,
       "checkNeeded": false
