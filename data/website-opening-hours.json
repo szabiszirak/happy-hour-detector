@@ -246,12 +246,6 @@
   "url": "https://extrabudapest.com/hu/kapcsolat",
   "fetchedAt": "2026-12-09"
  },
- "osm-node-4031161890": {
-  "openingHours": "Mo 15:00-01:00; Tu-We 15:00-02:00; Th-Sa 15:00-03:00; Su 15:00-01:00",
-  "text": "unk V, H: 15:00-01:00 K, Sze: 15:00-02:00 cs, p, szo: 15:00-03:00",
-  "url": "https://elesztohaz.hu/reszeink/masikszoba/",
-  "fetchedAt": "2026-12-09"
- },
  "osm-node-4034556208": {
   "openingHours": "Mo-Su 12:00-24:00",
   "text": "Hétfő–vasárnap 12:00–24:00",
@@ -432,6 +426,12 @@
   "url": "https://www.durerkert.com/",
   "fetchedAt": "2026-12-09"
  },
+ "osm-way-222572073": {
+  "openingHours": "Mo-Sa 12:00-23:00; Su 12:00-22:00",
+  "text": "HÉTFŐ: 12:00 – 23:00 KEDD: 12:00 – 23:00 SZERDA: 12:00 – 23:00 CSÜTÖRTÖK: 12:00 – 23:00 PÉNTEK: 12:00 – 23:00 SZOMBAT: 12:00 – 23:00 VASÁRNAP: 12:00 – 22:00",
+  "url": "https://champssziget.hu/",
+  "fetchedAt": "2026-12-09"
+ },
  "osm-way-25367031": {
   "openingHours": "Mo-Su 12:00-23:00",
   "text": "Minden nap: 12:00 – 23:00",
@@ -442,6 +442,18 @@
   "openingHours": "Mo-Th 14:00-23:00; Fr-Sa 14:00-01:00; Su 14:00-23:00",
   "text": "H-Cs: 14:00-23:00 P: 14:00-01:00 Szo: 14:00-01:00 V: 14:00-23:00",
   "url": "https://budapestgarden.com/",
+  "fetchedAt": "2026-12-09"
+ },
+ "osm-way-515321334": {
+  "openingHours": "Mo-Tu 16:00-23:00; We-Su 12:00-23:00",
+  "text": "Hétfő, Kedd: 16:00-23:00 Szerda-Vasárnap: 12:00-23:00",
+  "url": "https://paulanersorkert.hu/",
+  "fetchedAt": "2026-12-09"
+ },
+ "osm-way-515321337": {
+  "openingHours": "Mo-Su 08:30-24:00",
+  "text": "Mindennap 8:30 – 0:00",
+  "url": "https://hippisziget.com/",
   "fetchedAt": "2026-12-09"
  },
  "osm-way-58503209": {
