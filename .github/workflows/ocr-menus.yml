@@ -9,6 +9,10 @@ on:
       run_id:
         description: Az „Itallapok letöltése a helyek honlapjáról” futás azonosítója
         required: true
+      ocr_run_id:
+        description: "Csak újra-átadás: egy korábbi szövegfelismerő futás azonosítója (ilyenkor nincs új letöltés)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -24,19 +28,30 @@ jobs:
         with:
           node-version: 22
       - name: Szövegfelismerő (tesseract, magyar + angol), képkezelés
+        if: inputs.ocr_run_id == ''
         run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-hun imagemagick poppler-utils
       - uses: actions/download-artifact@v4
+        if: inputs.ocr_run_id == ''
         with:
           name: menus-raw
           path: menus-raw
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
       - name: Itallap-képek letöltése és kiolvasása
+        if: inputs.ocr_run_id == ''
         run: node scripts/ocr-menus.mjs menus-raw menus-ocr
       - uses: actions/upload-artifact@v4
+        if: inputs.ocr_run_id == ''
         with:
           name: menus-ocr
           path: menus-ocr
           retention-days: 14
+      - uses: actions/download-artifact@v4
+        if: inputs.ocr_run_id != ''
+        with:
+          name: menus-ocr
+          path: menus-ocr
+          run-id: ${{ inputs.ocr_run_id }}
+          github-token: ${{ github.token }}
       - name: Átadás feldolgozásra (napló)
         run: node scripts/dump-ocr.mjs menus-ocr

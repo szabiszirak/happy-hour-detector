@@ -1,5 +1,6 @@
 // Az itallap-képek szövegfelismerésének eredményét (menus-ocr/) tömörítve a naplóba írja: a kiolvasott szöveget,
-// és – a kézi ellenőrzéshez – azoknak a képeknek a kicsinyített változatát, amelyeken legalább 3 ár olvasható.
+// és – a kézi ellenőrzéshez – azoknak a képeknek a kicsinyített változatát, amelyeken árnak látszó számok vannak
+// (legalább 3 „Ft”-os ár, vagy legalább 6 háromjegyű / négyjegyű szám – sok itallapon nincs kiírva a „Ft”).
 // A napló a feldolgozás után törlendő (DELETE /repos/{owner}/{repo}/actions/runs/{id}/logs).
 //
 //   node scripts/dump-ocr.mjs <menus-ocr mappa>
@@ -14,7 +15,7 @@ const images = {};
 for (const r of index.results)
   for (const i of r.images) {
     files[i.file] = readFileSync(join(dir, i.file), "utf8");
-    if (i.prices >= 3) images[i.jpg] = readFileSync(join(dir, i.jpg)).toString("base64");
+    if (i.prices >= 3 || (files[i.file].match(/(^|[^\d])[1-9]\d{2,3}(?!\d)/gm) ?? []).length >= 6) images[i.jpg] = readFileSync(join(dir, i.jpg)).toString("base64");
   }
 const payload = gzipSync(Buffer.from(JSON.stringify({ index, files, images }), "utf8"), { level: 9 }).toString("base64");
 const CHUNK = 3000;
