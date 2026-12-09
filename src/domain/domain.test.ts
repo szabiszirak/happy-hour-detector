@@ -20,12 +20,12 @@ describe("geo", () => {
     expect(isInsidePolygon({ lat: 47.527, lng: 19.047 }, MVP_POLYGON)).toBe(false);
     expect(isInsideArea({ lat: 47.527, lng: 19.047 })).toBe(false);
   });
-  it("huszonnégy terület: Pest a Róbert Károly – Hungária – Könyves Kálmán körútig; Budán a Víziváros, a Vár, Krisztinaváros, a Bartók negyed, Lágymányos és a Feneketlen-tó környéke", () => {
-    expect(AREAS.map((a) => a.id)).toEqual(["ferencvaros", "belvaros-del", "palotanegyed", "belso-erzsebetvaros", "kozepso-ferencvaros", "kozepso-jozsefvaros", "belvaros-eszak", "lipotvaros", "terezvaros", "kulso-erzsebetvaros", "ujlipotvaros", "angyalfold", "kulso-terezvaros", "zuglo-belso", "erzsebetvaros-fasor", "nepszinhaz", "kulso-jozsefvaros", "kulso-ferencvaros", "bartok-negyed", "lagymanyos", "feneketlen-to", "vizivaros", "krisztinavaros", "var"]);
+  it("huszonkilenc terület: Pest a Róbert Károly – Hungária – Könyves Kálmán körútig; Budán Óbudától Albertfalváig", () => {
+    expect(AREAS.map((a) => a.id)).toEqual(["ferencvaros", "belvaros-del", "palotanegyed", "belso-erzsebetvaros", "kozepso-ferencvaros", "kozepso-jozsefvaros", "belvaros-eszak", "lipotvaros", "terezvaros", "kulso-erzsebetvaros", "ujlipotvaros", "angyalfold", "kulso-terezvaros", "zuglo-belso", "erzsebetvaros-fasor", "nepszinhaz", "kulso-jozsefvaros", "kulso-ferencvaros", "bartok-negyed", "lagymanyos", "feneketlen-to", "vizivaros", "krisztinavaros", "var", "ujlak", "obuda", "kelenfold", "albertfalva", "varosmajor"]);
     expect(AREAS[1].corners.map((c) => c.name)).toEqual(["Március 15. tér", "Astoria", "Kálvin tér", "Fővám tér"]);
     // a közös sarkok egyszer szerepelnek
     expect(AREA_CORNERS.map((c) => c.name).sort()).toEqual(
-      ["Astoria", "Boráros tér", "Corvin negyed", "Fővám tér", "Kálvin tér", "Március 15. tér", "Blaha Lujza tér", "Deák Ferenc tér", "Király utca / Erzsébet körút", "Nagyvárad tér", "Haller utca / Soroksári út", "Orczy tér", "József Attila utca / Bajcsy-Zsilinszky út", "Széchenyi István tér", "Nyugati tér", "Jászai Mari tér", "Király utca / Rottenbiller utca", "Rákóczi út / Rottenbiller utca", "Váci út / Dráva utca", "Dráva utca (rakpart)", "Hősök tere", "Kacsóh Pongrác út / Hermina út", "Kacsóh Pongrác út / Hungária körút", "Róbert Károly körút / Hungária körút", "Árpád híd", "Dózsa György út / Városligeti fasor", "Dózsa György út / Thököly út", "Baross tér", "Thököly út / Hungária körút", "Dózsa György út / Kerepesi út", "Kerepesi út / Hungária körút", "Hungária körút / Kőbányai út", "Könyves Kálmán körút / Üllői út", "Könyves Kálmán körút / Soroksári út", "Szent Gellért tér (budai hídfő)", "Kelenhegyi út / Mányoki út", "Mányoki út / Ménesi út", "Ménesi út / Himfy utca", "Himfy utca / Villányi út", "Móricz Zsigmond körtér / Karinthy Frigyes út", "Karinthy Frigyes út / Irinyi József utca", "Petőfi híd (budai hídfő)", "Fehérvári út / Móricz Zsigmond körtér", "Fehérvári út / Hamzsabégi út", "Fehérvári út / Dombóvári út", "Rákóczi híd (budai hídfő)", "Villányi út / Tas vezér utca", "Tas vezér utca / Bartók Béla út", "Bukarest utca / Bartók Béla út", "Bukarest utca / Hamzsabégi út", "Margit híd (budai hídfő)", "Margit körút / Keleti Károly utca", "Keleti Károly utca / Marczibányi tér", "Marczibányi tér / Garas utca", "Garas utca / Szilágyi Erzsébet fasor", "Szilágyi Erzsébet fasor / Széll Kálmán tér", "Széll Kálmán tér / Krisztina körút", "Várfok utca / Batthyány utca", "Batthyány utca / Donáti utca", "Donáti utca / Hunyadi János út", "Clark Ádám tér (budai hídfő)", "Attila út / Krisztina körút (észak)", "Krisztina tér", "Attila út / Döbrentei tér", "Hegyalja út / Döbrentei tér", "Erzsébet híd (budai hídfő)", "Hegyalja út / Jagelló út", "Jagelló út / Böszörményi út", "Böszörményi út (Déli pályaudvar)", "Városmajor utca / Krisztina körút", "Városmajor utca / Csaba utca", "Krisztina körút / Csaba utca"].sort(),
+      ["Astoria", "Boráros tér", "Corvin negyed", "Fővám tér", "Kálvin tér", "Március 15. tér", "Blaha Lujza tér", "Deák Ferenc tér", "Király utca / Erzsébet körút", "Nagyvárad tér", "Haller utca / Soroksári út", "Orczy tér", "József Attila utca / Bajcsy-Zsilinszky út", "Széchenyi István tér", "Nyugati tér", "Jászai Mari tér", "Király utca / Rottenbiller utca", "Rákóczi út / Rottenbiller utca", "Váci út / Dráva utca", "Dráva utca (rakpart)", "Hősök tere", "Kacsóh Pongrác út / Hermina út", "Kacsóh Pongrác út / Hungária körút", "Róbert Károly körút / Hungária körút", "Árpád híd", "Dózsa György út / Városligeti fasor", "Dózsa György út / Thököly út", "Baross tér", "Thököly út / Hungária körút", "Dózsa György út / Kerepesi út", "Kerepesi út / Hungária körút", "Hungária körút / Kőbányai út", "Könyves Kálmán körút / Üllői út", "Könyves Kálmán körút / Soroksári út", "Szent Gellért tér (budai hídfő)", "Kelenhegyi út / Mányoki út", "Mányoki út / Ménesi út", "Ménesi út / Himfy utca", "Himfy utca / Villányi út", "Móricz Zsigmond körtér / Karinthy Frigyes út", "Karinthy Frigyes út / Irinyi József utca", "Petőfi híd (budai hídfő)", "Fehérvári út / Móricz Zsigmond körtér", "Fehérvári út / Hamzsabégi út", "Fehérvári út / Dombóvári út", "Rákóczi híd (budai hídfő)", "Villányi út / Tas vezér utca", "Tas vezér utca / Bartók Béla út", "Bukarest utca / Bartók Béla út", "Bukarest utca / Hamzsabégi út", "Margit híd (budai hídfő)", "Margit körút / Keleti Károly utca", "Keleti Károly utca / Marczibányi tér", "Marczibányi tér / Garas utca", "Garas utca / Szilágyi Erzsébet fasor", "Szilágyi Erzsébet fasor / Széll Kálmán tér", "Széll Kálmán tér / Krisztina körút", "Várfok utca / Batthyány utca", "Batthyány utca / Donáti utca", "Donáti utca / Hunyadi János út", "Clark Ádám tér (budai hídfő)", "Attila út / Krisztina körút (észak)", "Krisztina tér", "Attila út / Döbrentei tér", "Hegyalja út / Döbrentei tér", "Erzsébet híd (budai hídfő)", "Hegyalja út / Jagelló út", "Jagelló út / Böszörményi út", "Böszörményi út (Déli pályaudvar)", "Városmajor utca / Krisztina körút", "Városmajor utca / Csaba utca", "Krisztina körút / Csaba utca", "Szemlőhegy utca / Vérhalom utca", "Vérhalom utca / Kavics utca", "Kavics utca / Frankel Leó út", "Frankel Leó út / Zsigmond tér", "Zsigmond tér / Bécsi út", "Bécsi út / Szépvölgyi út (Kolosy tér)", "Bécsi út / Nagyszombat utca", "Nagyszombat utca / Árpád fejedelem útja", "Bécsi út / Vörösvári út", "Hévízi út / Vörösvári út", "Hévízi út / Bogdáni út", "Bogdáni út / Szentendrei út", "Bartók Béla út (Etele tér)", "Galvani utca / Budafoki út", "Galvani utca / Fehérvári út", "Andor utca / Egér út", "Jagelló út / Németvölgyi út", "Kútvölgyi út / Szilágyi Erzsébet fasor", "Pasaréti út / Radna utca"].sort(),
     );
   });
   it("bővítés (2026-12-05): Palotanegyed és Belső-Erzsébetváros a Blaha Lujza térig", () => {
@@ -49,7 +49,7 @@ describe("geo", () => {
     expect(areaAt({ lat: 47.487811, lng: 19.055745 })?.id).toBe("belvaros-del"); // Belgrád rakpart 3-4
     expect(areaAt({ lat: 47.4900, lng: 19.0530 })?.id).toBe("belvaros-del"); // Belgrád rakpart, Molnár utca vonala
     expect(areaAt({ lat: 47.4842, lng: 19.0515 })?.id).toBe("bartok-negyed"); // Gellért tér (Buda) – 2026-12-08 óta a Bartók negyed
-    expect(isInsideArea({ lat: 47.4895, lng: 19.0465 })).toBe(false); // budai rakpart
+    expect(areaAt({ lat: 47.4895, lng: 19.0465 })?.id).toBe("kelenfold"); // budai rakpart (Rudas) – 2026-12-09 óta Gellérthegy–Kelenföld
   });
   it("a határoló utcák túloldala kívül esik", () => {
     expect(areaAt({ lat: 47.4925, lng: 19.0640 })?.id).not.toBe("belvaros-del"); // Múzeum körút keleti oldala (VIII. ker.) – 2026-12-05 óta a Palotanegyed
@@ -61,7 +61,7 @@ describe("geo", () => {
     expect(isInsideArea({ lat: 47.5200, lng: 19.0950 })).toBe(false); // a Hungária körúton túl
     expect(isInsideArea({ lat: 47.4700, lng: 19.0900 })).toBe(false); // a Könyves Kálmán körúton túl
     expect(isInsideArea({ lat: 47.5400, lng: 19.0700 })).toBe(false); // a Róbert Károly körúton túl
-    expect(isInsideArea({ lat: 47.4880, lng: 19.0500 })).toBe(false); // a Duna
+    expect(isInsideArea({ lat: 47.5450, lng: 19.0540 })).toBe(false); // a Hajógyári-sziget
   });
   it("Kálvin tér – Boráros tér kb. 1 km", () => {
     const d = distanceM(MVP_POLYGON[1], MVP_POLYGON[3]);
@@ -233,8 +233,8 @@ describe("helymeghatározás", () => {
   it("a környéken (Ráday utca) követjük a valódi helyet", () => {
     expect(classifyFix({ lat: 47.4867, lng: 19.0636 }, 20)).toEqual({ usePosition: true, status: { kind: "tracking", accuracy: 20 } });
   });
-  it("messziről (Óbuda) nem használjuk, hanem jelezzük", () => {
-    const r = classifyFix({ lat: 47.541, lng: 19.035 }, 30);
+  it("messziről (Békásmegyer) nem használjuk, hanem jelezzük", () => {
+    const r = classifyFix({ lat: 47.575, lng: 19.035 }, 30);
     expect(r.usePosition).toBe(false);
     expect(r.status.kind).toBe("faraway");
   });
@@ -243,7 +243,7 @@ describe("helymeghatározás", () => {
     expect(classifyFix({ lat: 47.4790, lng: 19.0890 }, 20).usePosition).toBe(true); // Nagyvárad tér
     expect(classifyFix({ lat: 47.5130, lng: 19.0780 }, 20).usePosition).toBe(true); // Városliget széle, ~1 km
     expect(distanceToAreasM({ lat: 47.4888, lng: 19.0622 })).toBe(0); // Kálvin tér
-    expect(distanceToAreasM({ lat: 47.541, lng: 19.035 })).toBeGreaterThan(1500); // Óbuda
+    expect(distanceToAreasM({ lat: 47.575, lng: 19.035 })).toBeGreaterThan(1500); // Békásmegyer
   });
   it("a gyűrű széleiről (Árpád híd, Puskás Aréna, Könyves Kálmán krt.) is követjük", () => {
     expect(classifyFix({ lat: 47.5350, lng: 19.0620 }, 20).usePosition).toBe(true);

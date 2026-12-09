@@ -53,8 +53,8 @@ describe("sugár", () => {
     expect(inRadius(far, center, r)).toBe(true);
     expect(radiusToInclude({ location: { lat: 47.6, lng: 19.2 } }, center)).toBeNull();
   });
-  it("a területektől messze (Óbuda) a referenciapont a Kálvin tér marad (a helyzet nem használható)", () => {
-    expect(classifyFix({ lat: 47.541, lng: 19.035 }, 20).usePosition).toBe(false);
+  it("a területektől messze (Békásmegyer) a referenciapont a Kálvin tér marad (a helyzet nem használható)", () => {
+    expect(classifyFix({ lat: 47.575, lng: 19.035 }, 20).usePosition).toBe(false);
   });
 });
 

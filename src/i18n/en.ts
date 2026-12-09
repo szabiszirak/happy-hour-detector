@@ -1357,4 +1357,7 @@ export const EN: Dict = {
   "{name}: eggyel kevesebb": "{name}: one less",
   "{name}: kevesebb": "{name}: fewer",
   "Figyelmeztetés {amount} felett": "Warning above {amount}",
+  "Pest a Róbert Károly – Hungária – Könyves Kálmán körútig · Buda Óbudától Albertfalváig": "Pest up to the Róbert Károly – Hungária – Könyves Kálmán ring · Buda from Óbuda to Albertfalva",
+  "A térkép Pestet a Róbert Károly – Hungária – Könyves Kálmán körútig, Budát Óbudától Albertfalváig mutatja. Nézd meg az utcanév írását, vagy írd be csak a nevét (pl. „Ráday”).": "The map shows Pest up to the Róbert Károly – Hungária – Könyves Kálmán ring and Buda from Óbuda to Albertfalva. Check the spelling of the street name, or type just the name (e.g. \"Ráday\").",
+  "Hol van most happy hour, és hol a legolcsóbb a sör – a pesti oldalon a Dunától a Róbert Károly – Hungária – Könyves Kálmán körútig, Budán Óbudától a Gellérthegyen és Kelenföldön át Albertfalváig.": "Where is happy hour on right now, and where is beer cheapest – on the Pest side from the Danube to the Róbert Károly – Hungária – Könyves Kálmán ring, and in Buda from Óbuda via Gellért Hill and Kelenföld to Albertfalva.",
 };

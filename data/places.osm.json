@@ -1159,6 +1159,32 @@
     }
   },
   {
+    "id": "osm-node-2342056020",
+    "osmId": "node/2342056020",
+    "name": "Aranyhíd Étterem & Pub",
+    "address": "1118 Budapest, Hegyalja út 64",
+    "location": {
+      "lat": 47.487358,
+      "lng": 19.025081
+    },
+    "vibes": [
+      "garden"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "Mo-Su 11:00-00:00",
+      "website": "http://www.aranyhidetterem.hu/",
+      "phone": "+36 1 209 6666",
+      "brewery": "",
+      "inMvp": true,
+      "checkNeeded": true,
+      "area": "kelenfold"
+    }
+  },
+  {
     "id": "osm-node-1487889855",
     "osmId": "node/1487889855",
     "name": "Atlantis Bisztró & Biliárd",
@@ -1230,6 +1256,33 @@
       "inMvp": true,
       "area": "lipotvaros",
       "checkNeeded": false
+    }
+  },
+  {
+    "id": "osm-node-2349055253",
+    "osmId": "node/2349055253",
+    "name": "Avar Presszó és Sörkert",
+    "address": "1118 Budapest, Avar utca 31/a",
+    "location": {
+      "lat": 47.488028,
+      "lng": 19.030272
+    },
+    "vibes": [
+      "garden",
+      "sport"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Su 16:00-24:00",
+      "website": "",
+      "phone": "+36 1 877 5686",
+      "brewery": "Dreher;Dreher24;Kozel;Monyo Brewing Co.;Varga Pincészet;Gere Tamás & Zsolt",
+      "inMvp": true,
+      "checkNeeded": false,
+      "area": "kelenfold"
     }
   },
   {
@@ -2192,7 +2245,7 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "area": "vizivaros",
+      "area": "ujlak",
       "checkNeeded": false
     }
   },
@@ -14811,6 +14864,30 @@
     }
   },
   {
+    "id": "osm-node-4939176762",
+    "osmId": "node/4939176762",
+    "name": "Roller Klub",
+    "address": "",
+    "location": {
+      "lat": 47.470204,
+      "lng": 19.047272
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "checkNeeded": false,
+      "area": "albertfalva"
+    }
+  },
+  {
     "id": "osm-node-6444761686",
     "osmId": "node/6444761686",
     "name": "roots",
@@ -16975,6 +17052,30 @@
     }
   },
   {
+    "id": "osm-node-871152872",
+    "osmId": "node/871152872",
+    "name": "Tik-Tak Presszó",
+    "address": "1126 Budapest, Böszörményi út 17/c",
+    "location": {
+      "lat": 47.494315,
+      "lng": 19.018118
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "pub",
+      "source": "osm",
+      "openingHours": "Mo-Su 09:00-21:00",
+      "website": "http://www.tiktak-presszo.hu/",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "checkNeeded": false,
+      "area": "varosmajor"
+    }
+  },
+  {
     "id": "osm-node-3999759434",
     "osmId": "node/3999759434",
     "name": "TILOS a tilos Culture Bar",
@@ -18844,57 +18945,6 @@
     }
   },
   {
-    "id": "osm-node-2342056020",
-    "osmId": "node/2342056020",
-    "name": "Aranyhíd Étterem & Pub",
-    "address": "1118 Budapest, Hegyalja út 64",
-    "location": {
-      "lat": 47.487358,
-      "lng": 19.025081
-    },
-    "vibes": [
-      "garden"
-    ],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "restaurant",
-      "source": "osm",
-      "openingHours": "Mo-Su 11:00-00:00",
-      "website": "http://www.aranyhidetterem.hu/",
-      "phone": "+36 1 209 6666",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": true
-    }
-  },
-  {
-    "id": "osm-node-2349055253",
-    "osmId": "node/2349055253",
-    "name": "Avar Presszó és Sörkert",
-    "address": "1118 Budapest, Avar utca 31/a",
-    "location": {
-      "lat": 47.488028,
-      "lng": 19.030272
-    },
-    "vibes": [
-      "garden",
-      "sport"
-    ],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "pub",
-      "source": "osm",
-      "openingHours": "Mo-Su 16:00-24:00",
-      "website": "",
-      "phone": "+36 1 877 5686",
-      "brewery": "Dreher;Dreher24;Kozel;Monyo Brewing Co.;Varga Pincészet;Gere Tamás & Zsolt",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
     "id": "osm-way-1123422916",
     "osmId": "way/1123422916",
     "name": "Budapest Park",
@@ -19041,29 +19091,6 @@
     }
   },
   {
-    "id": "osm-node-4939176762",
-    "osmId": "node/4939176762",
-    "name": "Roller Klub",
-    "address": "",
-    "location": {
-      "lat": 47.470204,
-      "lng": 19.047272
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "pub",
-      "source": "osm",
-      "openingHours": "",
-      "website": "",
-      "phone": "",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
     "id": "osm-way-704265987",
     "osmId": "way/704265987",
     "name": "Romkert",
@@ -19128,29 +19155,6 @@
       "source": "osm",
       "openingHours": "",
       "website": "",
-      "phone": "",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-node-871152872",
-    "osmId": "node/871152872",
-    "name": "Tik-Tak Presszó",
-    "address": "1126 Budapest, Böszörményi út 17/c",
-    "location": {
-      "lat": 47.494315,
-      "lng": 19.018118
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "pub",
-      "source": "osm",
-      "openingHours": "Mo-Su 09:00-21:00",
-      "website": "http://www.tiktak-presszo.hu/",
       "phone": "",
       "brewery": "",
       "inMvp": false,

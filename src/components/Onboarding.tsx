@@ -46,7 +46,7 @@ export function LoginScreen({
       <div className="onb-card">
         <div className="logo-big">🍺</div>
         <h1>{t("Happy Hour Detector")}</h1>
-        <p className="muted">{t("Hol van most happy hour, és hol a legolcsóbb a sör – a pesti oldalon a Dunától a Róbert Károly – Hungária – Könyves Kálmán körútig, Budán a Vízivárosban, a Várban, Krisztinavárosban, a Bartók negyedben, Lágymányoson és a Feneketlen-tó környékén.")}</p>
+        <p className="muted">{t("Hol van most happy hour, és hol a legolcsóbb a sör – a pesti oldalon a Dunától a Róbert Károly – Hungária – Könyves Kálmán körútig, Budán Óbudától a Gellérthegyen és Kelenföldön át Albertfalváig.")}</p>
         {mode === "demo" && (
           <label className="field">
             <span>{t("Becenév a demóhoz (nem kötelező)")}</span>

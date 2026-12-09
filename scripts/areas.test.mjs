@@ -218,7 +218,7 @@ describe("Buda, első terület (2026-12-08): Bartók negyed", () => {
     expect(at("1118 Budapest, Ménesi út 1", 47.478896, 19.049501)).toBe("bartok-negyed"); // a Gellért-hegy lába, a Mányoki úton belül
   });
   it("határok: Gellért-hegy, Móricz nyugati oldala, Karinthy Frigyes út déli oldala nélkül", () => {
-    expect(at("1118 Budapest, Kelenhegyi út 30", 47.4830, 19.0460)).toBeNull(); // Gellért-hegy, a Mányoki úton túl
+    expect(at("1118 Budapest, Kelenhegyi út 30", 47.4830, 19.0460)).toBe("kelenfold"); // Gellért-hegy, a Mányoki úton túl (2026-12-09 óta Gellérthegy–Kelenföld)
     expect(at("1114 Budapest, Bartók Béla út 76", 47.4780, 19.0442)).toBe("feneketlen-to"); // a Móricz Zsigmond körtéren túl (2026-12-08 este óta saját terület)
     expect(at("1117 Budapest, Irinyi József utca 30", 47.4738, 19.0550)).toBe("lagymanyos"); // Lágymányos (2026-12-08 este óta saját terület)
   });
@@ -243,8 +243,8 @@ describe("Buda (2026-12-08 este): Lágymányos és a Feneketlen-tó környéke",
     expect(at("1114 Budapest, Kosztolányi Dezső tér", 47.47728, 19.04033)).toBe("feneketlen-to");
   });
   it("határok: a Dombóvári úttól délre és a Tas vezér utcán túl kívül; a Móriczon három terület érintkezik", () => {
-    expect(at("1117 Budapest, Fehérvári út 50", 47.46846, 19.04741)).toBeNull();
-    expect(at("1113 Budapest, Villányi út 40", 47.4818, 19.0322)).toBeNull();
+    expect(at("1117 Budapest, Fehérvári út 50", 47.46846, 19.04741)).toBe("albertfalva"); // a Dombóvári úttól délre (2026-12-09 óta saját terület)
+    expect(at("1113 Budapest, Villányi út 40", 47.4818, 19.0322)).toBe("kelenfold"); // a Tas vezér utcán túl (2026-12-09 óta saját terület)
     expect(at("", 47.4772, 19.0469)).not.toBeNull(); // Móricz Zsigmond körtér közepe
   });
 });
@@ -278,7 +278,32 @@ describe("Buda (2026-12-08 este): Krisztinaváros és a Vár", () => {
     expect(at("1013 Budapest, Ybl Miklós tér 6", 47.49731, 19.03894)).toBe("var");
   });
   it("határok: a Böszörményi úton és a Hegyalja úton túl kívül", () => {
-    expect(at("1126 Budapest, Kiss János altábornagy utca 40", 47.4935, 19.0140)).toBeNull();
-    expect(at("1118 Budapest, Hegyalja út 50", 47.4855, 19.0300)).toBeNull();
+    expect(at("1126 Budapest, Kiss János altábornagy utca 40", 47.4935, 19.0140)).toBe("varosmajor"); // a Böszörményi úton túl (2026-12-09 óta saját terület)
+    expect(at("1118 Budapest, Hegyalja út 50", 47.4855, 19.0300)).toBe("kelenfold"); // a Hegyalja úton túl (2026-12-09 óta saját terület)
+  });
+});
+
+describe("Buda (2026-12-09): Újlak, Óbuda, Gellérthegy–Kelenföld, Albertfalva, Városmajor", () => {
+  const areas = buildAreas();
+  const at = (address, lat, lng) => areaOf({ address, location: { lat, lng } }, areas);
+  it("Újlak és Rózsadomb alja: Kolosy tér, Frankel Leó út, Bimbó út eleje", () => {
+    expect(at("1036 Budapest, Bécsi út 52", 47.5297, 19.0379)).toBe("ujlak"); // Kolosy tér
+    expect(at("1023 Budapest, Frankel Leó út 48", 47.5207, 19.0367)).toBe("ujlak");
+    expect(at("1024 Budapest, Rómer Flóris utca 4", 47.5133, 19.0314)).toBe("ujlak"); // Miniatűr
+  });
+  it("Óbuda: Flórián tér, Fő tér, Szentlélek tér", () => {
+    expect(at("1033 Budapest, Flórián tér 1", 47.5410, 19.0410)).toBe("obuda");
+    expect(at("1033 Budapest, Laktanya utca 4", 47.5407, 19.0462)).toBe("obuda"); // Kobuci Kert
+    expect(at("1036 Budapest, Lajos utca 93", 47.5346, 19.0432)).toBe("obuda");
+  });
+  it("Gellérthegy–Kelenföld, Albertfalva, Városmajor", () => {
+    expect(at("1118 Budapest, Karolina út 30", 47.4818, 19.0322)).toBe("kelenfold");
+    expect(at("1117 Budapest, Hengermalom út 20", 47.4615, 19.0470)).toBe("albertfalva");
+    expect(at("1122 Budapest, Maros utca 16", 47.5078, 19.0144)).toBe("varosmajor");
+  });
+  it("határok: a Margitsziget, a Hajógyári-sziget és a Bogdáni úton túl kívül", () => {
+    expect(at("", 47.5210, 19.0470)).toBeNull(); // Margitsziget
+    expect(at("", 47.5450, 19.0540)).toBeNull(); // Hajógyári-sziget
+    expect(at("1031 Budapest, Szentendrei út 120", 47.5530, 19.0440)).toBeNull(); // a Bogdáni úton túl
   });
 });
