@@ -3561,6 +3561,7 @@
     "id": "kelenfold",
     "name": "Gellérthegy és Kelenföld: Erzsébet híd – Duna – Gellért tér – Kelenhegyi út – Villányi út – Tas vezér utca – Bartók Béla út – Etele tér – Hegyalja út",
     "postcodes": [
+      "1013",
       "1016",
       "1112",
       "1113",
@@ -3987,7 +3988,7 @@
       "1125",
       "1126"
     ],
-    "edgeToleranceM": 25,
+    "edgeToleranceM": 40,
     "corners": [
       {
         "name": "Szilágyi Erzsébet fasor / Széll Kálmán tér",

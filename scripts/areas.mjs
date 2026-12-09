@@ -570,7 +570,7 @@ export const AREAS = [
       "Bartók Béla út (Etele tér)",
       "Hegyalja út / Jagelló út",
     ],
-    postcodes: ["1016", "1112", "1113", "1114", "1115", "1118", "1123", "1124"],
+    postcodes: ["1013", "1016", "1112", "1113", "1114", "1115", "1118", "1123", "1124"], // 1013: Döbrentei tér (Romkert)
     edgeToleranceM: 25,
   },
   {
@@ -614,7 +614,8 @@ export const AREAS = [
       "Garas utca / Szilágyi Erzsébet fasor",
     ],
     postcodes: ["1012", "1013", "1016", "1021", "1022", "1025", "1026", "1122", "1123", "1124", "1125", "1126"],
-    edgeToleranceM: 25,
+    edgeToleranceM: 40, // a Krisztina körút XII. kerületi házsora (pl. Bux Index) a középvonaltól ~30 m-re
+
   },
 ];
 

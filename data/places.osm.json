@@ -3501,6 +3501,30 @@
     }
   },
   {
+    "id": "osm-node-13851658714",
+    "osmId": "node/13851658714",
+    "name": "Bux Index Kitchen & Bar",
+    "address": "1122 Budapest, Krisztina körút 6",
+    "location": {
+      "lat": 47.506292,
+      "lng": 19.023395
+    },
+    "vibes": [],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "restaurant",
+      "source": "osm",
+      "openingHours": "",
+      "website": "",
+      "phone": "",
+      "brewery": "",
+      "inMvp": true,
+      "checkNeeded": true,
+      "area": "varosmajor"
+    }
+  },
+  {
     "id": "osm-node-856442307",
     "osmId": "node/856442307",
     "name": "Cactus Juice",
@@ -16009,6 +16033,32 @@
     }
   },
   {
+    "id": "osm-way-704265987",
+    "osmId": "way/704265987",
+    "name": "Romkert",
+    "address": "1013 Budapest, Döbrentei tér 9",
+    "location": {
+      "lat": 47.489469,
+      "lng": 19.047223
+    },
+    "vibes": [
+      "party"
+    ],
+    "drinks": [],
+    "happyHours": [],
+    "osm": {
+      "amenity": "nightclub",
+      "source": "osm",
+      "openingHours": "May-Sep: We-Sa 23:00-05:00",
+      "website": "https://romkert.eu/",
+      "phone": "+36 30 591 4450",
+      "brewery": "",
+      "inMvp": true,
+      "checkNeeded": false,
+      "area": "kelenfold"
+    }
+  },
+  {
     "id": "osm-node-6444761686",
     "osmId": "node/6444761686",
     "name": "roots",
@@ -20391,29 +20441,6 @@
     }
   },
   {
-    "id": "osm-node-13851658714",
-    "osmId": "node/13851658714",
-    "name": "Bux Index Kitchen & Bar",
-    "address": "1122 Budapest, Krisztina körút 6",
-    "location": {
-      "lat": 47.506292,
-      "lng": 19.023395
-    },
-    "vibes": [],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "restaurant",
-      "source": "osm",
-      "openingHours": "",
-      "website": "",
-      "phone": "",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": true
-    }
-  },
-  {
     "id": "osm-node-6995917263",
     "osmId": "node/6995917263",
     "name": "Félidő Söröző",
@@ -20506,31 +20533,6 @@
       "openingHours": "Mo-Sa 06:00-22:00, Su 07:00-20:00",
       "website": "",
       "phone": "",
-      "brewery": "",
-      "inMvp": false,
-      "checkNeeded": false
-    }
-  },
-  {
-    "id": "osm-way-704265987",
-    "osmId": "way/704265987",
-    "name": "Romkert",
-    "address": "1013 Budapest, Döbrentei tér 9",
-    "location": {
-      "lat": 47.489469,
-      "lng": 19.047223
-    },
-    "vibes": [
-      "party"
-    ],
-    "drinks": [],
-    "happyHours": [],
-    "osm": {
-      "amenity": "nightclub",
-      "source": "osm",
-      "openingHours": "May-Sep: We-Sa 23:00-05:00",
-      "website": "https://romkert.eu/",
-      "phone": "+36 30 591 4450",
       "brewery": "",
       "inMvp": false,
       "checkNeeded": false
