@@ -178,17 +178,17 @@ describe("Terézváros, Külső-Erzsébetváros, Újlipótváros (2026-12-08)", 
     expect(at("1137 Budapest, Pozsonyi út 20", 47.51816, 19.05285)).toBe("ujlipotvaros");
     expect(at("1136 Budapest, Tátra utca 10", 47.51685, 19.05506)).toBe("ujlipotvaros");
     expect(at("1134 Budapest, Váci út 30", 47.51653, 19.06199)).toBe("kulso-terezvaros"); // a Váci út túloldala (Lehel tér, 2026-12-08 óta)
-    expect(at("1138 Budapest, Margitsziget", 47.52, 19.0475)).toBeNull(); // Margitsziget
+    expect(at("1138 Budapest, Margitsziget", 47.52, 19.0475)).toBe("margitsziget"); // 2026-12-09 óta saját terület
   });
 });
 
 describe("a pesti gyűrűig (2026-12-08): Angyalföld, Külső-Terézváros, Zugló, Józsefváros, Ferencváros", () => {
   const areas = buildAreas();
   const at = (address, lat, lng) => areaOf({ address, location: { lat, lng } }, areas);
-  it("Angyalföld: Dráva utca – Dózsa György út – Hungária – Róbert Károly körút – Duna; a Margitsziget kimarad", () => {
+  it("Angyalföld: Dráva utca – Dózsa György út – Hungária – Róbert Károly körút – Duna; a Margitsziget külön terület", () => {
     expect(at("1134 Budapest, Lehel utca 30", 47.5270, 19.0700)).toBe("angyalfold");
     expect(at("1138 Budapest, Népfürdő utca 20", 47.5300, 19.0580)).toBe("angyalfold"); // Vizafogó
-    expect(at("1138 Budapest, Margitsziget", 47.5300, 19.0500)).toBeNull(); // a sziget északi része
+    expect(at("1138 Budapest, Margitsziget", 47.5300, 19.0500)).toBe("margitsziget"); // a sziget északi része
     expect(at("1139 Budapest, Váci út 99", 47.5380, 19.0700)).toBeNull(); // a Róbert Károly körúton túl
   });
   it("Zugló belső része: a Városliget és a Hungária körútig, a Thököly útig", () => {
@@ -301,9 +301,25 @@ describe("Buda (2026-12-09): Újlak, Óbuda, Gellérthegy–Kelenföld, Albertfa
     expect(at("1117 Budapest, Hengermalom út 20", 47.4615, 19.0470)).toBe("albertfalva");
     expect(at("1122 Budapest, Maros utca 16", 47.5078, 19.0144)).toBe("varosmajor");
   });
-  it("határok: a Margitsziget, a Hajógyári-sziget és a Bogdáni úton túl kívül", () => {
-    expect(at("", 47.5210, 19.0470)).toBeNull(); // Margitsziget
+  it("határok: a Hajógyári-sziget és a Bogdáni úton túl kívül; a Margitsziget saját terület", () => {
+    expect(at("", 47.5210, 19.0470)).toBe("margitsziget");
     expect(at("", 47.5450, 19.0540)).toBeNull(); // Hajógyári-sziget
     expect(at("1031 Budapest, Szentendrei út 120", 47.5530, 19.0440)).toBeNull(); // a Bogdáni úton túl
+  });
+});
+
+describe("Margitsziget (2026-12-09)", () => {
+  const areas = buildAreas();
+  const at = (address, lat, lng) => areaOf({ address, location: { lat, lng } }, areas);
+  it("a sziget a Margit hídtól az Árpád hídig, a két Duna-ág közepéig", () => {
+    expect(at("1007 Budapest, Margitsziget", 47.5155, 19.0445)).toBe("margitsziget"); // déli csúcs
+    expect(at("1007 Budapest, Margitsziget", 47.5268, 19.0485)).toBe("margitsziget"); // a sziget közepe
+    expect(at("1138 Budapest, Margitsziget", 47.5375, 19.0538)).toBe("margitsziget"); // az Árpád híd felett
+  });
+  it("a partok a szomszédoké maradnak", () => {
+    expect(at("1137 Budapest, Szent István park", 47.5205, 19.0530)).toBe("ujlipotvaros");
+    expect(at("1023 Budapest, Frankel Leó út 25", 47.5195, 19.0385)).toBe("ujlak");
+    expect(at("1138 Budapest, Népfürdő utca 20", 47.5300, 19.0580)).toBe("angyalfold");
+    expect(at("", 47.5450, 19.0540)).toBeNull(); // Hajógyári-sziget
   });
 });

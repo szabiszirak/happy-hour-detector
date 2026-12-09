@@ -442,7 +442,7 @@ function Main({
             <span className="logo">🍺</span>
             <div>
               <strong>{tr("Happy Hour Detector")}</strong>
-              <span className="muted small">{tr("Pest a Róbert Károly – Hungária – Könyves Kálmán körútig · Buda Óbudától Albertfalváig")}</span>
+              <span className="muted small">{tr("Pest a Róbert Károly – Hungária – Könyves Kálmán körútig · Buda Óbudától Albertfalváig · Margitsziget")}</span>
             </div>
           </div>
           <PrefsSwitch />

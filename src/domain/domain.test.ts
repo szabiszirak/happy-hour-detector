@@ -16,12 +16,12 @@ describe("geo", () => {
   it("minden demó hely a területeken belül van", () => {
     for (const p of seedPlaces()) expect(isInsideArea(p.location), p.name).toBe(true);
   });
-  it("a Margit-sziget nincs benne", () => {
+  it("a Margitsziget 2026-12-09 óta saját terület (az első területnek nem része)", () => {
     expect(isInsidePolygon({ lat: 47.527, lng: 19.047 }, MVP_POLYGON)).toBe(false);
-    expect(isInsideArea({ lat: 47.527, lng: 19.047 })).toBe(false);
+    expect(areaAt({ lat: 47.527, lng: 19.047 })?.id).toBe("margitsziget");
   });
-  it("huszonkilenc terület: Pest a Róbert Károly – Hungária – Könyves Kálmán körútig; Budán Óbudától Albertfalváig", () => {
-    expect(AREAS.map((a) => a.id)).toEqual(["ferencvaros", "belvaros-del", "palotanegyed", "belso-erzsebetvaros", "kozepso-ferencvaros", "kozepso-jozsefvaros", "belvaros-eszak", "lipotvaros", "terezvaros", "kulso-erzsebetvaros", "ujlipotvaros", "angyalfold", "kulso-terezvaros", "zuglo-belso", "erzsebetvaros-fasor", "nepszinhaz", "kulso-jozsefvaros", "kulso-ferencvaros", "bartok-negyed", "lagymanyos", "feneketlen-to", "vizivaros", "krisztinavaros", "var", "ujlak", "obuda", "kelenfold", "albertfalva", "varosmajor"]);
+  it("harminc terület: Pest a Róbert Károly – Hungária – Könyves Kálmán körútig; Budán Óbudától Albertfalváig; Margitsziget", () => {
+    expect(AREAS.map((a) => a.id)).toEqual(["ferencvaros", "belvaros-del", "palotanegyed", "belso-erzsebetvaros", "kozepso-ferencvaros", "kozepso-jozsefvaros", "belvaros-eszak", "lipotvaros", "terezvaros", "kulso-erzsebetvaros", "ujlipotvaros", "angyalfold", "kulso-terezvaros", "zuglo-belso", "erzsebetvaros-fasor", "nepszinhaz", "kulso-jozsefvaros", "kulso-ferencvaros", "bartok-negyed", "lagymanyos", "feneketlen-to", "vizivaros", "krisztinavaros", "var", "ujlak", "obuda", "kelenfold", "albertfalva", "varosmajor", "margitsziget"]);
     expect(AREAS[1].corners.map((c) => c.name)).toEqual(["Március 15. tér", "Astoria", "Kálvin tér", "Fővám tér"]);
     // a közös sarkok egyszer szerepelnek
     expect(AREA_CORNERS.map((c) => c.name).sort()).toEqual(

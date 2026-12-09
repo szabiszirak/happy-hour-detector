@@ -4118,5 +4118,75 @@
         "hidden": true
       }
     ]
+  },
+  {
+    "id": "margitsziget",
+    "name": "Margitsziget: Margit híd – a budai Duna-ág – Árpád híd – a pesti Duna-ág",
+    "postcodes": [
+      "1007",
+      "1138"
+    ],
+    "corners": [
+      {
+        "name": "Duna (Margit híd)",
+        "lat": 47.5125,
+        "lng": 19.0445,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Lukács fürdő)",
+        "lat": 47.519,
+        "lng": 19.0407,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Zsigmond tér)",
+        "lat": 47.525,
+        "lng": 19.0415,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Nagyszombat utca)",
+        "lat": 47.5312,
+        "lng": 19.0454,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Árpád híd, budai ág)",
+        "lat": 47.537,
+        "lng": 19.05,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Margitsziget északi csúcs)",
+        "lat": 47.5392,
+        "lng": 19.0545,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Árpád híd)",
+        "lat": 47.5362,
+        "lng": 19.056,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Vizafogó)",
+        "lat": 47.533,
+        "lng": 19.0553,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Népfürdő)",
+        "lat": 47.53,
+        "lng": 19.0544,
+        "hidden": true
+      },
+      {
+        "name": "Duna (Dráva utca)",
+        "lat": 47.527,
+        "lng": 19.0525,
+        "hidden": true
+      }
+    ]
   }
 ]

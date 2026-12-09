@@ -241,3 +241,10 @@ még nem volt ár. Új árak: **Pivo and Bar** (15 ital: csapolt sörök 0,3 / 0
 - Nyitvatartás a honlapról: Glob Royal Biliárd Club, Pas/sport Pub, Dürer Kert (heti program szerint), Budapest Garden.
   Javítás: lánc-honlapról (több hely egy gazdagépen, pl. pointerpub.hu) nem veszünk nyitvatartást – a „The Pointer Pub”
   két bejegyzése törölve (scripts/extract-hours.ts: placesPerHost).
+
+## Margitsziget – 2026-12-09
+
+- Saját terület („margitsziget”): a Margit hídtól az Árpád híd feletti csúcsig, a két Duna-ág közepéig; mindkét oldal a
+  szomszédos területekkel közös él (átfedés: 0). Irányítószám: 1007 (az OSM-ben néha 1138).
+- Bővítési felmérés: „Bővítési felmérés (OpenStreetMap)” munkafolyamat (scripts/survey-osm.mjs) – Budapest kocsmái
+  kerületenként, és hol van sok a mostani területeken kívül. Csak naplóba ír.

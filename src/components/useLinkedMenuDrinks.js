@@ -1,0 +1,22 @@
+// A helyekhez kötött QR-rendelési étlapok italai (helyazonosító → italok). Az étlap változásakor frissül,
+// így a pulton átírt ár a térképen is azonnal látszik.
+import { useEffect, useState } from "react";
+import { useOrderBackend } from "./order/OrderApp";
+import { getLinkedMenuDrinks } from "../domain/order/service";
+const EMPTY = {};
+export function useLinkedMenuDrinks() {
+    const order = useOrderBackend();
+    const [byPlace, setByPlace] = useState(EMPTY);
+    useEffect(() => {
+        if (!order)
+            return;
+        let alive = true;
+        getLinkedMenuDrinks(order.backend.deps)
+            .then((x) => alive && setByPlace(Object.keys(x).length ? x : EMPTY))
+            .catch(() => alive && setByPlace(EMPTY));
+        return () => {
+            alive = false;
+        };
+    }, [order, order?.version]);
+    return byPlace;
+}

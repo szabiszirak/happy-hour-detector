@@ -138,6 +138,8 @@ export const CORNERS = {
   "Duna (Hajógyári-sziget)": { lat: 47.543, lng: 19.0475, fixed: true },
   "Duna (Hajógyári-öböl)": { lat: 47.546, lng: 19.0478, fixed: true },
   "Duna (Bogdáni út)": { lat: 47.5497, lng: 19.0486, fixed: true },
+  // a Margitsziget északi csúcsa előtt (az Árpád híd felett, a két ág összefolyásánál)
+  "Duna (Margitsziget északi csúcs)": { lat: 47.5392, lng: 19.0545, fixed: true },
   "Duna (Kopaszi-gát)": { lat: 47.464, lng: 19.0655, fixed: true },
   "Duna (Galvani híd)": { lat: 47.4545, lng: 19.0575, fixed: true },
   // nyugati segédpont Albertfalvánál (a Budaörsi út és a Somogyi út közötti tömbben, felirat nélkül)
@@ -616,6 +618,25 @@ export const AREAS = [
     postcodes: ["1012", "1013", "1016", "1021", "1022", "1025", "1026", "1122", "1123", "1124", "1125", "1126"],
     edgeToleranceM: 40, // a Krisztina körút XII. kerületi házsora (pl. Bux Index) a középvonaltól ~30 m-re
 
+  },
+  {
+    id: "margitsziget",
+    name: "Margitsziget: Margit híd – a budai Duna-ág – Árpád híd – a pesti Duna-ág",
+    // 2026-12-09. A sziget két oldalán a Duna-ágak közepe – mindkét oldal a szomszédos (újlaki, óbudai,
+    // angyalföldi, újlipótvárosi) területekkel közös él, így átfedés nincs.
+    corners: [
+      "Duna (Margit híd)",
+      "Duna (Lukács fürdő)",
+      "Duna (Zsigmond tér)",
+      "Duna (Nagyszombat utca)",
+      "Duna (Árpád híd, budai ág)",
+      "Duna (Margitsziget északi csúcs)",
+      "Duna (Árpád híd)",
+      "Duna (Vizafogó)",
+      "Duna (Népfürdő)",
+      "Duna (Dráva utca)",
+    ],
+    postcodes: ["1007", "1138"], // a sziget hivatalosan 1007; az OSM-ben néha 1138
   },
 ];
 

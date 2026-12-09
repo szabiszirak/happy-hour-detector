@@ -422,7 +422,7 @@ function StreetCard({ result, query, onPickOther }: { result: StreetSearchResult
       <div className="street-card none" role="status">
         <strong>{t("Nincs ilyen utca vagy hely a térképen: „")}{query.trim()}”</strong>
         <span className="muted small">
-          {t("A térkép Pestet a Róbert Károly – Hungária – Könyves Kálmán körútig, Budát Óbudától Albertfalváig mutatja. Nézd meg az utcanév írását, vagy írd be csak a nevét (pl. „Ráday”).")}
+          {t("A térkép Pestet a Róbert Károly – Hungária – Könyves Kálmán körútig, Budát Óbudától Albertfalváig és a Margitszigetet mutatja. Nézd meg az utcanév írását, vagy írd be csak a nevét (pl. „Ráday”).")}
         </span>
       </div>
     );

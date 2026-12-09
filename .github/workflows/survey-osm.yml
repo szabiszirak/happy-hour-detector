@@ -1,0 +1,19 @@
+name: Bővítési felmérés (OpenStreetMap)
+
+# Kézzel indítva: Budapest kocsmái kerületenként, és a mostani területeken kívüli sűrű foltok.
+# Csak a naplóba ír, nem commitol.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/survey-osm.mjs
