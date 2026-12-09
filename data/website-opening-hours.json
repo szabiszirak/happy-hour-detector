@@ -144,6 +144,12 @@
   "url": "https://www.sunhillbistro.hu/",
   "fetchedAt": "2026-12-09"
  },
+ "osm-node-2387177386": {
+  "openingHours": "Mo-Su 10:45-24:00",
+  "text": "Open every day, 10:45 to midnight",
+  "url": "https://bestgoulashbudapest.com/bonnie/",
+  "fetchedAt": "2026-12-09"
+ },
  "osm-node-2389877116": {
   "openingHours": "Mo-We 14:00-22:00; Th-Sa 14:00-23:00; Su off",
   "text": "Hétfő-Szerda: 14-22h Csütörtök-Szombat: 14-23h Vasárnap: zárva",
@@ -394,6 +400,12 @@
   "openingHours": "Mo-Su 12:00-24:00",
   "text": "H-V: 12:00-24:00",
   "url": "https://www.belgasorozo.com/",
+  "fetchedAt": "2026-12-09"
+ },
+ "osm-node-9019124617": {
+  "openingHours": "Mo-Su 11:00-24:00",
+  "text": "Open every day, 11:00 to midnight",
+  "url": "https://bestgoulashbudapest.com/bazilika/",
   "fetchedAt": "2026-12-09"
  },
  "osm-node-9312181518": {
