@@ -197,3 +197,59 @@ export function hasMenuImage(html) {
 export function countHappyHour(text) {
   return ((text ?? "").match(/happy[\s\-_]*hour|happyhour|happy[\s-]*óra/gi) ?? []).length;
 }
+
+const IMG_EXT = /\.(jpe?g|png|webp)(\?|$)/i;
+const IMG_SKIP = /logo|icon|favicon|sprite|avatar|banner-?ad|\.svg|\.gif|facebook|instagram|tripadvisor|google|placeholder|1x1|pixel/i;
+/** Italra utaló kép (előre kerül), szemben az étlappal / általános menüvel. */
+const DRINK_HINT = /itallap|ital-lap|itallista|italok|drinks?|sör|sor[oö]k|beers?|bor(ok|lap)?\b|wines?|koktél|koktel|cocktail|spirits|pálinka|palinka|tap-?list|csapolt|happy|árlista|arlista|árlap|arlap|price/i;
+
+/** A srcset legnagyobb képe (szélesség vagy sűrűség szerint). */
+function largestFromSrcset(srcset) {
+  let best = null;
+  for (const part of (srcset ?? "").split(",")) {
+    const [u, d = "1x"] = part.trim().split(/\s+/);
+    if (!u) continue;
+    const n = parseFloat(d) * (d.endsWith("x") ? 1000 : 1);
+    if (!best || n > best.n) best = { u, n };
+  }
+  return best?.u ?? null;
+}
+
+const attr = (tag, name) => {
+  const m = new RegExp(`\\b${name}\\s*=\\s*(["'])(.*?)\\1`, "i").exec(tag);
+  return m ? m[2].trim() : null;
+};
+
+/**
+ * Itallapnak tűnő képek egy oldalon: <img>, amelynek címkéjében (src, alt, class, title) itallapra utaló szó van,
+ * és képfájlra mutató link (<a href="…jpg">), amelynek címe vagy szövege ilyen. Ital-képek előre, ismétlés nélkül,
+ * legfeljebb `max` darab; logók, ikonok, közösségi képek kimaradnak.
+ */
+export function pickMenuImages(html, pageUrl, max = 6) {
+  const found = [];
+  const add = (raw, hint) => {
+    if (!raw || raw.startsWith("data:")) return;
+    let abs;
+    try {
+      abs = new URL(raw, pageUrl);
+    } catch {
+      return;
+    }
+    if (!/^https?:$/.test(abs.protocol)) return;
+    abs.hash = "";
+    const url = abs.toString();
+    if (!IMG_EXT.test(abs.pathname) || IMG_SKIP.test(url)) return;
+    if (!MENU_HINT.test(hint) || found.some((f) => f.url === url)) return;
+    found.push({ url, drink: DRINK_HINT.test(hint) });
+  };
+  const img = /<img\b[^>]*>/gi;
+  let m;
+  while ((m = img.exec(html ?? ""))) {
+    const tag = m[0];
+    const src = largestFromSrcset(attr(tag, "srcset") ?? attr(tag, "data-srcset")) ?? attr(tag, "data-src") ?? attr(tag, "data-lazy-src") ?? attr(tag, "src");
+    add(src, tag);
+  }
+  const a = /<a\b[^>]*?href\s*=\s*(["'])(.*?)\1[^>]*>([\s\S]*?)<\/a>/gi;
+  while ((m = a.exec(html ?? ""))) if (IMG_EXT.test(m[2])) add(m[2], `${m[2]} ${m[0].slice(0, 300)} ${htmlToText(m[3])}`);
+  return [...found.filter((f) => f.drink), ...found.filter((f) => !f.drink)].slice(0, max).map((f) => f.url);
+}
