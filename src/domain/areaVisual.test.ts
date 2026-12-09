@@ -59,7 +59,7 @@ describe("sugár", () => {
 });
 
 describe("térképes megjelenés és lista", () => {
-  const base = { center, radiusM: 6000, openOnly: false, now: fri(20) };
+  const base = { center, radiusM: 9000, openOnly: false, now: fri(20) };
 
   it("körön kívül: halvány, és nem kerül a listába", () => {
     const v = markerVisual(at("Orfeusz Söröző"), { ...base, radiusM: 250 });
