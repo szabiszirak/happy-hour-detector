@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extractOpeningHours, hoursForSite, hoursInfo, mergeWebsiteHours, parseHoursBlock, resolveOpeningHours, sameWeeklyHours, toOsmHours, websiteHoursEntry, withEditedHours } from "./websiteHours";
+import { extractOpeningHours, hoursForSite, hoursInfo, mergeHoursInfo, mergeWebsiteHours, osmHoursDiffer, parseHoursBlock, resolveOpeningHours, sameWeeklyHours, toOsmHours, websiteHoursEntry, withEditedHours } from "./websiteHours";
 import { parseOpeningHours } from "./openingHours";
 
 const hours = (page: string) => extractOpeningHours(page)?.openingHours ?? null;
@@ -105,22 +105,54 @@ describe("OSM és honlap összevetése", () => {
 
 const WEB = { openingHours: "Mo-Su 12:00-23:00", url: "https://pelda.hu/", fetchedAt: "2026-12-08", text: "Minden nap 12:00-23:00" };
 
-describe("honlapos nyitvatartás az appban", () => {
+const NOW = new Date("2026-12-09T10:00:00Z");
+const SRC = { kind: "website" as const, url: WEB.url, fetchedAt: WEB.fetchedAt };
+
+describe("honlapos nyitvatartás az appban (2026-12-09 óta a honlap az elsődleges)", () => {
   it("OSM-hiánynál a honlapé, forrással", () => {
-    expect(resolveOpeningHours(undefined, WEB)).toEqual({ openingHours: WEB.openingHours, source: { kind: "website", url: WEB.url, fetchedAt: WEB.fetchedAt } });
-    expect(hoursInfo("", WEB).openingHoursSource).toEqual({ kind: "website", url: WEB.url, fetchedAt: WEB.fetchedAt });
+    expect(resolveOpeningHours(undefined, WEB, NOW)).toEqual({ openingHours: WEB.openingHours, source: SRC });
+    expect(hoursInfo("", WEB, NOW).openingHoursSource).toEqual(SRC);
   });
 
-  it("van OSM: az marad; eltérésnél jelzés, egyezésnél nincs", () => {
-    const diff = resolveOpeningHours("Mo-Su 16:00-02:00", WEB);
-    expect(diff.openingHours).toBe("Mo-Su 16:00-02:00");
-    expect(diff.conflict).toEqual(WEB);
-    expect(resolveOpeningHours("Mo-Fr 12:00-23:00; Sa,Su 12:00-23:00", WEB).conflict).toBeUndefined();
-    expect(hoursInfo("Mo-Su 16:00-02:00", WEB)).toEqual({ openingHours: "Mo-Su 16:00-02:00", websiteHoursConflict: { openingHours: WEB.openingHours, url: WEB.url, fetchedAt: WEB.fetchedAt } });
+  it("van OSM is: a honlapé látszik; eltérésnél az OSM-érték jelezve, egyezésnél nem", () => {
+    const diff = resolveOpeningHours("Mo-Su 16:00-02:00", WEB, NOW);
+    expect(diff).toEqual({ openingHours: WEB.openingHours, source: SRC, osmDiffers: "Mo-Su 16:00-02:00" });
+    expect(resolveOpeningHours("Mo-Fr 12:00-23:00; Sa,Su 12:00-23:00", WEB, NOW).osmDiffers).toBeUndefined();
+    expect(hoursInfo("Mo-Su 16:00-02:00", WEB, NOW)).toEqual({ openingHours: WEB.openingHours, openingHoursSource: SRC, osmOpeningHours: "Mo-Su 16:00-02:00" });
+  });
+
+  it("fél évnél régebbi honlapos adat helyett az OSM él; ha OSM nincs, a régi honlapos is jó", () => {
+    const old = { ...WEB, fetchedAt: "2026-05-01" };
+    expect(resolveOpeningHours("Mo-Su 16:00-02:00", old, NOW)).toEqual({ openingHours: "Mo-Su 16:00-02:00", source: { kind: "osm" } });
+    expect(resolveOpeningHours(undefined, old, NOW).openingHours).toBe(old.openingHours);
+    expect(resolveOpeningHours("Mo-Su 16:00-02:00", null, NOW)).toEqual({ openingHours: "Mo-Su 16:00-02:00", source: { kind: "osm" } });
   });
 
   it("értelmezhetetlen OSM-szövegnél nem jelez eltérést", () => {
-    expect(resolveOpeningHours("by appointment", WEB).conflict).toBeUndefined();
+    expect(resolveOpeningHours("by appointment", WEB, NOW).osmDiffers).toBeUndefined();
+    expect(osmHoursDiffer(hoursInfo("by appointment", WEB, NOW))).toBeNull();
+  });
+
+  it("Ellenőrző panel: csak honlapos érték + eltérő OSM esetén", () => {
+    expect(osmHoursDiffer(hoursInfo("Mo-Su 16:00-02:00", WEB, NOW))).toBe("Mo-Su 16:00-02:00");
+    expect(osmHoursDiffer(hoursInfo("Mo-Su 12:00-23:00", WEB, NOW))).toBeNull();
+    expect(osmHoursDiffer(hoursInfo("Mo-Su 16:00-02:00", null, NOW))).toBeNull();
+    expect(osmHoursDiffer(undefined)).toBeNull();
+  });
+
+  it("mentett hely: a forrásból jött értéket frissíti, a kézzel átírtat nem", () => {
+    const seed = { kind: "bar", ...hoursInfo("Mo-Su 16:00-02:00", WEB, NOW) };
+    // régi mentés: akkor még az OSM-érték látszott → most a honlapé
+    expect(mergeHoursInfo({ kind: "bar", openingHours: "Mo-Su 16:00-02:00", website: "https://pelda.hu/" }, seed)).toEqual({
+      kind: "bar", website: "https://pelda.hu/", openingHours: WEB.openingHours, openingHoursSource: SRC, osmOpeningHours: "Mo-Su 16:00-02:00",
+    });
+    // üres mentett érték → a beépített
+    expect(mergeHoursInfo({ kind: "bar" }, seed)?.openingHours).toBe(WEB.openingHours);
+    // kézzel átírt → marad
+    const edited = withEditedHours({ kind: "bar", openingHours: "Mo-Su 16:00-02:00" }, "Mo-Fr 18:00-24:00");
+    expect(mergeHoursInfo(edited, seed)).toEqual(edited);
+    // nincs beépített adat → a mentett marad
+    expect(mergeHoursInfo(edited, undefined)).toEqual(edited);
   });
 
   it("hibás bejegyzés nem kerül be", () => {
@@ -128,11 +160,11 @@ describe("honlapos nyitvatartás az appban", () => {
     expect(websiteHoursEntry({ ...WEB, openingHours: "valami" })).toBeNull();
     expect(websiteHoursEntry({ url: WEB.url })).toBeNull();
     expect(websiteHoursEntry(WEB)).toEqual(WEB);
-    expect(hoursInfo(undefined, { url: WEB.url })).toEqual({ openingHours: undefined });
+    expect(hoursInfo(undefined, { url: WEB.url }, NOW)).toEqual({ openingHours: undefined });
   });
 
   it("kézi szerkesztés után nincs „honlapról” címke és eltérés-jelzés", () => {
-    const info = { kind: "bar", ...hoursInfo(undefined, WEB) };
+    const info = { kind: "bar", ...hoursInfo("Mo-Su 16:00-02:00", WEB, NOW) };
     expect(withEditedHours(info, "Mo-Fr 18:00-24:00")).toEqual({ kind: "bar", openingHours: "Mo-Fr 18:00-24:00" });
     expect(withEditedHours(undefined, "")).toEqual({ openingHours: undefined });
   });

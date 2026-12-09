@@ -2,6 +2,7 @@
 // beépített helylista bővül (új terület, új OSM-hely), a mentett lista mellé be kell kerülniük az új helyeknek.
 import type { Drink, HappyHourSlot, Place } from "./types";
 import { realHappyHours } from "./happyHour";
+import { mergeHoursInfo } from "./websiteHours";
 
 /**
  * A 2026-11-26-án a Google Térkép menüfotóiból kiolvasott (data/drinks.json) italok azonosítója:
@@ -47,7 +48,7 @@ export function mergeSeedPlaces(stored: Place[], seed: Place[]): { places: Place
   const kept = stored.map((p) => {
     const s = seedById.get(p.id);
     const drinks = mergeDrinks(p.drinks, s?.drinks ?? [], p.hiddenDrinkIds);
-    const withHh = s ? { ...p, happyHours: mergeHappyHours(p.happyHours, s.happyHours) } : p;
+    const withHh = s ? { ...p, happyHours: mergeHappyHours(p.happyHours, s.happyHours), info: mergeHoursInfo(p.info, s.info) } : p;
     return { ...withHh, drinks };
   });
   const missing = seed.filter((p) => !storedIds.has(p.id));

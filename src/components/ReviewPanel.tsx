@@ -7,6 +7,7 @@ import { timeAgo } from "../domain/reports";
 import { CLOSURE_REASON_LABELS, closureReasons, isClosureSuspect } from "../domain/closure";
 import { SITE_HEALTH } from "../data/siteHealth";
 import { formatOpeningHours } from "../domain/openingHours";
+import { osmHoursDiffer } from "../domain/websiteHours";
 
 /**
  * Elbírálói felület: kocsmáros-igénylések és kiemelési kérések.
@@ -22,7 +23,7 @@ export function ReviewPanel({ api, onClose }: { api: ReviewApi; onClose: () => v
   const suspects = places
     .filter((p) => isClosureSuspect(p, SITE_HEALTH[p.id], closures[p.id]))
     .map((p) => ({ place: p, reasons: closureReasons(p, SITE_HEALTH[p.id]) }));
-  const hourConflicts = places.filter((p) => p.info?.websiteHoursConflict && p.info.openingHours);
+  const hourConflicts = places.filter((p) => osmHoursDiffer(p.info));
 
   const run = async (f: () => Promise<void>, ok: string) => {
     try {
@@ -114,23 +115,23 @@ export function ReviewPanel({ api, onClose }: { api: ReviewApi; onClose: () => v
         </section>
 
         <section>
-          <h3 className="sec">Nyitvatartás: a honlapon más áll ({hourConflicts.length})</h3>
+          <h3 className="sec">Nyitvatartás: az OpenStreetMapben más áll ({hourConflicts.length})</h3>
           {hourConflicts.length === 0 && <p className="empty">Nincs eltérés.</p>}
           <p className="muted small">
-            Az appban az OpenStreetMap nyitvatartása marad. Ha a honlapé a friss, az OpenStreetMapben érdemes javítani (vagy a
-            kocsmáros a Szerkesztésben átírhatja).
+            Az appban a hely honlapjáról olvasott nyitvatartás látszik (fél évnél nem régebbi letöltésből). Ha mégis az
+            OpenStreetMapé a jó, a kocsmáros a Szerkesztésben átírhatja; ha a honlapé, az OpenStreetMapben érdemes javítani.
           </p>
           <ul className="promo-list">
             {hourConflicts.map((p) => (
               <li key={p.id}>
                 <div>
                   <strong>{p.name}</strong>
-                  <span className="muted small block">OpenStreetMap: {formatOpeningHours(p.info!.openingHours!)}</span>
                   <span className="muted small block">
-                    Honlap: {formatOpeningHours(p.info!.websiteHoursConflict!.openingHours)}
+                    Honlap (ez látszik): {formatOpeningHours(p.info!.openingHours!)}
                     {" · "}
-                    <a href={p.info!.websiteHoursConflict!.url} target="_blank" rel="noopener noreferrer">forrás ↗</a>
+                    <a href={p.info!.openingHoursSource!.url} target="_blank" rel="noopener noreferrer">forrás ↗</a>
                   </span>
+                  <span className="muted small block">OpenStreetMap: {formatOpeningHours(osmHoursDiffer(p.info)!)}</span>
                 </div>
               </li>
             ))}

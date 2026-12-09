@@ -312,35 +312,79 @@ export function websiteHoursEntry(raw: unknown): WebsiteHoursEntry | null {
 
 export type HoursSource = { kind: "osm" } | { kind: "website"; url: string; fetchedAt: string };
 
+/** Ennél régebbi honlapos nyitvatartás helyett az OpenStreetMap-é él (ha ott van). */
+export const WEBSITE_HOURS_MAX_AGE_DAYS = 180;
+
+const ageDays = (fetchedAt: string, now: Date) => (now.getTime() - new Date(fetchedAt).getTime()) / 86_400_000;
+
 /**
- * Melyik nyitvatartást mutassuk: az OpenStreetMap-et; ha az hiányzik, a honlapét (forrással).
- * `conflict`: mindkettő van, és eltér – ilyenkor az OSM marad, az eltérés az Ellenőrző panelre kerül.
+ * Melyik nyitvatartást mutassuk (a felhasználó döntése, 2026-12-09: „a honlap az elsődleges”):
+ * a hely honlapjáét, ha van és nem régebbi WEBSITE_HOURS_MAX_AGE_DAYS napnál; különben az OpenStreetMap-et;
+ * ha az sincs, a régebbi honlaposat is. `osmDiffers`: a honlapé látszik, de az OSM-ben (értelmezhetően) más áll –
+ * ez az Ellenőrző panelre kerül, hogy az OSM-et javítani lehessen.
  */
 export function resolveOpeningHours(
   osm: string | undefined,
   web: WebsiteHoursEntry | null,
-): { openingHours?: string; source?: HoursSource; conflict?: WebsiteHoursEntry } {
-  const hasOsm = !!osm?.trim();
-  if (hasOsm) {
-    const conflict = web && parseOpeningHours(osm) && !sameWeeklyHours(osm, web.openingHours) ? web : undefined;
-    return { openingHours: osm, source: { kind: "osm" }, ...(conflict ? { conflict } : {}) };
+  now: Date = new Date(),
+): { openingHours?: string; source?: HoursSource; osmDiffers?: string } {
+  const osmHours = osm?.trim() ? osm : undefined;
+  const fromWeb = (w: WebsiteHoursEntry) => ({
+    openingHours: w.openingHours,
+    source: { kind: "website" as const, url: w.url, fetchedAt: w.fetchedAt },
+  });
+  if (web && (!osmHours || ageDays(web.fetchedAt, now) <= WEBSITE_HOURS_MAX_AGE_DAYS)) {
+    const differs = osmHours && parseOpeningHours(osmHours) && !sameWeeklyHours(osmHours, web.openingHours);
+    return { ...fromWeb(web), ...(differs ? { osmDiffers: osmHours } : {}) };
   }
-  if (web) return { openingHours: web.openingHours, source: { kind: "website", url: web.url, fetchedAt: web.fetchedAt } };
+  if (osmHours) return { openingHours: osmHours, source: { kind: "osm" } };
   return {};
 }
 
-/** Kézi szerkesztés után a nyitvatartás már nem a honlapról való: a forrás és az eltérés-jelzés törlődik. */
+/** Kézi szerkesztés után a nyitvatartás már nem a honlapról / OSM-ből való: a forrás és az eltérés-jelzés törlődik. */
 export function withEditedHours(info: PlaceInfo | undefined, value: string): PlaceInfo {
-  const { openingHoursSource: _s, websiteHoursConflict: _c, ...rest } = info ?? {};
+  const { openingHoursSource: _s, websiteHoursConflict: _c, osmOpeningHours: _o, ...rest } = info ?? {};
   return { ...rest, openingHours: value || undefined };
 }
 
-/** A helyre vonatkozó PlaceInfo-mezők az OSM-ből és a honlapról (seed). */
-export function hoursInfo(osm: string | undefined, rawWeb: unknown): Pick<PlaceInfo, "openingHours" | "openingHoursSource" | "websiteHoursConflict"> {
-  const r = resolveOpeningHours(osm, websiteHoursEntry(rawWeb));
+type HoursFields = Pick<PlaceInfo, "openingHours" | "openingHoursSource" | "osmOpeningHours">;
+
+/** A helyre vonatkozó PlaceInfo-mezők az OSM-ből és a honlapról (seed). `osmOpeningHours`: az OSM nyers értéke. */
+export function hoursInfo(osm: string | undefined, rawWeb: unknown, now: Date = new Date()): HoursFields {
+  const r = resolveOpeningHours(osm, websiteHoursEntry(rawWeb), now);
   return {
     openingHours: r.openingHours,
     ...(r.source?.kind === "website" ? { openingHoursSource: { kind: "website" as const, url: r.source.url, fetchedAt: r.source.fetchedAt } } : {}),
-    ...(r.conflict ? { websiteHoursConflict: { openingHours: r.conflict.openingHours, url: r.conflict.url, fetchedAt: r.conflict.fetchedAt } } : {}),
+    ...(osm?.trim() ? { osmOpeningHours: osm } : {}),
   };
+}
+
+/**
+ * Böngészőben mentett hely nyitvatartása a beépített adathoz: ha a mentett érték nem kézi szerkesztés
+ * (üres, a honlapról jött, vagy azonos az OSM-ével), a beépített (honlap-elsődleges) érték lép a helyére;
+ * kézzel átírt nyitvatartáshoz nem nyúl.
+ */
+export function mergeHoursInfo(stored: PlaceInfo | undefined, seed: PlaceInfo | undefined): PlaceInfo | undefined {
+  if (!seed) return stored;
+  if (!stored) return seed;
+  const fromSource =
+    !stored.openingHours ||
+    stored.openingHoursSource?.kind === "website" ||
+    stored.openingHours === stored.osmOpeningHours ||
+    stored.openingHours === seed.osmOpeningHours;
+  if (!fromSource) return stored;
+  const { openingHoursSource: _s, websiteHoursConflict: _c, osmOpeningHours: _o, openingHours: _h, ...rest } = stored;
+  return {
+    ...rest,
+    openingHours: seed.openingHours,
+    ...(seed.openingHoursSource ? { openingHoursSource: seed.openingHoursSource } : {}),
+    ...(seed.osmOpeningHours ? { osmOpeningHours: seed.osmOpeningHours } : {}),
+  };
+}
+
+/** Ellenőrző panel: a honlapos nyitvatartás látszik, de az OpenStreetMapben (értelmezhetően) más áll. */
+export function osmHoursDiffer(info: PlaceInfo | undefined): string | null {
+  if (!info?.openingHoursSource || info.openingHoursSource.kind !== "website" || !info.openingHours || !info.osmOpeningHours) return null;
+  if (!parseOpeningHours(info.osmOpeningHours) || sameWeeklyHours(info.osmOpeningHours, info.openingHours)) return null;
+  return info.osmOpeningHours;
 }

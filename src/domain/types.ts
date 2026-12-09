@@ -122,7 +122,9 @@ export interface PlaceInfo {
   openingHours?: string;
   /** Ha a nyitvatartás nem az OpenStreetMapből, hanem a hely saját honlapjáról jött (data/website-opening-hours.json). */
   openingHoursSource?: PriceSource;
-  /** A honlapon más nyitvatartás áll, mint az OpenStreetMapben – az OSM marad, az eltérés az Ellenőrző panelre kerül. */
+  /** Az OpenStreetMap nyers nyitvatartása (ha van) – a honlapos érték mellett az eltérés-jelzéshez. */
+  osmOpeningHours?: string;
+  /** @deprecated 2026-12-09 óta nem töltjük (akkor még az OSM volt az elsődleges); régi mentésekben maradhat. */
   websiteHoursConflict?: { openingHours: string; url: string; fetchedAt: string };
   website?: string;
   phone?: string;

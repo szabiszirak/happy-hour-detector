@@ -205,3 +205,12 @@ még nem volt ár. Új árak: **Pivo and Bar** (15 ital: csapolt sörök 0,3 / 0
   - „Mutasd a térképen”: az utca kiemelve (fénycsík), a térkép ráközelít.
 - Saroknevek (a felhasználó kérése: „kizoomolva is csak a pontok jelenjenek meg, az egeret rátéve vagy rákattintva a pontra
   jelenjen meg a név”): a sarokpontok maradnak, a név csak rámutatásra / koppintásra jelenik meg.
+
+## Nyitvatartás: a honlap az elsődleges – 2026-12-09
+
+- A felhasználó döntése: „igen a honlap az elsődleges”. Ha a hely honlapjáról van nyitvatartás (és a letöltés fél évnél
+  nem régebbi), az app azt mutatja „A hely honlapjáról” felirattal – akkor is, ha az OpenStreetMapben más áll.
+  Fél évnél régebbi honlapos adat helyett az OSM él (ha ott van). Kézzel átírt nyitvatartáshoz nem nyúlunk.
+- Jelenleg 73 helyen honlapos a nyitvatartás; ebből 43-nál az OSM-ben más áll – ezek az Ellenőrző panel
+  „Nyitvatartás: az OpenStreetMapben más áll” részébe kerülnek (OSM-javításhoz).
+- A böngészőben korábban elmentett helylistában is frissül (src/domain/websiteHours.ts: mergeHoursInfo).
