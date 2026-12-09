@@ -3520,8 +3520,8 @@
       "phone": "",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": true,
-      "area": "varosmajor"
+      "area": "varosmajor",
+      "checkNeeded": true
     }
   },
   {
@@ -16054,8 +16054,8 @@
       "phone": "+36 30 591 4450",
       "brewery": "",
       "inMvp": true,
-      "checkNeeded": false,
-      "area": "kelenfold"
+      "area": "kelenfold",
+      "checkNeeded": false
     }
   },
   {
