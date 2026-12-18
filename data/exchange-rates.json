@@ -1,10 +1,10 @@
 {
   "_info": "MNB hivatalos középárfolyam (https://www.mnb.hu/arfolyamok), 1 egység = ennyi forint. Napi frissítés: .github/workflows/fetch-rates.yml",
   "source": "MNB",
-  "date": "2026-12-17",
-  "fetchedAt": "2026-12-17T17:14:13.895Z",
+  "date": "2026-12-18",
+  "fetchedAt": "2026-12-18T16:48:29.946Z",
   "rates": {
-    "EUR": 366.2,
-    "USD": 342.18
+    "EUR": 365.98,
+    "USD": 341.18
   }
 }
