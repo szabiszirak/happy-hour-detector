@@ -861,3 +861,23 @@ body {
 .price-stack .fx { margin-top: 1px; }
 .rates-note { margin-top: 6px; }
 .price-stack.left { align-items: flex-start; vertical-align: top; }
+
+/* ---------- telepíthető app (PWA) ---------- */
+/* telepítve (teljes képernyő): a fejléc a „notch” / állapotsor alá kerül */
+@media (display-mode: standalone) {
+  .top { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
+}
+.btn.small { padding: 6px 12px; font-size: 13px; }
+.install-hint { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; background: var(--card);
+  border-bottom: 1px solid var(--line); box-shadow: inset 3px 0 0 var(--primary); font-size: 13px; z-index: 900; }
+.install-hint-icon { font-size: 18px; }
+.install-hint-text { flex: 1; min-width: 0; color: var(--text); }
+.install-hint .icon-btn { font-size: 16px; }
+.update-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  z-index: 3100; display: flex; align-items: center; gap: 12px; background: var(--bg2); border: 1px solid var(--primary);
+  box-shadow: 0 0 0 1px var(--primary-soft), 0 10px 30px rgba(0, 0, 0, 0.45); border-radius: 14px; padding: 8px 10px 8px 14px; font-size: 14px; }
+.install-steps { margin: 12px 0 4px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.45; }
+.install-qr { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin-top: 12px; }
+.install-qr img { background: #fff; border-radius: 12px; padding: 6px; }
+.install-qr > div { flex: 1; min-width: 220px; }
+.install-qr p { margin: 0 0 6px; }

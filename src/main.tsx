@@ -5,6 +5,8 @@ import { OrderApp, OrderBackendProvider } from "./components/order/OrderApp";
 import { isOrderHash } from "./domain/order/navigation";
 import { getCurrency, getLang, onPrefsChange } from "./i18n";
 import "./styles.css";
+import { initPwa } from "./pwa";
+import { UpdateBar } from "./components/InstallApp";
 
 /**
  * Kocsmatúra – egy alkalmazás: a térkép (Happy Hour Detector) a kezdőnézet, az asztali QR-kódról nyíló
@@ -22,9 +24,15 @@ function Root() {
   const [prefs, setPrefs] = useState(() => `${getLang()}-${getCurrency()}`);
   useEffect(() => onPrefsChange(() => setPrefs(`${getLang()}-${getCurrency()}`)), []);
   return (
-    <OrderBackendProvider>{orderView ? <OrderApp key={prefs} /> : <App key={prefs} />}</OrderBackendProvider>
+    <OrderBackendProvider>
+      {orderView ? <OrderApp key={prefs} /> : <App key={prefs} />}
+      <UpdateBar />
+    </OrderBackendProvider>
   );
 }
+
+// telepíthető app: service worker, telepítési ablak, frissítés (a böngészős változat ugyanígy fut)
+initPwa();
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

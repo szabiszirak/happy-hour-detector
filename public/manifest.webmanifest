@@ -1,0 +1,22 @@
+{
+  "name": "Happy Hour Detector",
+  "short_name": "Happy Hour",
+  "description": "Budapesti kocsmák térképen: happy hour, nyitvatartás és italárak a helyek saját honlapjáról.",
+  "lang": "hu",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0A0C0D",
+  "theme_color": "#0A0C0D",
+  "categories": ["food", "lifestyle", "navigation"],
+  "icons": [
+    { "src": "app-icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "app-icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "app-icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "app-icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Pult (kocsmáros)", "short_name": "Pult", "url": "./#/pult", "icons": [{ "src": "app-icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

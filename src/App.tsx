@@ -31,6 +31,7 @@ import { clearAccountMode, loadAccountMode, saveAccountMode } from "./auth/accou
 /** Kocsmáros fiókban nincs ízlésprofil-kérdés – semleges profil a listák számításához. */
 const NEUTRAL_PROFILE: TasteProfile = { version: 3, categories: [], prefs: {}, budgets: {}, completedAt: 0 };
 import { LoginScreen, Onboarding } from "./components/Onboarding";
+import { InstallHint, useInstallAction } from "./components/InstallApp";
 import { MapView, MARKER_COLORS } from "./components/MapView";
 import { DrinksTab, HappyHourTab, PlacesTab } from "./components/Lists";
 import { FilterBar } from "./components/FilterBar";
@@ -433,6 +434,7 @@ function Main({
   };
 
   const open = places.find((p) => p.id === openId);
+  const install = useInstallAction();
 
   return (
     <Ctx.Provider value={ctx}>
@@ -538,10 +540,21 @@ function Main({
               >
                 {theme === "light" ? tr("🌙 Sötét téma") : tr("☀️ Világos téma")}
               </button>
+              {install.mode !== "installed" && (
+                <button
+                  onClick={() => {
+                    setMenu(false);
+                    install.start();
+                  }}
+                >
+                  {tr("📲 Telepítés a telefonra")}
+                </button>
+              )}
               <button onClick={onSignOut}>{tr("Kijelentkezés")}</button>
             </div>
           )}
         </header>
+        <InstallHint />
 
         <div className={`layout view-${viewMode}`}>
           <div className="map-col">
@@ -692,6 +705,7 @@ function Main({
           />
         )}
         {reviewOpen && reviewer && <ReviewPanel api={reviewer} onClose={() => setReviewOpen(false)} />}
+        {install.sheet}
         {avatarOpen && (
           <div className="sheet-backdrop" onClick={() => setAvatarOpen(false)}>
             <div className="sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={tr("Profilkép")}>
