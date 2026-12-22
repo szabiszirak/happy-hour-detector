@@ -264,3 +264,12 @@ még nem volt ár. Új árak: **Pivo and Bar** (15 ital: csapolt sörök 0,3 / 0
 - 18 hely (Római tér, Római part, Nánási út, Kossuth Lajos üdülőpart). Árak: Bonyai Étterem (étlap PDF, 10 ital).
   Kimaradt: American Burger & Steak House (online rendelési oldal), Frankie's és Sörminta (nincs ár a honlapon),
   Fellini (a honlap nem volt elérhető). Képes itallap a területen nincs. Összesen 72 hely, 451 ital.
+
+## Szezonális nyitvatartás – 2026-12-22
+
+- Az OSM-es nyitvatartásban a hónap- / dátumtartományos szabályokat is értelmezzük („Oct-Mar off”,
+  „Apr-Oct Mo-Su 16:00-00:00”, „May 27-Sep 28 …”, „Oct-Apr: …”). Korábban ezek hibásan jelentek meg: a csak nyáron nyitó
+  helyek (pl. Pontoon, Kupak és Dugó, Kócsag) télen nyitva, a „télen zárva” jelölésű helyek (pl. Evezős Sörkert,
+  Kobuci Kert, Fellini) egész évben zárva látszottak. 19 hely érintett.
+- Szezonon kívül a jelzés: „Szezonon kívül zárva”; az adatlapon a hónapok magyarul (pl. „okt.–márc. zárva”).
+- A honlapról vett nyitvatartás továbbra is elsődleges (pl. a Zsiráf Pest honlapja szerint télen is nyitva).

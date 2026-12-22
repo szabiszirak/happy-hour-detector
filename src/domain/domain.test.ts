@@ -195,6 +195,39 @@ describe("nyitvatartás (OSM opening_hours)", () => {
   it("a későbbi szabály felülírja a korábbit, PH off kimarad", () => {
     expect(parseOpeningHours("Mo-Su 11:00-23:00; Fr,Sa 11:00-24:00; PH off")![4]).toEqual([[660, 1440]]);
   });
+  it("szezonális szabályok: télen zárva / csak nyáron (2026-12-22)", () => {
+    const dec = new Date(2026, 11, 22, 19, 0); // kedd
+    const jul = new Date(2026, 6, 15, 19, 0); // szerda
+    const evezos = "Mo-Th 11:00-23:00; Fr,Sa 11:00-23:45; Su 11:00-23:00; Oct-Mar off";
+    expect(openState(evezos, dec)).toMatchObject({ kind: "closed", offSeason: true });
+    expect(openState(evezos, jul)).toMatchObject({ kind: "open", closesAt: "23:00" });
+    expect(openState("Apr-Oct Mo-Su 16:00-00:00", dec)).toMatchObject({ kind: "closed", offSeason: true }); // csak nyáron
+    expect(openState("Apr-Oct Mo-Su 16:00-00:00", jul)).toMatchObject({ kind: "open" });
+    expect(openState("Mar-Sep 11:00-20:00", jul)).toMatchObject({ kind: "open", closesAt: "20:00" }); // a 11 nem nap
+    expect(openState("Mar-Sep 11:00-20:00", dec)).toMatchObject({ kind: "closed", offSeason: true });
+    const fellini = "Mo-Th 14:00-00:00; Fr 12:00-00:00; Sa-Su 10:00-00:00; Oct 01-Apr 30 off";
+    expect(openState(fellini, new Date(2026, 3, 30, 15)).kind).toBe("closed");
+    expect(openState(fellini, new Date(2026, 4, 1, 15)).kind).toBe("open"); // május 1. péntek
+    const raqpart = "May 27-Sep 28 Mo-Th,Su 12:00-01:00, May 27-Sep 28 Fr-Sa 12:00-03:00";
+    expect(openState(raqpart, new Date(2026, 4, 26, 20)).kind).toBe("closed");
+    expect(openState(raqpart, new Date(2026, 4, 29, 23, 30))).toMatchObject({ kind: "open", closesAt: "03:00" }); // péntek
+    const konyvtar = "Oct-Apr: Mo-We 08:00-01:30, Th-Fr 08:00-03:30, Sa 18:00-03:30";
+    expect(openState(konyvtar, dec)).toMatchObject({ kind: "open", closesAt: "01:30" });
+    expect(openState(konyvtar, jul)).toMatchObject({ kind: "closed", offSeason: true });
+  });
+  it("szezonális szabály: a nyári hétköznapi sáv felülírja az alapot; a szezon utolsó éjszakája átnyúlik", () => {
+    const andersen = "Mo-Fr 14:00-02:00; Sa 16:00-02:00; Jun 23-Aug 31 Mo-Sa 16:00-02:00";
+    expect(openState(andersen, new Date(2026, 6, 15, 15))).toMatchObject({ kind: "closed", opensAt: "16:00" }); // nyáron 16-tól
+    expect(openState(andersen, new Date(2026, 11, 22, 15)).kind).toBe("open"); // télen 14-től
+    // szept. 28. (hétfő) 12:00-01:00 → szept. 29. 00:30-kor még nyitva, bár a 29. már szezonon kívül van
+    expect(openState("May 27-Sep 28 Mo-Th,Su 12:00-01:00", new Date(2026, 8, 29, 0, 30))).toMatchObject({ kind: "open", closesAt: "01:00" });
+  });
+  it("szezonális szabály dátum nélkül: a szezontól független szabályok; megjelenítés hónapnevekkel", () => {
+    expect(parseOpeningHours("Mo-Su 11:00-23:00; Oct-Mar off")![0]).toEqual([[660, 1380]]);
+    expect(parseOpeningHours("Apr-Oct Mo-Su 16:00-00:00")).not.toBeNull();
+    expect(formatOpeningHours("Mo-Su 11:00-23:00; Oct-Mar off")).toBe("H–V 11:00–23:00 · okt.–márc. zárva");
+    expect(formatOpeningHours("Mar 19-Oct 03 Mo-Su 11:00-05:00")).toBe("márc. 19–okt. 03 H–V 11:00–05:00");
+  });
   it("magyar megjelenítés", () => {
     expect(formatOpeningHours("Mo-Fr 16:00-24:00; Sa 17:00-02:00")).toBe("H–P 16:00–24:00 · Szo 17:00–02:00");
   });

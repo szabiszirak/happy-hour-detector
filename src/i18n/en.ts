@@ -190,6 +190,7 @@ export const EN: Dict = {
   "-ig": "until",
   "Zárva · nyit {opensAt}": "Closed · opens {opensAt}",
   "Ma már zárva": "Closed for today",
+  "Szezonon kívül zárva": "Closed for the season",
   "Nyitvatartás ismeretlen": "Opening hours unknown",
   "Hely vagy utca keresése…": "Search for a place or street…",
   "Távolság": "Distance",

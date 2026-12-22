@@ -282,7 +282,15 @@ export function OpenBadge({ state }: { state: OpenState }) {
   if (state.kind === "open")
     return <span className="open-badge open">{t("Nyitva {closesAt}-ig", { closesAt: state.closesAt })}</span>;
   if (state.kind === "closed")
-    return <span className="open-badge closed">{state.opensToday && state.opensAt ? t("Zárva · nyit {opensAt}", { opensAt: state.opensAt }) : t("Ma már zárva")}</span>;
+    return (
+      <span className="open-badge closed">
+        {state.opensToday && state.opensAt
+          ? t("Zárva · nyit {opensAt}", { opensAt: state.opensAt })
+          : state.offSeason
+            ? t("Szezonon kívül zárva")
+            : t("Ma már zárva")}
+      </span>
+    );
   return <span className="open-badge unknown">{t("Nyitvatartás ismeretlen")}</span>;
 }
 
