@@ -1,5 +1,6 @@
 // Vendég: étlap (akciókkal, képekkel) → kosár (kóddal) → fizetés. A kliens csak tételazonosítót és darabszámot
 // küld; az árat, a kód kedvezményét és a végösszeget a szerver számolja (quoteCart / createOrder).
+import { APP_NAME } from "../../brand";
 import { Fx } from "../Price";
 import { t as tr, huf, dn, tableName } from "../../i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -163,11 +164,11 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
 
   const onBack = () => performBack(backAction({ name: "table", token }, { overlayOpen: open, cartCount: count }), { closeOverlay: () => setOpen(false) });
 
-  if (info === undefined) return <TopBar title={tr("Happy Hour Detector")} sub={tr("Betöltés…")} onBack={() => go("#/")} />;
+  if (info === undefined) return <TopBar title={APP_NAME} sub={tr("Betöltés…")} onBack={() => go("#/")} />;
   if (info === null)
     return (
       <>
-        <TopBar title={tr("Happy Hour Detector")} onBack={() => go("#/")} />
+        <TopBar title={APP_NAME} onBack={() => go("#/")} />
         <main>
           <div className="card led-left warn">
             <b>{tr("Ez a QR-kód nem érvényes.")}</b>

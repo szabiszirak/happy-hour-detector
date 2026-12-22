@@ -1,3 +1,4 @@
+import { APP_NAME } from "../../brand";
 import { t as tr } from "../../i18n";
 import { useBackend } from "./OrderApp";
 import { TopBar } from "./TopBar";
@@ -10,7 +11,7 @@ export function Home() {
   const performBack = usePerformBack();
   return (
     <>
-      <TopBar title={tr("QR-rendelés")} sub={tr("Happy Hour Detector · Scan & Sip – rendelés és fizetés az asztaltól")} onBack={() => performBack(backAction({ name: "home" }))} backLabel={tr("Vissza a térképre")} />
+      <TopBar title={tr("QR-rendelés")} sub={`${APP_NAME} · ${tr("Scan & Sip – rendelés és fizetés az asztaltól")}`} onBack={() => performBack(backAction({ name: "home" }))} backLabel={tr("Vissza a térképre")} />
       <main>
         <div className="card led-left">
           <b>{tr("Hogyan működik?")}</b>

@@ -1,5 +1,8 @@
 # Telepíthető app (telefonra) – 2026-12-22
 
+> 2026-12-22 este: az app neve **Drinkpoint** (egyelőre; src/brand.ts). A kezdőképernyőn, a böngészőfülön és a
+> fejlécben ez látszik; az oldal címe és a repó neve (happy-hour-detector) változatlan.
+
 Az app telepíthető a telefon kezdőképernyőjére (PWA), a böngészős változat pedig változatlanul megmarad:
 ugyanaz az oldal, ugyanaz a cím (https://szabiszirak.github.io/happy-hour-detector/). App store nem kell hozzá.
 

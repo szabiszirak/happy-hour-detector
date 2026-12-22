@@ -1,6 +1,6 @@
 {
-  "name": "Happy Hour Detector",
-  "short_name": "Happy Hour",
+  "name": "Drinkpoint",
+  "short_name": "Drinkpoint",
   "description": "Budapesti kocsmák térképen: happy hour, nyitvatartás és italárak a helyek saját honlapjáról.",
   "lang": "hu",
   "id": "./",

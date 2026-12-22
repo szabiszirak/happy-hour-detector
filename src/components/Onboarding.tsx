@@ -1,3 +1,4 @@
+import { APP_NAME } from "../brand";
 import { t } from "../i18n";
 import { useState, type ReactNode } from "react";
 import type { CategoryBudgets, TasteProfile } from "../domain/types";
@@ -45,7 +46,7 @@ export function LoginScreen({
     <div className="onb">
       <div className="onb-card">
         <div className="logo-big">🍺</div>
-        <h1>{t("Happy Hour Detector")}</h1>
+        <h1>{APP_NAME}</h1>
         <p className="muted">{t("Hol van most happy hour, és hol a legolcsóbb a sör – a pesti oldalon a Dunától a Róbert Károly – Hungária – Könyves Kálmán körútig, Budán Óbudától a Gellérthegyen és Kelenföldön át Albertfalváig.")}</p>
         {mode === "demo" && (
           <label className="field">

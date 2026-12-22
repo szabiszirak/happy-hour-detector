@@ -1,3 +1,4 @@
+import { APP_NAME } from "../brand";
 import { t as tr } from "../i18n";
 import { useMemo, useRef, useState } from "react";
 import { useApp } from "../context";
@@ -221,7 +222,7 @@ export function ClaimFlow({ place, myClaims, onClose }: { place: Place; myClaims
                 {uploadErr && <p className="field-err">{uploadErr}</p>}
                 {!step2Ok && touched.documents && <p className="field-err">{documentsError(d.documents)}</p>}
                 <p className="fine">
-                  {tr("🔒 Az igazolásokat csak a Happy Hour Detector ellenőrzője látja, a döntés után")}{" "}{DOC_RETENTION_DAYS}{" "}{tr("nappal töröljük őket.")}
+                  {tr("🔒 Az igazolásokat csak a {app} ellenőrzője látja, a döntés után", { app: APP_NAME })}{" "}{DOC_RETENTION_DAYS}{" "}{tr("nappal töröljük őket.")}
                 </p>
                 <div className="sheet-actions">
                   <button className="btn ghost" onClick={() => setStep(0)}>

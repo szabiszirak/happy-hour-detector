@@ -1,3 +1,4 @@
+import { APP_NAME } from "../../brand";
 import { t } from "../../i18n";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import "./order.css";
@@ -52,7 +53,7 @@ export function OrderApp() {
   if (!ctx)
     return (
       <div className="sas">
-        <TopBar title={t("Happy Hour Detector")} sub={t("Betöltés…")} />
+        <TopBar title={APP_NAME} sub={t("Betöltés…")} />
       </div>
     );
   return (
@@ -69,7 +70,7 @@ export function OrderApp() {
       {route.name === "stats" && <StatsPage />}
       {route.name === "notfound" && (
         <>
-          <TopBar title={t("Happy Hour Detector")} onBack={() => go("#/")} />
+          <TopBar title={APP_NAME} onBack={() => go("#/")} />
           <main>
             <div className="card led-left warn">
               <b>{t("Ez a QR-kód vagy cím nem érvényes.")}</b>

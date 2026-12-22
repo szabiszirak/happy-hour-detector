@@ -1,3 +1,4 @@
+import { APP_NAME } from "./brand";
 import { PrefsSwitch } from "./components/Prefs";
 import { t as tr, loc } from "./i18n";
 import { withoutClosed, type ClosureDecision } from "./domain/closure";
@@ -321,7 +322,7 @@ function Main({
       toast(text);
       track("hh_notify", { placeId: id });
       try {
-        if ("Notification" in window && Notification.permission === "granted") new Notification("Happy Hour", { body: text, tag: `hh-${id}` });
+        if ("Notification" in window && Notification.permission === "granted") new Notification(APP_NAME, { body: text, tag: `hh-${id}` });
       } catch {
         /* egyes böngészőkben csak service workerből lehet */
       }
@@ -443,7 +444,7 @@ function Main({
           <div className="brand">
             <span className="logo">🍺</span>
             <div>
-              <strong>{tr("Happy Hour Detector")}</strong>
+              <strong>{APP_NAME}</strong>
               <span className="muted small">{tr("Pest a Róbert Károly – Hungária – Könyves Kálmán körútig · Buda Óbudától Albertfalváig · Margitsziget")}</span>
             </div>
           </div>
