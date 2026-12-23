@@ -5,10 +5,10 @@ import { useEffect, useState } from "react";
 import { guestDeviceId } from "../data/order/guestDevice";
 import { getClaimStatus, issueCouponClaim } from "../domain/order/couponService";
 import type { CouponCard } from "../domain/order/coupons";
-import { endToDateInput } from "../domain/order/coupons";
+import { couponUseNote, endToDateInput } from "../domain/order/coupons";
 import type { DemoBackend } from "../data/order/demoBackend";
 
-type Claim = { id: string; shortCode: string; expiresAt: number; title: string; deal: string; perGuest: string };
+type Claim = { id: string; shortCode: string; expiresAt: number; title: string; deal: string; perGuest: string; card: Pick<CouponCard, "limit" | "until"> };
 
 export function CouponCards({ cards, venueId, backend, version, onChanged }: { cards: CouponCard[]; venueId: string; backend: DemoBackend; version: number; onChanged?: () => void }) {
   const [claim, setClaim] = useState<Claim | null>(null);
@@ -21,13 +21,15 @@ export function CouponCards({ cards, venueId, backend, version, onChanged }: { c
     const r = await issueCouponClaim(backend.deps, { venueId, codeId: c.id, deviceId: guestDeviceId() });
     setBusy(null);
     if (!r.ok) return setErr(r.message);
-    setClaim({ ...r.claim, title: r.title, deal: r.deal, perGuest: r.perGuest });
+    setClaim({ ...r.claim, title: r.title, deal: r.deal, perGuest: r.perGuest, card: { ...(c.limit ? { limit: c.limit } : {}), ...(c.until !== undefined ? { until: c.until } : {}) } });
   }
 
   return (
     <div className="coupons">
-      {cards.map((c) => (
-        <div className="coupon" key={c.id}>
+      {cards.map((c) => {
+        const note = couponUseNote(c, Date.now());
+        return (
+        <div className={`coupon ${note.used ? "used" : ""}`} key={c.id}>
           <div className="coupon-main">
             <div className="coupon-title">🎟️ {c.title}</div>
             <div className="small">{c.deal}</div>
@@ -41,16 +43,16 @@ export function CouponCards({ cards, venueId, backend, version, onChanged }: { c
               {c.perGuest}
               {c.until !== undefined ? t(" · {date}-ig", { date: new Date(endToDateInput(c.until)).toLocaleDateString(loc(), { month: "short", day: "numeric" }) }) : ""}
             </div>
+            {note.text && <div className={`small coupon-next ${note.used ? "used" : "muted"}`}>{note.text}</div>}
           </div>
-          {c.usedText ? (
-            <div className="muted small coupon-used">{c.usedText}</div>
-          ) : (
+          {!note.used && !c.usedText && (
             <button className="btn primary" onClick={() => use(c)} disabled={busy === c.id}>
               {t("Kupon használata")}
             </button>
           )}
         </div>
-      ))}
+        );
+      })}
       {err && (
         <div className="error small" role="alert">
           {err}
@@ -89,6 +91,7 @@ function ClaimSheet({ claim, venueId, backend, version, onClose }: { claim: Clai
   }, [backend, venueId, claim.id, version, Math.floor(now / 3000)]);
   const left = Math.max(0, claim.expiresAt - now);
   const shownStatus = status === "waiting" && left === 0 ? "expired" : status;
+  const after = couponUseNote({ ...claim.card, used: true }, now);
   return (
     <div className="sheet-backdrop" onClick={onClose}>
       <div className="sheet claim-sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t("Kupon a pulthoz")}>
@@ -107,6 +110,7 @@ function ClaimSheet({ claim, venueId, backend, version, onClose }: { claim: Clai
           <div className="claim-done" role="status">
             <div className="claim-check">✓</div>
             <b>{t("Beváltva – egészségedre!")}</b>
+            {after.text && <p className="muted small">{after.text}</p>}
           </div>
         ) : shownStatus === "expired" ? (
           <div className="claim-done expired" role="status">

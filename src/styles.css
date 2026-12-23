@@ -893,6 +893,13 @@ body {
 .coupon-used { max-width: 220px; text-align: right; }
 .coupon-in { color: var(--primary-text); font-weight: 700; }
 .coupon-adds { display: flex; flex-direction: column; gap: 6px; min-width: 200px; }
+.coupon.used { opacity: 0.85; border-style: dashed; }
+.coupon-next { margin-top: 2px; }
+.coupon-next.used { color: var(--primary-text); }
+.coupon-items { flex-basis: 100%; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px; }
+.coupon-item { display: flex; align-items: center; gap: 10px; }
+.coupon-item-main { flex: 1; min-width: 0; }
+.coupon-title .coupon-in { font-size: 13px; margin-left: 6px; }
 .coupon-adds .post-add { border-color: rgba(46, 242, 179, 0.55); }
 .place-coupons { margin: 12px 0; }
 .demo-coupons { margin: 10px 0; display: flex; flex-direction: column; gap: 6px; }

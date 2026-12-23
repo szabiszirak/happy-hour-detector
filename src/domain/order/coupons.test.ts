@@ -5,6 +5,9 @@ import { applyPromoCode, describeCode, validatePromoCode } from "./promo";
 import {
   CLAIM_TTL_MS,
   barInstruction,
+  couponUseNote,
+  nextUseAt,
+  nextUseLabel,
   couponLiveError,
   generateShortCode,
   isShortCode,
@@ -155,7 +158,7 @@ describe("kupon a pultnál: a vendég kér egy 4 karakteres kódot, a pultos bev
     const c = await addCoupon();
     const cards = await listVenueCoupons(deps, V, DEV_A);
     expect(cards).toHaveLength(1);
-    expect(cards[0]).toMatchObject({ title: "Téli IPA-akció", perGuest: "naponta 1×", example: { name: "Kézműves IPA (demó)", fromHuf: 1690, toHuf: 1352 } });
+    expect(cards[0]).toMatchObject({ title: "Téli IPA-akció", perGuest: "naponta egyszer használható", limit: "day", example: { name: "Kézműves IPA (demó)", fromHuf: 1690, toHuf: 1352 } });
     const claim = await issueCouponClaim(deps, { venueId: V, codeId: c.id, deviceId: DEV_A });
     if (!claim.ok) throw new Error(claim.message);
     expect(isShortCode(claim.claim.shortCode)).toBe(true);
@@ -173,7 +176,8 @@ describe("kupon a pultnál: a vendég kér egy 4 karakteres kódot, a pultos bev
     // ugyanaznap este (éjjel 2-kor is) már nem jár; a kártyán jelölve
     clock = WED_20 + 6 * H;
     expect(await issueCouponClaim(deps, { venueId: V, codeId: c.id, deviceId: DEV_A })).toMatchObject({ ok: false, error: "guest_limit" });
-    expect((await listVenueCoupons(deps, V, DEV_A))[0].usedText).toMatch(/holnap/);
+    // csütörtök hajnali 2 – a kocsmai nap még szerda, újra ma (csütörtök) 5:00‑tól
+    expect(await listVenueCoupons(deps, V, DEV_A)).toMatchObject([{ used: true, usedText: "Felhasználtad. Újra használhatod: ma 5:00‑tól" }]);
     // másik vendégnek jár
     expect(await issueCouponClaim(deps, { venueId: V, codeId: c.id, deviceId: DEV_B })).toMatchObject({ ok: true });
     // másnap reggel 5 után újra jár
@@ -251,5 +255,37 @@ describe("kupon: dátumok az űrlapon és kódjavaslat", () => {
     expect(endOfDateInput("31.12.2026")).toBeUndefined();
     expect(suggestCode("Téli Soproni-akció", () => 0)).toBe("TELISO-AAAA");
     expect(suggestCode("", () => 0)).toBe("KUPON-AAAA");
+  });
+});
+
+describe("mikor használhatja újra a vendég (budapesti idő, hajnali 5-ös napforduló)", () => {
+  const at = (iso: string) => new Date(iso).getTime();
+  it("napi: másnap 5:00, éjjel 2-kor még ugyanaznap 5:00; nyári időszámítás váltásakor is helyi 5:00", () => {
+    expect(nextUseAt("day", WED_20)).toBe(at("2026-12-24T04:00:00Z")); // dec. 24. 5:00 CET
+    expect(nextUseAt("day", WED_20 + 6 * H)).toBe(at("2026-12-24T04:00:00Z"));
+    expect(nextUseAt("day", at("2027-03-27T20:00:00Z"))).toBe(at("2027-03-28T03:00:00Z")); // márc. 28. 5:00 CEST
+  });
+  it("heti: a következő hétfő 5:00; vasárnap éjjel 3-kor még az aznapi hétfő 5:00", () => {
+    expect(nextUseAt("week", WED_20)).toBe(at("2026-12-28T04:00:00Z"));
+    expect(nextUseAt("week", at("2026-12-28T02:00:00Z"))).toBe(at("2026-12-28T04:00:00Z")); // hétfő 3:00 → hétfő 5:00
+    expect(nextUseAt("week", at("2026-12-28T05:00:00Z"))).toBe(at("2027-01-04T04:00:00Z")); // hétfő 6:00 → jövő hétfő
+  });
+  it("havi: a következő hónap 1-je 5:00 (évfordulón is)", () => {
+    expect(nextUseAt("month", WED_20)).toBe(at("2027-01-01T04:00:00Z"));
+    expect(nextUseAt("month", at("2027-01-01T02:00:00Z"))).toBe(at("2027-01-01T04:00:00Z")); // jan. 1. 3:00 még decemberi nap
+  });
+  it("felirat: ma / holnap / napnévvel és dátummal", () => {
+    expect(nextUseLabel(at("2026-12-24T04:00:00Z"), WED_20)).toBe("holnap 5:00‑tól");
+    expect(nextUseLabel(at("2026-12-24T04:00:00Z"), WED_20 + 6 * H)).toBe("ma 5:00‑tól");
+    expect(nextUseLabel(at("2026-12-28T04:00:00Z"), WED_20)).toMatch(/^(?=.*hétfő)(?=.*dec\. 28)/);
+    expect(nextUseLabel(at("2026-12-28T04:00:00Z"), WED_20)).toMatch(/ 5:00‑tól$/);
+  });
+  it("a kártya sora: egyszeri / újra mikor / az akció addigra lejár / korlátlan", () => {
+    expect(couponUseNote({ limit: "once" }, WED_20)).toEqual({ used: false }); // az „egyszer használható” már a gyakoriság sorában áll
+    expect(couponUseNote({ limit: "once", used: true }, WED_20)).toEqual({ used: true, text: "Felhasználtad – ez egyszer használható kupon." });
+    expect(couponUseNote({ limit: "day" }, WED_20)).toEqual({ used: false, text: "Ha most beváltod, legközelebb: holnap 5:00‑tól" });
+    expect(couponUseNote({ limit: "day", used: true }, WED_20)).toEqual({ used: true, text: "Felhasználtad. Újra használhatod: holnap 5:00‑tól" });
+    expect(couponUseNote({ limit: "week", used: true, until: at("2026-12-26T04:00:00Z") }, WED_20).text).toBe("Felhasználtad. Az akció addigra véget ér, újra már nem használható.");
+    expect(couponUseNote({}, WED_20)).toEqual({ used: false });
   });
 });

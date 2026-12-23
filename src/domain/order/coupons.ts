@@ -1,6 +1,6 @@
 // Kuponok (2026-12-23): vendégenkénti gyakoriság (egyszer / naponta / hetente / havonta), pultnál beváltható
 // 4 karakteres kód, és a kupon kártyája a vendégnek. Tiszta függvények – a döntést mindig a szerver hozza.
-import { tx } from "../text";
+import { textLang, tx } from "../text";
 import { formatHuf } from "./money";
 import type { CodeError } from "./promo";
 import type { CouponRedemption, MenuItem, PerGuestLimit, PromoCode } from "./types";
@@ -73,19 +73,69 @@ export function usedByGuest(code: Pick<PromoCode, "id" | "perGuest">, redemption
   return redemptions.some((r) => r.codeId === code.id && r.guestRef === guestRef && (code.perGuest === "once" || r.periodKey === key));
 }
 
-/** Mikor használhatja újra (a vendégnek kiírva). */
-export function nextUseText(limit: PerGuestLimit): string {
-  return {
-    once: tx("Ezt a kupont már felhasználtad."),
-    day: tx("Ma már felhasználtad – holnap (hajnali 5 után) újra jár."),
-    week: tx("Ezen a héten már felhasználtad – jövő hétfőtől újra jár."),
-    month: tx("Ebben a hónapban már felhasználtad – jövő hónaptól újra jár."),
-  }[limit];
+/** Mikor használhatja újra (a vendégnek kiírva) – a pontos időpontot a couponUseNote adja. */
+export function nextUseText(limit: PerGuestLimit, now?: number): string {
+  if (limit === "once" || now === undefined) return tx("Ezt a kupont már felhasználtad.");
+  return tx("Felhasználtad. Újra használhatod: {when}", { when: nextUseLabel(nextUseAt(limit, now), now) });
 }
 
 export function perGuestText(limit: PerGuestLimit | undefined): string {
   if (!limit) return tx("korlátlanul használható");
-  return { once: tx("egyszer használható"), day: tx("naponta 1×"), week: tx("hetente 1×"), month: tx("havonta 1×") }[limit];
+  return { once: tx("egyszer használható"), day: tx("naponta egyszer használható"), week: tx("hetente egyszer használható"), month: tx("havonta egyszer használható") }[limit];
+}
+
+// ---------- a következő használat pontos időpontja (budapesti idő) ----------
+
+/** A budapesti óra eltérése az UTC-től az adott pillanatban (ms). */
+function tzOffsetMs(ms: number): number {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(new Date(ms));
+  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value);
+  return Date.UTC(get("year"), get("month") - 1, get("day"), get("hour"), get("minute"), get("second")) - Math.floor(ms / 1000) * 1000;
+}
+
+/** Budapesti falióra-idő → időpont (a nap / hónap túlcsordulhat, pl. dec. 32. = jan. 1.; nyári időre is jó). */
+export function budapestTime(y: number, m: number, d: number, h: number): number {
+  const wall = Date.UTC(y, m - 1, d, h);
+  const first = wall - tzOffsetMs(wall);
+  return wall - tzOffsetMs(first);
+}
+
+/** Mikortól használható újra a kupon, ha MOST váltották be (vagy a mostani időszakban már beváltották):
+ *  a következő kocsmai nap / hét (hétfő) / hónap eleje, hajnali 5 óra. Egyszeri kuponnál nincs ilyen. */
+export function nextUseAt(limit: Exclude<PerGuestLimit, "once">, now: number): number {
+  const { y, m, d } = localDate(now - DAY_START_HOUR * 3_600_000);
+  if (limit === "day") return budapestTime(y, m, d + 1, DAY_START_HOUR);
+  if (limit === "month") return budapestTime(y, m + 1, 1, DAY_START_HOUR);
+  const dow = (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7; // 0 = hétfő
+  return budapestTime(y, m, d + 7 - dow, DAY_START_HOUR);
+}
+
+const dayKey = (ms: number) => {
+  const { y, m, d } = localDate(ms);
+  return Date.UTC(y, m - 1, d) / 86_400_000;
+};
+
+/** „ma 5:00‑tól” / „holnap 5:00‑tól” / „hétfő, dec. 28. 5:00‑tól” (budapesti idő, a választott nyelven). */
+export function nextUseLabel(at: number, now: number): string {
+  const locale = textLang() === "en" ? "en-GB" : "hu-HU";
+  const time = new Intl.DateTimeFormat(locale, { timeZone: TZ, hour: "numeric", minute: "2-digit" }).format(new Date(at));
+  const diff = dayKey(at) - dayKey(now);
+  if (diff === 0) return tx("ma {time}‑tól", { time });
+  if (diff === 1) return tx("holnap {time}‑tól", { time });
+  const date = new Intl.DateTimeFormat(locale, { timeZone: TZ, weekday: "long", month: "short", day: "numeric" }).format(new Date(at));
+  return tx("{date} {time}‑tól", { date, time });
+}
+
+/** A kupon kártyáján a gyakoriság alatti sor: felhasználta-e már, és mikor használhatja újra.
+ *  Ha a következő időszak már az akció vége utánra esne, azt írjuk ki. */
+export function couponUseNote(c: Pick<CouponCard, "limit" | "used" | "until">, now: number): { used: boolean; text?: string } {
+  if (!c.limit) return { used: false };
+  if (c.limit === "once") return c.used ? { used: true, text: tx("Felhasználtad – ez egyszer használható kupon.") } : { used: false };
+  const at = nextUseAt(c.limit, now);
+  const over = c.until !== undefined && at >= c.until;
+  if (c.used)
+    return { used: true, text: over ? tx("Felhasználtad. Az akció addigra véget ér, újra már nem használható.") : tx("Felhasználtad. Újra használhatod: {when}", { when: nextUseLabel(at, now) }) };
+  return { used: false, text: over ? tx("Beváltás után az akció végéig már nem használható újra.") : tx("Ha most beváltod, legközelebb: {when}", { when: nextUseLabel(at, now) }) };
 }
 
 // ---------- érvényesség ----------
@@ -134,6 +184,8 @@ export interface CouponCard {
   /** A kupon kódja (csak nyilvános kuponnál kerül a vendéghez – a QR-rendelésnél ezzel kerül a kosárba). */
   code: string;
   kind: PromoCode["kind"];
+  /** A kedvezmény értéke (% / Ft / akciós ár) – az italonkénti ár kiírásához. */
+  value: number;
   title: string;
   deal: string;
   perGuest: string;
@@ -143,22 +195,28 @@ export interface CouponCard {
   itemIds: string[];
   /** A vendég a mostani időszakban már felhasználta – ekkor a gomb helyett ez a szöveg. */
   usedText?: string;
+  /** Vendégenkénti gyakoriság (a „mikor használhatod újra” kiírásához a vendég nyelvén / idejében). */
+  limit?: PerGuestLimit;
+  /** A vendég a mostani időszakban már felhasználta. */
+  used?: boolean;
 }
 
-export function couponCard(c: PromoCode, menu: readonly MenuItem[], used: boolean, describe: (c: PromoCode) => string): CouponCard {
+export function couponCard(c: PromoCode, menu: readonly MenuItem[], used: boolean, describe: (c: PromoCode) => string, now?: number): CouponCard {
   const items = eligibleItems(c, menu);
   const one = items.length === 1 ? items[0] : undefined;
   return {
     id: c.id,
     code: c.code,
     kind: c.kind,
+    value: c.value,
     title: c.title?.trim() || describe(c),
     deal: describe(c),
     perGuest: perGuestText(c.perGuest),
     ...(c.endsAt !== undefined ? { until: c.endsAt } : {}),
     ...(one ? { example: { itemId: one.id, name: one.name, ...unitDeal(c, one.priceHuf) } } : {}),
     itemIds: items.map((m) => m.id),
-    ...(used && c.perGuest ? { usedText: nextUseText(c.perGuest) } : {}),
+    ...(used && c.perGuest ? { usedText: nextUseText(c.perGuest, now), used: true } : {}),
+    ...(c.perGuest ? { limit: c.perGuest } : {}),
   };
 }
 

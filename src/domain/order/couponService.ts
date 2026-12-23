@@ -36,7 +36,7 @@ export async function listVenueCoupons(d: Deps, venueId: string, deviceId?: stri
   if (!codes.length) return [];
   const [menu, guestRef] = await Promise.all([d.store.getMenu(venueId), guestRefFor(d, venueId, deviceId)]);
   const redemptions = guestRef ? await d.store.getRedemptions(venueId) : [];
-  return codes.map((c) => couponCard(c, menu, usedByGuest(c, redemptions, guestRef, now), describe(menu)));
+  return codes.map((c) => couponCard(c, menu, usedByGuest(c, redemptions, guestRef, now), describe(menu), now));
 }
 
 export interface VenueCoupons {

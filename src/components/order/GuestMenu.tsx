@@ -23,7 +23,7 @@ import type { FeedbackSummary } from "../../domain/order/feedback";
 import { createOrder, getGuestOrder, getVenueFeedback, quoteCart, resolveTable, type CreateOrderResult, type GuestOrderView, type Quote, type TableInfo } from "../../domain/order/service";
 import type { CartLine } from "../../domain/order/types";
 import { listVenueCoupons } from "../../domain/order/couponService";
-import type { CouponCard } from "../../domain/order/coupons";
+import { couponUseNote, unitDeal, type CouponCard } from "../../domain/order/coupons";
 import { usePerformBack } from "./nav";
 import { go } from "./route";
 
@@ -226,15 +226,30 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
     if (r.added > 0) setOpen(true);
   };
   const blocked = info.blocks.length > 0;
-  /** Kupon a kosárba: a kiválasztott ital (1+1-nél 2 db) + a kupon kódja – egy rendeléshez egy kupon. */
-  const addCoupon = (c: CouponCard, itemId: string) => {
-    const need = c.kind === "bogo" ? 2 : 1;
+  // Kupon a QR-rendelésben: plusz / mínusz, mint egy italnál (a kosár nem nyílik ki). Egy rendeléshez egy kupon;
+  // az 1+1-nél az első „+” a párt teszi be (2 db), és ha a jogosult italok száma a kupon minimuma alá csökken,
+  // a kupon kikerül a rendelésből.
+  const couponNeed = (c: CouponCard) => (c.kind === "bogo" ? 2 : 1);
+  const couponQty = (c: CouponCard) => c.itemIds.reduce((n, id) => n + qty(id), 0);
+  const couponPlus = (c: CouponCard, itemId: string) => {
+    if (code !== c.code) {
+      setCart((x) => changeQty(x, itemId, Math.max(1, couponNeed(c) - couponQty(c))));
+      setCodeMsg(null);
+      setCode(c.code);
+      setCodeInput(c.code);
+    } else setCart((x) => changeQty(x, itemId, 1));
+  };
+  const couponMinus = (c: CouponCard, itemId: string) => {
     const have = qty(itemId);
-    if (have < need) setCart((x) => changeQty(x, itemId, need - have));
+    if (!have) return;
+    if (couponQty(c) - 1 >= couponNeed(c)) return add(itemId, -1);
+    // a kupon minimuma alá menne: a kupon kikerül, és a hozzá betett darab(ok) is
+    const drop = Math.min(have, couponNeed(c));
+    setCode("");
+    setCodeInput("");
     setCodeMsg(null);
-    setCode(c.code);
-    setCodeInput(c.code);
-    setOpen(true);
+    if (drop >= have) remove(itemId);
+    else setCart((x) => changeQty(x, itemId, -drop));
   };
   const itemById = (id: string) => info.menu.find((m) => m.id === id);
 
@@ -325,33 +340,58 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
           <section aria-label={tr("Kuponok")}>
             <h2 className="cat hh">{tr("🎟️ Kuponok")}</h2>
             <div className="coupons">
-              {coupons.map((c) => (
-                <div className={`coupon ${code === c.code ? "on" : ""}`} key={c.id}>
-                  <div className="coupon-main">
-                    <div className="coupon-title">{c.title}</div>
-                    <div className="small">{c.deal}</div>
-                    <div className="muted small">{c.perGuest}</div>
-                  </div>
-                  {c.usedText ? (
-                    <div className="muted small coupon-used">{c.usedText}</div>
-                  ) : code === c.code ? (
-                    <span className="coupon-in">{tr("✓ A kosárban")}</span>
-                  ) : (
-                    <div className="coupon-adds">
-                      {c.itemIds
-                        .map(itemById)
-                        .filter((m): m is NonNullable<typeof m> => !!m && m.available)
-                        .slice(0, 6)
-                        .map((m) => (
-                          <button key={m.id} className="btn post-add" onClick={() => addCoupon(c, m.id)} disabled={blocked} aria-label={tr("{name} a kosárba a kuponnal", { name: m.name })}>
-                            <span>+ {dn(tr(m.name))}{c.kind === "bogo" ? " ×2" : ""}</span>
-                            <span className="num">{huf(m.priceHuf)}</span>
-                          </button>
-                        ))}
+              {coupons.map((c) => {
+                const active = code === c.code;
+                const note = couponUseNote(c, Date.now());
+                const other = !active && code ? coupons.find((x) => x.code === code) : undefined;
+                const items = c.itemIds.map(itemById).filter((m): m is NonNullable<typeof m> => !!m && m.available).slice(0, 6);
+                return (
+                  <div className={`coupon ${active ? "on" : ""} ${note.used ? "used" : ""}`} key={c.id}>
+                    <div className="coupon-main">
+                      <div className="coupon-title">
+                        {c.title}
+                        {active && <span className="coupon-in">{tr(" ✓ A kosárban")}</span>}
+                      </div>
+                      <div className="small">{c.deal}</div>
+                      <div className="muted small">{c.perGuest}</div>
+                      {note.text && <div className={`small coupon-next ${note.used ? "used" : "muted"}`}>{note.text}</div>}
+                      {other && !note.used && <div className="muted small">{tr("Egy rendeléshez egy kupon – ez lecseréli ezt: {title}", { title: other.title })}</div>}
                     </div>
-                  )}
-                </div>
-              ))}
+                    {!note.used && items.length > 0 && (
+                      <div className="coupon-items">
+                        {items.map((m) => {
+                          const d = unitDeal(c, m.priceHuf);
+                          const n = active ? qty(m.id) : 0;
+                          return (
+                            <div className="coupon-item" key={m.id}>
+                              <div className="coupon-item-main">
+                                <div className="ellipsis">{dn(tr(m.name))}</div>
+                                <div className="small coupon-price num">
+                                  {d.units === 2 ? tr("2 db: ") : ""}
+                                  <s className="muted">{huf(d.fromHuf)}</s> → <b>{huf(d.toHuf)}</b>
+                                </div>
+                              </div>
+                              <div className="qty">
+                                {n > 0 && (
+                                  <>
+                                    <button aria-label={tr("{name}: eggyel kevesebb", { name: m.name })} onClick={() => couponMinus(c, m.id)}>
+                                      −
+                                    </button>
+                                    <b>{n}</b>
+                                  </>
+                                )}
+                                <button className="add" aria-label={tr("{name} a kosárba a kuponnal", { name: m.name })} onClick={() => couponPlus(c, m.id)} disabled={blocked}>
+                                  +
+                                </button>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </section>
         )}
