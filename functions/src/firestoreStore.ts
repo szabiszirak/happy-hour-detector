@@ -1,11 +1,12 @@
 // Firestore-adapter a Store porthoz (Admin SDK: a biztonsági szabályokat megkerüli, ezért csak a szerveren fut).
-// Gyűjtemények: venues/{v}, venues/{v}/tables/{t}, venues/{v}/menu/{i}, orders/{o}, paymentEvents/{auto}, staff/{uid}.
+// Gyűjtemények: venues/{v}, venues/{v}/tables/{t}, venues/{v}/menu/{i}, orders/{o}, paymentEvents/{auto}, staff/{uid},
+// kuponok: promoCodes/{v}/codes/{c}, couponRedemptions/{v}/items/{r}, couponClaims/{v}/items/{c} (kliensről nem olvashatók).
 import type { Firestore } from "firebase-admin/firestore";
 import { FINAL_STATUSES } from "../../src/domain/order/orderState";
 import type { Store } from "../../src/domain/order/service";
 import { FieldValue } from "firebase-admin/firestore";
 import type { FeedbackSuggestion, GuestFeedback } from "../../src/domain/order/feedback";
-import type { MenuItem, Order, PromoCode, PromoPost, Table, Venue, VenueImage } from "../../src/domain/order/types";
+import type { CouponClaim, CouponRedemption, MenuItem, Order, PromoCode, PromoPost, Table, Venue, VenueImage } from "../../src/domain/order/types";
 
 const ACTIVE = ["pending_payment", "paid", "accepted", "ready", "rejected", "refund_pending", "refund_failed", "attention"].filter(
   (s) => !(FINAL_STATUSES as readonly string[]).includes(s),
@@ -97,6 +98,35 @@ export function firestoreStore(db: Firestore): Store {
     },
     async deletePromoCode(venueId, id) {
       await db.doc(`promoCodes/${venueId}/codes/${id}`).delete();
+    },
+    async getRedemptions(venueId) {
+      const q = await db.collection(`couponRedemptions/${venueId}/items`).get();
+      return q.docs.map((d) => ({ ...(d.data() as Omit<CouponRedemption, "id">), id: d.id }) as CouponRedemption);
+    },
+    async addRedemption(r) {
+      const { id, ...rest } = r;
+      await db.doc(`couponRedemptions/${r.venueId}/items/${id}`).set(rest);
+    },
+    async getClaims(venueId, sinceMs) {
+      const q = await db.collection(`couponClaims/${venueId}/items`).where("createdAt", ">=", sinceMs).get();
+      return q.docs.map((d) => ({ ...(d.data() as Omit<CouponClaim, "id">), id: d.id }) as CouponClaim);
+    },
+    async putClaim(c) {
+      const { id, ...rest } = c;
+      await db.doc(`couponClaims/${c.venueId}/items/${id}`).set(rest);
+    },
+    async mutateClaim(venueId, id, fn) {
+      const ref = db.doc(`couponClaims/${venueId}/items/${id}`);
+      return db.runTransaction(async (tx) => {
+        const snap = await tx.get(ref);
+        if (!snap.exists) return null;
+        const next = fn({ ...(snap.data() as Omit<CouponClaim, "id">), id: snap.id } as CouponClaim);
+        if (!next) return null;
+        const { id: _id, ...rest } = next;
+        void _id;
+        tx.set(ref, rest);
+        return next;
+      });
     },
     // nyilvános vélemény: venues/{v}/feedback/{orderId}; javaslat (csak személyzet): feedbackPrivate/{v}/items/{orderId}
     async getFeedback(venueId) {

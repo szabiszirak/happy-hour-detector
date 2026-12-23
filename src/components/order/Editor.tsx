@@ -1,4 +1,4 @@
-// Kocsmáros: Kínálat-szerkesztő – étlap (saját árak, képek), akciók (kép + szöveg), promóciós kódok.
+// Kocsmáros: Kínálat-szerkesztő – étlap (saját árak, képek), akciók (kép + szöveg), kuponok és promóciós kódok.
 // Minden mentés a szerveroldali ellenőrzésen megy át (staffSave…), és a vendég étlapján azonnal megjelenik.
 import { t, huf, loc } from "../../i18n";
 import { useState, type ReactNode } from "react";
@@ -14,6 +14,7 @@ import { DEMO_STAFF, DEMO_VENUE } from "../../data/order/demoSeed";
 import { CATEGORY_LABEL, CATEGORY_ORDER } from "../../domain/order/menu";
 import { backAction, type EditorTab } from "../../domain/order/navigation";
 import { describeCode, normalizeCode } from "../../domain/order/promo";
+import { endOfDateInput, endToDateInput, perGuestText, startOfDateInput, startToDateInput, suggestCode } from "../../domain/order/coupons";
 import {
   staffDeleteImage,
   staffDeletePromoCode,
@@ -28,7 +29,7 @@ import {
   staffSetPostActive,
   staffSetPostImage,
 } from "../../domain/order/service";
-import type { MenuCategory, MenuItem, NoteChips, PromoCode, PromoPost, VenueImage } from "../../domain/order/types";
+import type { MenuCategory, MenuItem, NoteChips, PerGuestLimit, PromoCode, PromoPost, VenueImage } from "../../domain/order/types";
 import { usePerformBack } from "./nav";
 
 const V = DEMO_VENUE.id;
@@ -36,7 +37,22 @@ const STAFF = DEMO_STAFF;
 
 type ItemDraft = { id?: string; name: string; category: MenuCategory; price: string; volume: string; available: boolean; imageId?: string };
 type PostDraft = { id?: string; createdAt?: number; imageId?: string; title: string; caption: string; itemIds: string[]; active: boolean; endsAt: string };
-type CodeDraft = { id?: string; code: string; kind: PromoCode["kind"]; value: string; all: boolean; itemIds: string[]; active: boolean; endsAt: string; maxUses: string; minEligible: string };
+type CodeDraft = {
+  id?: string;
+  title: string;
+  code: string;
+  kind: PromoCode["kind"];
+  value: string;
+  all: boolean;
+  itemIds: string[];
+  active: boolean;
+  visibility: "public" | "secret";
+  perGuest: PerGuestLimit | "";
+  startsAt: string;
+  endsAt: string;
+  maxUses: string;
+  minEligible: string;
+};
 type Sheet = { kind: "item"; draft: ItemDraft } | { kind: "post"; draft: PostDraft } | { kind: "code"; draft: CodeDraft };
 
 const toInt = (s: string) => (s.trim() === "" ? undefined : Number(s.replace(/\s/g, "")));
@@ -145,20 +161,26 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
     else setErrors(r.messages);
   }
   async function saveCode(d: CodeDraft) {
-    const value = toInt(d.value);
+    const value = d.kind === "bogo" ? 1 : toInt(d.value);
+    const startsAt = startOfDateInput(d.startsAt);
+    const endsAt = endOfDateInput(d.endsAt);
     const r = await staffSavePromoCode(backend.deps, STAFF, {
       ...(d.id ? { id: d.id } : {}),
       venueId: V,
       code: d.code,
+      ...(d.title.trim() ? { title: d.title.trim() } : {}),
       kind: d.kind,
       value: value ?? NaN,
       scope: d.all ? { all: true } : { all: false, itemIds: d.itemIds },
+      visibility: d.visibility,
+      ...(d.perGuest ? { perGuest: d.perGuest } : {}),
       active: d.active,
-      ...(fromLocalInput(d.endsAt) ? { endsAt: fromLocalInput(d.endsAt) } : {}),
+      ...(startsAt !== undefined ? { startsAt } : {}),
+      ...(endsAt !== undefined ? { endsAt } : {}),
       ...(toInt(d.maxUses) !== undefined ? { maxUses: toInt(d.maxUses) } : {}),
       ...(toInt(d.minEligible) !== undefined ? { minEligibleHuf: toInt(d.minEligible) } : {}),
     });
-    if (r.ok) done(t("Kód mentve: {code}", { code: r.value.code }));
+    if (r.ok) done(r.value.visibility === "public" ? t("Kupon mentve – a vendégek látják az appban: {code}", { code: r.value.code }) : t("Kód mentve: {code}", { code: r.value.code }));
     else setErrors(r.messages);
   }
 
@@ -174,17 +196,29 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
     c
       ? {
           id: c.id,
+          title: c.title ?? "",
           code: c.code,
           kind: c.kind,
           value: String(c.value),
           all: c.scope.all,
           itemIds: c.scope.all ? [] : c.scope.itemIds,
           active: c.active,
-          endsAt: toLocalInput(c.endsAt),
+          visibility: c.visibility ?? "secret",
+          perGuest: c.perGuest ?? "",
+          startsAt: startToDateInput(c.startsAt),
+          endsAt: endToDateInput(c.endsAt),
           maxUses: c.maxUses !== undefined ? String(c.maxUses) : "",
           minEligible: c.minEligibleHuf !== undefined ? String(c.minEligibleHuf) : "",
         }
-      : { code: "", kind: "percent", value: "10", all: true, itemIds: [], active: true, endsAt: "", maxUses: "", minEligible: "" };
+      : { title: "", code: "", kind: "percent", value: "20", all: false, itemIds: [], active: true, visibility: "public", perGuest: "day", startsAt: "", endsAt: "", maxUses: "", minEligible: "" };
+  // beváltások kuponként (pult / rendelés, különböző vendégek)
+  const stats = new Map<string, { bar: number; order: number; guests: Set<string> }>();
+  for (const r of data.redemptions.filter((x) => x.venueId === V)) {
+    const st = stats.get(r.codeId) ?? { bar: 0, order: 0, guests: new Set<string>() };
+    st[r.via]++;
+    if (r.guestRef) st.guests.add(r.guestRef);
+    stats.set(r.codeId, st);
+  }
 
   return (
     <>
@@ -198,7 +232,7 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
             {t("Akciók (képek)")}
           </a>
           <a className={tab === "codes" ? "on" : ""} href="#/pult/kinalat/kodok">
-            {t("Promóciós kódok")}
+            {t("Kuponok")}
           </a>
           <a className={tab === "chips" ? "on" : ""} href="#/pult/kinalat/valasztok">
             {t("Gyorsválasztók")}
@@ -305,22 +339,34 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
         {tab === "codes" && (
           <>
             <div className="row spread">
-              <p className="muted small">{t("Te döntöd el: melyik italra (vagy mindegyikre), hány százalék vagy mekkora összeg. Egy rendeléshez egy kód használható.")}</p>
+              <p className="muted small">
+                {t("Nyilvános kupon: a vendégek látják az appban, a pultnál egy 4 karakteres kóddal vagy a QR-rendelésnél a kosárban váltják be. Titkos kód: csak aki ismeri (szórólap, Instagram). Te döntöd el, melyik italra, mekkora kedvezmény, meddig és vendégenként milyen gyakran.")}
+              </p>
               <button className="btn primary" onClick={() => open({ kind: "code", draft: codeDraft() })}>
-                {t("+ Új kód")}
+                {t("+ Új kupon")}
               </button>
             </div>
-            {!codes.length && <div className="card muted">{t("Még nincs promóciós kód.")}</div>}
+            {!codes.length && <div className="card muted">{t("Még nincs kupon.")}</div>}
             <div className="card list">
-              {codes.map((c) => (
+              {codes.map((c) => {
+                const st = stats.get(c.id);
+                return (
                 <div className="item" key={c.id}>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div className="name code-name">{c.code}</div>
+                    <div className="name">
+                      {c.title ? <b>{c.title}</b> : null} <span className="code-name">{c.code}</span>{" "}
+                      <span className={`coupon-vis ${c.visibility === "public" ? "pub" : "sec"}`}>{c.visibility === "public" ? t("🎟️ nyilvános") : t("🔒 titkos")}</span>
+                    </div>
                     <div className="muted small">
-                      {describeCode(c, menu)}{" "}{t("· felhasználva:")}{" "}{c.usedCount}
-                      {c.maxUses !== undefined ? `/${c.maxUses}` : ""}
-                      {c.endsAt ? t(" · lejár: {p0}", { p0: new Date(c.endsAt).toLocaleDateString(loc()) }) : ""}
-                      {!c.active && " · kikapcsolva"}
+                      {describeCode(c, menu)} · {perGuestText(c.perGuest)}
+                      {c.startsAt ? t(" · ettől: {p0}", { p0: new Date(c.startsAt).toLocaleDateString(loc()) }) : ""}
+                      {c.endsAt ? t(" · eddig: {p0}", { p0: new Date(endToDateInput(c.endsAt)).toLocaleDateString(loc()) }) : ""}
+                      {!c.active && t(" · kikapcsolva")}
+                    </div>
+                    <div className="muted small">
+                      {t("Beváltva: {n}", { n: c.usedCount })}
+                      {c.maxUses !== undefined ? ` / ${c.maxUses}` : ""}
+                      {st ? t(" (pultnál {bar}, rendelésben {order}; {guests} vendég)", { bar: st.bar, order: st.order, guests: st.guests.size }) : ""}
                     </div>
                   </div>
                   <label className="switch small">
@@ -331,7 +377,8 @@ export function Editor({ tab = "menu" }: { tab?: EditorTab }) {
                   </button>
                   <DeleteButton onConfirm={() => staffDeletePromoCode(backend.deps, STAFF, V, c.id)} />
                 </div>
-              ))}
+                );
+              })}
             </div>
           </>
         )}
@@ -532,40 +579,81 @@ function PostForm({ d, set, images, menu, imageField }: { d: PostDraft; set: (d:
 }
 
 function CodeForm({ d, set, menu }: { d: CodeDraft; set: (d: CodeDraft) => void; menu: readonly MenuItem[] }) {
-  const value = toInt(d.value) ?? 0;
+  const value = d.kind === "bogo" ? 1 : (toInt(d.value) ?? 0);
   const preview = d.all || d.itemIds.length ? describeCode({ kind: d.kind, value, scope: d.all ? { all: true } : { all: false, itemIds: d.itemIds } }, menu) : "";
+  const kinds: { k: PromoCode["kind"]; label: string }[] = [
+    { k: "percent", label: t("Százalék (−%)") },
+    { k: "amount", label: t("Forint (−Ft)") },
+    { k: "fixedPrice", label: t("Akciós ár") },
+    { k: "bogo", label: t("1+1") },
+  ];
+  const limits: { k: PerGuestLimit | ""; label: string }[] = [
+    { k: "once", label: t("Egyszer") },
+    { k: "day", label: t("Naponta 1×") },
+    { k: "week", label: t("Hetente 1×") },
+    { k: "month", label: t("Havonta 1×") },
+    { k: "", label: t("Korlátlan") },
+  ];
   return (
     <>
-      <h2>{d.id ? t("Kód szerkesztése") : t("Új promóciós kód")}</h2>
+      <h2>{d.id ? t("Kupon szerkesztése") : t("Új kupon")}</h2>
+      <Field label={t("A kupon neve (ezt látja a vendég)")} hint={t("pl. Téli Soproni-akció – legfeljebb 40 karakter")}>
+        <input className="field" maxLength={40} placeholder={t("pl. Happy Thursday")} value={d.title} onChange={(e) => set({ ...d, title: e.target.value })} />
+      </Field>
+      <div className="fieldset">
+        <span>{t("Ki láthatja?")}</span>
+        <div className="seg" role="radiogroup">
+          <button type="button" role="radio" aria-checked={d.visibility === "public"} className={d.visibility === "public" ? "on" : ""} onClick={() => set({ ...d, visibility: "public" })}>
+            {t("🎟️ Mindenki az appban")}
+          </button>
+          <button type="button" role="radio" aria-checked={d.visibility === "secret"} className={d.visibility === "secret" ? "on" : ""} onClick={() => set({ ...d, visibility: "secret" })}>
+            {t("🔒 Titkos kód")}
+          </button>
+        </div>
+        <span className="muted small">
+          {d.visibility === "public"
+            ? t("Megjelenik a hely adatlapján és a QR-étlapon. A vendég a pultnál egy 4 karakteres kódot mutat, vagy a QR-rendelésnél a kosárba teszi.")
+            : t("Nem jelenik meg sehol – csak aki ismeri a kódot (szórólap, Instagram), az írhatja be a kosárban, vagy mondhatja a pultnál.")}
+        </span>
+      </div>
       <Field label={t("Kód")} hint={d.code ? t("Így kell beírni: {p0} (kis/nagybetű, ékezet nem számít)", { p0: normalizeCode(d.code) || "–" }) : t("3–16 karakter: betű, szám, kötőjel")}>
-        <input className="field code-input" placeholder={t("pl. NYAR10")} value={d.code} maxLength={20} onChange={(e) => set({ ...d, code: e.target.value })} />
+        <div className="row">
+          <input className="field code-input" placeholder={t("pl. NYAR10")} value={d.code} maxLength={20} onChange={(e) => set({ ...d, code: e.target.value })} />
+          <button type="button" className="btn" onClick={() => set({ ...d, code: suggestCode(d.title) })}>
+            {t("Generálás")}
+          </button>
+        </div>
       </Field>
       <div className="fieldset">
         <span>{t("Kedvezmény")}</span>
-        <div className="seg" role="radiogroup">
-          <button type="button" role="radio" aria-checked={d.kind === "percent"} className={d.kind === "percent" ? "on" : ""} onClick={() => set({ ...d, kind: "percent" })}>
-            {t("Százalék")}
-          </button>
-          <button type="button" role="radio" aria-checked={d.kind === "amount"} className={d.kind === "amount" ? "on" : ""} onClick={() => set({ ...d, kind: "amount" })}>
-            {t("Fix összeg (Ft)")}
-          </button>
+        <div className="seg wrap" role="radiogroup">
+          {kinds.map((x) => (
+            <button key={x.k} type="button" role="radio" aria-checked={d.kind === x.k} className={d.kind === x.k ? "on" : ""} onClick={() => set({ ...d, kind: x.k })}>
+              {x.label}
+            </button>
+          ))}
         </div>
-        <input
-          className="field"
-          inputMode="numeric"
-          aria-label={d.kind === "percent" ? t("Százalék") : t("Összeg forintban")}
-          value={d.value}
-          onChange={(e) => set({ ...d, value: e.target.value.replace(/[^\d\s]/g, "") })}
-        />
+        {d.kind === "bogo" ? (
+          <span className="muted small">{t("Két jogosult italból az olcsóbbik ingyenes (egy beváltás = 2 ital).")}</span>
+        ) : (
+          <input
+            className="field"
+            inputMode="numeric"
+            aria-label={d.kind === "percent" ? t("Százalék") : d.kind === "fixedPrice" ? t("Akciós ár forintban") : t("Összeg forintban")}
+            placeholder={d.kind === "percent" ? t("pl. 20 (%)") : d.kind === "fixedPrice" ? t("pl. 990 (Ft – ennyiért adod)") : t("pl. 300 (Ft kedvezmény)")}
+            value={d.value}
+            onChange={(e) => set({ ...d, value: e.target.value.replace(/[^\d\s]/g, "") })}
+          />
+        )}
       </div>
       <div className="fieldset">
-        <span>{t("Mire érvényes?")}</span>
+        <span>{t("Melyik italra?")}</span>
         <div className="seg" role="radiogroup">
-          <button type="button" role="radio" aria-checked={d.all} className={d.all ? "on" : ""} onClick={() => set({ ...d, all: true })}>
-            {t("Minden italra")}
-          </button>
           <button type="button" role="radio" aria-checked={!d.all} className={!d.all ? "on" : ""} onClick={() => set({ ...d, all: false })}>
             {t("Kiválasztott italokra")}
+          </button>
+          <button type="button" role="radio" aria-checked={d.all} className={d.all ? "on" : ""} onClick={() => set({ ...d, all: true })}>
+            {t("Minden italra")}
           </button>
         </div>
         {!d.all && (
@@ -585,22 +673,42 @@ function CodeForm({ d, set, menu }: { d: CodeDraft; set: (d: CodeDraft) => void;
           </div>
         )}
       </div>
+      <div className="fieldset">
+        <span>{t("Egy vendég milyen gyakran használhatja?")}</span>
+        <div className="seg wrap" role="radiogroup">
+          {limits.map((x) => (
+            <button key={x.k || "none"} type="button" role="radio" aria-checked={d.perGuest === x.k} className={d.perGuest === x.k ? "on" : ""} onClick={() => set({ ...d, perGuest: x.k })}>
+              {x.label}
+            </button>
+          ))}
+        </div>
+        {d.perGuest === "day" && <span className="muted small">{t("A nap hajnali 5-kor fordul: aki éjjel 1-kor váltotta be, az még az aznapi kuponját használta el.")}</span>}
+      </div>
       <div className="two">
-        <Field label={t("Lejárat (nem kötelező)")}>
-          <input className="field" type="datetime-local" value={d.endsAt} onChange={(e) => set({ ...d, endsAt: e.target.value })} />
+        <Field label={t("Mettől? (nem kötelező)")}>
+          <input className="field" type="date" value={d.startsAt} onChange={(e) => set({ ...d, startsAt: e.target.value })} />
         </Field>
-        <Field label={t("Hányszor használható (nem kötelező)")}>
-          <input className="field" inputMode="numeric" placeholder={t("korlátlan")} value={d.maxUses} onChange={(e) => set({ ...d, maxUses: e.target.value.replace(/\D/g, "") })} />
+        <Field label={t("Meddig? (nem kötelező)")} hint={t("Az utolsó nap éjszakája is belefér (másnap hajnali 5-ig).")}>
+          <input className="field" type="date" value={d.endsAt} onChange={(e) => set({ ...d, endsAt: e.target.value })} />
         </Field>
       </div>
-      <Field label={t("Minimum rendelés a jogosult italokból (Ft, nem kötelező)")}>
-        <input className="field" inputMode="numeric" placeholder={t("nincs")} value={d.minEligible} onChange={(e) => set({ ...d, minEligible: e.target.value.replace(/\D/g, "") })} />
-      </Field>
+      <div className="two">
+        <Field label={t("Összesen hány darab? (nem kötelező)")}>
+          <input className="field" inputMode="numeric" placeholder={t("korlátlan")} value={d.maxUses} onChange={(e) => set({ ...d, maxUses: e.target.value.replace(/\D/g, "") })} />
+        </Field>
+        <Field label={t("Minimum rendelés a QR-rendelésnél (Ft, nem kötelező)")}>
+          <input className="field" inputMode="numeric" placeholder={t("nincs")} value={d.minEligible} onChange={(e) => set({ ...d, minEligible: e.target.value.replace(/\D/g, "") })} />
+        </Field>
+      </div>
       <label className="check">
         <input type="checkbox" checked={d.active} onChange={(e) => set({ ...d, active: e.target.checked })} />
         <span>{t("Aktív (beváltható)")}</span>
       </label>
-      {preview && <div className="notice">{t("Előnézet:")}{" "}{preview}</div>}
+      {preview && (
+        <div className="notice">
+          {t("Előnézet:")} <b>{d.title.trim() || preview}</b> – {preview} · {perGuestText(d.perGuest || undefined)}
+        </div>
+      )}
     </>
   );
 }

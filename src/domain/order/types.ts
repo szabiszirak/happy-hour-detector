@@ -92,26 +92,69 @@ export interface PromoPost {
   createdAt: number;
 }
 
-/** Promóciós kód – a kocsmáros állítja be, mire és mennyi kedvezményt ad. Egy rendeléshez egy kód. */
+/** Kedvezmény fajtája. percent / amount: a jogosult tételekre; fixedPrice / bogo: egy beváltás = egy ital (1+1-nél kettő). */
+export type CouponKind = "percent" | "amount" | "fixedPrice" | "bogo";
+/** Vendégenként milyen gyakran használható: egyszer, naponta, hetente, havonta (üres = korlátlan). */
+export type PerGuestLimit = "once" | "day" | "week" | "month";
+
+/**
+ * Kupon / promóciós kód – a kocsmáros állítja be, mire és mennyi kedvezményt ad. Egy rendeléshez egy kód.
+ * 2026-12-23: nyilvános kupon (a vendég az appban látja, és a pultnál egy 4 karakteres kóddal vagy a QR-rendelésnél
+ * a kosárban váltja be) vagy titkos kód (csak aki ismeri – szórólap, Instagram); vendégenkénti gyakoriság.
+ */
 export interface PromoCode {
   id: string;
   venueId: string;
   /** Normalizált alak: nagybetű, ékezet és szóköz nélkül (A–Z, 0–9, kötőjel), 3–16 karakter. */
   code: string;
-  kind: "percent" | "amount";
-  /** percent: 1–90 (%); amount: egész forint, a jogosult tételek összegéből vonjuk le. */
+  /** A kupon neve a vendégnek (pl. „Téli Soproni-akció”); régi kódoknál üres. */
+  title?: string;
+  kind: CouponKind;
+  /** percent: 1–90 (%); amount: levonás egész forintban; fixedPrice: az ital akciós ára (Ft); bogo: nem használt (1). */
   value: number;
   /** Mire érvényes: minden italra, vagy a kiválasztottakra. */
   scope: { all: true } | { all: false; itemIds: string[] };
+  /** public: megjelenik az appban (térképes adatlap, QR-étlap); secret (alapértelmezés): csak a kód ismeretében. */
+  visibility?: "public" | "secret";
+  /** Vendégenként milyen gyakran (egyszer / naponta / hetente / havonta); üres = korlátlan. */
+  perGuest?: PerGuestLimit;
   active: boolean;
   startsAt?: number;
   endsAt?: number;
-  /** Ennyi kifizetett rendelésnél használható (üres = korlátlan). */
+  /** Összesen ennyi beváltás (kifizetett rendelés + pultnál beváltott kupon); üres = korlátlan. */
   maxUses?: number;
   usedCount: number;
-  /** Legkisebb jogosult összeg, amitől érvényes (pl. 3000 Ft felett). */
+  /** Legkisebb jogosult összeg, amitől érvényes (pl. 3000 Ft felett) – csak a QR-rendelésnél. */
   minEligibleHuf?: number;
   createdAt: number;
+}
+
+/**
+ * Pultnál beváltandó kupon: a vendég a „Kupon használata” gombra kap egy rövid (4 karakteres) kódot, amit a pultos
+ * beír. 10 percig érvényes, egyszer váltható be. A vendég-azonosító álnevesített (böngésző + hely lenyomata).
+ */
+export interface CouponClaim {
+  id: string;
+  venueId: string;
+  codeId: string;
+  shortCode: string;
+  guestRef: string;
+  createdAt: number;
+  expiresAt: number;
+  redeemedAt?: number;
+}
+
+/** Egy beváltás (pultnál vagy kifizetett QR-rendeléssel) – a vendégenkénti gyakorisághoz és a statisztikához. */
+export interface CouponRedemption {
+  id: string;
+  venueId: string;
+  codeId: string;
+  guestRef?: string;
+  /** A vendégenkénti korlát időszaka (pl. "day:2026-12-23"), a beváltás pillanatában számolva. */
+  periodKey?: string;
+  via: "bar" | "order";
+  orderId?: string;
+  at: number;
 }
 
 /** A vendég kosara – csak tételazonosító + darabszám + megjegyzés. Árat a kliens NEM küld. */

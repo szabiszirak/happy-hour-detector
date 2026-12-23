@@ -17,14 +17,23 @@ export function normalizeCode(raw: string): string {
     .trim();
 }
 
-export function validatePromoCode(c: Partial<PromoCode>, menu: readonly Pick<MenuItem, "id" | "venueId">[], venueId: string): string[] {
+export function validatePromoCode(c: Partial<PromoCode>, menu: readonly (Pick<MenuItem, "id" | "venueId"> & { priceHuf?: number })[], venueId: string): string[] {
   const e: string[] = [];
   if (!c.code || !CODE_RE.test(c.code)) e.push(tx("A kód 3–16 karakter: betű, szám, kötőjel."));
   if (c.kind === "percent") {
     if (!Number.isInteger(c.value) || (c.value ?? 0) < 1 || (c.value ?? 0) > 90) e.push(tx("A százalék 1 és 90 közötti egész szám."));
   } else if (c.kind === "amount") {
     if (!Number.isSafeInteger(c.value) || (c.value ?? 0) < 1 || (c.value ?? 0) > 100_000) e.push(tx("Az összeg 1 és 100 000 Ft közötti egész szám."));
-  } else e.push(tx("Válaszd ki: százalék vagy fix összeg."));
+  } else if (c.kind === "fixedPrice") {
+    if (!Number.isSafeInteger(c.value) || (c.value ?? 0) < 1 || (c.value ?? 0) > 100_000) e.push(tx("Az akciós ár 1 és 100 000 Ft közötti egész szám."));
+    else if (c.scope && !c.scope.all && c.scope.itemIds.length) {
+      const prices = c.scope.itemIds.map((id) => menu.find((m) => m.id === id)?.priceHuf);
+      if (prices.every((p) => p !== undefined && p <= (c.value ?? 0))) e.push(tx("Az akciós ár legyen kisebb a kiválasztott italok áránál."));
+    }
+  } else if (c.kind !== "bogo") e.push(tx("Válaszd ki a kedvezmény fajtáját."));
+  if (c.title !== undefined && c.title.trim().length > 40) e.push(tx("A kupon neve legfeljebb 40 karakter."));
+  if (c.visibility !== undefined && c.visibility !== "public" && c.visibility !== "secret") e.push(tx("Ismeretlen láthatóság."));
+  if (c.perGuest !== undefined && !["once", "day", "week", "month"].includes(c.perGuest)) e.push(tx("Ismeretlen gyakoriság."));
   if (!c.scope) e.push(tx("Add meg, mire érvényes."));
   else if (!c.scope.all) {
     if (!c.scope.itemIds.length) e.push(tx("Válassz legalább egy italt, vagy legyen érvényes mindenre."));
@@ -36,7 +45,7 @@ export function validatePromoCode(c: Partial<PromoCode>, menu: readonly Pick<Men
   return e;
 }
 
-export type CodeError = "unknown" | "inactive" | "not_started" | "expired" | "used_up" | "no_eligible_items" | "below_minimum";
+export type CodeError = "unknown" | "inactive" | "not_started" | "expired" | "used_up" | "no_eligible_items" | "below_minimum" | "need_two" | "guest_limit";
 
 export const CODE_ERROR_TEXT: Record<CodeError, string> = {
   unknown: "Nincs ilyen kód ennél a helynél.",
@@ -46,6 +55,8 @@ export const CODE_ERROR_TEXT: Record<CodeError, string> = {
   used_up: "Ezt a kódot már elhasználták.",
   no_eligible_items: "A kosárban nincs olyan ital, amire ez a kód érvényes.",
   below_minimum: "A kód csak nagyobb rendelésre érvényes.",
+  need_two: "Az 1+1 kuponhoz két jogosult ital kell a kosárban.",
+  guest_limit: "Ezt a kupont most már nem használhatod (vendégenként korlátozott).",
 };
 
 export type CodeResult = { ok: true; lines: OrderLine[]; discountHuf: Huf; eligibleHuf: Huf } | { ok: false; error: CodeError; minEligibleHuf?: Huf };
@@ -67,8 +78,26 @@ export function applyPromoCode(lines: readonly OrderLine[], code: PromoCode | un
   const eligibleHuf = base.reduce((s, x) => s + x, 0);
   if (eligibleHuf === 0) return { ok: false, error: "no_eligible_items" };
   if (code.minEligibleHuf !== undefined && eligibleHuf < code.minEligibleHuf) return { ok: false, error: "below_minimum", minEligibleHuf: code.minEligibleHuf };
-  const total = code.kind === "percent" ? Math.floor((eligibleHuf * code.value) / 100) : Math.min(code.value, eligibleHuf);
-  const shares = splitProportionally(total, base);
+  let shares: number[];
+  let total: number;
+  if (code.kind === "fixedPrice" || code.kind === "bogo") {
+    // egy beváltás = egy ital: fix árnál a legdrágább jogosult ital lesz akciós, 1+1-nél a legolcsóbb ingyenes
+    const units = lines.flatMap((l, i) => (eligible(code, l.itemId) ? Array.from({ length: l.qty }, () => ({ i, price: l.unitPriceHuf })) : []));
+    shares = lines.map(() => 0);
+    if (code.kind === "fixedPrice") {
+      const best = units.filter((u) => u.price > code.value).sort((a, b) => b.price - a.price || a.i - b.i)[0];
+      if (!best) return { ok: false, error: "no_eligible_items" };
+      shares[best.i] = best.price - code.value;
+    } else {
+      if (units.length < 2) return { ok: false, error: "need_two" };
+      const cheapest = [...units].sort((a, b) => a.price - b.price || a.i - b.i)[0];
+      shares[cheapest.i] = cheapest.price;
+    }
+    total = shares.reduce((s, x) => s + x, 0);
+  } else {
+    total = code.kind === "percent" ? Math.floor((eligibleHuf * code.value) / 100) : Math.min(code.value, eligibleHuf);
+    shares = splitProportionally(total, base);
+  }
   const out = lines.map((l, i) => {
     const list = l.unitPriceHuf * l.qty;
     const d = shares[i];
@@ -98,11 +127,19 @@ export function splitProportionally(total: number, weights: readonly number[]): 
 }
 
 export function describeCode(c: Pick<PromoCode, "kind" | "value" | "scope">, menu: readonly Pick<MenuItem, "id" | "name">[]): string {
-  const amount = c.kind === "percent" ? `−${c.value}%` : `−${formatHuf(c.value)}`;
-  if (c.scope.all) return `${amount} minden italra`;
-  const ids = c.scope.itemIds;
+  const ids = c.scope.all ? [] : c.scope.itemIds;
   const names = ids.map((id) => menu.find((m) => m.id === id)?.name ?? "?");
-  return `${amount}: ${names.slice(0, 3).join(", ")}${names.length > 3 ? tx(" és még {p0}", { p0: names.length - 3 }) : ""}`;
+  const list = `${names.slice(0, 3).join(", ")}${names.length > 3 ? tx(" és még {p0}", { p0: names.length - 3 }) : ""}`;
+  switch (c.kind) {
+    case "fixedPrice":
+      return c.scope.all ? tx("Bármelyik ital {p0}-ért", { p0: formatHuf(c.value) }) : tx("{list}: {p0}-ért", { list, p0: formatHuf(c.value) });
+    case "bogo":
+      return c.scope.all ? tx("1+1 minden italra") : tx("1+1: {list}", { list });
+    default: {
+      const amount = c.kind === "percent" ? `−${c.value}%` : `−${formatHuf(c.value)}`;
+      return c.scope.all ? tx("{amount} minden italra", { amount }) : `${amount}: ${list}`;
+    }
+  }
 }
 
 // ---------- akció-poszt ----------

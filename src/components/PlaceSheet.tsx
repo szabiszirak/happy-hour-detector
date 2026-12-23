@@ -22,6 +22,7 @@ import { formatOpeningHours, openState } from "../domain/openingHours";
 import { OpenBadge } from "./Lists";
 import { ReviewsSection, RatingBadge } from "./Reviews";
 import { PlaceOrderFeedback } from "./PlaceOrderFeedback";
+import { PlaceCoupons } from "./PlaceCoupons";
 import { googleMapsUrl } from "../domain/links";
 import { PlaceIconTile } from "./PlaceIcon";
 import { iconOf } from "../data/placeIcons";
@@ -301,6 +302,7 @@ export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => vo
 
         <ReviewsSection place={place} />
 
+        <PlaceCoupons placeId={place.id} />
         <PlaceOrderFeedback placeId={place.id} />
 
         <section>

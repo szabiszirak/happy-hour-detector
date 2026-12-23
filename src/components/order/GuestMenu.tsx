@@ -22,6 +22,8 @@ import { FeedbackSummaryView } from "./FeedbackSummary";
 import type { FeedbackSummary } from "../../domain/order/feedback";
 import { createOrder, getGuestOrder, getVenueFeedback, quoteCart, resolveTable, type CreateOrderResult, type GuestOrderView, type Quote, type TableInfo } from "../../domain/order/service";
 import type { CartLine } from "../../domain/order/types";
+import { listVenueCoupons } from "../../domain/order/couponService";
+import type { CouponCard } from "../../domain/order/coupons";
 import { usePerformBack } from "./nav";
 import { go } from "./route";
 
@@ -64,6 +66,7 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
   const [noteFull, setNoteFull] = useState<string | null>(null);
   const [myOrders, setMyOrders] = useState<GuestOrderView[]>([]);
   const [feedback, setFeedback] = useState<FeedbackSummary | null>(null);
+  const [coupons, setCoupons] = useState<CouponCard[]>([]);
   const [open, setOpen] = useState(openCart);
   const [tipPct, setTipPct] = useState(0);
   const [age, setAge] = useState(false);
@@ -125,6 +128,16 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
     };
   }, [backend, info, version]);
 
+  // nyilvános kuponok (a vendég által ma / ezen a héten már felhasználtak jelölve)
+  useEffect(() => {
+    if (!info) return;
+    let alive = true;
+    listVenueCoupons(backend.deps, info.venueId, guestDeviceId()).then((c) => alive && setCoupons(c));
+    return () => {
+      alive = false;
+    };
+  }, [backend, info, version]);
+
   // visszavonás: 5 mp után eltűnik
   useEffect(() => {
     if (!undo) return;
@@ -138,11 +151,11 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
     guestSession.setCartRaw(token, serializeCart(cart, info.menu, code || undefined));
     if (!cart.length) return setQuote(null);
     let alive = true;
-    quoteCart(backend.deps, token, cart, code || undefined).then((q) => {
+    quoteCart(backend.deps, token, cart, code || undefined, guestDeviceId()).then((q) => {
       if (!alive) return;
       if (q.ok) {
         setQuote(q.quote);
-        if (code) setCodeMsg(tr("Kód beváltva: {p0} (−{p1})", { p0: q.quote.promo?.code ?? "", p1: huf(q.quote.discountHuf) }));
+        if (code) setCodeMsg(tr("Kód beváltva: {p0} (−{p1})", { p0: couponTitle(q.quote.promo?.code) ?? q.quote.promo?.code ?? "", p1: huf(q.quote.discountHuf) }));
       } else if (q.error === "bad_code") {
         setCodeMsg(q.message);
         setCode(""); // érvénytelen kód: kódtalan árajánlat
@@ -213,6 +226,16 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
     if (r.added > 0) setOpen(true);
   };
   const blocked = info.blocks.length > 0;
+  /** Kupon a kosárba: a kiválasztott ital (1+1-nél 2 db) + a kupon kódja – egy rendeléshez egy kupon. */
+  const addCoupon = (c: CouponCard, itemId: string) => {
+    const need = c.kind === "bogo" ? 2 : 1;
+    const have = qty(itemId);
+    if (have < need) setCart((x) => changeQty(x, itemId, need - have));
+    setCodeMsg(null);
+    setCode(c.code);
+    setCodeInput(c.code);
+    setOpen(true);
+  };
   const itemById = (id: string) => info.menu.find((m) => m.id === id);
 
   async function pay(ack: AmountAck | null = null) {
@@ -239,6 +262,9 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
   }
 
   const lineQuote = (id: string) => quote?.lines.find((l) => l.itemId === id);
+  function couponTitle(c?: string) {
+    return coupons.find((x) => x.code === c)?.title;
+  }
   const topLines = cart
     .map((l) => ({ name: itemById(l.itemId)?.name ?? "", qty: l.qty, totalHuf: lineQuote(l.itemId)?.lineTotalHuf ?? (itemById(l.itemId)?.priceHuf ?? 0) * l.qty }))
     .sort((a, b) => b.totalHuf - a.totalHuf)
@@ -293,6 +319,41 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
               {tr("Rendben")}
             </button>
           </div>
+        )}
+
+        {coupons.length > 0 && (
+          <section aria-label={tr("Kuponok")}>
+            <h2 className="cat hh">{tr("🎟️ Kuponok")}</h2>
+            <div className="coupons">
+              {coupons.map((c) => (
+                <div className={`coupon ${code === c.code ? "on" : ""}`} key={c.id}>
+                  <div className="coupon-main">
+                    <div className="coupon-title">{c.title}</div>
+                    <div className="small">{c.deal}</div>
+                    <div className="muted small">{c.perGuest}</div>
+                  </div>
+                  {c.usedText ? (
+                    <div className="muted small coupon-used">{c.usedText}</div>
+                  ) : code === c.code ? (
+                    <span className="coupon-in">{tr("✓ A kosárban")}</span>
+                  ) : (
+                    <div className="coupon-adds">
+                      {c.itemIds
+                        .map(itemById)
+                        .filter((m): m is NonNullable<typeof m> => !!m && m.available)
+                        .slice(0, 6)
+                        .map((m) => (
+                          <button key={m.id} className="btn post-add" onClick={() => addCoupon(c, m.id)} disabled={blocked} aria-label={tr("{name} a kosárba a kuponnal", { name: m.name })}>
+                            <span>+ {dn(tr(m.name))}{c.kind === "bogo" ? " ×2" : ""}</span>
+                            <span className="num">{huf(m.priceHuf)}</span>
+                          </button>
+                        ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
         )}
 
         {info.posts.length > 0 && (

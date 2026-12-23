@@ -2,7 +2,7 @@
 import { FINAL_STATUSES } from "../../domain/order/orderState";
 import type { Store } from "../../domain/order/service";
 import type { FeedbackSuggestion, GuestFeedback } from "../../domain/order/feedback";
-import type { MenuItem, Order, PromoCode, PromoPost, Table, Venue, VenueImage } from "../../domain/order/types";
+import type { CouponClaim, CouponRedemption, MenuItem, Order, PromoCode, PromoPost, Table, Venue, VenueImage } from "../../domain/order/types";
 
 export interface MemoryData {
   venues: Venue[];
@@ -15,9 +15,11 @@ export interface MemoryData {
   feedback: GuestFeedback[];
   suggestions: FeedbackSuggestion[];
   paymentEvents: { paymentId: string; orderId?: string; at: number; result: string }[];
+  redemptions: CouponRedemption[];
+  claims: CouponClaim[];
 }
 
-export const emptyData = (): MemoryData => ({ venues: [], tables: [], menu: [], orders: [], images: [], posts: [], codes: [], feedback: [], suggestions: [], paymentEvents: [] });
+export const emptyData = (): MemoryData => ({ venues: [], tables: [], menu: [], orders: [], images: [], posts: [], codes: [], feedback: [], suggestions: [], paymentEvents: [], redemptions: [], claims: [] });
 
 /** Régebbi mentésből hiányzó gyűjtemények pótlása. */
 export function upgradeData(d: Partial<MemoryData>): MemoryData {
@@ -86,6 +88,32 @@ export function memoryStore(data: MemoryData, onChange?: (d: MemoryData) => void
       const c = data.codes.find((x) => x.id === codeId && x.venueId === venueId);
       if (c) c.usedCount++;
       changed();
+    },
+    async getRedemptions(venueId) {
+      return clone(data.redemptions.filter((x) => x.venueId === venueId));
+    },
+    async addRedemption(r) {
+      upsert(data.redemptions, r);
+      changed();
+    },
+    async getClaims(venueId, sinceMs) {
+      return clone(data.claims.filter((x) => x.venueId === venueId && x.createdAt >= sinceMs));
+    },
+    async putClaim(c) {
+      upsert(data.claims, c);
+      // a demóban a régi (egy napnál régebbi) kódokat kidobjuk, hogy a mentés kicsi maradjon
+      const cutoff = c.createdAt - 24 * 3_600_000;
+      for (let i = data.claims.length - 1; i >= 0; i--) if (data.claims[i].createdAt < cutoff) data.claims.splice(i, 1);
+      changed();
+    },
+    async mutateClaim(venueId, id, fn) {
+      const i = data.claims.findIndex((x) => x.id === id && x.venueId === venueId);
+      if (i < 0) return null;
+      const next = fn(clone(data.claims[i]));
+      if (!next) return null;
+      data.claims[i] = clone(next);
+      changed();
+      return clone(next);
     },
     async putMenuItem(item) {
       upsert(data.menu, item);

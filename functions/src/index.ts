@@ -40,6 +40,7 @@ import {
   type Deps,
   type StaffAction,
 } from "../../src/domain/order/service";
+import { getClaimStatus, issueCouponClaim, listPlaceCoupons, listVenueCoupons, staffCouponStats, staffRedeemCoupon } from "../../src/domain/order/couponService";
 import { getStorage } from "firebase-admin/storage";
 import { webCrypto } from "../../src/data/order/webCrypto";
 import { barionHttp } from "./barionHttp";
@@ -109,9 +110,44 @@ export const createOrderFn = onCall({ ...opts, enforceAppCheck: false }, async (
 
 /** Vendég: árajánlat a kosárra (kóddal). Kódpróbálgatás ellen élesben App Check + mennyiségkorlát ajánlott. */
 export const quoteCartFn = onCall(opts, async (req) => {
-  const { token, cart, promoCode } = (req.data ?? {}) as Record<string, unknown>;
+  const { token, cart, promoCode, deviceId } = (req.data ?? {}) as Record<string, unknown>;
   if (typeof token !== "string" || !Array.isArray(cart)) throw new HttpsError("invalid-argument", "Hibás kérés.");
-  return quoteCart(deps(), token, cart.slice(0, 50), typeof promoCode === "string" ? promoCode.slice(0, 20) : undefined);
+  return quoteCart(deps(), token, cart.slice(0, 50), typeof promoCode === "string" ? promoCode.slice(0, 20) : undefined, typeof deviceId === "string" ? deviceId.slice(0, 40) : undefined);
+});
+
+/**
+ * Vendég: kuponok (2026-12-23). list – a hely / térképes hely nyilvános kuponjai; claim – 4 karakteres beváltókód
+ * a pulthoz (10 percig); status – beváltották-e már. A vendég azonosítója a böngésző véletlen azonosítója.
+ */
+export const couponFn = onCall(opts, async (req) => {
+  const x = (req.data ?? {}) as Record<string, unknown>;
+  const deviceId = typeof x.deviceId === "string" ? x.deviceId.slice(0, 40) : undefined;
+  const d = deps();
+  switch (x.op) {
+    case "listVenue":
+      if (typeof x.venueId !== "string") break;
+      return listVenueCoupons(d, x.venueId, deviceId);
+    case "listPlace":
+      if (typeof x.placeId !== "string") break;
+      return listPlaceCoupons(d, x.placeId, deviceId);
+    case "claim":
+      if (typeof x.venueId !== "string" || typeof x.codeId !== "string") break;
+      return issueCouponClaim(d, { venueId: x.venueId, codeId: x.codeId, ...(deviceId ? { deviceId } : {}) });
+    case "status":
+      if (typeof x.venueId !== "string" || typeof x.claimId !== "string") break;
+      return getClaimStatus(d, { venueId: x.venueId, claimId: x.claimId, ...(deviceId ? { deviceId } : {}) });
+  }
+  throw new HttpsError("invalid-argument", "Hibás kérés.");
+});
+
+/** Pult: kupon beváltása (a vendég 4 karakteres kódja vagy titkos kód) és kuponstatisztika. */
+export const staffCouponFn = onCall(opts, async (req) => {
+  const user = await staffUser(req.auth?.uid);
+  const x = (req.data ?? {}) as Record<string, unknown>;
+  if (typeof x.venueId !== "string") throw new HttpsError("invalid-argument", "Hibás kérés.");
+  if (x.op === "redeem" && typeof x.code === "string") return staffRedeemCoupon(deps(), user, x.venueId, x.code.slice(0, 20));
+  if (x.op === "stats") return staffCouponStats(deps(), user, x.venueId);
+  throw new HttpsError("invalid-argument", "Hibás kérés.");
 });
 
 /** Vendég: visszalépés a fizetési oldalról (a szerver ellenőrzi a Barionnál, mielőtt megszakítja). */

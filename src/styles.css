@@ -881,3 +881,34 @@ body {
 .install-qr img { background: #fff; border-radius: 12px; padding: 6px; }
 .install-qr > div { flex: 1; min-width: 220px; }
 .install-qr p { margin: 0 0 6px; }
+
+/* ---------- kuponok (2026-12-23) – a térképes adatlapon, a demókártyán és a QR-étlapon ---------- */
+.coupons { display: flex; flex-direction: column; gap: 8px; }
+.coupon { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px;
+  background: var(--card); border: 1px dashed rgba(46, 242, 179, 0.55); box-shadow: inset 3px 0 0 var(--primary); }
+.coupon.on { border-style: solid; }
+.coupon-main { flex: 1; min-width: 180px; }
+.coupon-title { font-weight: 700; }
+.coupon-price b { color: var(--primary-text); }
+.coupon-used { max-width: 220px; text-align: right; }
+.coupon-in { color: var(--primary-text); font-weight: 700; }
+.coupon-adds { display: flex; flex-direction: column; gap: 6px; min-width: 200px; }
+.coupon-adds .post-add { border-color: rgba(46, 242, 179, 0.55); }
+.place-coupons { margin: 12px 0; }
+.demo-coupons { margin: 10px 0; display: flex; flex-direction: column; gap: 6px; }
+.claim-sheet { text-align: center; }
+.claim-sheet .sheet-head { text-align: left; }
+.claim-code { font: 800 56px/1.1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.18em; color: var(--primary-text);
+  margin: 12px auto; padding: 14px 18px; width: fit-content; border: 2px solid var(--primary); border-radius: 16px;
+  box-shadow: 0 0 6px rgba(46, 242, 179, 0.6), 0 0 18px rgba(46, 242, 179, 0.25); }
+.claim-timer { font-variant-numeric: tabular-nums; }
+.claim-done { padding: 18px 0 8px; }
+.claim-check { font-size: 56px; color: var(--primary-text); line-height: 1; margin-bottom: 8px; }
+.claim-done.expired b { color: var(--warn, #FFC53D); }
+.redeem-row { display: flex; gap: 8px; margin: 10px 0; }
+.redeem-input { font: 700 28px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.15em; text-transform: uppercase; max-width: 260px; }
+.redeem-ok b:first-child { color: var(--primary-text); }
+.redeem-list { margin: 6px 0; padding-left: 18px; }
+.coupon-vis { font-size: 12px; border-radius: 8px; padding: 1px 6px; border: 1px solid var(--line); white-space: nowrap; }
+.coupon-vis.pub { color: var(--primary-text); border-color: rgba(46, 242, 179, 0.5); }
+.seg.wrap { flex-wrap: wrap; width: auto; }

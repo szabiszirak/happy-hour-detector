@@ -220,6 +220,15 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Kuponok beváltásai és a pultnál bediktálható rövid kódok (2026-12-23): csak a szerver olvassa / írja
+    // (a vendégenkénti gyakoriságot és a beváltást a Cloud Functions ellenőrzi).
+    match /couponRedemptions/{venueId}/items/{id} {
+      allow read, write: if false;
+    }
+    match /couponClaims/{venueId}/items/{id} {
+      allow read, write: if false;
+    }
+
     // Vásárlói vélemények: a nyilvános rész bárki által olvasható; a javaslat csak a hely személyzetéé. Írni csak a szerver ír.
     match /venues/{venueId}/feedback/{orderId} {
       allow read: if true;

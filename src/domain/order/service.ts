@@ -27,7 +27,9 @@ import { chipsFor, normalizeChipList, validateNoteChips } from "./cartOps";
 import { feedbackBlock, suggestTags, summarizeFeedback, tagCounts, validateFeedbackDraft, FEEDBACK_BLOCK_TEXT, type FeedbackDraft, type FeedbackSuggestion, type FeedbackSummary, type GuestFeedback, type TagCount } from "./feedback";
 import { CATEGORY_ORDER } from "./menu";
 import { validateImageMeta } from "./images";
-import type { CartLine, MenuCategory, MenuItem, NoteChips, Order, OrderLine, OrderStatus, PromoCode, PromoPost, RefundInfo, Table, TimelineEntry, Venue, VenueImage, VenuePlan } from "./types";
+import type { CartLine, CouponClaim, CouponRedemption, MenuCategory, MenuItem, NoteChips, Order, OrderLine, OrderStatus, PromoCode, PromoPost, RefundInfo, Table, TimelineEntry, Venue, VenueImage, VenuePlan } from "./types";
+import { guestRefFor, recordOrderRedemption } from "./couponService";
+import { usedByGuest } from "./coupons";
 
 export interface Store {
   findTableByTokenHash(hash: string): Promise<Table | null>;
@@ -44,8 +46,16 @@ export interface Store {
   getImages(venueId: string): Promise<VenueImage[]>;
   getPromoPosts(venueId: string): Promise<PromoPost[]>;
   getPromoCodes(venueId: string): Promise<PromoCode[]>;
-  /** Kifizetett rendelés után +1 (atomi). */
+  /** Kifizetett rendelés / pultnál beváltott kupon után +1 (atomi). */
   incrementCodeUse(venueId: string, codeId: string): Promise<void>;
+  // kuponok (2026-12-23): beváltások és a pultnál bediktálható rövid kódok – csak a szerver írja / olvassa
+  getRedemptions(venueId: string): Promise<CouponRedemption[]>;
+  addRedemption(r: CouponRedemption): Promise<void>;
+  /** A hely rövid kódjai a megadott időponttól (létrehozás szerint). */
+  getClaims(venueId: string, sinceMs: number): Promise<CouponClaim[]>;
+  putClaim(c: CouponClaim): Promise<void>;
+  /** Atomi módosítás (Firestore-tranzakció); a `fn` null-t adhat: akkor nincs írás, és null a válasz. */
+  mutateClaim(venueId: string, id: string, fn: (c: CouponClaim) => CouponClaim | null): Promise<CouponClaim | null>;
   putMenuItem(item: MenuItem): Promise<void>;
   putImage(img: VenueImage): Promise<void>;
   deleteImage(venueId: string, id: string): Promise<void>;
@@ -166,7 +176,7 @@ export interface Quote {
 
 type QuoteResult = { ok: true; quote: Quote } | { ok: false; error: "bad_cart"; cartErrors: CartError[] } | { ok: false; error: "bad_code"; codeError: CodeError; message: string };
 
-async function quoteFor(d: Deps, venueId: string, cart: readonly CartLine[], rawCode: string | undefined): Promise<QuoteResult> {
+async function quoteFor(d: Deps, venueId: string, cart: readonly CartLine[], rawCode: string | undefined, guestRef?: string): Promise<QuoteResult> {
   const menu = await d.store.getMenu(venueId);
   const cartErrors = validateCart(cart, menu, venueId);
   if (cartErrors.length) return { ok: false, error: "bad_cart", cartErrors };
@@ -177,9 +187,14 @@ async function quoteFor(d: Deps, venueId: string, cart: readonly CartLine[], raw
   const code = rawCode ? normalizeCode(rawCode) : "";
   if (code) {
     const found = (await d.store.getPromoCodes(venueId)).find((c) => c.code === code);
+    if (found?.perGuest) {
+      // vendégenkénti gyakoriság: böngésző-azonosító nélkül nem tudjuk ellenőrizni
+      if (!guestRef) return { ok: false, error: "bad_code", codeError: "guest_limit", message: tx("A kuponhoz engedélyezd a böngésző tárhelyét (sütiket), különben nem tudjuk, használtad-e már.") };
+      if (usedByGuest(found, await d.store.getRedemptions(venueId), guestRef, d.now())) return { ok: false, error: "bad_code", codeError: "guest_limit", message: tx(CODE_ERROR_TEXT.guest_limit) };
+    }
     const r = applyPromoCode(lines, found, d.now());
     if (!r.ok) {
-      const message = r.error === "below_minimum" && r.minEligibleHuf ? tx("A kód {p0} feletti jogosult rendelésre érvényes.", { p0: formatHuf(r.minEligibleHuf) }) : CODE_ERROR_TEXT[r.error];
+      const message = r.error === "below_minimum" && r.minEligibleHuf ? tx("A kód {p0} feletti jogosult rendelésre érvényes.", { p0: formatHuf(r.minEligibleHuf) }) : tx(CODE_ERROR_TEXT[r.error]);
       return { ok: false, error: "bad_code", codeError: r.error, message };
     }
     lines = r.lines;
@@ -190,11 +205,11 @@ async function quoteFor(d: Deps, venueId: string, cart: readonly CartLine[], raw
 }
 
 /** Vendég: árajánlat a kosárra (kóddal). Csak kijelzéshez – rendeléskor a szerver újraszámol. */
-export async function quoteCart(d: Deps, token: string, cart: CartLine[], promoCode?: string): Promise<QuoteResult | { ok: false; error: "bad_token" }> {
+export async function quoteCart(d: Deps, token: string, cart: CartLine[], promoCode?: string, deviceId?: string): Promise<QuoteResult | { ok: false; error: "bad_token" }> {
   if (!isValidToken(token)) return { ok: false, error: "bad_token" };
   const table = await d.store.findTableByTokenHash(await d.crypto.sha256Hex(token));
   if (!table) return { ok: false, error: "bad_token" };
-  return quoteFor(d, table.venueId, cart, promoCode);
+  return quoteFor(d, table.venueId, cart, promoCode, await guestRefFor(d, table.venueId, deviceId));
 }
 
 const randomId = (c: CryptoPort) => encodeToken(c.randomBytes(TOKEN_BYTES)).replace(/[-_]/g, "x");
@@ -210,7 +225,8 @@ export async function createOrder(d: Deps, input: CreateOrderInput): Promise<Cre
   if (blocks.length) return { ok: false, error: "blocked", blocks };
   if (!input.ageConfirmed) return { ok: false, error: "age_not_confirmed" };
 
-  const q = await quoteFor(d, venue.id, input.cart, input.promoCode);
+  const guestRef = await guestRefFor(d, venue.id, input.deviceId);
+  const q = await quoteFor(d, venue.id, input.cart, input.promoCode, guestRef);
   if (!q.ok) return q;
   const { lines, listSubtotalHuf, discountHuf, promo } = q.quote;
   const subtotal = q.quote.subtotalHuf;
@@ -238,7 +254,7 @@ export async function createOrder(d: Deps, input: CreateOrderInput): Promise<Cre
     status: "pending_payment",
     pickupCode: generatePickupCode(new Set(active.map((o) => o.pickupCode)), d.rand),
     guestKeyHash: await d.crypto.sha256Hex(guestKey),
-    ...(isValidToken(input.deviceId) ? { guestRef: (await d.crypto.sha256Hex(`${venue.id}:${input.deviceId}`)).slice(0, 32) } : {}),
+    ...(guestRef ? { guestRef } : {}),
     ageConfirmed: true,
     refunds: [],
     timeline: [{ status: "pending_payment", at: now, by: "server" }],
@@ -274,7 +290,10 @@ export async function syncPayment(d: Deps, order: Order): Promise<{ order: Order
     };
     return transition(withPay, next, "server", d.now(), check.ok ? undefined : check.reason);
   });
-  if (updated?.status === "paid" && updated.promo) await d.store.incrementCodeUse(updated.venueId, updated.promo.codeId);
+  if (updated?.status === "paid" && updated.promo) {
+    await d.store.incrementCodeUse(updated.venueId, updated.promo.codeId);
+    await recordOrderRedemption(d, updated);
+  }
   return { order: updated ?? order, changed: !!updated, result };
 }
 

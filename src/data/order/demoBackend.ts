@@ -3,7 +3,7 @@
 // valódi Barionnal – a kliens ott csak a függvényeket hívja, és semmit nem igazolhat magának.
 import type { Deps } from "../../domain/order/service";
 import type { VenueImage } from "../../domain/order/types";
-import { DEMO_MENU, DEMO_VENUE, demoTables } from "./demoSeed";
+import { DEMO_COUPONS, DEMO_MENU, DEMO_VENUE, demoTables } from "./demoSeed";
 import { emptyFakeBarion, fakeBarion, type FakeBarionData } from "./fakeBarion";
 import { emptyData, memoryStore, upgradeData, type MemoryData } from "./memoryStore";
 import { webCrypto } from "./webCrypto";
@@ -12,6 +12,8 @@ import { generateDemoSamples, isSampleOrder } from "./demoSamples";
 const KEY = "sas.demo.v1";
 const IMG_PREFIX = "sas.img.";
 const GUEST_KEYS = "sas.guestKeys.v1";
+/** A demó kuponok egyszer kerülnek a (régebbi) mentett demóba is – ha a kocsmáros törli őket, nem jönnek vissza. */
+const COUPONS_SEEDED = "sas.demoCoupons.v1";
 
 interface Saved {
   data: MemoryData;
@@ -48,6 +50,7 @@ async function seed(): Promise<Saved> {
   data.venues.push({ ...DEMO_VENUE });
   data.menu.push(...DEMO_MENU.map((m) => ({ ...m })));
   data.tables.push(...(await demoTables(webCrypto.sha256Hex)));
+  data.codes.push(...DEMO_COUPONS.map((c) => ({ ...c })));
   return { data, barion: emptyFakeBarion() };
 }
 
@@ -71,6 +74,14 @@ export interface DemoBackend {
 
 export async function createDemoBackend(): Promise<DemoBackend> {
   let saved = load() ?? (await seed());
+  if (!safeGet(COUPONS_SEEDED)) {
+    for (const c of DEMO_COUPONS) if (!saved.data.codes.some((x) => x.id === c.id || x.code === c.code)) saved.data.codes.push({ ...c });
+    try {
+      localStorage.setItem(COUPONS_SEEDED, "1");
+    } catch {
+      /* tiltott tár */
+    }
+  }
   const listeners = new Set<Listener>();
   const notify = () => listeners.forEach((l) => l());
   let storageFull = false;

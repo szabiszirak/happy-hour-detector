@@ -11,6 +11,7 @@ import { STAFF_STATUS_TEXT } from "../../domain/order/orderState";
 import { retryRefund, staffAct, staffSaveMenuItem, staffSetOrderingPaused, type StaffAction } from "../../domain/order/service";
 import type { Order } from "../../domain/order/types";
 import { OrderTiming } from "./OrderTiming";
+import { CouponRedeem } from "./CouponRedeem";
 import { fulfillmentOf, formatDuration } from "../../domain/order/fulfillment";
 import { basicDailyStats, businessDay } from "../../domain/order/stats";
 import { reopenBlock } from "../../domain/order/service";
@@ -168,8 +169,9 @@ export function BarBoard() {
       <main className="wide">
         <div className="row wrap" style={{ marginBottom: 12 }}>
           <a className="btn primary" href="#/pult/kinalat">
-            {tr("Kínálat: étlap, képek, akciók, kódok")}
+            {tr("Kínálat: étlap, képek, akciók, kuponok")}
           </a>
+          <CouponRedeem />
           <a className="btn" href="#/pult/visszajelzesek">
             {tr("Visszajelzések")}{unread > 0 ? tr(" ({unread} új javaslat)", { unread }) : ""}
           </a>
