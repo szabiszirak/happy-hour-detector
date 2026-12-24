@@ -110,3 +110,16 @@
   - Legyen-e „csapat-sorsolás” (több telefon ugyanazt a helyet kapja egy közös kóddal)?
   - A „rejtett” változatnál mi történik, ha a hely közben bezár?
 - **Állapot:** ötlet (2026-11-29) → **megvalósítva 2026-12-02** (🎲 gomb a térképen): kör + „csak nyitva” (+ ismeretlen nyitvatartás külön) + ízlésprofil (bekapcsolható), rejtett mód (50 m-en belül vagy „Felfedem”), irány-nyíl + távolság, gyalogos útvonal az OpenStreetMapen, újrasorsolás az este már kisorsolt helyek nélkül, egyenletes véletlen. Kód: `src/domain/partyMode.ts` (+ tesztek), `src/components/PartyMode.tsx`. Nyitott: csapat-sorsolás közös kóddal, mérés (a mérési pontok be vannak jelölve, de semmit nem gyűjtünk, amíg az adatgyűjtésről nincs döntés).
+
+## M6. Kocsmai játékok (2026-12-24, megvalósítva)
+
+**Röviden:** a társaság kiválasztja, melyik kocsmában ül, beírja, kik játszanak (2–10 fő), és egy telefont körbeadva játszanak. A végén rangsor és tét: a többiek meghívják a győztest, vagy az utolsó hívja meg az elsőt egy italra.
+
+- **Belépés:** 🎮 gomb a térképen, a profilmenüben, és „Játsszunk itt” a hely adatlapján (ekkor a hely már ki van töltve).
+- **Minijátékok:** Csapolj a vonalig, Reflex, Belső óra, Kapd el!, Pultos memória. A csapolásnál a vonalak és a sebesség, a Belső óránál a célidő mindenkinek ugyanaz; a kezdő játékos sorrendje véletlen.
+- **Tét (választható):** a többiek hívják meg a győztest · az utolsó hívja meg az elsőt · az utolsó kap egy kihívást · csak a dicsőségért. Holtversenynél az élen új kör dönt.
+- **Felelsz vagy mersz:** a pörgetés kisorsolja, ki ad és ki kap feladatot; ajánlott kártya, másik kártya vagy saját feladat. A kocsmás / ivós kihívások kikapcsolhatók.
+- **Felelősség:** passzolni büntetés nélkül lehet; az ivós feladat legfeljebb egy korty, alkoholmentessel is ér; a kártyák nem vonnak be idegeneket vagy a személyzetet.
+- **Adatok:** a nevek és az esti állás csak a telefonon maradnak (hajnali 6-kor új este kezdődik); a helyhez semmi nem kerül ki.
+- **Kód:** `src/domain/games.ts`, `src/domain/gameCards.ts` (+ tesztek), `src/components/games/`.
+- **Nyitott:** mindenki a saját telefonján (közös kóddal, ehhez szerver kell); toplista kocsmánként; a meghívott ital összekötése a QR-rendeléssel vagy kuponnal.

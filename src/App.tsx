@@ -41,6 +41,7 @@ import { PlaceSheet } from "./components/PlaceSheet";
 import { PlaceEditor } from "./components/PlaceEditor";
 import { OwnerInbox } from "./components/OwnerInbox";
 import { PartyBanner, PartyModeSheet, type PartyPick } from "./components/PartyMode";
+import { GamesSheet } from "./components/games/Games";
 import { useFavorites, useStoredPref } from "./data/favorites";
 import { track } from "./data/telemetry";
 import { parseTheme, parseViewMode, VIEW_LABEL, type ViewMode } from "./domain/uiPrefs";
@@ -222,6 +223,8 @@ function Main({
   const [viewMode, setViewMode] = useStoredPref("hhd.view", parseViewMode);
   const [hhNotify, setHhNotify] = useStoredPref("hhd.hhNotify", (r) => (r === "on" ? "on" : "off"));
   const [partyOpen, setPartyOpen] = useState(false);
+  /** Kocsmai játékok: megnyitva egy hellyel, vagy hely nélkül (null). */
+  const [games, setGames] = useState<{ placeId: string | null } | null>(null);
   const [party, setParty] = useState<PartyPick | null>(null);
   const [streetFocus, setStreetFocus] = useState<{ name: string; lines: number[][]; include?: LatLng[]; key: number } | null>(null);
   const [focusKey, setFocusKey] = useState(0);
@@ -277,6 +280,10 @@ function Main({
     repo, user, profile, places, reports, now, pos, setPos, openPlace, toast, radiusM, setRadiusM, openOnly, setOpenOnly, pricedOnly, setPricedOnly, closures, proposals, websiteUpdates, storedPlace,
     owners, promotions, livePromos, myClaims, openClaim, accountMode, ownerAccount, caps, openOwnerDashboard, reviews,
     favorites, toggleFavorite,
+    openGames: (placeId) => {
+      setOpenId(null);
+      setGames({ placeId });
+    },
     showStreet: (s) => {
       if (!s) return setStreetFocus(null);
       if (viewMode === "list") setViewMode("split");
@@ -531,6 +538,14 @@ function Main({
               >
                 {tr("📷 Profilkép")}
               </button>
+              <button
+                onClick={() => {
+                  setMenu(false);
+                  setGames({ placeId: null });
+                }}
+              >
+                {tr("🎮 Kocsmai játékok")}
+              </button>
               <button onClick={toggleHhNotify}>{hhNotify === "on" ? tr("🔔 HH-értesítés a kedvencekre: be") : tr("🔕 HH-értesítés a kedvencekre: ki")}</button>
               <button
                 onClick={() => {
@@ -591,6 +606,9 @@ function Main({
               </button>
               <button className="fab party-fab" onClick={() => setPartyOpen(true)} title={tr("Party Mode – meglepetés kocsma")}>
                 🎲
+              </button>
+              <button className="fab party-fab" onClick={() => setGames({ placeId: null })} title={tr("Kocsmai játékok")}>
+                🎮
               </button>
             </div>
             <div className="legend">
@@ -706,6 +724,7 @@ function Main({
           />
         )}
         {reviewOpen && reviewer && <ReviewPanel api={reviewer} onClose={() => setReviewOpen(false)} />}
+        {games && <GamesSheet placeId={games.placeId} onClose={() => setGames(null)} />}
         {install.sheet}
         {avatarOpen && (
           <div className="sheet-backdrop" onClick={() => setAvatarOpen(false)}>

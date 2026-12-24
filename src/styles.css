@@ -920,3 +920,76 @@ body {
 .coupon-vis { font-size: 12px; border-radius: 8px; padding: 1px 6px; border: 1px solid var(--line); white-space: nowrap; }
 .coupon-vis.pub { color: var(--primary-text); border-color: rgba(46, 242, 179, 0.5); }
 .seg.wrap { flex-wrap: wrap; width: auto; }
+
+/* ---------- kocsmai játékok ---------- */
+.games-sheet { min-height: min(640px, 92vh); }
+.games-sheet .sec { margin-top: 18px; }
+.game-main { width: 100%; padding: 14px; font-size: 16px; margin-top: 12px; }
+.games-sheet .center-text { text-align: center; }
+.game-search { width: 100%; }
+.game-places { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.game-places button, .game-list button { width: 100%; display: flex; gap: 12px; align-items: center; text-align: left; padding: 10px 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.game-places button { justify-content: space-between; }
+.game-places button:hover, .game-list button:hover { border-color: var(--primary-text); }
+.game-places small, .game-list small, .game-place small { display: block; }
+.game-place { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border-radius: 12px;
+  background: var(--primary-soft); border: 1px solid rgba(var(--primary-rgb), 0.45); }
+.game-players { display: grid; gap: 8px; margin-bottom: 10px; }
+.game-players > div { display: flex; }
+.game-players input { flex: 1; font-size: 16px; }
+.game-standings { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 14px 0 0; }
+.game-list { display: grid; gap: 8px; }
+.game-icon { font-size: 28px; width: 36px; text-align: center; flex: none; }
+.game-list .tod-entry { border-color: rgba(var(--hh-rgb), 0.55); }
+.game-pass { text-align: center; padding-top: 28px; }
+.game-next { font-size: 34px; font-weight: 800; margin: 4px 0 14px; color: var(--primary-text); overflow-wrap: anywhere; }
+.game-who { text-align: center; font-weight: 700; color: var(--primary-text); margin: 14px 0 0; }
+.game-step, .game-note { text-align: center; color: var(--muted); margin: 6px 0 12px; }
+.game-goal { text-align: center; font-size: 18px; font-weight: 700; margin: 10px 0; }
+.game-turn { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.game-turn button { touch-action: none; }
+.game-pad { width: 100%; height: 300px; border-radius: 20px; border: 1px solid var(--line); background: var(--card2); font-size: 20px; font-weight: 700;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.game-pad strong { font-size: 40px; font-variant-numeric: tabular-nums; }
+.game-pad span { font-size: 14px; font-weight: 500; }
+.game-pad.reflex.wait { background: var(--danger); color: #0A0C0D; }
+.game-pad.reflex.go { background: #2EF2B3; color: #0A0C0D; font-size: 40px; }
+.game-pad.timing.run { border-color: var(--primary-text); }
+.game-glass { position: relative; width: 150px; height: 250px; margin: 0 auto; border: 4px solid var(--muted); border-top: 0; border-radius: 4px 4px 18px 18px; overflow: hidden; }
+.game-beer { position: absolute; left: 0; right: 0; bottom: 0; background: #F2A91E; border-top: 0 solid #FFF6DF; box-shadow: inset 0 8px 0 #FFF6DF; }
+.game-line { position: absolute; left: 0; right: 0; border-top: 3px dashed var(--hh); }
+.game-tap.pouring { background: var(--hh); border-color: var(--hh); }
+.game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.game-cell { height: 74px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); font-size: 38px; padding: 0; line-height: 1; }
+.game-pads { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.game-drink { height: 130px; border-radius: 18px; border: 2px solid var(--line); background: var(--card); font-size: 52px; opacity: 0.6; }
+.game-drink:not(:disabled) { opacity: 1; }
+.game-drink.lit { background: var(--primary); border-color: var(--primary); opacity: 1; }
+.game-verdict { text-align: center; padding: 18px 14px; margin-top: 14px; border-radius: var(--radius); background: var(--primary-soft); border: 1px solid rgba(var(--primary-rgb), 0.45); }
+.game-verdict span { font-size: 44px; line-height: 1; }
+.game-verdict p { font-size: 18px; font-weight: 700; margin: 10px 0 0; overflow-wrap: anywhere; }
+.game-ranking { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 6px; }
+.game-ranking li { display: flex; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); }
+.game-ranking li strong { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.game-ranking li.first { border-color: var(--primary-text); }
+.tod-wheel { position: relative; width: min(100%, 340px); aspect-ratio: 1; margin: 8px auto; }
+.tod-wheel::before { content: ""; position: absolute; inset: 23%; border-radius: 50%; border: 1px solid var(--line); background: var(--card); }
+.tod-name { position: absolute; transform: translate(-50%, -50%); max-width: 108px; padding: 4px 9px; border-radius: 999px; background: var(--card2); border: 1px solid var(--line);
+  font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tod-name.giver { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.tod-name.target { background: var(--hh); border-color: var(--hh); color: var(--on-accent); }
+.tod-pointer { position: absolute; inset: 27%; transition-property: transform; transition-timing-function: cubic-bezier(0.15, 0.7, 0.15, 1); }
+.tod-pointer i { position: absolute; left: 50%; top: 0; width: 30px; height: 78%; margin-left: -15px; background: var(--primary); clip-path: polygon(50% 0, 66% 12%, 66% 34%, 100% 48%, 100% 100%, 0 100%, 0 48%, 34% 34%, 34% 12%); }
+.tod-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.tod-choice .btn { padding: 18px 10px; font-size: 18px; }
+.tod-card { background: var(--card); border: 1px solid rgba(var(--hh-rgb), 0.5); border-radius: var(--radius); padding: 16px; margin-top: 14px; }
+.tod-text { font-size: 20px; font-weight: 700; line-height: 1.35; margin: 12px 0 16px; }
+.tod-card textarea { font-size: 16px; }
+.game-check { display: flex; gap: 10px; align-items: center; margin-top: 16px; min-height: 32px; }
+.game-check input { width: 18px; height: 18px; accent-color: var(--primary); }
+.play-here { width: 100%; margin: 14px 0 0; }
+@media (prefers-reduced-motion: reduce) { .tod-pointer { transition: none; } }
+.game-leave { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.game-leave span { flex: 1; min-width: 160px; }
+.game-pad.reflex.shown strong { font-size: 30px; }

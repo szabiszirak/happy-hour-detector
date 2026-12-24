@@ -9,6 +9,9 @@ export type TelemetryEvent =
   | "party_draw"
   | "party_redraw"
   | "party_reveal"
+  | "game_start"
+  | "game_finish"
+  | "truth_dare_spin"
   | "hh_notify"
   | "theme_change"
   | "view_change";

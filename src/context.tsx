@@ -19,6 +19,8 @@ export interface AppCtx {
   pos: LatLng;
   setPos: (p: LatLng) => void;
   openPlace: (id: string) => void;
+  /** Kocsmai játékok ezzel a hellyel. */
+  openGames: (placeId: string) => void;
   /** Utcakeresés: a talált utca kiemelése a térképen (null: kiemelés törlése). */
   showStreet?: (s: { name: string; lines: number[][]; include?: LatLng[] } | null) => void;
   toast: (msg: string) => void;

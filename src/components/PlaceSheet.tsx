@@ -30,7 +30,7 @@ import { placeShareText, placeShareUrl } from "../domain/share";
 import { track } from "../data/telemetry";
 
 export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => void }) {
-  const { repo, user, profile, reports, now, pos, toast, owners, livePromos, myClaims, openClaim, accountMode, ownerAccount, openOwnerDashboard, favorites, toggleFavorite, closures, websiteUpdates } = useApp();
+  const { openGames, repo, user, profile, reports, now, pos, toast, owners, livePromos, myClaims, openClaim, accountMode, ownerAccount, openOwnerDashboard, favorites, toggleFavorite, closures, websiteUpdates } = useApp();
   const fav = favorites.includes(place.id);
   const share = async () => {
     const url = placeShareUrl(location.href, place.id);
@@ -135,6 +135,9 @@ export function PlaceSheet({ place, onClose }: { place: Place; onClose: () => vo
             </span>
           ))}
         </div>
+        <button className="btn play-here" onClick={() => openGames(place.id)}>
+          {tr("🎮 Játsszunk itt")}
+        </button>
         {place.description && <p className="place-desc">{place.description}</p>}
         {place.photos && place.photos.length > 0 && (
           <div className="photo-strip">
