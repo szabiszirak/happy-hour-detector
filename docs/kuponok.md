@@ -19,8 +19,12 @@ QR-rendelésnél beváltja. Minden döntést (érvényes-e, beváltható-e) a sz
   jelek nélkül, pl. „PCKT”), 10 percig érvényes. A pultos a Pult → „🎟️ Kupon beváltása” ablakban beírja; azonnal
   látja, mit adjon („Kézműves IPA: 1690 Ft helyett 1352 Ft”). A vendég képernyőjén „Beváltva ✓” jelenik meg.
   Titkos kód szava is beírható a pultnál (vendégenkénti korlát nélkül, csak az összesített számít).
-- **A QR-rendelésnél:** a kuponok az étlap tetején, mint egy ital: „+ Csapolt világos ×2” → az ital és a kupon a
-  kosárba kerül; a kedvezményt a szerver számolja. Titkos kód továbbra is a kosár kódmezőjébe írható.
+- **A QR-rendelésnél:** a kuponok az étlap tetején, italonként „− db +” gombokkal (a kosár nem nyílik ki; 1+1-nél
+  az első „+” a párt teszi be); a kedvezményt a szerver számolja. Titkos kód továbbra is a kosár kódmezőjébe írható.
+- **Egy rendelésben egy adag:** vendégenként korlátozott kupon (egyszer / naponta / hetente / havonta) egy rendelésben
+  egyszer jár – 1 ital, 1+1-nél a pár; a „+” utána nem nyomható, további italt az étlapról lehet betenni teljes áron.
+  A szerver is így számol: a korlátozott százalékos kupon csak a legdrágább jogosult italra jár (mint a pultnál),
+  a korlátlan (pl. szórólapos) kupon továbbra is az összes jogosult italra.
 - Ha ma / ezen a héten már felhasználta: a kártyán „Ma már felhasználtad – holnap (hajnali 5 után) újra jár.”
 
 ## Szabályok

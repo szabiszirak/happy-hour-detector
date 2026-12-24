@@ -5,6 +5,8 @@ import { applyPromoCode, describeCode, validatePromoCode } from "./promo";
 import {
   CLAIM_TTL_MS,
   barInstruction,
+  couponCovered,
+  couponPortion,
   couponUseNote,
   nextUseAt,
   nextUseLabel,
@@ -287,5 +289,26 @@ describe("mikor használhatja újra a vendég (budapesti idő, hajnali 5-ös nap
     expect(couponUseNote({ limit: "day", used: true }, WED_20)).toEqual({ used: true, text: "Felhasználtad. Újra használhatod: holnap 5:00‑tól" });
     expect(couponUseNote({ limit: "week", used: true, until: at("2026-12-26T04:00:00Z") }, WED_20).text).toBe("Felhasználtad. Az akció addigra véget ér, újra már nem használható.");
     expect(couponUseNote({}, WED_20)).toEqual({ used: false });
+  });
+});
+
+describe("egy rendelésben egy adag (a korlátozott kupon nem tehető be többször)", () => {
+  it("adag: korlátozott kuponnál 1 ital, 1+1-nél a pár; korlátlannál nincs határ", () => {
+    expect(couponPortion({ kind: "percent", limit: "once" })).toBe(1);
+    expect(couponPortion({ kind: "bogo", limit: "once" })).toBe(2);
+    expect(couponPortion({ kind: "fixedPrice", limit: "week" })).toBe(1);
+    expect(couponPortion({ kind: "percent" })).toBeUndefined();
+  });
+  it("a fedett darabok az adagig, az étlapról betett további darabok teljes árúak", () => {
+    const q: Record<string, number> = { sor: 3, ipa: 1 };
+    expect(couponCovered({ kind: "bogo", limit: "once" }, ["sor", "ipa"], (id) => q[id] ?? 0)).toEqual({ sor: 2, ipa: 0 });
+    expect(couponCovered({ kind: "percent", limit: "day" }, ["ipa", "sor"], (id) => q[id] ?? 0)).toEqual({ ipa: 1, sor: 0 });
+    expect(couponCovered({ kind: "percent" }, ["ipa", "sor"], (id) => q[id] ?? 0)).toEqual({ ipa: 1, sor: 3 });
+  });
+  it("a szerver is csak egy italra adja: korlátozott százalékos kupon a legdrágább jogosult italra, korlátlan az egészre", () => {
+    const lines = [line("ipa", 1690, 3), line("sor", 990, 1)];
+    expect(applyPromoCode(lines, code({ kind: "percent", value: 20, perGuest: "once" }), 0)).toMatchObject({ ok: true, discountHuf: 338 });
+    expect(applyPromoCode(lines, code({ kind: "percent", value: 20 }), 0)).toMatchObject({ ok: true, discountHuf: Math.floor(((1690 * 3 + 990) * 20) / 100) });
+    expect(applyPromoCode([line("sor", 990, 5)], code({ kind: "bogo", value: 1, perGuest: "once" }), 0)).toMatchObject({ ok: true, discountHuf: 990 });
   });
 });

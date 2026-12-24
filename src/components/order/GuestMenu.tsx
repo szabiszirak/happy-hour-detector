@@ -23,7 +23,7 @@ import type { FeedbackSummary } from "../../domain/order/feedback";
 import { createOrder, getGuestOrder, getVenueFeedback, quoteCart, resolveTable, type CreateOrderResult, type GuestOrderView, type Quote, type TableInfo } from "../../domain/order/service";
 import type { CartLine } from "../../domain/order/types";
 import { listVenueCoupons } from "../../domain/order/couponService";
-import { couponUseNote, unitDeal, type CouponCard } from "../../domain/order/coupons";
+import { couponCovered, couponNeed as needFor, couponPortion, couponUseNote, unitDeal, type CouponCard } from "../../domain/order/coupons";
 import { usePerformBack } from "./nav";
 import { go } from "./route";
 
@@ -229,9 +229,11 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
   // Kupon a QR-rendelésben: plusz / mínusz, mint egy italnál (a kosár nem nyílik ki). Egy rendeléshez egy kupon;
   // az 1+1-nél az első „+” a párt teszi be (2 db), és ha a jogosult italok száma a kupon minimuma alá csökken,
   // a kupon kikerül a rendelésből.
-  const couponNeed = (c: CouponCard) => (c.kind === "bogo" ? 2 : 1);
+  const couponNeed = (c: CouponCard) => needFor(c.kind);
   const couponQty = (c: CouponCard) => c.itemIds.reduce((n, id) => n + qty(id), 0);
   const couponPlus = (c: CouponCard, itemId: string) => {
+    const portion = couponPortion(c);
+    if (code === c.code && portion !== undefined && couponQty(c) >= portion) return; // egy rendelésben egy adag
     if (code !== c.code) {
       setCart((x) => changeQty(x, itemId, Math.max(1, couponNeed(c) - couponQty(c))));
       setCodeMsg(null);
@@ -345,6 +347,9 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
                 const note = couponUseNote(c, Date.now());
                 const other = !active && code ? coupons.find((x) => x.code === code) : undefined;
                 const items = c.itemIds.map(itemById).filter((m): m is NonNullable<typeof m> => !!m && m.available).slice(0, 6);
+                const covered = couponCovered(c, items.map((m) => m.id), qty);
+                const portion = couponPortion(c);
+                const full = active && portion !== undefined && couponQty(c) >= portion;
                 return (
                   <div className={`coupon ${active ? "on" : ""} ${note.used ? "used" : ""}`} key={c.id}>
                     <div className="coupon-main">
@@ -361,7 +366,7 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
                       <div className="coupon-items">
                         {items.map((m) => {
                           const d = unitDeal(c, m.priceHuf);
-                          const n = active ? qty(m.id) : 0;
+                          const n = active ? covered[m.id] ?? 0 : 0;
                           return (
                             <div className="coupon-item" key={m.id}>
                               <div className="coupon-item-main">
@@ -380,13 +385,14 @@ export function GuestMenu({ token, openCart = false }: { token: string; openCart
                                     <b>{n}</b>
                                   </>
                                 )}
-                                <button className="add" aria-label={tr("{name} a kosárba a kuponnal", { name: m.name })} onClick={() => couponPlus(c, m.id)} disabled={blocked}>
+                                <button className="add" aria-label={tr("{name} a kosárba a kuponnal", { name: m.name })} onClick={() => couponPlus(c, m.id)} disabled={blocked || full}>
                                   +
                                 </button>
                               </div>
                             </div>
                           );
                         })}
+                        {full && <div className="muted small">{tr("A kupon egy rendelésben egyszer jár – további italt az étlapról tehetsz be, teljes áron.")}</div>}
                       </div>
                     )}
                   </div>

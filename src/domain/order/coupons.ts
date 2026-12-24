@@ -84,6 +84,30 @@ export function perGuestText(limit: PerGuestLimit | undefined): string {
   return { once: tx("egyszer használható"), day: tx("naponta egyszer használható"), week: tx("hetente egyszer használható"), month: tx("havonta egyszer használható") }[limit];
 }
 
+// ---------- egy rendelésben egy adag ----------
+
+/** Hány jogosult darab kell a kuponhoz (1+1-nél a pár). */
+export const couponNeed = (kind: PromoCode["kind"]) => (kind === "bogo" ? 2 : 1);
+
+/** Egy rendelésben legfeljebb ennyi darabra jár a kupon: vendégenként korlátozott kuponnál (egyszer / naponta /
+ *  hetente / havonta) egy adag – 1 ital, 1+1-nél a pár; korlátlan kuponnál nincs felső határ (undefined). */
+export function couponPortion(c: { kind: PromoCode["kind"]; limit?: PerGuestLimit }): number | undefined {
+  return c.limit ? couponNeed(c.kind) : undefined;
+}
+
+/** A kupon által fedett darabok italonként, a megadott sorrendben kiosztva, legfeljebb az adagig.
+ *  Az e fölötti darabok (pl. az étlapról betett további sörök) teljes árúak. */
+export function couponCovered(c: { kind: PromoCode["kind"]; limit?: PerGuestLimit }, itemIds: readonly string[], qtyOf: (id: string) => number): Record<string, number> {
+  let left = couponPortion(c) ?? Infinity;
+  const out: Record<string, number> = {};
+  for (const id of itemIds) {
+    const n = Math.min(qtyOf(id), left);
+    out[id] = n;
+    left -= n;
+  }
+  return out;
+}
+
 // ---------- a következő használat pontos időpontja (budapesti idő) ----------
 
 /** A budapesti óra eltérése az UTC-től az adott pillanatban (ms). */

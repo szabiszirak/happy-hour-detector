@@ -80,11 +80,16 @@ export function applyPromoCode(lines: readonly OrderLine[], code: PromoCode | un
   if (code.minEligibleHuf !== undefined && eligibleHuf < code.minEligibleHuf) return { ok: false, error: "below_minimum", minEligibleHuf: code.minEligibleHuf };
   let shares: number[];
   let total: number;
-  if (code.kind === "fixedPrice" || code.kind === "bogo") {
-    // egy beváltás = egy ital: fix árnál a legdrágább jogosult ital lesz akciós, 1+1-nél a legolcsóbb ingyenes
+  // vendégenként korlátozott (egyszer / naponta / …) százalékos kupon: egy beváltás = egy ital, mint a pultnál
+  const onePercent = code.kind === "percent" && code.perGuest !== undefined;
+  if (code.kind === "fixedPrice" || code.kind === "bogo" || onePercent) {
+    // egy beváltás = egy ital: fix árnál / százaléknál a legdrágább jogosult ital lesz akciós, 1+1-nél a legolcsóbb ingyenes
     const units = lines.flatMap((l, i) => (eligible(code, l.itemId) ? Array.from({ length: l.qty }, () => ({ i, price: l.unitPriceHuf })) : []));
     shares = lines.map(() => 0);
-    if (code.kind === "fixedPrice") {
+    if (onePercent) {
+      const best = [...units].sort((a, b) => b.price - a.price || a.i - b.i)[0];
+      shares[best.i] = Math.floor((best.price * code.value) / 100);
+    } else if (code.kind === "fixedPrice") {
       const best = units.filter((u) => u.price > code.value).sort((a, b) => b.price - a.price || a.i - b.i)[0];
       if (!best) return { ok: false, error: "no_eligible_items" };
       shares[best.i] = best.price - code.value;

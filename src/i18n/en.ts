@@ -280,6 +280,7 @@ export const EN: Dict = {
   "Beváltás után az akció végéig már nem használható újra.": "Once redeemed, it can't be used again before the offer ends.",
   "Ha most beváltod, legközelebb: {when}": "If you use it now, next time: {when}",
   " ✓ A kosárban": " ✓ In the basket",
+  "A kupon egy rendelésben egyszer jár – további italt az étlapról tehetsz be, teljes áron.": "The coupon applies once per order – add more drinks from the menu at full price.",
   "Egy rendeléshez egy kupon – ez lecseréli ezt: {title}": "One coupon per order – this replaces: {title}",
   "{name}: 2 db {from} helyett {to}": "{name}: 2 pcs for {to} instead of {from}",
   "{name}: {from} helyett {to}": "{name}: {to} instead of {from}",
